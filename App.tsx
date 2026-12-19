@@ -28,7 +28,7 @@ const mannersLessons = [
 export default function App() {
   const isOnline = useOnlineStatus();
   const [selected, setSelected] = useState<string | null>(null);
-  const current = lessons.find((lesson) => lesson.id === selected);
+  const current = [...worshipLessons, ...transactionLessons, ...mannersLessons].find((lesson) => lesson.id === selected);
 
   return (
     <div className="min-h-screen bg-[#F5FAF7] text-[#18372D]" dir="rtl">
