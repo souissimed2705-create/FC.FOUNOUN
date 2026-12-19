@@ -413,6 +413,9 @@ export default function App() {
                   {(current.id === 'ghusl' || current.id === 'wudu' || current.id === 'tayammum') && <img src="/diagrams/purification.svg" alt="مخطط مبسط للطهارة والغسل والوضوء والتيمم" className="mb-5 w-full rounded-2xl border border-[#DCECE1]" />}
                   {current.id === 'prayer' && <img src="/diagrams/prayer-flow.svg" alt="مخطط ترتيب أفعال الصلاة" className="mb-5 w-full rounded-2xl border border-[#DCECE1]" />}
                   {current.id === 'hajj' && <img src="/diagrams/hajj-flow.svg" alt="مخطط مبسط لمناسك الحج والعمرة" className="mb-5 w-full rounded-2xl border border-[#DCECE1]" />}
+                  {current.id === 'zakat' && <img src="/diagrams/zakat-flow.svg" alt="مخطط خطوات التحقق من الزكاة وأدائها" className="mb-5 w-full rounded-2xl border border-[#DCECE1]" />}
+                  {current.id === 'sale' && <img src="/diagrams/sale-flow.svg" alt="مخطط عناصر البيع الصحيح" className="mb-5 w-full rounded-2xl border border-[#DCECE1]" />}
+                  {current.id === 'inheritance' && <img src="/diagrams/inheritance-flow.svg" alt="مخطط ترتيب الحقوق قبل قسمة التركة" className="mb-5 w-full rounded-2xl border border-[#DCECE1]" />}
                   {current.id === 'ghusl' && lessonTopic === 'meaning' && <>
                     <h2 className="text-2xl font-black text-[#176747]">ما هو الغُسل؟ ومتى نحتاج إليه؟</h2>
                     <p className="mt-3 text-sm leading-8 text-[#426B56]">الغُسل هو أن تعمّم جسمك كله بالماء بنية الطهارة من الحدث الأكبر. ومعنى «تعميم الجسم» أن يصل الماء إلى ظاهر البدن كله، لا أن تكتفي بغسل الرأس أو الاستحمام المعتاد. وقد يكون الإنسان نظيف الجسم، لكنه يحتاج إلى الغسل حتى تصحّ منه الصلاة إذا حصل سبب يوجب الغسل.</p>
