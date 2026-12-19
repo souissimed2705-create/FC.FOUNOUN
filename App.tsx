@@ -28,6 +28,8 @@ const mannersLessons = [
 export default function App() {
   const isOnline = useOnlineStatus();
   const [selected, setSelected] = useState<string | null>(null);
+  const [ghuslAnswer, setGhuslAnswer] = useState<string | null>(null);
+  const [ghuslChecked, setGhuslChecked] = useState(false);
   const current = [...worshipLessons, ...transactionLessons, ...mannersLessons].find((lesson) => lesson.id === selected);
 
   return (
@@ -221,6 +223,31 @@ export default function App() {
                 <div className="rounded-2xl border border-[#DCECE1] p-4">
                   <h4 className="font-extrabold text-[#20583F]">تنبيه: السنن والفضائل ليست فرائض</h4>
                   <p className="mt-2 text-xs leading-7 text-[#668073]">غسل اليدين أولاً، والمضمضة والاستنشاق، ومسح صماخ الأذنين، والبدء بالوضوء قبل إفاضة الماء: تُعرض في الدرس ضمن السنن والصفة المستحبة، ولا نخلطها بالفرائض.</p>
+                </div>
+                <div className="rounded-2xl border border-[#CFE8D8] bg-white p-4">
+                  <div className="flex items-center gap-2">
+                    <GraduationCap className="h-5 w-5 text-[#23865E]" />
+                    <h4 className="font-extrabold text-[#20583F]">اختبر فهمك</h4>
+                  </div>
+                  <p className="mt-2 text-sm font-bold leading-7 text-[#426B56]">أيّ مما يلي ليس فرضاً من فرائض الغسل الخمسة عند المالكية؟</p>
+                  <div className="mt-3 grid gap-2">
+                    {[
+                      { value: 'intention', label: 'النية' },
+                      { value: 'dalak', label: 'الدلك' },
+                      { value: 'hands', label: 'غسل اليدين في بداية الغسل' },
+                    ].map((option) => (
+                      <button key={option.value} type="button" onClick={() => { setGhuslAnswer(option.value); setGhuslChecked(false); }} className={`rounded-xl border px-3 py-3 text-right text-sm font-semibold transition ${ghuslAnswer === option.value ? 'border-[#23865E] bg-[#EAF5EE] text-[#176747]' : 'border-[#E4EEE7] bg-[#FAFCFA] text-[#426B56]'}`}>
+                        <span className="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full border border-current text-[10px]">{ghuslAnswer === option.value ? '✓' : ''}</span>
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                  <button type="button" disabled={!ghuslAnswer} onClick={() => setGhuslChecked(true)} className="mt-3 rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">تحقّق من الإجابة</button>
+                  {ghuslChecked && (
+                    <p className={`mt-3 rounded-xl p-3 text-sm font-semibold leading-7 ${ghuslAnswer === 'hands' ? 'bg-[#EAF5EE] text-[#176747]' : 'bg-[#FFF5E8] text-[#94601C]'}`}>
+                      {ghuslAnswer === 'hands' ? 'إجابة صحيحة. غسل اليدين أولاً من صفة الغسل وسننه، وليس واحداً من الفرائض الخمسة.' : 'ليست هذه الإجابة. النية والدلك من فرائض الغسل في المشهور عند المالكية. جرّب مرة أخرى.'}
+                    </p>
+                  )}
                 </div>
                 <p className="text-[11px] leading-6 text-[#789084]">مرجع أولي للمراجعة: أسهل المدارك شرح إرشاد السالك، كتاب الطهارة، فصل الغسل. وتُراجع الصياغة النهائية على نصوص المذهب قبل اعتماد الدرس.</p>
               </div>
