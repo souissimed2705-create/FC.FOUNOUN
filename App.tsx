@@ -1,179 +1,120 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React, { useState, useEffect } from 'react';
-import { AdminLoginForm } from './components/AdminLoginForm';
-import { AdminDashboard } from './components/AdminDashboard';
-import { PWAInstallBadge } from './components/PWAInstallBadge';
+import React, { useState } from 'react';
+import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Volume2, Heart, ChevronLeft, GraduationCap, ShieldCheck, WifiOff } from 'lucide-react';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
-import { WifiOff, Sparkles, Crown } from 'lucide-react';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
-import {
-  auth,
-  verifySuperAdmin,
-  UserProfile,
-  mapAuthorizationErrorToArabic,
-} from './lib/firebase';
+import { PWAInstallBadge } from './components/PWAInstallBadge';
+
+const lessons = [
+  { id: 'ghusl', title: 'الغُسل', subtitle: 'تعلّم الطهارة خطوة بخطوة', icon: Droplets, color: 'from-cyan-500 to-teal-500', status: 'البداية' },
+  { id: 'wudu', title: 'الوضوء', subtitle: 'من غسل الكفين إلى تمام الوضوء', icon: Sparkles, color: 'from-emerald-500 to-green-600', status: 'قريباً' },
+  { id: 'prayer', title: 'الصلاة', subtitle: 'تعلّم الصلاة عملياً وببساطة', icon: BookOpen, color: 'from-amber-400 to-orange-500', status: 'قريباً' },
+  { id: 'fasting', title: 'الصيام', subtitle: 'أحكام الصيام في حياتنا اليومية', icon: Moon, color: 'from-indigo-500 to-violet-600', status: 'لاحقاً' },
+  { id: 'manners', title: 'الأخلاق والآداب', subtitle: 'أخلاق المسلم في البيت والعمل', icon: Heart, color: 'from-rose-400 to-pink-600', status: 'لاحقاً' },
+  { id: 'zakat', title: 'الزكاة والميراث', subtitle: 'تعلّم الأحكام والحساب بالأمثلة', icon: HandHeart, color: 'from-sky-500 to-blue-600', status: 'لاحقاً' },
+];
 
 export default function App() {
   const isOnline = useOnlineStatus();
-  const [verifiedAdmin, setVerifiedAdmin] = useState<UserProfile | null>(null);
-  const [isCheckingInitialAuth, setIsCheckingInitialAuth] = useState(true);
-  const [sessionError, setSessionError] = useState<string | null>(null);
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-
-  // Synchronize and verify current active session against Firestore RBAC
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        try {
-          // Verify role and status in users/{uid}
-          const profile = await verifySuperAdmin(user.uid);
-          setVerifiedAdmin(profile);
-          setSessionError(null);
-        } catch (err: unknown) {
-          // If doc missing, wrong role, or inactive -> immediately signOut
-          await signOut(auth);
-          setVerifiedAdmin(null);
-
-          const errorObj = err as { message?: string; code?: string };
-          setSessionError(
-            mapAuthorizationErrorToArabic(errorObj?.message || errorObj?.code || '')
-          );
-        }
-      } else {
-        setVerifiedAdmin(null);
-      }
-      setIsCheckingInitialAuth(false);
-    });
-
-    return () => unsubscribe();
-  }, []);
-
-  const handleLogout = async () => {
-    setIsLoggingOut(true);
-    try {
-      await signOut(auth);
-      setVerifiedAdmin(null);
-      setSessionError(null);
-    } catch (err) {
-      console.error('Logout error:', err);
-    } finally {
-      setIsLoggingOut(false);
-    }
-  };
+  const [selected, setSelected] = useState<string | null>(null);
+  const current = lessons.find((lesson) => lesson.id === selected);
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white flex flex-col justify-between relative selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
-      {/* Background Luxury Ambient Glows */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-[120px]"></div>
-        <div className="absolute -bottom-32 right-1/4 w-80 h-80 bg-[#B38728]/5 rounded-full blur-[100px]"></div>
-      </div>
-
-      {/* Offline Status Banner */}
+    <div className="min-h-screen bg-[#F5FAF7] text-[#18372D]" dir="rtl">
       {!isOnline && (
-        <div className="relative z-50 bg-[#251A0A] border-b border-[#D4AF37]/40 px-4 py-2 text-center text-xs text-[#F5D77F] flex items-center justify-center gap-2">
-          <WifiOff className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse" />
-          <span>أنت تعمل حالياً في وضع عدم الاتصال (PWA Offline)</span>
+        <div className="bg-[#E4F3EC] px-4 py-2 text-center text-xs font-semibold text-[#246B4E] flex items-center justify-center gap-2">
+          <WifiOff className="h-4 w-4" /> أنت الآن في وضع عدم الاتصال
         </div>
       )}
-
-      {/* Top Bar / Navigation */}
-      <header className="relative z-10 w-full border-b border-white/5 bg-[#0A0A0A]/80 backdrop-blur-md px-4 sm:px-6 py-3.5">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          {/* Brand Monogram Left */}
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#BF953F] via-[#FCF6BA] to-[#AA771C] p-[1px] shadow-sm">
-              <div className="w-full h-full bg-[#0E0E0E] rounded-[7px] flex items-center justify-center">
-                <Crown className="w-4 h-4 text-[#D4AF37]" />
-              </div>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-['Cinzel'] tracking-widest text-xs font-bold text-white">
-                FC.FOUNOUN
-              </span>
-              <span className="text-[10px] text-gray-400 font-['Cairo'] -mt-0.5">
-                فنون للأحذية الفاخرة
-              </span>
+      <header className="sticky top-0 z-30 border-b border-emerald-900/5 bg-white/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <div className="flex items-center gap-3">
+            <img src="/icon.svg" alt="شعار زاد" className="h-11 w-11 rounded-2xl shadow-sm" />
+            <div>
+              <div className="text-xl font-black tracking-tight text-[#176747]">زاد</div>
+              <div className="text-[11px] font-semibold text-[#729084]">تعلّم دينك ببساطة</div>
             </div>
           </div>
-
-          {/* Right Action: PWA Install Button */}
-          <div className="flex items-center gap-2">
-            <PWAInstallBadge />
-          </div>
+          <PWAInstallBadge />
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8 sm:py-12 w-full">
-        {isCheckingInitialAuth ? (
-          // Clean luxury initial loading spinner
-          <div className="flex flex-col items-center justify-center py-16 space-y-3">
-            <div className="w-10 h-10 border-2 border-[#D4AF37]/20 border-t-[#D4AF37] rounded-full animate-spin"></div>
-            <span className="text-xs text-gray-400 font-medium">
-              جاري فحص حالة الجلسة والأمان...
+      <main className="mx-auto max-w-5xl px-4 pb-12 pt-6 sm:px-6 sm:pt-10">
+        <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#126B4B] via-[#16845B] to-[#27A17A] px-5 py-7 text-white shadow-[0_18px_45px_-24px_rgba(18,107,75,.65)] sm:px-9 sm:py-10">
+          <div className="pointer-events-none absolute -left-12 -top-16 h-48 w-48 rounded-full border-[28px] border-white/5" />
+          <div className="pointer-events-none absolute -bottom-24 right-1/3 h-56 w-56 rounded-full bg-[#B8E9D0]/10 blur-2xl" />
+          <div className="relative max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-emerald-50">
+              <GraduationCap className="h-4 w-4" /> تعلّم عملي على المذهب المالكي
             </span>
-          </div>
-        ) : verifiedAdmin ? (
-          // Authorized Admin Dashboard
-          <AdminDashboard
-            admin={verifiedAdmin}
-            onLogout={handleLogout}
-            isLoggingOut={isLoggingOut}
-          />
-        ) : (
-          // Admin Login Form
-          <div className="w-full max-w-md mx-auto flex flex-col items-center">
-            {/* Brand Logo & Presentation */}
-            <div className="text-center mb-6 sm:mb-8 select-none">
-              {/* Elegant Crest Icon */}
-              <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#121212] border border-[#D4AF37]/40 shadow-xl mb-3 relative gold-glow">
-                <div className="absolute inset-1 rounded-xl border border-[#D4AF37]/20 border-dashed"></div>
-                <span className="font-['Cinzel'] text-2xl sm:text-3xl font-extrabold text-gold-gradient tracking-wider">
-                  FC
-                </span>
-              </div>
-
-              {/* Main Text Logo */}
-              <h1 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold tracking-[0.2em] text-white">
-                FC.FOUNOUN
-              </h1>
-
-              {/* Brand Sub-title */}
-              <div className="flex items-center justify-center gap-2 mt-1">
-                <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#D4AF37]/50"></span>
-                <p className="font-['Cairo'] text-xs sm:text-sm text-[#D4AF37] font-semibold tracking-wider">
-                  فنون للأحذية الفاخرة
-                </p>
-                <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#D4AF37]/50"></span>
-              </div>
+            <h1 className="mt-5 text-3xl font-black leading-tight sm:text-4xl">تعلّم كيف تعمل…<br />خطوة بخطوة.</h1>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-emerald-50/90 sm:text-base">
+              دروس سهلة بالصوت والصورة، تقرّب إليك أحكام دينك وتساعدك على تطبيقها في حياتك اليومية.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button onClick={() => setSelected('ghusl')} className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-extrabold text-[#126B4B] shadow-lg transition hover:-translate-y-0.5">
+                ابدأ التعلّم <ChevronLeft className="h-4 w-4" />
+              </button>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/85"><Volume2 className="h-4 w-4" /> شرح صوتي ورسوم توضيحية</span>
             </div>
-
-            {/* Admin Login Form Component */}
-            <AdminLoginForm
-              onSuccess={(admin) => setVerifiedAdmin(admin)}
-              externalError={sessionError}
-              onClearExternalError={() => setSessionError(null)}
-            />
           </div>
+        </section>
+
+        <section className="mt-8">
+          <div className="mb-4 flex items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold tracking-wide text-[#2B9A70]">تعلّم على مهل</p>
+              <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">أبواب التعلّم</h2>
+            </div>
+            <span className="rounded-full bg-[#E5F3EB] px-3 py-1.5 text-[11px] font-bold text-[#287653]">فقه مبسّط</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {lessons.map((lesson, index) => {
+              const Icon = lesson.icon;
+              return (
+                <button key={lesson.id} onClick={() => setSelected(lesson.id)} className="group flex min-h-[116px] items-center gap-4 rounded-3xl border border-[#E4EEE7] bg-white p-4 text-right shadow-[0_5px_18px_-15px_rgba(20,70,48,.3)] transition duration-200 hover:-translate-y-1 hover:border-[#B8DDC7] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${lesson.color} text-white shadow-md`}><Icon className="h-7 w-7" /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="text-base font-extrabold text-[#204536]">{lesson.title}</span>
+                      <span className="rounded-full bg-[#F0F7F2] px-2 py-1 text-[10px] font-bold text-[#52836A]">{lesson.status}</span>
+                    </span>
+                    <span className="mt-1 block text-xs leading-6 text-[#789084]">{lesson.subtitle}</span>
+                  </span>
+                  <ChevronLeft className="h-4 w-4 shrink-0 text-[#A5BBAE] transition group-hover:-translate-x-1 group-hover:text-[#16845B]" />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {current && (
+          <section className="mt-5 rounded-3xl border border-[#CFE8D8] bg-white p-5 shadow-sm sm:p-6">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold text-[#29956D]">اختيارك للتعلّم</p>
+                <h3 className="mt-1 text-xl font-black">{current.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-[#668073]">{current.id === 'ghusl' ? 'سيكون هذا أول درس تطبيقي: نشرح الغسل على المذهب المالكي بلغة سهلة، مع بيان الفرائض والسنن والأخطاء الشائعة.' : 'هذا الباب ضمن خطة الدروس التعليمية، وسيُبنى بالطريقة نفسها: خطوات مصوّرة، شرح صوتي مبسّط، ومراجعة قصيرة.'}</p>
+              </div>
+              <button aria-label="إغلاق" onClick={() => setSelected(null)} className="rounded-xl bg-[#F0F7F2] px-3 py-2 text-sm font-bold text-[#39785A]">إغلاق</button>
+            </div>
+            <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#F1F8F3] p-3 text-xs font-semibold leading-6 text-[#47745B]">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[#269365]" />
+              تُراجع الأحكام والمراجع قبل نشر الدرس، ولا يصدر التطبيق أحكاماً من دون مصدر.
+            </div>
+          </section>
         )}
-      </main>
 
-      {/* Bottom Footer */}
-      <footer className="relative z-10 w-full border-t border-white/5 bg-[#070707] py-4 px-4 safe-pb text-center text-xs text-gray-500">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
-          <p className="text-gray-400">
-            جميع الحقوق محفوظة © {new Date().getFullYear()} FC.FOUNOUN
-          </p>
-          <div className="flex items-center gap-1.5 text-[#D4AF37]/80">
-            <Sparkles className="w-3 h-3" />
-            <span>نظام الحماية والمصادقة المزدوجة (Auth + Firestore RBAC)</span>
+        <section className="mt-8 rounded-3xl border border-[#E0EEE5] bg-[#EAF5EE] p-5 sm:p-6">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#23865E] shadow-sm"><Heart className="h-5 w-5" /></span>
+            <div>
+              <h3 className="font-extrabold text-[#24563E]">خطوة صغيرة كل يوم</h3>
+              <p className="mt-1 text-xs leading-6 text-[#668875]">ليس المطلوب أن تقرأ كثيراً؛ المهم أن تفهم وتعمل بما تعلّمت.</p>
+            </div>
           </div>
-        </div>
+        </section>
+      </main>
+      <footer className="border-t border-[#E3EEE6] bg-white px-4 py-5 text-center text-[11px] font-medium text-[#8AA095]">
+        زاد · التعليم الفقهي المبسّط · وفق المذهب المالكي
       </footer>
     </div>
   );
