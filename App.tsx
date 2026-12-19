@@ -91,6 +91,23 @@ mistakes:{title:'أخطاء في الأخلاق ينبغي اجتنابها',par
 }
 };
 
+const lessonQuizzes: Record<string, {question:string; options:string[]; answer:string; explanation:string}> = {
+ghusl:{question:'ما الذي يوجب الغسل في هذه الأمثلة؟',options:['خروج المذي وحده','الجماع ولو لم يحصل إنزال','مجرد التفكير'],answer:'الجماع ولو لم يحصل إنزال',explanation:'الجماع الموجب للغسل لا يتوقف على حصول الإنزال، أما المذي وحده فيوجب غسل موضعه والوضوء.'},
+wudu:{question:'أيّ الأعمال فرض في الوضوء عند المالكية؟',options:['مسح جميع الرأس','غسل اليدين إلى الكوعين قبل الوضوء','المضمضة'],answer:'مسح جميع الرأس',explanation:'مسح جميع الرأس من فرائض الوضوء، أما المضمضة وغسل اليدين أولاً فمن السنن في المشهور.'},
+tayammum:{question:'متى ينتقل المسلم إلى التيمم؟',options:['عند الكسل عن الوضوء','عند فقد الماء أو العجز عن استعماله لعذر معتبر','كلما كان الماء بارداً'],answer:'عند فقد الماء أو العجز عن استعماله لعذر معتبر',explanation:'التيمم رخصة عند فقد الماء أو وجود عذر شرعي يمنع استعماله، وليس لمجرد الراحة.'},
+prayer:{question:'أيّ مما يلي شرط لصحة الصلاة وليس ركناً من أفعالها؟',options:['دخول الوقت','الركوع','السجود'],answer:'دخول الوقت',explanation:'دخول الوقت شرط، أما الركوع والسجود فمن أفعال الصلاة وفرائضها.'},
+fasting:{question:'ماذا يفعل من أكل أو شرب ناسياً وهو صائم؟',options:['يقطع صومه فوراً','يتم صومه','تلزمه الكفارة'],answer:'يتم صومه',explanation:'ثبت في الصحيحين عن أبي هريرة رضي الله عنه أن من أكل أو شرب ناسياً يتم صومه.'},
+zakat:{question:'ما معنى النصاب في الزكاة؟',options:['المقدار الأدنى الذي إذا بلغه المال وجبت الزكاة بشروطها','كل ما يملكه الإنسان','المبلغ الذي يختاره المزكي'],answer:'المقدار الأدنى الذي إذا بلغه المال وجبت الزكاة بشروطها',explanation:'النصاب حد شرعي يختلف باختلاف نوع المال، ولا تكفي النسبة وحدها دون تحقق الشروط.'},
+hajj:{question:'أيّ الأعمال التالية ركن من أركان الحج في المشهور المالكي؟',options:['الوقوف بعرفة','رمي الجمار','المبيت بمنى'],answer:'الوقوف بعرفة',explanation:'الوقوف بعرفة ركن لا يتم الحج بدونه، أما بعض الأعمال الأخرى فهي واجبات أو سنن بحسب التفصيل.'},
+sale:{question:'ما حكم إخفاء عيب مؤثر في السلعة عن المشتري؟',options:['مباح إذا لم يسأل','غش محرم','مستحب'],answer:'غش محرم',explanation:'يجب بيان العيب المؤثر، والصدق والبيان سبب للبركة في البيع.'},
+debt:{question:'ما حكم اشتراط زيادة على القرض بسبب الأجل؟',options:['ربا محرم','بيع صحيح دائماً','هدية مستحبة'],answer:'ربا محرم',explanation:'الزيادة المشروطة على القرض مقابل الزمن من الربا، ولا يغير الحكم تغيير الاسم.'},
+work:{question:'ما الذي يجب أن يكون معلوماً في عقد الإجارة؟',options:['الأجرة والعمل أو المنفعة','اسم العامل فقط','موعد العطلة فقط'],answer:'الأجرة والعمل أو المنفعة',explanation:'وضوح العمل والأجرة والمدة أو مقدار الإنجاز يمنع النزاع.'},
+partnership:{question:'لماذا يجب توثيق رأس المال وطريقة الربح في الشراكة؟',options:['لحفظ الحقوق ومنع النزاع','لأن الشراكة لا تصح إلا شفهياً','لضمان الربح دائماً'],answer:'لحفظ الحقوق ومنع النزاع',explanation:'الشركة عقد مالي يحتاج إلى وضوح المساهمات والإدارة والربح والخسارة.'},
+family:{question:'ما الأصل الذي يحكم العشرة الزوجية؟',options:['المعروف والرحمة','الخصومة المستمرة','إسقاط حقوق أحد الطرفين'],answer:'المعروف والرحمة',explanation:'قال تعالى: وعاشروهن بالمعروف، وتقوم الأسرة على المودة والرحمة.'},
+inheritance:{question:'ما الذي يسبق قسمة التركة؟',options:['سداد الديون وتنفيذ الوصية الصحيحة بعد التجهيز','تقسيمها بالتساوي دائماً','اختيار أكبر الورثة نصيبه'],answer:'سداد الديون وتنفيذ الوصية الصحيحة بعد التجهيز',explanation:'تخرج الحقوق السابقة على الإرث أولاً، ثم يقسم الباقي على الورثة الشرعيين.'},
+manners:{question:'ما معنى بر الوالدين؟',options:['الإحسان إليهما بالقول والعمل','طاعتهما في المعصية','إعطاؤهما المال فقط'],answer:'الإحسان إليهما بالقول والعمل',explanation:'البر يشمل الكلمة الطيبة والخدمة والرحمة والدعاء، وليس المال وحده.'}
+};
+
 export default function App() {
   const isOnline = useOnlineStatus();
   const [selected, setSelected] = useState<string | null>(null);
@@ -99,7 +116,11 @@ export default function App() {
   const [wuduAnswer, setWuduAnswer] = useState<string | null>(null);
   const [wuduChecked, setWuduChecked] = useState(false);
   const [lessonTopic, setLessonTopic] = useState<string | null>(null);
+  const [quizSelections, setQuizSelections] = useState<Record<string, string>>({});
+  const [quizSubmitted, setQuizSubmitted] = useState<Record<string, boolean>>({});
   const current = [...worshipLessons, ...transactionLessons, ...mannersLessons].find((lesson) => lesson.id === selected);
+  const quizKey = current && lessonTopic ? current.id + ':' + lessonTopic : '';
+  const activeQuiz = current ? lessonQuizzes[current.id] : undefined;
 
   return (
     <div className="min-h-screen bg-[#F5FAF7] text-[#18372D]" dir="rtl">
@@ -900,6 +921,13 @@ export default function App() {
                     <h2 className="text-2xl font-black text-[#176747]">هذا الدرس قيد الإعداد</h2>
                     <p className="mt-3 text-sm leading-8 text-[#426B56]">سيُبنى على الدليل من القرآن والسنة، ثم هدي النبي ﷺ، وما يتصل بالموضوع من روايات الموطأ، ثم الحكم المالكي من مختصر خليل وشروحه.</p>
                   </>}
+                  {activeQuiz && lessonTopic && <section className="mt-6 rounded-2xl border border-[#DCECE1] bg-[#F7FBF8] p-4">
+                    <h3 className="font-extrabold text-[#20583F]">اختبر فهمك</h3>
+                    <p className="mt-2 text-sm font-semibold leading-7 text-[#426B56]">{activeQuiz.question}</p>
+                    <div className="mt-3 space-y-2">{activeQuiz.options.map((option) => <button key={option} onClick={() => { setQuizSelections(prev => ({...prev, [quizKey]: option})); setQuizSubmitted(prev => ({...prev, [quizKey]: false})); }} className={`w-full rounded-xl border p-3 text-right text-sm transition ${quizSelections[quizKey] === option ? 'border-[#23865E] bg-[#E2F3E8] font-bold text-[#176747]' : 'border-[#DCECE1] bg-white text-[#426B56]'}`}>{option}</button>)}</div>
+                    <button disabled={!quizSelections[quizKey]} onClick={() => setQuizSubmitted(prev => ({...prev, [quizKey]: true}))} className="mt-3 rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">تحقق من الإجابة</button>
+                    {quizSubmitted[quizKey] && <p className="mt-3 rounded-xl bg-white p-3 text-sm leading-7 text-[#426B56]">{quizSelections[quizKey] === activeQuiz.answer ? 'أحسنت! إجابة صحيحة. ' : 'ليست هذه الإجابة الصحيحة. '} {activeQuiz.explanation}</p>}
+                  </section>}
                 </article>
               )}
             </div>
