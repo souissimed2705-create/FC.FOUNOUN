@@ -1,6 +1,6 @@
 {
   "name": "زاد – تعلّم دينك ببساطة",
-  "description": "تطبيق تعليمي مبسّط للفقه والشريعة على المذهب المالكي، بالدروس الصوتية والرسوم التوضيحية.",
+  "description": "تطبيق تعليمي مبسّط للفقه والشريعة على المذهب المالكي، بشرح مكتوب ورسوم توضيحية واختبارات تفاعلية.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["OFFLINE_LEARNING", "AUDIO_LESSONS", "VISUAL_STEP_BY_STEP_LEARNING"]
+  "majorCapabilities": ["PWA_INSTALLATION", "VISUAL_STEP_BY_STEP_LEARNING", "INTERACTIVE_QUIZZES"]
 }
