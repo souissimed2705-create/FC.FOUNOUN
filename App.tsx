@@ -5,8 +5,8 @@ import { PWAInstallBadge } from './components/PWAInstallBadge';
 
 const worshipLessons = [
   { id: 'ghusl', title: 'الغُسل', subtitle: 'تعلّم الطهارة خطوة بخطوة', icon: Droplets, color: 'from-cyan-500 to-teal-500', status: 'البداية' },
-  { id: 'wudu', title: 'الوضوء والتيمم', subtitle: 'أحكام الطهارة وكيفيتها', icon: Sparkles, color: 'from-emerald-500 to-green-600', status: 'قريباً' },
-  { id: 'prayer', title: 'الصلاة', subtitle: 'تعلّم الصلاة عملياً وببساطة', icon: BookOpen, color: 'from-amber-400 to-orange-500', status: 'قريباً' },
+  { id: 'wudu', title: 'الوضوء', subtitle: 'فرائضه وسننه، والتيمم في درس مستقل', icon: Sparkles, color: 'from-emerald-500 to-green-600', status: 'متاح' },
+  { id: 'prayer', title: 'الصلاة', subtitle: 'أصل الصلاة وأركانها في المذهب المالكي', icon: BookOpen, color: 'from-amber-400 to-orange-500', status: 'درس تمهيدي' },
   { id: 'fasting', title: 'الصيام', subtitle: 'أحكام الصيام في الحياة اليومية', icon: Moon, color: 'from-indigo-500 to-violet-600', status: 'لاحقاً' },
   { id: 'zakat', title: 'الزكاة', subtitle: 'من تجب عليه وكيف تؤدّى', icon: HandHeart, color: 'from-sky-500 to-blue-600', status: 'لاحقاً' },
   { id: 'hajj', title: 'الحج والعمرة', subtitle: 'المناسك خطوة بخطوة', icon: GraduationCap, color: 'from-teal-500 to-cyan-600', status: 'لاحقاً' },
@@ -255,6 +255,49 @@ export default function App() {
                   )}
                 </div>
                 <p className="text-[11px] leading-6 text-[#789084]">مراجع أولية: مختصر خليل، كتاب الطهارة، باب الوضوء؛ وأسهل المدارك شرح إرشاد السالك، فصل فرائض الوضوء وسننه. الصياغة التعليمية مختصرة، وتحتاج مراجعة علمية تفصيلية قبل اعتمادها نهائياً.</p>
+              </div>
+            )}
+            {current.id === 'prayer' && (
+              <div className="mt-5 space-y-4">
+                <div className="rounded-2xl border border-[#DCECE1] bg-[#F1F8F3] p-4">
+                  <h4 className="font-extrabold text-[#20583F]">أولاً: الصلاة فريضة في وقت معلوم</h4>
+                  <p className="mt-2 text-sm font-bold leading-8 text-[#24563E]">﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾ [النساء: ١٠٣].</p>
+                  <p className="mt-1 text-xs leading-7 text-[#668073]">أي إن الصلاة فريضة مؤقتة بأوقات محددة، فلا نؤخرها عن وقتها من غير عذر شرعي.</p>
+                </div>
+                <div className="rounded-2xl border border-[#DCECE1] bg-white p-4">
+                  <h4 className="font-extrabold text-[#20583F]">ثانياً: نتعلّم الصلاة من هدي النبي ﷺ</h4>
+                  <p className="mt-2 text-sm leading-7 text-[#426B56]">قال رسول الله ﷺ: «صَلُّوا كما رأيتموني أُصلّي». قال ذلك لمالك بن الحويرث رضي الله عنه ومن معه، بعدما علّمهم الصلاة وأمرهم أن يعلّموا أهلهم.</p>
+                  <p className="mt-2 text-[11px] font-semibold leading-6 text-[#47745B]">حديث صحيح: أخرجه البخاري (631)، وله طرق وألفاظ في الصحيحين.</p>
+                  <p className="mt-2 text-xs leading-7 text-[#668073]">ومن هديه ﷺ الرفق في التعليم؛ فقد راعى شوق هؤلاء الشباب إلى أهلهم، وأوصاهم أن يرجعوا فيعلّموا أهلهم. فنتعلّم الصلاة برفق وتدرّج، ونعلّم أبناءنا من غير تعنيف.</p>
+                </div>
+                <div className="rounded-2xl bg-[#F7FBF8] p-4">
+                  <h4 className="font-extrabold text-[#20583F]">أركان الصلاة وفرائضها في المذهب المالكي</h4>
+                  <p className="mt-1 text-xs leading-6 text-[#668073]">يذكر مختصر خليل فرائض الصلاة، ومن أشهر ما يحتاج المصلي إلى معرفته منها:</p>
+                  <ol className="mt-3 space-y-2.5">
+                    {[
+                      'النية للصلاة المعينة.',
+                      'تكبيرة الإحرام، والقيام لها في صلاة الفرض للقادر.',
+                      'قراءة الفاتحة للإمام والمنفرد، والقيام لها في الفرض.',
+                      'الركوع والرفع منه.',
+                      'السجود والرفع منه، والجلوس بين السجدتين.',
+                      'الطمأنينة والاعتدال.',
+                      'الجلوس للسلام، والسلام.',
+                      'ترتيب أداء الفرائض على الوجه المشروع.',
+                    ].map((item, index) => (
+                      <li key={index} className="flex gap-3 text-sm leading-7 text-[#426B56]">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#DDF2E5] text-[11px] font-black text-[#176747]">{index + 1}</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="mt-3 text-[11px] leading-6 text-[#789084]">هذه قائمة تعليمية مجمّعة وليست حصرًا تفصيليًا لكل فريضة أو شروط الصلاة؛ وسيأتي درس مستقل يشرح الشروط والفرائض والسنن والسجود للسهو، مع بيان التفصيل والاستثناءات من مختصر خليل وشروحه.</p>
+                </div>
+                <div className="rounded-2xl border border-[#CFE8D8] bg-white p-4">
+                  <h4 className="font-extrabold text-[#20583F]">تذكّر قبل أن تبدأ</h4>
+                  <p className="mt-2 text-sm leading-7 text-[#426B56]">تأكّد من دخول الوقت، والطهارة من الحدث والنجاسة، وستر العورة، واستقبال القبلة، ثم انوِ الصلاة المعينة وابدأ بتكبيرة الإحرام.</p>
+                  <p className="mt-2 text-[11px] leading-6 text-[#789084]">هذا تذكير مختصر، وتفاصيل شروط الصلاة وأعذار العاجز والمريض لها أحكامها الخاصة.</p>
+                </div>
+                <p className="text-[11px] leading-6 text-[#789084]">المراجع: مختصر خليل، فصل فرائض الصلاة وسننها ومندوباتها؛ منح الجليل شرح مختصر خليل، الموضع نفسه؛ وحديث صلوا كما رأيتموني أصلي من صحيح البخاري (631).</p>
               </div>
             )}
             {current.id === 'ghusl' && (
