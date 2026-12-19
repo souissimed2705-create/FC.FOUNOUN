@@ -612,6 +612,29 @@ export default function App() {
   const [completedTopics, setCompletedTopics] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem('zad-completed-topics') || '[]') as string[]; } catch { return []; }
   });
+  const [lastLearningPlace, setLastLearningPlace] = useState<{ lessonId: string; topicId: string | null } | null>(() => {
+    try { return JSON.parse(localStorage.getItem('zad-last-learning-place') || 'null') as { lessonId: string; topicId: string | null } | null; } catch { return null; }
+  });
+  const openLesson = (lessonId: string) => {
+    setSelected(lessonId);
+    setLessonTopic(null);
+    const next = { lessonId, topicId: null };
+    setLastLearningPlace(next);
+    localStorage.setItem('zad-last-learning-place', JSON.stringify(next));
+  };
+  const openTopic = (topicId: string) => {
+    setLessonTopic(topicId);
+    if (selected) {
+      const next = { lessonId: selected, topicId };
+      setLastLearningPlace(next);
+      localStorage.setItem('zad-last-learning-place', JSON.stringify(next));
+    }
+  };
+  const resumeLearning = () => {
+    if (!lastLearningPlace) return;
+    setSelected(lastLearningPlace.lessonId);
+    setLessonTopic(lastLearningPlace.topicId);
+  };
   const current = [...worshipLessons, ...transactionLessons, ...mannersLessons].find((lesson) => lesson.id === selected);
   const quizKey = current && lessonTopic ? current.id + ':' + lessonTopic : '';
   const topicCompletionKey = current && lessonTopic ? current.id + ':' + lessonTopic : '';
@@ -675,7 +698,7 @@ export default function App() {
               رحلة تعلّم متدرجة تجمع الفقه المالكي، وأخلاق الدين وآدابه، وأصول العقيدة؛ بشرح واضح وأدلة موثقة وتطبيقات من واقع الحياة.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button onClick={() => setSelected('ghusl')} className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-extrabold text-[#126B4B] shadow-lg transition hover:-translate-y-0.5">
+              <button onClick={() => openLesson('ghusl')} className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-extrabold text-[#126B4B] shadow-lg transition hover:-translate-y-0.5">
                 ابدأ التعلّم <ChevronLeft className="h-4 w-4" />
               </button>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/85"><BookOpen className="h-4 w-4" /> شرح مفصّل ورسوم توضيحية</span>
@@ -718,6 +741,19 @@ export default function App() {
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#EAF5EE]"><div className="h-full rounded-full bg-[#23865E] transition-all" style={{width: `${Math.min(100, completedLessons.length / totalLessons * 100)}%`}} /></div>
         </section>
 
+        {lastLearningPlace && (
+          <section className="mt-4 rounded-3xl border border-[#CDE6D6] bg-white p-5 shadow-sm">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold text-[#23865E]">متابعة التعلّم</p>
+                <h2 className="mt-1 text-base font-black text-[#20583F]">واصل من حيث توقفت</h2>
+                <p className="mt-1 text-xs leading-6 text-[#789084]">آخر موضع فتحته محفوظ على هذا الهاتف، ويمكنك الرجوع إليه مباشرة.</p>
+              </div>
+              <button onClick={resumeLearning} className="shrink-0 rounded-2xl bg-[#176747] px-4 py-3 text-sm font-extrabold text-white shadow-sm">متابعة الآن</button>
+            </div>
+          </section>
+        )}
+
         <section className="mt-8 space-y-8">
           <div>
             <div className="mb-4 flex items-end justify-between gap-3">
@@ -732,7 +768,7 @@ export default function App() {
               {worshipLessons.map((lesson) => {
                 const Icon = lesson.icon;
                 return (
-                  <button key={lesson.id} onClick={() => setSelected(lesson.id)} className="group flex min-h-[116px] items-center gap-4 rounded-3xl border border-[#E4EEE7] bg-white p-4 text-right shadow-[0_5px_18px_-15px_rgba(20,70,48,.3)] transition duration-200 hover:-translate-y-1 hover:border-[#B8DDC7] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                  <button key={lesson.id} onClick={() => openLesson(lesson.id)) className="group flex min-h-[116px] items-center gap-4 rounded-3xl border border-[#E4EEE7] bg-white p-4 text-right shadow-[0_5px_18px_-15px_rgba(20,70,48,.3)] transition duration-200 hover:-translate-y-1 hover:border-[#B8DDC7] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
                     <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${lesson.color} text-white shadow-md`}><Icon className="h-7 w-7" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
@@ -925,7 +961,7 @@ export default function App() {
                       ['sunnah','سنن الصلاة وآدابها','من هدي النبي ﷺ'],
                       ['mistakes','تنبيهات وأخطاء شائعة','ما ينبغي الانتباه إليه'],
                     ]).map(([id,title,subtitle]) => (
-                      <button key={id} onClick={() => setLessonTopic(id)} className="flex items-center gap-3 rounded-2xl border border-[#DCECE1] bg-white p-4 text-right shadow-sm hover:border-[#9BCFB0]">
+                      <button key={id} onClick={() => openTopic(id)} className="flex items-center gap-3 rounded-2xl border border-[#DCECE1] bg-white p-4 text-right shadow-sm hover:border-[#9BCFB0]">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF5EE] text-[#16845B]"><BookOpen className="h-5 w-5" /></span>
                         <span className="min-w-0 flex-1"><span className="block text-sm font-extrabold text-[#20583F]">{title}</span><span className="mt-1 block text-xs text-[#789084]">{subtitle}</span></span>
                         <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${completedTopics.includes(current.id + ':' + id) ? 'bg-[#DDF3E5] text-[#176747]' : 'bg-[#F4F7F5] text-[#8AA095]'}`}>{completedTopics.includes(current.id + ':' + id) ? 'مقروء' : 'لم يُقرأ'}</span>
