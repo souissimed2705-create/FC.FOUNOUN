@@ -7,7 +7,7 @@ const worshipLessons = [
   { id: 'ghusl', title: 'الغُسل', subtitle: 'تعلّم الطهارة خطوة بخطوة', icon: Droplets, color: 'from-cyan-500 to-teal-500', status: 'البداية' },
   { id: 'wudu', title: 'الوضوء', subtitle: 'فرائضه وسننه، والتيمم في درس مستقل', icon: Sparkles, color: 'from-emerald-500 to-green-600', status: 'متاح' },
   { id: 'tayammum', title: 'التيمّم', subtitle: 'متى ننتقل إلى الطهارة بالصعيد؟', icon: Droplets, color: 'from-amber-400 to-yellow-600', status: 'متاح' },
-  { id: 'prayer', title: 'الصلاة', subtitle: 'أصل الصلاة وأركانها في المذهب المالكي', icon: BookOpen, color: 'from-amber-400 to-orange-500', status: 'درس تمهيدي' },
+  { id: 'prayer', title: 'الصلاة', subtitle: 'أصل الصلاة وأركانها في المذهب المالكي', icon: BookOpen, color: 'from-amber-400 to-orange-500', status: 'متاح' },
   { id: 'fasting', title: 'الصيام', subtitle: 'أحكام الصيام في الحياة اليومية', icon: Moon, color: 'from-indigo-500 to-violet-600', status: 'متاح' },
   { id: 'zakat', title: 'الزكاة', subtitle: 'من تجب عليه وكيف تؤدّى', icon: HandHeart, color: 'from-sky-500 to-blue-600', status: 'متاح' },
   { id: 'hajj', title: 'الحج والعمرة', subtitle: 'المناسك خطوة بخطوة', icon: GraduationCap, color: 'from-teal-500 to-cyan-600', status: 'متاح' },
