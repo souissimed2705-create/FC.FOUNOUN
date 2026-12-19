@@ -3,13 +3,26 @@ import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Volume2, Heart, ChevronL
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { PWAInstallBadge } from './components/PWAInstallBadge';
 
-const lessons = [
+const worshipLessons = [
   { id: 'ghusl', title: 'الغُسل', subtitle: 'تعلّم الطهارة خطوة بخطوة', icon: Droplets, color: 'from-cyan-500 to-teal-500', status: 'البداية' },
-  { id: 'wudu', title: 'الوضوء', subtitle: 'من غسل الكفين إلى تمام الوضوء', icon: Sparkles, color: 'from-emerald-500 to-green-600', status: 'قريباً' },
+  { id: 'wudu', title: 'الوضوء والتيمم', subtitle: 'أحكام الطهارة وكيفيتها', icon: Sparkles, color: 'from-emerald-500 to-green-600', status: 'قريباً' },
   { id: 'prayer', title: 'الصلاة', subtitle: 'تعلّم الصلاة عملياً وببساطة', icon: BookOpen, color: 'from-amber-400 to-orange-500', status: 'قريباً' },
-  { id: 'fasting', title: 'الصيام', subtitle: 'أحكام الصيام في حياتنا اليومية', icon: Moon, color: 'from-indigo-500 to-violet-600', status: 'لاحقاً' },
+  { id: 'fasting', title: 'الصيام', subtitle: 'أحكام الصيام في الحياة اليومية', icon: Moon, color: 'from-indigo-500 to-violet-600', status: 'لاحقاً' },
+  { id: 'zakat', title: 'الزكاة', subtitle: 'من تجب عليه وكيف تؤدّى', icon: HandHeart, color: 'from-sky-500 to-blue-600', status: 'لاحقاً' },
+  { id: 'hajj', title: 'الحج والعمرة', subtitle: 'المناسك خطوة بخطوة', icon: GraduationCap, color: 'from-teal-500 to-cyan-600', status: 'لاحقاً' },
+];
+
+const transactionLessons = [
+  { id: 'sale', title: 'البيع والشراء', subtitle: 'البيع الصحيح والبيوع الممنوعة', icon: HandHeart, color: 'from-emerald-500 to-green-600', status: 'لاحقاً' },
+  { id: 'debt', title: 'الديون والقروض', subtitle: 'الحقوق والوفاء وأحكام القرض', icon: BookOpen, color: 'from-sky-500 to-blue-600', status: 'لاحقاً' },
+  { id: 'work', title: 'العمل والإجارة', subtitle: 'الأجير والأجر والعقود', icon: ShieldCheck, color: 'from-amber-400 to-orange-500', status: 'لاحقاً' },
+  { id: 'partnership', title: 'الشراكة والتجارة', subtitle: 'أحكام التعامل بين الشركاء', icon: Sparkles, color: 'from-cyan-500 to-teal-500', status: 'لاحقاً' },
+  { id: 'family', title: 'الزواج والأسرة', subtitle: 'الحقوق والواجبات الأسرية', icon: Heart, color: 'from-rose-400 to-pink-600', status: 'لاحقاً' },
+  { id: 'inheritance', title: 'الميراث والوصايا', subtitle: 'أحكام الحقوق بعد الوفاة', icon: GraduationCap, color: 'from-indigo-500 to-violet-600', status: 'لاحقاً' },
+];
+
+const mannersLessons = [
   { id: 'manners', title: 'الأخلاق والآداب', subtitle: 'أخلاق المسلم في البيت والعمل', icon: Heart, color: 'from-rose-400 to-pink-600', status: 'لاحقاً' },
-  { id: 'zakat', title: 'الزكاة والميراث', subtitle: 'تعلّم الأحكام والحساب بالأمثلة', icon: HandHeart, color: 'from-sky-500 to-blue-600', status: 'لاحقاً' },
 ];
 
 export default function App() {
@@ -58,31 +71,89 @@ export default function App() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <div className="mb-4 flex items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold tracking-wide text-[#2B9A70]">تعلّم على مهل</p>
-              <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">أبواب التعلّم</h2>
+        <section className="mt-8 space-y-8">
+          <div>
+            <div className="mb-4 flex items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold tracking-wide text-[#2B9A70]">الجانب التعبّدي</p>
+                <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">قسم العبادات</h2>
+                <p className="mt-1 text-xs leading-6 text-[#789084]">تعلّم ما تصحّ به عبادتك، خطوة بخطوة.</p>
+              </div>
+              <span className="rounded-full bg-[#E5F3EB] px-3 py-1.5 text-[11px] font-bold text-[#287653]">فقه العبادات</span>
             </div>
-            <span className="rounded-full bg-[#E5F3EB] px-3 py-1.5 text-[11px] font-bold text-[#287653]">فقه مبسّط</span>
-          </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {lessons.map((lesson, index) => {
-              const Icon = lesson.icon;
-              return (
-                <button key={lesson.id} onClick={() => setSelected(lesson.id)} className="group flex min-h-[116px] items-center gap-4 rounded-3xl border border-[#E4EEE7] bg-white p-4 text-right shadow-[0_5px_18px_-15px_rgba(20,70,48,.3)] transition duration-200 hover:-translate-y-1 hover:border-[#B8DDC7] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${lesson.color} text-white shadow-md`}><Icon className="h-7 w-7" /></span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="text-base font-extrabold text-[#204536]">{lesson.title}</span>
-                      <span className="rounded-full bg-[#F0F7F2] px-2 py-1 text-[10px] font-bold text-[#52836A]">{lesson.status}</span>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {worshipLessons.map((lesson) => {
+                const Icon = lesson.icon;
+                return (
+                  <button key={lesson.id} onClick={() => setSelected(lesson.id)} className="group flex min-h-[116px] items-center gap-4 rounded-3xl border border-[#E4EEE7] bg-white p-4 text-right shadow-[0_5px_18px_-15px_rgba(20,70,48,.3)] transition duration-200 hover:-translate-y-1 hover:border-[#B8DDC7] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${lesson.color} text-white shadow-md`}><Icon className="h-7 w-7" /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="text-base font-extrabold text-[#204536]">{lesson.title}</span>
+                        <span className="rounded-full bg-[#F0F7F2] px-2 py-1 text-[10px] font-bold text-[#52836A]">{lesson.status}</span>
+                      </span>
+                      <span className="mt-1 block text-xs leading-6 text-[#789084]">{lesson.subtitle}</span>
                     </span>
-                    <span className="mt-1 block text-xs leading-6 text-[#789084]">{lesson.subtitle}</span>
-                  </span>
-                  <ChevronLeft className="h-4 w-4 shrink-0 text-[#A5BBAE] transition group-hover:-translate-x-1 group-hover:text-[#16845B]" />
-                </button>
-              );
-            })}
+                    <ChevronLeft className="h-4 w-4 shrink-0 text-[#A5BBAE] transition group-hover:-translate-x-1 group-hover:text-[#16845B]" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-4 flex items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold tracking-wide text-[#2B9A70]">الجانب اليومي</p>
+                <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">قسم المعاملات</h2>
+                <p className="mt-1 text-xs leading-6 text-[#789084]">تعلّم أحكام البيع والعمل والحقوق والأسرة.</p>
+              </div>
+              <span className="rounded-full bg-[#E5F3EB] px-3 py-1.5 text-[11px] font-bold text-[#287653]">فقه المعاملات</span>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {transactionLessons.map((lesson) => {
+                const Icon = lesson.icon;
+                return (
+                  <button key={lesson.id} onClick={() => setSelected(lesson.id)} className="group flex min-h-[116px] items-center gap-4 rounded-3xl border border-[#E4EEE7] bg-white p-4 text-right shadow-[0_5px_18px_-15px_rgba(20,70,48,.3)] transition duration-200 hover:-translate-y-1 hover:border-[#B8DDC7] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${lesson.color} text-white shadow-md`}><Icon className="h-7 w-7" /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="text-base font-extrabold text-[#204536]">{lesson.title}</span>
+                        <span className="rounded-full bg-[#F0F7F2] px-2 py-1 text-[10px] font-bold text-[#52836A]">{lesson.status}</span>
+                      </span>
+                      <span className="mt-1 block text-xs leading-6 text-[#789084]">{lesson.subtitle}</span>
+                    </span>
+                    <ChevronLeft className="h-4 w-4 shrink-0 text-[#A5BBAE] transition group-hover:-translate-x-1 group-hover:text-[#16845B]" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-4">
+              <p className="text-xs font-bold tracking-wide text-[#2B9A70]">تزكية النفس</p>
+              <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">قسم الأخلاق والآداب</h2>
+              <p className="mt-1 text-xs leading-6 text-[#789084]">حسن الخلق والحقوق والآداب اليومية.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {mannersLessons.map((lesson) => {
+                const Icon = lesson.icon;
+                return (
+                  <button key={lesson.id} onClick={() => setSelected(lesson.id)} className="group flex min-h-[116px] items-center gap-4 rounded-3xl border border-[#E4EEE7] bg-white p-4 text-right shadow-[0_5px_18px_-15px_rgba(20,70,48,.3)] transition duration-200 hover:-translate-y-1 hover:border-[#B8DDC7] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${lesson.color} text-white shadow-md`}><Icon className="h-7 w-7" /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="text-base font-extrabold text-[#204536]">{lesson.title}</span>
+                        <span className="rounded-full bg-[#F0F7F2] px-2 py-1 text-[10px] font-bold text-[#52836A]">{lesson.status}</span>
+                      </span>
+                      <span className="mt-1 block text-xs leading-6 text-[#789084]">{lesson.subtitle}</span>
+                    </span>
+                    <ChevronLeft className="h-4 w-4 shrink-0 text-[#A5BBAE] transition group-hover:-translate-x-1 group-hover:text-[#16845B]" />
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </section>
 
