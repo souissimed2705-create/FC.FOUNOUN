@@ -169,9 +169,9 @@ export default function App() {
       <header className="sticky top-0 z-30 border-b border-emerald-900/5 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <img src="/icon.svg" alt="شعار زاد" className="h-11 w-11 rounded-2xl shadow-sm" />
+            <img src="/icon.svg" alt="شعار دليل البداية" className="h-11 w-11 rounded-2xl shadow-sm" />
             <div>
-              <div className="text-xl font-black tracking-tight text-[#176747]">زاد</div>
+              <div className="text-xl font-black tracking-tight text-[#176747]">دليل البداية</div>
               <div className="text-[11px] font-semibold text-[#729084]">تعلّم دينك ببساطة</div>
             </div>
           </div>
@@ -326,7 +326,7 @@ export default function App() {
             <header className="sticky top-0 z-10 border-b border-[#DCECE1] bg-white/95 px-4 py-3 backdrop-blur">
               <div className="mx-auto flex max-w-3xl items-center justify-between">
                 <button onClick={() => { setSelected(null); setLessonTopic(null); }} className="rounded-xl bg-[#EAF5EE] px-3 py-2 text-sm font-bold text-[#176747]">رجوع إلى الصفحة الرئيسية</button>
-                <span className="text-xs font-bold text-[#729084]">زاد · تعلّم خطوة بخطوة</span>
+                <span className="text-xs font-bold text-[#729084]">دليل البداية · تعلّم دينك خطوة بخطوة</span>
               </div>
             </header>
             <div className="mx-auto max-w-3xl px-4 pb-12 pt-6">
@@ -1010,7 +1010,7 @@ export default function App() {
         </section>
       </main>
       <footer className="border-t border-[#E3EEE6] bg-white px-4 py-5 text-center text-[11px] font-medium text-[#8AA095]">
-        زاد · التعليم الفقهي المبسّط · وفق المذهب المالكي
+        دليل البداية · التعليم الفقهي المبسّط · وفق المذهب المالكي
       </footer>
     </div>
   );
