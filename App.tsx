@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Volume2, Heart, ChevronLeft, GraduationCap, ShieldCheck, WifiOff } from 'lucide-react';
+import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Heart, ChevronLeft, GraduationCap, ShieldCheck, WifiOff } from 'lucide-react';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { PWAInstallBadge } from './components/PWAInstallBadge';
 
@@ -184,13 +184,13 @@ export default function App() {
             </span>
             <h1 className="mt-5 text-3xl font-black leading-tight sm:text-4xl">تعلّم كيف تعمل…<br />خطوة بخطوة.</h1>
             <p className="mt-3 max-w-xl text-sm leading-7 text-emerald-50/90 sm:text-base">
-              دروس سهلة بالصوت والصورة، تقرّب إليك أحكام دينك وتساعدك على تطبيقها في حياتك اليومية.
+              دروس سهلة بشرح واضح ورسوم توضيحية، تقرّب إليك أحكام دينك وتساعدك على تطبيقها في حياتك اليومية.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button onClick={() => setSelected('ghusl')} className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-extrabold text-[#126B4B] shadow-lg transition hover:-translate-y-0.5">
                 ابدأ التعلّم <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/85"><Volume2 className="h-4 w-4" /> شرح صوتي ورسوم توضيحية</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/85"><BookOpen className="h-4 w-4" /> شرح مفصّل ورسوم توضيحية</span>
             </div>
           </div>
         </section>
