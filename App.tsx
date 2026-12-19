@@ -375,13 +375,7 @@ export default function App() {
                     </div>
                     <p className="mt-3 text-xs leading-6 text-[#789084]">المرجع الفقهي: مختصر خليل وشروحه، كتاب الطهارة، باب المياه. هذا مدخل مختصر، لا يغني عن تفصيل أحكام المياه وصورها.</p>
                   </>}
-                  {current.id === 'wudu' && lessonTopic === 'method' && <>
-                    <h2 className="text-2xl font-black text-[#176747]">كيف يكون الوضوء؟</h2>
-                    <p className="mt-3 text-sm leading-8 text-[#426B56]">وصف عثمان رضي الله عنه وضوء رسول الله ﷺ، فبيّن غسل الكفين، ثم المضمضة والاستنشاق، ثم غسل الوجه واليدين، ومسح الرأس، وغسل الرجلين. وهذا تلخيص للحديث الصحيح.</p>
-                    <p className="mt-2 text-xs font-semibold text-[#47745B]">صحيح البخاري (159)، وصحيح مسلم (226).</p>
-                    <ol className="mt-4 space-y-3">{['انوِ الوضوء بقلبك عند الشروع في غسل الوجه.','اغسل كفيك في أول الوضوء.','تمضمض واستنشق، ثم اغسل وجهك كاملاً.','اغسل يديك مع المرفقين.','امسح جميع رأسك، ثم أذنيك.','اغسل رجليك مع الكعبين، وتفقّد ما بين الأصابع.'].map((x,i)=><li key={i} className="flex gap-3 text-sm leading-7 text-[#426B56]"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">{i+1}</span><span>{x}</span></li>)}</ol>
-                    <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">تنبيه في المذهب المالكي</h3><p className="mt-2 text-sm leading-7 text-[#426B56]">الترتيب بين أعضاء الوضوء سنة في المشهور عند المالكية، وليس فرضاً؛ فلا تخلط بين ترتيب الصفة الواردة في الحديث وبين تصنيف كل فعل في المذهب.</p><p className="mt-2 text-xs text-[#789084]">المرجع: مختصر خليل، كتاب الطهارة، باب الوضوء؛ وأسهل المدارك في شرح ألفاظه.</p></div>
-                  </>}
+
                   {current.id === 'wudu' && lessonTopic === 'duties' && <>
                     <h2 className="text-2xl font-black text-[#176747]">فرائض الوضوء السبعة عند المالكية</h2>
                     <p className="mt-3 text-sm leading-8 text-[#426B56]">الفرض هو العمل الذي لا يصح الوضوء بدونه. فإذا ترك الإنسان فرضاً مع العلم والقدرة، لم يكتمل وضوؤه، وعليه تداركه على الوجه الذي يقرره الفقهاء. والمشهور عند المالكية أن فرائض الوضوء سبعة:</p>
