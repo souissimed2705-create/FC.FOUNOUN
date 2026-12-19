@@ -640,7 +640,7 @@ export default function App() {
             <img src="/icon.svg" alt="شعار دليل البداية" className="h-11 w-11 rounded-2xl shadow-sm" />
             <div>
               <div className="text-xl font-black tracking-tight text-[#176747]">دليل البداية</div>
-              <div className="text-[11px] font-semibold text-[#729084]">تعلّم دينك ببساطة</div>
+              <div className="text-[11px] font-semibold text-[#729084]">علمٌ موثّق، وفهمٌ واضح، وتطبيقٌ في الحياة</div>
             </div>
           </div>
           <PWAInstallBadge />
@@ -655,9 +655,9 @@ export default function App() {
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-emerald-50">
               <GraduationCap className="h-4 w-4" /> تعلّم عملي على المذهب المالكي
             </span>
-            <h1 className="mt-5 text-3xl font-black leading-tight sm:text-4xl">تعلّم كيف تعمل…<br />خطوة بخطوة.</h1>
+            <h1 className="mt-5 text-3xl font-black leading-tight sm:text-4xl">ابدأ من الأساس،<br />وافهم دينك بثقة.</h1>
             <p className="mt-3 max-w-xl text-sm leading-7 text-emerald-50/90 sm:text-base">
-              دروس سهلة بشرح واضح ورسوم توضيحية، تقرّب إليك أحكام دينك وتساعدك على تطبيقها في حياتك اليومية.
+              رحلة تعلّم متدرجة تجمع الفقه المالكي، وأخلاق الدين وآدابه، وأصول العقيدة؛ بشرح واضح وأدلة موثقة وتطبيقات من واقع الحياة.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button onClick={() => setSelected('ghusl')} className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-extrabold text-[#126B4B] shadow-lg transition hover:-translate-y-0.5">
@@ -708,8 +708,8 @@ export default function App() {
             <div className="mb-4 flex items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-bold tracking-wide text-[#2B9A70]">الجانب التعبّدي</p>
-                <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">قسم العبادات</h2>
-                <p className="mt-1 text-xs leading-6 text-[#789084]">تعلّم ما تصحّ به عبادتك، خطوة بخطوة.</p>
+                <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">المحور الأول: الفقه المالكي</h2>
+                <p className="mt-1 text-xs leading-6 text-[#789084]">من الطهارة والعبادات إلى المعاملات وسائر أبواب الفقه.</p>
               </div>
               <span className="rounded-full bg-[#E5F3EB] px-3 py-1.5 text-[11px] font-bold text-[#287653]">فقه العبادات</span>
             </div>
@@ -737,8 +737,8 @@ export default function App() {
             <div className="mb-4 flex items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-bold tracking-wide text-[#2B9A70]">الجانب اليومي</p>
-                <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">قسم المعاملات</h2>
-                <p className="mt-1 text-xs leading-6 text-[#789084]">تعلّم أحكام البيع والعمل والحقوق والأسرة.</p>
+                <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">فقه المعاملات والحقوق المالية</h2>
+                <p className="mt-1 text-xs leading-6 text-[#789084]">أحكام العقود والبيع والديون والعمل والأسرة في الفقه المالكي.</p>
               </div>
               <span className="rounded-full bg-[#E5F3EB] px-3 py-1.5 text-[11px] font-bold text-[#287653]">فقه المعاملات</span>
             </div>
@@ -765,8 +765,8 @@ export default function App() {
           <div>
             <div className="mb-4">
               <p className="text-xs font-bold tracking-wide text-[#2B9A70]">تزكية النفس</p>
-              <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">قسم الأخلاق والآداب</h2>
-              <p className="mt-1 text-xs leading-6 text-[#789084]">حسن الخلق والحقوق والآداب اليومية.</p>
+              <h2 className="mt-1 text-xl font-black text-[#18372D] sm:text-2xl">المحور الثاني: معاملات الدين والأخلاق والتزكية</h2>
+              <p className="mt-1 text-xs leading-6 text-[#789084]">إصلاح القلب، وحسن التعامل، وحقوق الأسرة والناس، وآداب الحياة.</p>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {mannersLessons.map((lesson) => {
@@ -786,6 +786,37 @@ export default function App() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        <section className="mt-8 rounded-3xl border border-[#DCECE1] bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex items-center gap-2">
+            <GraduationCap className="h-5 w-5 text-[#16845B]" />
+            <h2 className="text-lg font-black text-[#20583F]">خريطة الرحلة التعليمية</h2>
+          </div>
+          <p className="mt-2 text-sm leading-7 text-[#668073]">ثلاثة محاور مترابطة، لكل واحد منها طريقه ومادته، ولا نخلط بين الحكم الفقهي والتوجيه الأخلاقي وأصل الاعتقاد.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl border border-[#CDE6D6] bg-[#F1F8F3] p-4">
+              <span className="text-[11px] font-extrabold text-[#23865E]">المحور الأول · البداية</span>
+              <h3 className="mt-2 font-black text-[#20583F]">الفقه المالكي</h3>
+              <p className="mt-2 text-xs leading-6 text-[#668073]">الطهارة، الصلاة، الزكاة، الصيام، الحج، ثم المعاملات وسائر أبواب الفقه.</p>
+              <span className="mt-3 inline-flex rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#287653]">مسار التعلّم الحالي</span>
+            </div>
+            <div className="rounded-2xl border border-[#E6E9D8] bg-[#FAFAF4] p-4">
+              <span className="text-[11px] font-extrabold text-[#8A7A3D]">المحور الثاني</span>
+              <h3 className="mt-2 font-black text-[#5D552E]">معاملات الدين والأخلاق والتزكية</h3>
+              <p className="mt-2 text-xs leading-6 text-[#77704B]">إصلاح القلب، أخلاق المسلم، الأسرة، حقوق الناس، آداب الحياة، أخلاق المال والعمل، والاستقامة.</p>
+              <span className="mt-3 inline-flex rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#81743B]">يتوسع تدريجياً</span>
+            </div>
+            <div className="rounded-2xl border border-[#DCE4F0] bg-[#F4F7FB] p-4">
+              <span className="text-[11px] font-extrabold text-[#536F9B]">المحور الثالث</span>
+              <h3 className="mt-2 font-black text-[#304B72]">العقيدة</h3>
+              <p className="mt-2 text-xs leading-6 text-[#64758C]">أصول الإيمان، الإيمان بالله والملائكة والكتب والرسل واليوم الآخر والقدر، وما ثبت عن الإمام مالك.</p>
+              <span className="mt-3 inline-flex rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#536F9B]">مرحلة إعداد علمي</span>
+            </div>
+          </div>
+          <div className="mt-4 rounded-2xl bg-[#F7FAF8] p-4">
+            <p className="text-xs leading-7 text-[#668073]"><strong className="text-[#20583F]">منهجنا:</strong> نبدأ بالسؤال الذي يحتاجه المتعلم، ثم نبني الفهم، ونذكر الدليل ومصدره، ونحرر الحكم على المذهب المالكي حيث يكون الدرس فقهياً، ونختم بتطبيق ومراجعة. لا نعرض الباب على أنه مكتمل حتى تكتمل دروسه ومراجعته.</p>
           </div>
         </section>
 
