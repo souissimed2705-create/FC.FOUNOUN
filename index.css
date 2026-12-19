@@ -3,7 +3,7 @@
 @layer base {
   :root {
     color-scheme: light;
-    font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: #F5FAF7;
     color: #18372D;
   }
@@ -12,7 +12,7 @@
   body {
     min-height: 100vh;
     margin: 0;
-    font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: #F5FAF7;
     color: #18372D;
     -webkit-tap-highlight-color: transparent;
