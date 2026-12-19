@@ -138,9 +138,21 @@ export default function App() {
   const [lessonTopic, setLessonTopic] = useState<string | null>(null);
   const [quizSelections, setQuizSelections] = useState<Record<string, string>>({});
   const [quizSubmitted, setQuizSubmitted] = useState<Record<string, boolean>>({});
+  const [completedLessons, setCompletedLessons] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('zad-completed-lessons') || '[]') as string[]; } catch { return []; }
+  });
   const current = [...worshipLessons, ...transactionLessons, ...mannersLessons].find((lesson) => lesson.id === selected);
   const quizKey = current && lessonTopic ? current.id + ':' + lessonTopic : '';
   const activeQuiz = current ? lessonQuizzes[current.id] : undefined;
+  const totalLessons = worshipLessons.length + transactionLessons.length + mannersLessons.length;
+  const markCurrentComplete = () => {
+    if (!current) return;
+    setCompletedLessons(prev => {
+      const next = prev.includes(current.id) ? prev : [...prev, current.id];
+      localStorage.setItem('zad-completed-lessons', JSON.stringify(next));
+      return next;
+    });
+  };
 
   return (
     <div className="min-h-screen bg-[#F5FAF7] text-[#18372D]" dir="rtl">
@@ -208,6 +220,14 @@ export default function App() {
             </div>
           </div>
           <p className="mt-3 text-xs font-semibold leading-6 text-[#47745B]">الغاية: نفهم الدليل، ونتعلّم كيف طبّقه رسول الله ﷺ، ثم نعرف كيف نعمل به في واقعنا.</p>
+        </section>
+
+        <section className="mt-6 rounded-3xl border border-[#DCECE1] bg-white p-5 shadow-sm">
+          <div className="flex items-center justify-between gap-3">
+            <div><h2 className="font-extrabold text-[#20583F]">تقدّمك في التعلّم</h2><p className="mt-1 text-xs text-[#789084]">يُحفظ هذا التقدم على هاتفك ويظل متاحاً دون اتصال.</p></div>
+            <div className="text-left"><strong className="text-xl text-[#176747]">{completedLessons.length}</strong><span className="text-xs text-[#789084]"> / {totalLessons}</span></div>
+          </div>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#EAF5EE]"><div className="h-full rounded-full bg-[#23865E] transition-all" style={{width: `${Math.min(100, completedLessons.length / totalLessons * 100)}%`}} /></div>
         </section>
 
         <section className="mt-8 space-y-8">
@@ -955,6 +975,10 @@ export default function App() {
                     <button disabled={!quizSelections[quizKey]} onClick={() => setQuizSubmitted(prev => ({...prev, [quizKey]: true}))} className="mt-3 rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">تحقق من الإجابة</button>
                     {quizSubmitted[quizKey] && <p className="mt-3 rounded-xl bg-white p-3 text-sm leading-7 text-[#426B56]">{quizSelections[quizKey] === activeQuiz.answer ? 'أحسنت! إجابة صحيحة. ' : 'ليست هذه الإجابة الصحيحة. '} {activeQuiz.explanation}</p>}
                   </section>}
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#EAF5EE] p-4">
+                    <div><h3 className="font-extrabold text-[#20583F]">هل أنهيت هذا الدرس؟</h3><p className="mt-1 text-xs text-[#668073]">يمكنك تسجيل إتمام الدرس، وسيُحفظ تقدمك على هذا الهاتف.</p></div>
+                    <button onClick={markCurrentComplete} className="rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white">{current && completedLessons.includes(current.id) ? 'تم تسجيل إتمام الدرس' : 'تسجيل إتمام الدرس'}</button>
+                  </div>
                 </article>
               )}
             </div>
