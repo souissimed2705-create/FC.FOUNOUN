@@ -10,7 +10,7 @@ const worshipLessons = [
   { id: 'prayer', title: 'الصلاة', subtitle: 'أصل الصلاة وأركانها في المذهب المالكي', icon: BookOpen, color: 'from-amber-400 to-orange-500', status: 'درس تمهيدي' },
   { id: 'fasting', title: 'الصيام', subtitle: 'أحكام الصيام في الحياة اليومية', icon: Moon, color: 'from-indigo-500 to-violet-600', status: 'متاح' },
   { id: 'zakat', title: 'الزكاة', subtitle: 'من تجب عليه وكيف تؤدّى', icon: HandHeart, color: 'from-sky-500 to-blue-600', status: 'متاح' },
-  { id: 'hajj', title: 'الحج والعمرة', subtitle: 'المناسك خطوة بخطوة', icon: GraduationCap, color: 'from-teal-500 to-cyan-600', status: 'لاحقاً' },
+  { id: 'hajj', title: 'الحج والعمرة', subtitle: 'المناسك خطوة بخطوة', icon: GraduationCap, color: 'from-teal-500 to-cyan-600', status: 'متاح' },
 ];
 
 const transactionLessons = [
@@ -245,6 +245,13 @@ export default function App() {
                       ['duties','الأموال التي تجب فيها','النقد والتجارة والزرع والأنعام'],
                       ['sunnah','مصارف الزكاة وآدابها','من يستحقها وكيف تؤدى'],
                       ['mistakes','أخطاء شائعة','الديون والذهب وتأخير الأداء'],
+                    ] : current.id === 'hajj' ? [
+                      ['meaning','ما الحج والعمرة؟','المعنى والحكم والفضل'],
+                      ['water','من يجب عليه الحج؟','الاستطاعة وشروط الوجوب'],
+                      ['method','كيف تؤدي المناسك؟','خطوات الحج والعمرة'],
+                      ['duties','أركان الحج وواجباته','ما لا يتم النسك إلا به'],
+                      ['sunnah','سنن الحج وآدابه','التلبية والذكر والرفق'],
+                      ['mistakes','محظورات وأخطاء','ما ينبغي اجتنابه'],
                     ] : [
                       ['meaning','ما هي الصلاة؟','معناها ومكانتها'],
                       ['water','شروط الصلاة','ما يلزم قبل الدخول فيها'],
@@ -745,7 +752,74 @@ export default function App() {
                     <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">خطوة عملية</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">احتفظ بسجل يوضح تاريخ ملك النصاب، والنقد، والذهب، والبضاعة المعدة للبيع، والديون المقبوضة وغير المقبوضة. ثم اعرض المسائل الخاصة على مختص مالكي قبل إخراج الزكاة.</p></div>
                     <p className="mt-3 text-xs leading-6 text-[#789084]">المراجع: مختصر خليل، باب الزكاة؛ منح الجليل، باب أحكام الزكاة؛ الموطأ، كتاب الزكاة.</p>
                   </>}
-                  {current.id !== 'ghusl' && current.id !== 'wudu' && current.id !== 'tayammum' && current.id !== 'prayer' && <>
+                  {current.id === 'hajj' && lessonTopic === 'meaning' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">ما الحج والعمرة؟</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">الحج قصد بيت الله الحرام لأداء مناسك مخصوصة في زمن مخصوص، وهو فريضة على المسلم المستطيع مرة في العمر. والعمرة زيارة البيت الحرام بالإحرام والطواف والسعي والتحلل. والإحرام ليس مجرد لبس ثوبين؛ بل هو نية الدخول في النسك وما يترتب عليها من أحكام.</p>
+                    <div className="mt-4 rounded-2xl bg-[#EAF5EE] p-4"><h3 className="font-extrabold text-[#20583F]">الدليل</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">قال تعالى: ﴿وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا﴾ [آل عمران: ٩٧]. أي أن الحج واجب على من تحققت له الاستطاعة الشرعية.</p></div>
+                    <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">فضل الحج المبرور</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">قال رسول الله ﷺ: «والحج المبرور ليس له جزاء إلا الجنة». الراوي أبو هريرة رضي الله عنه، صحيح البخاري (1773) ومسلم (1349). والحج المبرور هو الذي أُدي بإخلاص واتباع واجتناب للمعاصي والرفث والفسوق.</p></div>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المراجع: مختصر خليل، باب الحج والعمرة؛ مواهب الجليل للحطاب، باب الحج؛ والموطأ، كتاب الحج.</p>
+                  </>}
+                  {current.id === 'hajj' && lessonTopic === 'water' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">من يجب عليه الحج؟</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">الاستطاعة هي القدرة على الوصول إلى مكة وأداء المناسك من غير ضرر غالب، مع توفر النفقة اللازمة للحاج ولمن تلزمه نفقتهم خلال غيابه، وأمن الطريق وإمكان السفر. ليست الاستطاعة مجرد امتلاك ثمن التذكرة.</p>
+                    <div className="mt-4 space-y-3">
+                      <div className="rounded-2xl bg-[#EAF5EE] p-4"><h3 className="font-extrabold text-[#20583F]">التكليف</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">الحج فريضة على المسلم البالغ العاقل المستطيع. حج الصغير صحيح ويثاب عليه، لكنه لا يسقط عنه حجة الإسلام بعد بلوغه إذا استطاع.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">النفقة والحقوق</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">تدخل في الاستطاعة نفقة السفر والرجوع وما تحتاج إليه الأسرة في غيابه. لا يترك الإنسان من يعولهم بلا نفقة، ولا يستدين ديناً يرهقه لمجرد أن يحج قبل تحقق استطاعته.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">الصحة وأمن الطريق</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">ينظر إلى القدرة البدنية وأمن الطريق وإمكان الوصول. العجز الدائم له أحكام في النيابة والاستنابة تختلف عن المرض العارض الذي يرجى شفاؤه.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">أحكام سفر المرأة</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">للمرأة في السفر للحج وأمن الطريق والرفقة أحكام فقهية مفصلة، وفي المذهب المالكي اعتبار الرفقة المأمونة في مواضعها. لا تختزل المسألة في جواب واحد لكل ظرف، وتراعى كذلك إجراءات السلامة والأنظمة المعمول بها.</p></div>
+                    </div>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المراجع: مختصر خليل، باب الحج والعمرة؛ منح الجليل ومواهب الجليل، شروط وجوب الحج والاستطاعة.</p>
+                  </>}
+                  {current.id === 'hajj' && lessonTopic === 'method' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">كيف تؤدي مناسك الحج والعمرة؟</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">هذه خريطة عامة، وتختلف بعض الأعمال باختلاف نوع النسك: الإفراد أو القِران أو التمتع. يجب أن يعرف الحاج نوع نسكه وبرنامج حملته قبل تطبيق الخطوات.</p>
+                    <ol className="mt-4 space-y-3">
+                      <li className="rounded-2xl bg-[#EAF5EE] p-4"><h3 className="font-extrabold text-[#20583F]">١. الإحرام من الميقات</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">الميقات حدّ مكاني حدده الشرع لمن أراد النسك. يتنظف ويلبس الرجل إزاراً ورداءً، وتلبس المرأة لباسها الساتر المعتاد، ثم ينوي الدخول في الحج أو العمرة ويلبي. النية هي التي تنشئ الإحرام، وليست الثياب وحدها.</p></li>
+                      <li className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">٢. التلبية واجتناب المحظورات</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">يلبي المحرم ويكثر من الذكر، ويجتنب محظورات الإحرام مثل إزالة الشعر والأظفار والتطيب بعد الإحرام والجماع والصيد، مع تفصيل في اللباس وما يترتب على المخالفة.</p></li>
+                      <li className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">٣. الطواف</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">يطوف حول الكعبة سبعة أشواط، يبدأ من الحجر الأسود وينتهي إليه في كل شوط، ويجعل البيت عن يساره. لا يؤذي الناس بالمزاحمة، ولا يشترط لمس الحجر إذا تعذر ذلك.</p></li>
+                      <li className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">٤. السعي</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">يسعى سبعة أشواط بين الصفا والمروة، يبدأ بالصفا وينتهي بالمروة. الذهاب من الصفا إلى المروة شوط، والعودة شوط آخر.</p></li>
+                      <li className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">٥. عرفة وبقية أعمال الحج</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">في الحج يقف الحاج بعرفة في زمن الوقوف الشرعي، ثم يؤدي أعمال مزدلفة ومنى والرمي والهدي والحلق أو التقصير وطواف الإفاضة وفق نوع نسكه وأحكام التقديم والتأخير. لهذه الأعمال مواقيت لا يصح اختصارها في جدول واحد لكل حالة.</p></li>
+                      <li className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">٦. التحلل</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">بعد أداء ما يترتب عليه التحلل، يتحلل الحاج على الصفة الشرعية ويكمل ما بقي عليه. وفي العمرة يكون التحلل بعد الإحرام والطواف والسعي بالحلق أو التقصير وفق أحكامه.</p></li>
+                    </ol>
+                    <div className="mt-4 rounded-2xl bg-[#F7FAF8] p-4"><h3 className="font-extrabold text-[#20583F]">الدليل النبوي</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">قال رسول الله ﷺ: «لتأخذوا مناسككم»، في حديث جابر الطويل في صفة حجة النبي ﷺ. رواه مسلم (1297) عن جابر بن عبد الله رضي الله عنه.</p></div>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المراجع: مختصر خليل، باب الحج والعمرة؛ مواهب الجليل، باب الحج؛ صحيح مسلم، كتاب الحج.</p>
+                  </>}
+                  {current.id === 'hajj' && lessonTopic === 'duties' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">أركان الحج وواجباته عند المالكية</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">الركن لا يتم الحج بدونه ولا يجبره دم، أما الواجب فترك بعضه يجبر بدم في صور مخصوصة، ولا يعني ذلك أن يتعمد الحاج تركه. وتختلف عبارات الفقهاء في عدّ بعض الأعمال، لذلك نذكر المشهور ونحيل إلى الشروح في التفصيل.</p>
+                    <div className="mt-4 space-y-3">
+                      <div className="rounded-2xl bg-[#EAF5EE] p-4"><h3 className="font-extrabold text-[#20583F]">أركان الحج</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">أركان الحج في المشهور: الإحرام، والوقوف بعرفة، وطواف الإفاضة، والسعي بين الصفا والمروة. الإحرام نية الدخول في النسك؛ والوقوف حضور بعرفة في وقته؛ وطواف الإفاضة طواف الحج؛ والسعي سبعة أشواط. ترك ركن لا يجبر بمجرد ذبح شاة.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">الواجبات</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">من واجبات الحج أعمال مثل المبيت بمزدلفة ومنى، ورمي الجمار، والحلق أو التقصير، وطواف القدوم في موضعه، بحسب نوع النسك وحال الحاج. وقد يجبر ترك الواجب بدم عند تحقق شروط ذلك، أما العذر والنسيان فلهما تفصيل.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">أركان العمرة</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">تشترك العمرة مع الحج في الإحرام والطواف والسعي، وليس فيها وقوف بعرفة ولا مبيت مزدلفة ولا رمي الجمار. ثم يتحلل المعتمر بالحلق أو التقصير وفق أحكام المذهب.</p></div>
+                    </div>
+                    <div className="mt-4 rounded-2xl bg-[#FFF7EB] p-4"><h3 className="font-extrabold text-[#8B5D20]">إذا فاتك ركن أو تركت واجباً</h3><p className="mt-2 text-sm leading-8 text-[#76562D]">فوات الوقوف بعرفة يفوّت الحج، وترك طواف الإفاضة أو السعي له أحكام تتعلق ببقاء الإحرام حتى الإتيان به. أما ترك بعض الواجبات فقد يجبر بدم. اسأل مرشداً مالكياً فوراً واذكر نوع النسك وما وقع ومتى.</p></div>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المراجع: مختصر خليل، باب الحج؛ مواهب الجليل للحطاب، شرح الأركان والواجبات؛ منح الجليل، باب الحج والعمرة.</p>
+                  </>}
+                  {current.id === 'hajj' && lessonTopic === 'sunnah' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">سنن الحج وآدابه</h2>
+                    <div className="mt-4 space-y-3">
+                      <div className="rounded-2xl bg-[#EAF5EE] p-4"><h3 className="font-extrabold text-[#20583F]">التلبية والذكر</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">يكثر المحرم من التلبية والذكر والدعاء، ويستحضر أنه خرج يطلب رضا الله، لا المباهاة أو الشهرة.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">الرفق بالحجاج</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">لا يؤذي الحاج غيره بالمزاحمة أو الدفع أو رفع الصوت. لا يشرع لمس الحجر الأسود إذا كان ذلك سيؤذي الناس؛ يشير إليه ويكمل طوافه.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">النفقة الطيبة والصحبة</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">يحرص على المال الحلال، والوفاء بالعهود، وحسن الصحبة ومساعدة الضعيف، ولا يخاصم رفقاءه أو يضيّع حقوق أهله.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">التوبة بعد الحج</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">يجعل الحج بداية للاستقامة بعد الرجوع، ومن علامات الانتفاع به أن يتحسن خلقه ويزداد حرصه على الفرائض وحقوق الناس.</p></div>
+                    </div>
+                    <div className="mt-4 rounded-2xl bg-[#F7FAF8] p-4"><h3 className="font-extrabold text-[#20583F]">الدليل</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">قال تعالى: ﴿فَلَا رَفَثَ وَلَا فُسُوقَ وَلَا جِدَالَ فِي الْحَجِّ﴾ [البقرة: ١٩٧]. وهي قاعدة جامعة في حفظ اللسان وترك المعصية والخصومة أثناء النسك.</p></div>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المراجع: مختصر خليل، باب الحج؛ مواهب الجليل، باب الحج؛ صحيح مسلم، حديث جابر في صفة الحج.</p>
+                  </>}
+                  {current.id === 'hajj' && lessonTopic === 'mistakes' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">محظورات الإحرام وأخطاء شائعة</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">محظورات الإحرام أفعال يمنع منها من دخل في النسك، وتختلف أحكام المخالفة بحسب العمد والنسيان والجهل والضرورة ونوع الفعل.</p>
+                    <div className="mt-4 space-y-3">
+                      <div className="rounded-2xl bg-[#FFF7EB] p-4"><h3 className="font-extrabold text-[#8B5D20]">إزالة الشعر والأظفار</h3><p className="mt-2 text-sm leading-8 text-[#76562D]">يمتنع المحرم من إزالة الشعر وتقليم الأظفار على التفصيل. إذا حصل ذلك سهواً أو لضرورة، فلا يفرض على نفسه فدية قبل معرفة السبب والعدد والحكم.</p></div>
+                      <div className="rounded-2xl bg-[#FFF7EB] p-4"><h3 className="font-extrabold text-[#8B5D20]">الطيب بعد الإحرام</h3><p className="mt-2 text-sm leading-8 text-[#76562D]">يجتنب المحرم التطيب بعد الدخول في الإحرام. أما الطيب الذي استعمله قبل الإحرام فله تفصيل آخر، فلا تخلط بين الحالتين.</p></div>
+                      <div className="rounded-2xl bg-[#FFF7EB] p-4"><h3 className="font-extrabold text-[#8B5D20]">الجماع</h3><p className="mt-2 text-sm leading-8 text-[#76562D]">الجماع من أخطر محظورات الإحرام، وقد يفسد الحج إذا وقع قبل التحلل الأول بشروطه، وتترتب عليه أحكام الإتمام والقضاء والهدي. يجب سؤال أهل العلم فور وقوعه.</p></div>
+                      <div className="rounded-2xl bg-[#FFF7EB] p-4"><h3 className="font-extrabold text-[#8B5D20]">اللباس</h3><p className="mt-2 text-sm leading-8 text-[#76562D]">للرجل أحكام في اللباس المفصل وغطاء الرأس، وللمرأة أحكام في النقاب والقفازين مع وجوب ستر بدنها بلباسها الساتر. لا يعني منع النقاب أن تكشف المرأة وجهها أمام الرجال الأجانب؛ بل تتبع التفصيل الفقهي في الستر.</p></div>
+                      <div className="rounded-2xl bg-[#FFF7EB] p-4"><h3 className="font-extrabold text-[#8B5D20]">الصيد والخصام وإيذاء الناس</h3><p className="mt-2 text-sm leading-8 text-[#76562D]">يجتنب المحرم صيد البر والفسوق والجدال المؤدي للمعصية، ولا يجعل الزحام سبباً لسب الناس أو دفع الضعفاء.</p></div>
+                    </div>
+                    <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">إذا وقعت مخالفة</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">توقف عن المخالفة وسجّل نوع الفعل وعدده ووقته وهل كان عمداً أو نسياناً أو اضطراراً، ثم اسأل مفتياً مالكياً. لا تفرض على نفسك فدية ولا تحكم بفساد النسك من التخمين.</p></div>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المراجع: مختصر خليل، باب الحج؛ مواهب الجليل للحطاب، محظورات الإحرام.</p>
+                  </>}
+                  {current.id !== 'ghusl' && current.id !== 'wudu' && current.id !== 'tayammum' && current.id !== 'prayer' && current.id !== 'fasting' && current.id !== 'zakat' && current.id !== 'hajj' && <>
                     <h2 className="text-2xl font-black text-[#176747]">هذا الدرس قيد الإعداد</h2>
                     <p className="mt-3 text-sm leading-8 text-[#426B56]">سيُبنى على الدليل من القرآن والسنة، ثم هدي النبي ﷺ، وما يتصل بالموضوع من روايات الموطأ، ثم الحكم المالكي من مختصر خليل وشروحه.</p>
                   </>}
