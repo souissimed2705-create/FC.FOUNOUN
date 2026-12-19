@@ -984,7 +984,7 @@ export default function App() {
                     <h2 className="text-2xl font-black text-[#176747]">هذا الدرس قيد الإعداد</h2>
                     <p className="mt-3 text-sm leading-8 text-[#426B56]">سيُبنى على الدليل من القرآن والسنة، ثم هدي النبي ﷺ، وما يتصل بالموضوع من روايات الموطأ، ثم الحكم المالكي من مختصر خليل وشروحه.</p>
                   </>}
-                  {activeQuiz && lessonTopic && <section className="mt-6 rounded-2xl border border-[#DCECE1] bg-[#F7FBF8] p-4">
+                  {activeQuiz && lessonTopic === 'mistakes' && <section className="mt-6 rounded-2xl border border-[#DCECE1] bg-[#F7FBF8] p-4">
                     <h3 className="font-extrabold text-[#20583F]">اختبر فهمك</h3>
                     <p className="mt-2 text-sm font-semibold leading-7 text-[#426B56]">{activeQuiz.question}</p>
                     <div className="mt-3 space-y-2">{activeQuiz.options.map((option) => <button key={option} onClick={() => { setQuizSelections(prev => ({...prev, [quizKey]: option})); setQuizSubmitted(prev => ({...prev, [quizKey]: false})); }} className={`w-full rounded-xl border p-3 text-right text-sm transition ${quizSelections[quizKey] === option ? 'border-[#23865E] bg-[#E2F3E8] font-bold text-[#176747]' : 'border-[#DCECE1] bg-white text-[#426B56]'}`}>{option}</button>)}</div>
