@@ -495,8 +495,15 @@ export default function App() {
                   </>}
                   {current.id === 'tayammum' && lessonTopic === 'sunnah' && <>
                     <h2 className="text-2xl font-black text-[#176747]">سنن التيمم وآدابه</h2>
-                    <ul className="mt-3 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>ترتيب المسح على الصفة المعروفة.</li><li>تجديد ضربة ثانية لليدين.</li><li>مسح اليدين إلى المرفقين، وهو زائد على القدر الواجب في المشهور.</li><li>التسمية وبدء مسح ظاهر اليد اليمنى باليسرى، ثم باطنها، ثم اليسرى كذلك.</li></ul>
-                    <p className="mt-3 text-xs leading-6 text-[#789084]">المرجع: مختصر خليل، فصل التيمم. انتبه إلى أن هذه السنن لا تتحول إلى فرائض لمجرد استحبابها.</p>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">بعد معرفة القدر الواجب من التيمم، نتعلم الصفة الأكمل التي ذكرها فقهاء المالكية. السنة هنا لا تعني أن تركها يبطل التيمم؛ بل هي أعمال تكمل الهيئة وتزيدها اتباعاً.</p>
+                    <div className="mt-4 space-y-3">
+                      <div className="rounded-2xl bg-[#EAF5EE] p-4"><h3 className="font-extrabold text-[#20583F]">الضربة الثانية</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">تكون ضربة أخرى على الصعيد لمسح اليدين إلى المرفقين على الصفة الأكمل. لا تخلط بينها وبين الضربة الأولى التي تتعلق بها النية والقدر الواجب في العرض المشهور.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">مسح اليدين إلى المرفقين</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">المرفق هو المفصل الذي يصل الساعد بالعضد. المسح إلى المرفقين زيادة في الصفة المسنونة عند المالكية، أما القدر الواجب في العرض المشهور فهو إلى الكوعين. لا تجعل الزيادة سنة فرضاً على الناس.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">الترتيب والبدء باليمين</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">يراعي المتيمم ترتيب المسح، ويبدأ باليمين في اليدين في الصفة المستحبة، كما يحرص على تعميم مواضع المسح وعدم ترك ناحية من الوجه أو اليد.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">التسمية والاقتصاد</h3><p className="mt-2 text-sm leading-8 text-[#426B56]">يأتي بالتسمية على وجه الاستحباب حيث تذكرها كتب الفقه، ولا يتكلف تكرار الضربات أو نفض التراب بما يخرج عن الصفة المنقولة. المقصود مسح صحيح هادئ، لا إحداث غبار كثير.</p></div>
+                    </div>
+                    <div className="mt-4 rounded-2xl bg-[#FFF7EB] p-4"><h3 className="font-extrabold text-[#8B5D20]">تذكّر</h3><p className="mt-2 text-sm leading-8 text-[#76562D]">إذا تركت الضربة الثانية أو لم تمسح إلى المرفقين، فلا تحكم ببطلان تيممك لمجرد ترك السنة، ما دمت أتيت بالقدر الواجب واستوفيت شروطه. وإذا شككت في صحة حالة معينة، فارجع إلى التفصيل الفقهي.</p></div>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المرجع: مختصر خليل، فصل التيمم؛ ومواهب الجليل للحطاب، شرح فصل التيمم.</p>
                   </>}
                   {current.id === 'tayammum' && lessonTopic === 'mistakes' && <>
                     <h2 className="text-2xl font-black text-[#176747]">مبطلات وأخطاء شائعة</h2>
