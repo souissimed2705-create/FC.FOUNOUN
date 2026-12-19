@@ -71,6 +71,33 @@ export default function App() {
           </div>
         </section>
 
+        <section className="mt-6 rounded-3xl border border-[#DCECE1] bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex items-center gap-2">
+            <BookOpen className="h-5 w-5 text-[#16845B]" />
+            <h2 className="text-lg font-black text-[#20583F]">من أين نتعلّم ديننا؟</h2>
+          </div>
+          <p className="mt-2 text-sm leading-7 text-[#668073]">الأصل في كل درس أن نبدأ بالدليل من القرآن الكريم أو السنة النبوية، ثم نبيّن هدي رسول الله ﷺ في أفعاله وأخلاقه ومعاملاته، ونشرح الحكم على المذهب المالكي.</p>
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="rounded-2xl bg-[#F1F8F3] p-3">
+              <strong className="text-sm text-[#20583F]">١. القرآن الكريم</strong>
+              <p className="mt-1 text-xs leading-6 text-[#668073]">الآيات ذات الصلة، مع ذكر السورة ورقم الآية وشرح معناها.</p>
+            </div>
+            <div className="rounded-2xl bg-[#F1F8F3] p-3">
+              <strong className="text-sm text-[#20583F]">٢. السنة النبوية</strong>
+              <p className="mt-1 text-xs leading-6 text-[#668073]">الأحاديث المقبولة مع التخريج وبيان درجتها، دون نسبة حديث غير ثابت إلى النبي ﷺ.</p>
+            </div>
+            <div className="rounded-2xl bg-[#F1F8F3] p-3">
+              <strong className="text-sm text-[#20583F]">٣. هدي الرسول ﷺ</strong>
+              <p className="mt-1 text-xs leading-6 text-[#668073]">مواقفه وأعماله وأخلاقه ومعاملاته الثابتة، لتكون قدوة عملية في الحياة.</p>
+            </div>
+            <div className="rounded-2xl bg-[#F1F8F3] p-3">
+              <strong className="text-sm text-[#20583F]">٤. الفقه المالكي</strong>
+              <p className="mt-1 text-xs leading-6 text-[#668073]">بيان الحكم المعتمد ومصدره، مع التفريق بين الفرض والسنة والمندوب والخلاف المعتبر.</p>
+            </div>
+          </div>
+          <p className="mt-3 text-xs font-semibold leading-6 text-[#47745B]">الغاية: نفهم الدليل، ونتعلّم كيف طبّقه رسول الله ﷺ، ثم نعرف كيف نعمل به في واقعنا.</p>
+        </section>
+
         <section className="mt-8 space-y-8">
           <div>
             <div className="mb-4 flex items-end justify-between gap-3">
