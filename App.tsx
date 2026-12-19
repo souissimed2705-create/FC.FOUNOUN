@@ -280,9 +280,56 @@ export default function App() {
                     <h2 className="text-2xl font-black text-[#176747]">تنبيهات وأخطاء شائعة</h2>
                     <ul className="mt-3 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>ترك موضع من ظاهر البدن لم يصله الماء.</li><li>عدم إيصال الماء إلى أصول الشعر.</li><li>الخلط بين فرائض الغسل وسننه.</li><li>الإسراف في الماء، وقد قال تعالى: ﴿وَلَا تُسْرِفُوا﴾ [الأنعام: ١٤١].</li></ul>
                   </>}
-                  {current.id !== 'ghusl' && <>
-                    <h2 className="text-2xl font-black text-[#176747]">{lessonTopic === 'meaning' ? (current.id === 'wudu' ? 'ما هو الوضوء؟' : 'ما هي الصلاة؟') : lessonTopic === 'water' ? (current.id === 'wudu' ? 'الماء الذي نتوضأ به' : 'شروط الصلاة') : lessonTopic === 'method' ? 'الصفة العملية' : lessonTopic === 'duties' ? 'الفرائض' : lessonTopic === 'sunnah' ? 'السنن والآداب' : 'تنبيهات وأخطاء شائعة'}</h2>
-                    <p className="mt-3 text-sm leading-8 text-[#426B56]">هذا الموضوع سيُفصّل في صفحة مستقلة، مع الدليل من القرآن والسنة، ثم نصّ من الموطأ أو حديث ثابت يوضح هدي النبي ﷺ، ثم الحكم المالكي من مختصر خليل وشروحه.</p>
+                  {current.id === 'wudu' && lessonTopic === 'meaning' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">ما هو الوضوء؟</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">الوضوء طهارة مخصوصة بالماء، شرعها الله للصلاة وما تشترط له الطهارة. وهو عبادة تجمع بين طهارة الظاهر وامتثال أمر الله تعالى.</p>
+                    <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><p className="font-bold leading-8 text-[#24563E]">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾ [المائدة: ٦].</p><p className="mt-2 text-xs leading-6 text-[#668073]">هذه آية الوضوء، وفيها أصل الأعضاء التي أمر الله بتطهيرها.</p></div>
+                    <h3 className="mt-4 font-extrabold text-[#20583F]">فضل الوضوء وهدي النبي ﷺ</h3>
+                    <p className="mt-2 text-sm leading-8 text-[#426B56]">توضأ رسول الله ﷺ وعلّم أصحابه صفة الوضوء بالفعل. ووصف عثمان بن عفان رضي الله عنه وضوء النبي ﷺ، ثم ذكر أن النبي ﷺ أخبر بفضل الوضوء والصلاة لمن أحسن الطهارة.</p>
+                    <p className="mt-2 text-xs font-semibold text-[#47745B]">التخريج: صحيح البخاري (159)، وصحيح مسلم (226)؛ والعبارة هنا تلخيص للمعنى وليست نقلاً حرفياً.</p>
+                  </>}
+                  {current.id === 'wudu' && lessonTopic === 'water' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">الماء الذي نتوضأ به</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">الأصل أن الوضوء لا يكون إلا بماء يصح التطهر به شرعاً. ومن أمثلته ماء المطر والبحر والعيون والآبار والأنهار، إذا بقي على حكم الماء ولم تنجّسه نجاسة مؤثرة.</p>
+                    <div className="mt-4 space-y-3">
+                      <div className="rounded-2xl bg-[#EAF5EE] p-4"><h3 className="font-extrabold text-[#20583F]">ماء باقٍ على أصل خلقته</h3><p className="mt-1 text-sm leading-7 text-[#426B56]">يجوز الوضوء به، سواء كان من المطر أو البحر أو البئر أو النهر.</p></div>
+                      <div className="rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">ماء خالطه شيء طاهر</h3><p className="mt-1 text-sm leading-7 text-[#426B56]">ينظر في نوع المخالط ومقداره وهل غيّر حقيقة الماء وحكمه؛ فلا يصح إطلاق حكم واحد على كل صورة.</p></div>
+                      <div className="rounded-2xl bg-[#FFF7EB] p-4"><h3 className="font-extrabold text-[#8B5D20]">ماء وقعت فيه نجاسة</h3><p className="mt-1 text-sm leading-7 text-[#76562D]">تُبحث المسألة بحسب أوصاف الماء ومقداره وما أحدثته النجاسة فيه، وللمذهب المالكي تفصيل في ذلك.</p></div>
+                    </div>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المرجع الفقهي: مختصر خليل وشروحه، كتاب الطهارة، باب المياه. هذا مدخل مختصر، لا يغني عن تفصيل أحكام المياه وصورها.</p>
+                  </>}
+                  {current.id === 'wudu' && lessonTopic === 'method' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">كيف يكون الوضوء؟</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">وصف عثمان رضي الله عنه وضوء رسول الله ﷺ، فبيّن غسل الكفين، ثم المضمضة والاستنشاق، ثم غسل الوجه واليدين، ومسح الرأس، وغسل الرجلين. وهذا تلخيص للحديث الصحيح.</p>
+                    <p className="mt-2 text-xs font-semibold text-[#47745B]">صحيح البخاري (159)، وصحيح مسلم (226).</p>
+                    <ol className="mt-4 space-y-3">{['انوِ الوضوء بقلبك عند الشروع في غسل الوجه.','اغسل كفيك في أول الوضوء.','تمضمض واستنشق، ثم اغسل وجهك كاملاً.','اغسل يديك مع المرفقين.','امسح جميع رأسك، ثم أذنيك.','اغسل رجليك مع الكعبين، وتفقّد ما بين الأصابع.'].map((x,i)=><li key={i} className="flex gap-3 text-sm leading-7 text-[#426B56]"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">{i+1}</span><span>{x}</span></li>)}</ol>
+                    <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><h3 className="font-extrabold text-[#20583F]">تنبيه في المذهب المالكي</h3><p className="mt-2 text-sm leading-7 text-[#426B56]">الترتيب بين أعضاء الوضوء سنة في المشهور عند المالكية، وليس فرضاً؛ فلا تخلط بين ترتيب الصفة الواردة في الحديث وبين تصنيف كل فعل في المذهب.</p><p className="mt-2 text-xs text-[#789084]">المرجع: مختصر خليل، كتاب الطهارة، باب الوضوء؛ وأسهل المدارك في شرح ألفاظه.</p></div>
+                  </>}
+                  {current.id === 'wudu' && lessonTopic === 'duties' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">فرائض الوضوء السبعة عند المالكية</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">المشهور في المذهب المالكي أن فرائض الوضوء سبعة، وهي:</p>
+                    <ol className="mt-3 space-y-3">{[['النية','يقصد بقلبه رفع الحدث أو استباحة ما تلزمه له الطهارة، ومحلها عند الشروع في غسل الوجه.'],['غسل الوجه','من منابت الشعر المعتاد إلى أسفل الذقن، ومن الأذن إلى الأذن، مع مراعاة ما يجب غسله من اللحية.'],['غسل اليدين إلى المرفقين','مع إدخال المرفقين في الغسل.'],['مسح جميع الرأس','يمرّ بيده المبتلة على جميع الرأس، لا على بعضه فقط.'],['غسل الرجلين إلى الكعبين','مع إدخال الكعبين وتفقّد المواضع التي قد لا يصل إليها الماء.'],['الدلك','إمرار اليد على العضو مع الماء، فلا يكتفي بمجرد صب الماء عند القدرة.'],['الفور / الموالاة','متابعة غسل الأعضاء من غير تفريق طويل، مع مراعاة العذر والنسيان بحسب تفصيل المذهب.']].map(([t,d],i)=><li key={t} className="rounded-2xl bg-[#F1F8F3] p-3"><div className="font-extrabold text-[#20583F]">{i+1}. {t}</div><p className="mt-1 text-sm leading-7 text-[#426B56]">{d}</p></li>)}</ol>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المراجع: مختصر خليل، كتاب الطهارة، باب الوضوء؛ وشروح المختصر، ومنها أسهل المدارك. هذا عرض تعليمي للمشهور، وتفاصيل الحدود والأعذار تُشرح في مواضعها.</p>
+                    <div className="mt-4 rounded-2xl border border-[#DCECE1] p-4"><h3 className="font-extrabold text-[#20583F]">اختبر فهمك</h3><p className="mt-2 text-sm leading-7 text-[#426B56]">ما حكم الترتيب بين أعضاء الوضوء في المشهور عند المالكية؟</p><div className="mt-3 grid grid-cols-1 gap-2">{[['فرض','فرض'],['سنة','سنة'],['مكروه','مكروه']].map(([v,l])=><button key={v} onClick={()=>{setWuduAnswer(v);setWuduChecked(false);}} className={`rounded-xl border px-3 py-2 text-sm font-bold text-right ${wuduAnswer===v?'border-[#16845B] bg-[#EAF5EE] text-[#176747]':'border-[#DCECE1] text-[#426B56]'}`}>{l}</button>)}</div><button onClick={()=>setWuduChecked(true)} disabled={!wuduAnswer} className="mt-3 rounded-xl bg-[#176747] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">تحقّق من الإجابة</button>{wuduChecked && <p className="mt-3 text-sm font-bold text-[#176747]">{wuduAnswer==='سنة'?'أحسنت، الترتيب سنة في المشهور عند المالكية.':'ليست هذه الإجابة الصحيحة؛ الترتيب سنة في المشهور عند المالكية.'}</p>}</div>
+                  </>}
+                  {current.id === 'wudu' && lessonTopic === 'sunnah' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">سنن الوضوء وآدابه</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">ورد في صفة وضوء النبي ﷺ غسل الكفين أولاً، والمضمضة والاستنشاق، ومسح الأذنين، وتثليث بعض المغسولات في بعض الروايات. وهذه الأفعال لا تُجعل كلها فرائض لمجرد ورودها في صفة الوضوء.</p>
+                    <ul className="mt-3 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>غسل الكفين في ابتداء الوضوء.</li><li>المضمضة والاستنشاق.</li><li>مسح الأذنين.</li><li>تجديد الماء للأذنين على الصفة المعروفة في المذهب.</li><li>الترتيب بين الأعضاء، وهو سنة في المشهور المالكي.</li></ul>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">الدليل: حديث عثمان رضي الله عنه في صفة وضوء النبي ﷺ، البخاري (159) ومسلم (226). والتصنيف الفقهي يرجع إلى مختصر خليل وشروحه، لا إلى مجرد ترتيب الرواية.</p>
+                  </>}
+                  {current.id === 'wudu' && lessonTopic === 'mistakes' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">تنبيهات وأخطاء شائعة</h2>
+                    <ul className="mt-3 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>ترك جزء من الوجه أو اليدين أو الرجلين دون غسل.</li><li>نسيان مسح جميع الرأس.</li><li>الاكتفاء بصب الماء دون الدلك مع القدرة عليه.</li><li>ترك إزالة ما يمنع وصول الماء إلى البشرة، كالطبقة العازلة.</li><li>الإسراف في الماء؛ فقد ثبت أن النبي ﷺ كان يقتصد في استعماله.</li><li>اعتقاد أن الترتيب فرض في المذهب المالكي، والصحيح أنه سنة في المشهور.</li></ul>
+                    <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><p className="font-bold leading-8 text-[#24563E]">قال الله تعالى: ﴿وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ﴾ [الأنعام: ١٤١].</p><p className="mt-2 text-xs leading-6 text-[#668073]">والتطبيق العملي: توضأ بهدوء، وأوصل الماء إلى مواضعه، ولا تتكلف الوسوسة ولا الإسراف.</p></div>
+                  </>}
+                  {current.id === 'prayer' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">{lessonTopic === 'meaning' ? 'ما هي الصلاة؟' : lessonTopic === 'water' ? 'شروط الصلاة' : lessonTopic === 'method' ? 'كيف نصلّي؟' : lessonTopic === 'duties' ? 'فرائض الصلاة' : lessonTopic === 'sunnah' ? 'سنن الصلاة وآدابها' : 'تنبيهات وأخطاء شائعة'}</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">هذا الموضوع قيد الإعداد التفصيلي. لن نعرض حكماً فقهياً قبل توثيقه من القرآن والسنة ومختصر خليل وشروحه، مع بيان ما ثبت من هدي النبي ﷺ.</p>
+                  </>}
+                  {current.id !== 'ghusl' && current.id !== 'wudu' && current.id !== 'prayer' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">هذا الدرس قيد الإعداد</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">سيُبنى على الدليل من القرآن والسنة، ثم هدي النبي ﷺ، وما يتصل بالموضوع من روايات الموطأ، ثم الحكم المالكي من مختصر خليل وشروحه.</p>
                   </>}
                 </article>
               )}
