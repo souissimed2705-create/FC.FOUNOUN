@@ -167,6 +167,26 @@ export default function App() {
               </div>
               <button aria-label="إغلاق" onClick={() => setSelected(null)} className="rounded-xl bg-[#F0F7F2] px-3 py-2 text-sm font-bold text-[#39785A]">إغلاق</button>
             </div>
+            {current.id === 'ghusl' && (
+              <div className="mt-5 space-y-4">
+                <div className="rounded-2xl bg-[#F7FBF8] p-4">
+                  <h4 className="font-extrabold text-[#20583F]">فرائض الغسل الخمسة في المشهور عند المالكية</h4>
+                  <p className="mt-1 text-xs leading-6 text-[#668073]">هذه أركان صحة الغسل، وسنشرح كل واحد منها برسوم للأدوات والخطوات دون تصوير ذوات الأرواح.</p>
+                  <ol className="mt-3 space-y-3">
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">١</span><span className="text-sm leading-7"><strong>النية:</strong> أن ينوي رفع الحدث الأكبر أو أداء فرض الغسل، وتكون عند بداية الغسل.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٢</span><span className="text-sm leading-7"><strong>تعميم ظاهر الجسد بالماء:</strong> التأكد من وصول الماء إلى جميع ظاهر البدن.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٣</span><span className="text-sm leading-7"><strong>الدلك:</strong> إمرار اليد أو ما يقوم مقامها على الجسد مع الغسل.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٤</span><span className="text-sm leading-7"><strong>تخليل الشعر:</strong> إيصال الماء إلى أصول الشعر والبشرة تحته.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٥</span><span className="text-sm leading-7"><strong>الموالاة:</strong> متابعة غسل الأعضاء دون فصل طويل، وتفصيلها مرتبط بالذكر والقدرة.</span></li>
+                  </ol>
+                </div>
+                <div className="rounded-2xl border border-[#DCECE1] p-4">
+                  <h4 className="font-extrabold text-[#20583F]">تنبيه: السنن والفضائل ليست فرائض</h4>
+                  <p className="mt-2 text-xs leading-7 text-[#668073]">غسل اليدين أولاً، والمضمضة والاستنشاق، ومسح صماخ الأذنين، والبدء بالوضوء قبل إفاضة الماء: تُعرض في الدرس ضمن السنن والصفة المستحبة، ولا نخلطها بالفرائض.</p>
+                </div>
+                <p className="text-[11px] leading-6 text-[#789084]">مرجع أولي للمراجعة: أسهل المدارك شرح إرشاد السالك، كتاب الطهارة، فصل الغسل. وتُراجع الصياغة النهائية على نصوص المذهب قبل اعتماد الدرس.</p>
+              </div>
+            )}
             <div className="mt-4 flex items-center gap-2 rounded-2xl bg-[#F1F8F3] p-3 text-xs font-semibold leading-6 text-[#47745B]">
               <ShieldCheck className="h-5 w-5 shrink-0 text-[#269365]" />
               تُراجع الأحكام والمراجع قبل نشر الدرس، ولا يصدر التطبيق أحكاماً من دون مصدر.
