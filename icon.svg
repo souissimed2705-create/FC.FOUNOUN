@@ -13,5 +13,5 @@
   <path d="M256 100v235" stroke="#F9EBC1" stroke-width="10" stroke-linecap="round"/>
   <path d="M119 132c40-12 84-4 116 17M119 178c40-12 84-4 116 17M393 132c-40-12-84-4-116 17M393 178c-40-12-84-4-116 17" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".9"/>
   <path d="M256 56l12 24 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4Z" fill="url(#gold)"/>
-  <text x="256" y="421" text-anchor="middle" font-family="Arial,sans-serif" font-size="66" font-weight="800" fill="#FFFFFF">زاد</text>
+  <text x="256" y="421" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="800" fill="#FFFFFF">دليل البداية</text>
 </svg>
