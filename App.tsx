@@ -609,8 +609,21 @@ export default function App() {
   const [completedLessons, setCompletedLessons] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem('zad-completed-lessons') || '[]') as string[]; } catch { return []; }
   });
+  const [completedTopics, setCompletedTopics] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('zad-completed-topics') || '[]') as string[]; } catch { return []; }
+  });
   const current = [...worshipLessons, ...transactionLessons, ...mannersLessons].find((lesson) => lesson.id === selected);
   const quizKey = current && lessonTopic ? current.id + ':' + lessonTopic : '';
+  const topicCompletionKey = current && lessonTopic ? current.id + ':' + lessonTopic : '';
+  const completedTopicsForCurrent = current ? completedTopics.filter(key => key.startsWith(current.id + ':')).length : 0;
+  const markTopicComplete = () => {
+    if (!topicCompletionKey) return;
+    setCompletedTopics(prev => {
+      const next = prev.includes(topicCompletionKey) ? prev : [...prev, topicCompletionKey];
+      localStorage.setItem('zad-completed-topics', JSON.stringify(next));
+      return next;
+    });
+  };
   const activeQuiz = current ? lessonQuizzes[current.id] : undefined;
   const currentSection = current
     ? worshipLessons.some(lesson => lesson.id === current.id) ? 'قسم العبادات'
@@ -838,6 +851,13 @@ export default function App() {
                 <div className="mt-5">
                   <h2 className="text-lg font-black text-[#20583F]">فهرس الدرس</h2>
                   <p className="mt-1 text-xs leading-6 text-[#789084]">اختر عنواناً ليفتح في صفحة شرح مستقلة، قصيرة وواضحة.</p>
+                  <div className="mb-3 rounded-2xl bg-[#F1F8F3] p-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs font-bold text-[#47745B]">تقدّمك داخل هذا الدرس</span>
+                      <span className="text-xs font-black text-[#176747]">{completedTopicsForCurrent} / 6 أجزاء</span>
+                    </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white"><div className="h-full rounded-full bg-[#23865E] transition-all" style={{width: `${Math.min(100, completedTopicsForCurrent / 6 * 100)}%`}} /></div>
+                  </div>
                   <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {(current.id === 'ghusl' ? [
                       ['meaning','ما هو الغُسل؟','معناه ومتى يجب'],
@@ -906,6 +926,7 @@ export default function App() {
                       <button key={id} onClick={() => setLessonTopic(id)} className="flex items-center gap-3 rounded-2xl border border-[#DCECE1] bg-white p-4 text-right shadow-sm hover:border-[#9BCFB0]">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF5EE] text-[#16845B]"><BookOpen className="h-5 w-5" /></span>
                         <span className="min-w-0 flex-1"><span className="block text-sm font-extrabold text-[#20583F]">{title}</span><span className="mt-1 block text-xs text-[#789084]">{subtitle}</span></span>
+                        <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${completedTopics.includes(current.id + ':' + id) ? 'bg-[#DDF3E5] text-[#176747]' : 'bg-[#F4F7F5] text-[#8AA095]'}`}>{completedTopics.includes(current.id + ':' + id) ? 'مقروء' : 'لم يُقرأ'}</span>
                         <ChevronLeft className="h-4 w-4 text-[#8AA095]" />
                       </button>
                     ))}
@@ -1492,6 +1513,10 @@ export default function App() {
                     <button disabled={!quizSelections[quizKey]} onClick={() => setQuizSubmitted(prev => ({...prev, [quizKey]: true}))} className="mt-3 rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">تحقق من الإجابة</button>
                     {quizSubmitted[quizKey] && <p className="mt-3 rounded-xl bg-white p-3 text-sm leading-7 text-[#426B56]">{quizSelections[quizKey] === activeQuiz.answer ? 'أحسنت! إجابة صحيحة. ' : 'ليست هذه الإجابة الصحيحة. '} {activeQuiz.explanation}</p>}
                   </section>}
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#CDE6D6] bg-[#F7FBF8] p-4">
+                    <div><h3 className="font-extrabold text-[#20583F]">أنهيت قراءة هذا الجزء؟</h3><p className="mt-1 text-xs text-[#668073]">يسجّل التطبيق الأجزاء التي قرأتها حتى تعود إلى ما بقي عليك.</p></div>
+                    <button onClick={markTopicComplete} disabled={!topicCompletionKey || completedTopics.includes(topicCompletionKey)} className="rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white disabled:cursor-default disabled:bg-[#8BB9A0]">{completedTopics.includes(topicCompletionKey) ? 'تم تسجيل القراءة' : 'تسجيل إتمام هذا الجزء'}</button>
+                  </div>
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#EAF5EE] p-4">
                     <div><h3 className="font-extrabold text-[#20583F]">هل أكملت جميع صفحات هذا الدرس؟</h3><p className="mt-1 text-xs text-[#668073]">سجّل الإتمام بعد قراءة العناوين الفرعية وفهمها؛ وسيُحفظ تقدمك على هذا الهاتف.</p></div>
                     <button onClick={markCurrentComplete} className="rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white">{current && completedLessons.includes(current.id) ? 'اكتمل هذا الدرس' : 'تسجيل إتمام الدرس'}</button>
