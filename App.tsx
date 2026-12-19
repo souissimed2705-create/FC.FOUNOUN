@@ -616,6 +616,8 @@ export default function App() {
   const quizKey = current && lessonTopic ? current.id + ':' + lessonTopic : '';
   const topicCompletionKey = current && lessonTopic ? current.id + ':' + lessonTopic : '';
   const completedTopicsForCurrent = current ? completedTopics.filter(key => key.startsWith(current.id + ':')).length : 0;
+  const topicCountForCurrent = current?.id === 'wudu' ? 7 : 6;
+  const topicProgressPercent = Math.min(100, Math.round(completedTopicsForCurrent / topicCountForCurrent * 100));
   const markTopicComplete = () => {
     if (!topicCompletionKey) return;
     setCompletedTopics(prev => {
@@ -854,9 +856,9 @@ export default function App() {
                   <div className="mb-3 rounded-2xl bg-[#F1F8F3] p-3">
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-xs font-bold text-[#47745B]">تقدّمك داخل هذا الدرس</span>
-                      <span className="text-xs font-black text-[#176747]">{completedTopicsForCurrent} / 6 أجزاء</span>
+                      <span className="text-xs font-black text-[#176747]">{completedTopicsForCurrent} / {topicCountForCurrent} أجزاء · {topicProgressPercent}%</span>
                     </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white"><div className="h-full rounded-full bg-[#23865E] transition-all" style={{width: `${Math.min(100, completedTopicsForCurrent / 6 * 100)}%`}} /></div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white"><div className="h-full rounded-full bg-[#23865E] transition-all" style={{width: `${topicProgressPercent}%`}} /></div>
                   </div>
                   <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {(current.id === 'ghusl' ? [
