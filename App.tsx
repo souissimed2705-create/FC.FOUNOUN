@@ -144,6 +144,11 @@ export default function App() {
   const current = [...worshipLessons, ...transactionLessons, ...mannersLessons].find((lesson) => lesson.id === selected);
   const quizKey = current && lessonTopic ? current.id + ':' + lessonTopic : '';
   const activeQuiz = current ? lessonQuizzes[current.id] : undefined;
+  const currentSection = current
+    ? worshipLessons.some(lesson => lesson.id === current.id) ? 'قسم العبادات'
+      : transactionLessons.some(lesson => lesson.id === current.id) ? 'قسم المعاملات'
+      : 'قسم الأخلاق والآداب'
+    : '';
   const totalLessons = worshipLessons.length + transactionLessons.length + mannersLessons.length;
   const markCurrentComplete = () => {
     if (!current) return;
@@ -249,7 +254,7 @@ export default function App() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
                         <span className="text-base font-extrabold text-[#204536]">{lesson.title}</span>
-                        <span className="rounded-full bg-[#F0F7F2] px-2 py-1 text-[10px] font-bold text-[#52836A]">{lesson.status}</span>
+                        <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${completedLessons.includes(lesson.id) ? 'bg-[#DDF3E5] text-[#176747]' : 'bg-[#F0F7F2] text-[#52836A]'}`}>{completedLessons.includes(lesson.id) ? 'مكتمل' : lesson.status}</span>
                       </span>
                       <span className="mt-1 block text-xs leading-6 text-[#789084]">{lesson.subtitle}</span>
                     </span>
@@ -278,7 +283,7 @@ export default function App() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
                         <span className="text-base font-extrabold text-[#204536]">{lesson.title}</span>
-                        <span className="rounded-full bg-[#F0F7F2] px-2 py-1 text-[10px] font-bold text-[#52836A]">{lesson.status}</span>
+                        <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${completedLessons.includes(lesson.id) ? 'bg-[#DDF3E5] text-[#176747]' : 'bg-[#F0F7F2] text-[#52836A]'}`}>{completedLessons.includes(lesson.id) ? 'مكتمل' : lesson.status}</span>
                       </span>
                       <span className="mt-1 block text-xs leading-6 text-[#789084]">{lesson.subtitle}</span>
                     </span>
@@ -304,7 +309,7 @@ export default function App() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
                         <span className="text-base font-extrabold text-[#204536]">{lesson.title}</span>
-                        <span className="rounded-full bg-[#F0F7F2] px-2 py-1 text-[10px] font-bold text-[#52836A]">{lesson.status}</span>
+                        <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${completedLessons.includes(lesson.id) ? 'bg-[#DDF3E5] text-[#176747]' : 'bg-[#F0F7F2] text-[#52836A]'}`}>{completedLessons.includes(lesson.id) ? 'مكتمل' : lesson.status}</span>
                       </span>
                       <span className="mt-1 block text-xs leading-6 text-[#789084]">{lesson.subtitle}</span>
                     </span>
@@ -326,7 +331,7 @@ export default function App() {
             </header>
             <div className="mx-auto max-w-3xl px-4 pb-12 pt-6">
               <div className="rounded-[1.8rem] bg-gradient-to-br from-[#126B4B] to-[#27A17A] p-6 text-white shadow-lg">
-                <p className="text-xs font-bold text-emerald-50/80">قسم العبادات</p>
+                <p className="text-xs font-bold text-emerald-50/80">{currentSection}</p>
                 <h1 className="mt-2 text-3xl font-black">{current.title}</h1>
                 <p className="mt-2 text-sm leading-7 text-emerald-50">{current.subtitle}</p>
               </div>
