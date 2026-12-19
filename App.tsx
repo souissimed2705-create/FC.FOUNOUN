@@ -6,6 +6,7 @@ import { PWAInstallBadge } from './components/PWAInstallBadge';
 const worshipLessons = [
   { id: 'ghusl', title: 'الغُسل', subtitle: 'تعلّم الطهارة خطوة بخطوة', icon: Droplets, color: 'from-cyan-500 to-teal-500', status: 'البداية' },
   { id: 'wudu', title: 'الوضوء', subtitle: 'فرائضه وسننه، والتيمم في درس مستقل', icon: Sparkles, color: 'from-emerald-500 to-green-600', status: 'متاح' },
+  { id: 'tayammum', title: 'التيمّم', subtitle: 'متى ننتقل إلى الطهارة بالصعيد؟', icon: Droplets, color: 'from-amber-400 to-yellow-600', status: 'متاح' },
   { id: 'prayer', title: 'الصلاة', subtitle: 'أصل الصلاة وأركانها في المذهب المالكي', icon: BookOpen, color: 'from-amber-400 to-orange-500', status: 'درس تمهيدي' },
   { id: 'fasting', title: 'الصيام', subtitle: 'أحكام الصيام في الحياة اليومية', icon: Moon, color: 'from-indigo-500 to-violet-600', status: 'لاحقاً' },
   { id: 'zakat', title: 'الزكاة', subtitle: 'من تجب عليه وكيف تؤدّى', icon: HandHeart, color: 'from-sky-500 to-blue-600', status: 'لاحقاً' },
@@ -222,6 +223,13 @@ export default function App() {
                       ['duties','فرائض الوضوء','الفرائض السبعة'],
                       ['sunnah','سنن الوضوء وآدابه','من هدي النبي ﷺ'],
                       ['mistakes','تنبيهات وأخطاء شائعة','ما ينبغي الانتباه إليه'],
+                    ] : current.id === 'tayammum' ? [
+                      ['meaning','ما هو التيمم؟','معناه ومتى يشرع'],
+                      ['water','متى يجوز التيمم؟','فقد الماء أو العجز عن استعماله'],
+                      ['method','كيف يكون التيمم؟','الصفة العملية'],
+                      ['duties','فرائض التيمم','ما لا يصح بدونه'],
+                      ['sunnah','سنن التيمم وآدابه','ما يندب فعله'],
+                      ['mistakes','مبطلات وأخطاء شائعة','ما ينبغي الانتباه إليه'],
                     ] : [
                       ['meaning','ما هي الصلاة؟','معناها ومكانتها'],
                       ['water','شروط الصلاة','ما يلزم قبل الدخول فيها'],
@@ -323,6 +331,40 @@ export default function App() {
                     <ul className="mt-3 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>ترك جزء من الوجه أو اليدين أو الرجلين دون غسل.</li><li>نسيان مسح جميع الرأس.</li><li>الاكتفاء بصب الماء دون الدلك مع القدرة عليه.</li><li>ترك إزالة ما يمنع وصول الماء إلى البشرة، كالطبقة العازلة.</li><li>الإسراف في الماء؛ فقد ثبت أن النبي ﷺ كان يقتصد في استعماله.</li><li>اعتقاد أن الترتيب فرض في المذهب المالكي، والصحيح أنه سنة في المشهور.</li></ul>
                     <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><p className="font-bold leading-8 text-[#24563E]">قال الله تعالى: ﴿وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ﴾ [الأنعام: ١٤١].</p><p className="mt-2 text-xs leading-6 text-[#668073]">والتطبيق العملي: توضأ بهدوء، وأوصل الماء إلى مواضعه، ولا تتكلف الوسوسة ولا الإسراف.</p></div>
                   </>}
+                  {current.id === 'tayammum' && lessonTopic === 'meaning' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">ما هو التيمم؟</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">التيمم طهارة شرعية تكون بالصعيد الطاهر، وتُشرع عند فقد الماء أو العجز عن استعماله لعذر معتبر. وهو رخصة من الله حتى لا تُترك الصلاة عند تعذر استعمال الماء.</p>
+                    <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><p className="font-bold leading-8 text-[#24563E]">﴿فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا فَامْسَحُوا بِوُجُوهِكُمْ وَأَيْدِيكُمْ﴾ [المائدة: ٦].</p><p className="mt-2 text-xs leading-6 text-[#668073]">الآية أصل مشروعية التيمم عند عدم الماء.</p></div>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">التيمم لا يرفع الحدث رفعاً دائماً، بل يبيح الصلاة على الوجه الذي قرره الفقهاء ما دام العذر قائماً، وله أحكام في الوقت ومبطلاته.</p>
+                  </>}
+                  {current.id === 'tayammum' && lessonTopic === 'water' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">متى يجوز التيمم؟</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">لا ينتقل المسلم إلى التيمم لمجرد المشقة اليسيرة أو الكسل؛ بل عند سبب معتبر، ومن ذلك:</p>
+                    <ul className="mt-3 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>عدم وجود ماء كافٍ للطهارة بعد طلبه على الوجه المطلوب من غير مشقة غير معتادة.</li><li>الخوف من حصول مرض باستعمال الماء أو زيادته.</li><li>الخوف من تأخر البرء بسبب استعمال الماء.</li><li>العجز عن الوصول إلى الماء أو استعماله لسبب معتبر.</li><li>خوف العطش المحترم أو تلف مال معتبر بسبب طلب الماء، وفق تفصيل المذهب.</li></ul>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المرجع: مختصر خليل، فصل التيمم؛ ومواهب الجليل للحطاب، شرح فصل التيمم. لا يُحكم بجواز التيمم في حالة مرضية معينة دون معرفة حالها.</p>
+                  </>}
+                  {current.id === 'tayammum' && lessonTopic === 'method' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">كيف يكون التيمم؟</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">في المشهور المالكي يكون التيمم على صعيد طاهر من أجزاء الأرض، مع النية عند الضربة الأولى، ومسح الوجه واليدين إلى الكوعين. وتُسن ضربة ثانية لليدين، كما يُسن الترتيب والمسح إلى المرفقين.</p>
+                    <ol className="mt-4 space-y-3">{['تأكد من وجود سبب يبيح التيمم، وأنك في وقت الصلاة.','انوِ استباحة الصلاة، وانْوِ الحدث الأكبر إن كنت جنباً.','اضرب بيديك على صعيد طاهر.','امسح وجهك كله.','امسح كفيك إلى الكوعين، مع نزع الخاتم الذي يمنع وصول المسح.'].map((x,i)=><li key={i} className="flex gap-3 text-sm leading-7 text-[#426B56]"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">{i+1}</span><span>{x}</span></li>)}</ol>
+                    <div className="mt-4 rounded-2xl bg-[#FFF7EB] p-4"><p className="text-sm leading-7 text-[#76562D]">تنبيه: تفاصيل الصعيد وما يصح التيمم عليه، والضربة الثانية، وحدّ مسح اليدين، تُفصّل في المذهب. لا تُعمّم أحكام مذهب آخر على المالكية.</p></div>
+                  </>}
+                  {current.id === 'tayammum' && lessonTopic === 'duties' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">فرائض التيمم عند المالكية</h2>
+                    <p className="mt-3 text-sm leading-8 text-[#426B56]">نص مختصر خليل في فصل التيمم على لزوم الموالاة، وذكر نية استباحة الصلاة ونية الحدث الأكبر إن كان، وتعميم مسح الوجه والكفين إلى الكوعين، ونزع الخاتم، والصعيد الطاهر. وتُجمع أصول الفروض في شروح المذهب في خمسة:</p>
+                    <ol className="mt-3 list-decimal space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>الصعيد الطاهر الذي يصح التيمم عليه.</li><li>النية: استباحة الصلاة، ونية الحدث الأكبر إن وجد.</li><li>الضربة الأولى على الصعيد.</li><li>تعميم مسح الوجه والكفين إلى الكوعين.</li><li>الموالاة بين أفعال التيمم.</li></ol>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المراجع: مختصر خليل، فصل التيمم؛ مواهب الجليل للحطاب، كتاب الطهارة، فصل التيمم. ويُراعى الخلاف في بعض تفاصيل المسح وحدوده.</p>
+                  </>}
+                  {current.id === 'tayammum' && lessonTopic === 'sunnah' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">سنن التيمم وآدابه</h2>
+                    <ul className="mt-3 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>ترتيب المسح على الصفة المعروفة.</li><li>تجديد ضربة ثانية لليدين.</li><li>مسح اليدين إلى المرفقين، وهو زائد على القدر الواجب في المشهور.</li><li>التسمية وبدء مسح ظاهر اليد اليمنى باليسرى، ثم باطنها، ثم اليسرى كذلك.</li></ul>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المرجع: مختصر خليل، فصل التيمم. انتبه إلى أن هذه السنن لا تتحول إلى فرائض لمجرد استحبابها.</p>
+                  </>}
+                  {current.id === 'tayammum' && lessonTopic === 'mistakes' && <>
+                    <h2 className="text-2xl font-black text-[#176747]">مبطلات وأخطاء شائعة</h2>
+                    <ul className="mt-3 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>التيمم مع وجود الماء والقدرة على استعماله من غير عذر.</li><li>استعمال مادة لا تدخل في الصعيد الطاهر المعتبر عند المالكية.</li><li>ترك النية أو عدم تعميم الوجه والكفين بالمسح.</li><li>ترك الموالاة بين أفعال التيمم.</li><li>اعتقاد أن التيمم يرفع الحدث رفعاً دائماً كالماء.</li><li>اعتقاد أن وجود الماء بعد الصلاة يبطل الصلاة الماضية مطلقاً؛ فهذه المسألة لها تفصيل في المذهب.</li></ul>
+                    <p className="mt-3 text-xs leading-6 text-[#789084]">المرجع: مختصر خليل، فصل التيمم، وشروح المذهب. عند وجود عذر صحي أو حالة خاصة يُسأل عنها بتفاصيلها.</p>
+                  </>}
                   {current.id === 'prayer' && lessonTopic === 'meaning' && <>
                     <h2 className="text-2xl font-black text-[#176747]">ما هي الصلاة؟</h2>
                     <p className="mt-3 text-sm leading-8 text-[#426B56]">الصلاة عبادة عظيمة ذات أقوال وأفعال مخصوصة، تبدأ بتكبيرة الإحرام وتُختتم بالسلام، وهي صلة العبد بربه وأعظم أركان الإسلام العملية بعد الشهادتين.</p>
@@ -360,7 +402,7 @@ export default function App() {
                     <ul className="mt-3 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]"><li>تأخير الصلاة حتى يخرج وقتها بلا عذر.</li><li>الدخول في الصلاة مع العلم بوجود حدث من غير طهارة معتبرة.</li><li>العجلة التي تذهب بالطمأنينة في الركوع أو السجود.</li><li>ترك تعلم الفاتحة مع القدرة على تعلمها.</li><li>الانشغال بالحركات والالتفات بلا حاجة.</li><li>الخلط بين الفرض والسنة والمندوب، أو الحكم ببطلان الصلاة لمجرد ترك سنة.</li></ul>
                     <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><p className="font-bold leading-8 text-[#24563E]">قال الله تعالى: ﴿حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَى﴾ [البقرة: ٢٣٨].</p><p className="mt-2 text-xs leading-6 text-[#668073]">التطبيق: حافظ على وقت الصلاة، وتعلم صفتها بالتدرج، واسأل عن الحكم عند الاشتباه بدلاً من الوسوسة.</p></div>
                   </>}
-                  {current.id !== 'ghusl' && current.id !== 'wudu' && current.id !== 'prayer' && <>
+                  {current.id !== 'ghusl' && current.id !== 'wudu' && current.id !== 'tayammum' && current.id !== 'prayer' && <>
                     <h2 className="text-2xl font-black text-[#176747]">هذا الدرس قيد الإعداد</h2>
                     <p className="mt-3 text-sm leading-8 text-[#426B56]">سيُبنى على الدليل من القرآن والسنة، ثم هدي النبي ﷺ، وما يتصل بالموضوع من روايات الموطأ، ثم الحكم المالكي من مختصر خليل وشروحه.</p>
                   </>}
