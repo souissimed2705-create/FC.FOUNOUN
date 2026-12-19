@@ -13,8 +13,8 @@ export default defineConfig(() => ({
       includeAssets: ['icon.svg'],
       manifest: {
         id: '/',
-        name: 'زاد – تعلّم دينك ببساطة',
-        short_name: 'زاد',
+        name: 'دليل البداية – تعلّم دينك خطوة بخطوة',
+        short_name: 'دليل البداية',
         description: 'تعلّم عملي مبسّط للفقه والشريعة على المذهب المالكي.',
         theme_color: '#16845B',
         background_color: '#F5FAF7',
