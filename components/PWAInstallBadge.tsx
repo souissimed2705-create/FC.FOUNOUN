@@ -53,7 +53,7 @@ export const PWAInstallBadge: React.FC = () => {
                   <X className="w-4 h-4" />
                 </button>
                 <h3 className="font-bold text-sm text-[#F5D77F] font-['Cairo']">
-                  تثبيت تطبيق زاد على الهاتف
+                  تثبيت دليل البداية على الهاتف
                 </h3>
               </div>
 
