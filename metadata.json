@@ -1,5 +1,5 @@
 {
-  "name": "زاد – تعلّم دينك ببساطة",
+  "name": "دليل البداية – تعلّم دينك خطوة بخطوة",
   "description": "تطبيق تعليمي مبسّط للفقه والشريعة على المذهب المالكي، بشرح مكتوب ورسوم توضيحية واختبارات تفاعلية.",
   "requestFramePermissions": [],
   "majorCapabilities": ["PWA_INSTALLATION", "VISUAL_STEP_BY_STEP_LEARNING", "INTERACTIVE_QUIZZES"]
