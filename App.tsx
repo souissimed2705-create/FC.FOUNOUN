@@ -30,6 +30,8 @@ export default function App() {
   const [selected, setSelected] = useState<string | null>(null);
   const [ghuslAnswer, setGhuslAnswer] = useState<string | null>(null);
   const [ghuslChecked, setGhuslChecked] = useState(false);
+  const [wuduAnswer, setWuduAnswer] = useState<string | null>(null);
+  const [wuduChecked, setWuduChecked] = useState(false);
   const current = [...worshipLessons, ...transactionLessons, ...mannersLessons].find((lesson) => lesson.id === selected);
 
   return (
@@ -196,6 +198,65 @@ export default function App() {
               </div>
               <button aria-label="إغلاق" onClick={() => setSelected(null)} className="rounded-xl bg-[#F0F7F2] px-3 py-2 text-sm font-bold text-[#39785A]">إغلاق</button>
             </div>
+            {current.id === 'wudu' && (
+              <div className="mt-5 space-y-4">
+                <div className="rounded-2xl border border-[#DCECE1] bg-[#F1F8F3] p-4">
+                  <h4 className="font-extrabold text-[#20583F]">أولاً: الدليل من القرآن الكريم</h4>
+                  <p className="mt-2 text-sm font-bold leading-8 text-[#24563E]">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾ [المائدة: ٦].</p>
+                  <p className="mt-1 text-xs leading-7 text-[#668073]">هذه الآية أصلٌ في بيان أعضاء الوضوء، ومنها نبدأ في فهم فرائضه.</p>
+                </div>
+                <div className="rounded-2xl border border-[#DCECE1] bg-white p-4">
+                  <h4 className="font-extrabold text-[#20583F]">ثانياً: صفة وضوء رسول الله ﷺ</h4>
+                  <p className="mt-2 text-sm leading-7 text-[#426B56]">روى حُمران مولى عثمان أنه رأى عثمان بن عفان رضي الله عنه يتوضأ، ثم قال عثمان إنه رأى رسول الله ﷺ يتوضأ نحو وضوئه: فغسل كفيه، وتمضمض واستنشق، وغسل وجهه ويديه إلى المرفقين، ومسح رأسه، وغسل رجليه إلى الكعبين.</p>
+                  <p className="mt-2 text-[11px] font-semibold leading-6 text-[#47745B]">حديث صحيح: صحيح البخاري (159)، وصحيح مسلم (226). هذا تلخيص للحديث، لا نقل حرفي.</p>
+                  <p className="mt-2 text-xs leading-7 text-[#668073]">هذا وصف نبوي عملي، ونستفيد منه صفة الوضوء، مع الرجوع إلى تفصيل الفروض والسنن في المذهب المالكي.</p>
+                </div>
+                <div className="rounded-2xl bg-[#F7FBF8] p-4">
+                  <h4 className="font-extrabold text-[#20583F]">فرائض الوضوء السبعة عند المالكية</h4>
+                  <p className="mt-1 text-xs leading-6 text-[#668073]">لا يصح الوضوء مع ترك فرض منها، ويجب استيعاب العضو الواجب غسله أو مسحه.</p>
+                  <ol className="mt-3 space-y-3">
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">١</span><span className="text-sm leading-7"><strong>النية:</strong> قصد الوضوء تعبّداً، ومحلها القلب عند الشروع في غسل الوجه.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٢</span><span className="text-sm leading-7"><strong>غسل الوجه:</strong> من منابت شعر الرأس المعتاد إلى أسفل الذقن، وعرضاً من الأذن إلى الأذن، مع مراعاة تخليل اللحية الخفيفة.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٣</span><span className="text-sm leading-7"><strong>غسل اليدين إلى المرفقين:</strong> مع إدخال المرفقين في الغسل وتخليل أصابع اليدين.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٤</span><span className="text-sm leading-7"><strong>مسح جميع الرأس:</strong> مسح الرأس كله، لا الاكتفاء بمقدمة الرأس.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٥</span><span className="text-sm leading-7"><strong>غسل الرجلين إلى الكعبين:</strong> مع تعميم القدمين بالغسل.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٦</span><span className="text-sm leading-7"><strong>الدلك:</strong> إمرار اليد على العضو مع الماء أو عقبه.</span></li>
+                    <li className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#DDF2E5] text-xs font-black text-[#176747]">٧</span><span className="text-sm leading-7"><strong>الفور (الموالاة):</strong> متابعة غسل الأعضاء مع الذكر والقدرة، من غير فصل طويل.</span></li>
+                  </ol>
+                </div>
+                <div className="rounded-2xl border border-[#DCECE1] p-4">
+                  <h4 className="font-extrabold text-[#20583F]">ومن سنن الوضوء</h4>
+                  <p className="mt-2 text-xs leading-7 text-[#668073]">غسل اليدين إلى الكوعين في البداية، والمضمضة، والاستنشاق، وردّ مسح الرأس، ومسح الأذنين، وترتيب الفرائض. والترتيب بين الفرائض سنة في المشهور عند المالكية، وليس فرضاً.</p>
+                  <p className="mt-2 text-[11px] leading-6 text-[#789084]">لا يعني كون هذه الأعمال سنناً تركها عمداً؛ بل نتعلم صفة الوضوء النبوي ونحرص على إتمامها.</p>
+                </div>
+                <div className="rounded-2xl border border-[#CFE8D8] bg-white p-4">
+                  <div className="flex items-center gap-2">
+                    <GraduationCap className="h-5 w-5 text-[#23865E]" />
+                    <h4 className="font-extrabold text-[#20583F]">اختبر فهمك</h4>
+                  </div>
+                  <p className="mt-2 text-sm font-bold leading-7 text-[#426B56]">ما حكم ترتيب أعضاء الوضوء الأربعة في المشهور عند المالكية؟</p>
+                  <div className="mt-3 grid gap-2">
+                    {[
+                      { value: 'fard', label: 'فرض من فرائض الوضوء' },
+                      { value: 'sunnah', label: 'سنة من سنن الوضوء' },
+                      { value: 'invalid', label: 'لا أصل له في صفة الوضوء' },
+                    ].map((option) => (
+                      <button key={option.value} type="button" onClick={() => { setWuduAnswer(option.value); setWuduChecked(false); }} className={`rounded-xl border px-3 py-3 text-right text-sm font-semibold transition ${wuduAnswer === option.value ? 'border-[#23865E] bg-[#EAF5EE] text-[#176747]' : 'border-[#E4EEE7] bg-[#FAFCFA] text-[#426B56]'}`}>
+                        <span className="ml-2 inline-flex h-5 w-5 items-center justify-center rounded-full border border-current text-[10px]">{wuduAnswer === option.value ? '✓' : ''}</span>
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                  <button type="button" disabled={!wuduAnswer} onClick={() => setWuduChecked(true)} className="mt-3 rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">تحقّق من الإجابة</button>
+                  {wuduChecked && (
+                    <p className={`mt-3 rounded-xl p-3 text-sm font-semibold leading-7 ${wuduAnswer === 'sunnah' ? 'bg-[#EAF5EE] text-[#176747]' : 'bg-[#FFF5E8] text-[#94601C]'}`}>
+                      {wuduAnswer === 'sunnah' ? 'إجابة صحيحة. الترتيب سنة في المشهور عند المالكية، أما الفرائض السبعة فهي النية وغسل الأعضاء ومسح الرأس والدلك والفور.' : 'ليست هذه الإجابة. الترتيب بين الفرائض سنة في المشهور عند المالكية، وليس فرضاً. راجع القائمة ثم أعد المحاولة.'}
+                    </p>
+                  )}
+                </div>
+                <p className="text-[11px] leading-6 text-[#789084]">مراجع أولية: مختصر خليل، كتاب الطهارة، باب الوضوء؛ وأسهل المدارك شرح إرشاد السالك، فصل فرائض الوضوء وسننه. الصياغة التعليمية مختصرة، وتحتاج مراجعة علمية تفصيلية قبل اعتمادها نهائياً.</p>
+              </div>
+            )}
             {current.id === 'ghusl' && (
               <div className="mt-5 space-y-4">
                 <div className="rounded-2xl border border-[#DCECE1] bg-[#F1F8F3] p-4">
