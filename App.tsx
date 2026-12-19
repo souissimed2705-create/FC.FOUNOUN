@@ -12,7 +12,6 @@ const worshipLessons = [
   { id: 'zakat', title: 'الزكاة', subtitle: 'من تجب عليه وكيف تؤدّى', icon: HandHeart, color: 'from-sky-500 to-blue-600', status: 'متاح' },
   { id: 'hajj', title: 'الحج والعمرة', subtitle: 'المناسك خطوة بخطوة', icon: GraduationCap, color: 'from-teal-500 to-cyan-600', status: 'متاح' },
   { id: 'adhkar', title: 'الأذكار', subtitle: 'أذكار اليوم والليلة من السنة الصحيحة', icon: Sparkles, color: 'from-emerald-500 to-teal-600', status: 'متاح' },
-  { id: 'adhkar', title: 'الأذكار', subtitle: 'أذكار اليوم والليلة من السنة الصحيحة', icon: Sparkles, color: 'from-emerald-500 to-teal-600', status: 'متاح' },
 ];
 
 const transactionLessons = [
@@ -22,7 +21,6 @@ const transactionLessons = [
   { id: 'partnership', title: 'الشراكة والتجارة', subtitle: 'أحكام التعامل بين الشركاء', icon: Sparkles, color: 'from-cyan-500 to-teal-500', status: 'متاح' },
   { id: 'family', title: 'الزواج والأسرة', subtitle: 'الحقوق والواجبات الأسرية', icon: Heart, color: 'from-rose-400 to-pink-600', status: 'متاح' },
   { id: 'inheritance', title: 'الميراث والوصايا', subtitle: 'أحكام الحقوق بعد الوفاة', icon: GraduationCap, color: 'from-indigo-500 to-violet-600', status: 'متاح' },
-  { id: 'rights', title: 'الحقوق والأمانات', subtitle: 'حفظ الحقوق وأداء الأمانة', icon: ShieldCheck, color: 'from-cyan-500 to-blue-600', status: 'متاح' },
   { id: 'rights', title: 'الحقوق والأمانات', subtitle: 'حفظ الحقوق وأداء الأمانة', icon: ShieldCheck, color: 'from-cyan-500 to-blue-600', status: 'متاح' },
 ];
 
