@@ -204,7 +204,7 @@ export default function App() {
                 <div className="rounded-2xl border border-[#DCECE1] bg-white p-4">
                   <h4 className="font-extrabold text-[#20583F]">ثانياً: كيف كان رسول الله ﷺ يغتسل؟</h4>
                   <p className="mt-2 text-sm leading-7 text-[#426B56]">عن عائشة رضي الله عنها أنها وصفت غسل رسول الله ﷺ من الجنابة: كان يبدأ بغسل يديه، ثم يغسل فرجه، ويتوضأ، ثم يخلّل أصول شعره، ويصبّ الماء على رأسه، ثم يعمّم جسده بالماء.</p>
-                  <p className="mt-2 text-[11px] font-semibold leading-6 text-[#47745B]">الحديث صحيح، رواه البخاري ومسلم، واللفظ هنا تلخيص لمعنى الرواية وليس نقلاً حرفياً.</p>
+                  <p className="mt-2 text-[11px] font-semibold leading-6 text-[#47745B]">حديث صحيح: صحيح البخاري (248)، وصحيح مسلم (316). والنص هنا تلخيص لمعنى الروايتين وليس نقلاً حرفياً، وفي رواية مسلم ذكر غسل الرجلين في آخر الغسل.</p>
                   <p className="mt-2 text-xs leading-7 text-[#668073]">نتعلّم من هديه ﷺ صفة الغسل العملية، ونميّز بين ما هو فرض في المذهب المالكي وما ورد في صفة الغسل من سنن وآداب.</p>
                 </div>
                 <div className="rounded-2xl bg-[#F7FBF8] p-4">
