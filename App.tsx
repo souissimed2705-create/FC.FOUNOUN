@@ -991,8 +991,8 @@ export default function App() {
                     {quizSubmitted[quizKey] && <p className="mt-3 rounded-xl bg-white p-3 text-sm leading-7 text-[#426B56]">{quizSelections[quizKey] === activeQuiz.answer ? 'أحسنت! إجابة صحيحة. ' : 'ليست هذه الإجابة الصحيحة. '} {activeQuiz.explanation}</p>}
                   </section>}
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#EAF5EE] p-4">
-                    <div><h3 className="font-extrabold text-[#20583F]">هل أنهيت هذا الدرس؟</h3><p className="mt-1 text-xs text-[#668073]">يمكنك تسجيل إتمام الدرس، وسيُحفظ تقدمك على هذا الهاتف.</p></div>
-                    <button onClick={markCurrentComplete} className="rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white">{current && completedLessons.includes(current.id) ? 'تم تسجيل إتمام الدرس' : 'تسجيل إتمام الدرس'}</button>
+                    <div><h3 className="font-extrabold text-[#20583F]">هل أكملت جميع صفحات هذا الدرس؟</h3><p className="mt-1 text-xs text-[#668073]">سجّل الإتمام بعد قراءة العناوين الفرعية وفهمها؛ وسيُحفظ تقدمك على هذا الهاتف.</p></div>
+                    <button onClick={markCurrentComplete} className="rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white">{current && completedLessons.includes(current.id) ? 'اكتمل هذا الدرس' : 'تسجيل إتمام الدرس'}</button>
                   </div>
                 </article>
               )}
