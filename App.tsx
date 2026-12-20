@@ -1557,7 +1557,7 @@ export default function App() {
                     <h2 className="text-2xl font-black text-[#176747]">هذا الدرس قيد الإعداد</h2>
                     <p className="mt-3 text-sm leading-8 text-[#426B56]">سيُبنى على الدليل من القرآن والسنة، ثم هدي النبي ﷺ، وما يتصل بالموضوع من روايات الموطأ، ثم الحكم المالكي من مختصر خليل وشروحه.</p>
                   </>}
-                  {worshipExpansion[current.id]?.[lessonTopic] && <section className="mt-5 rounded-2xl border border-[#DCECE1] bg-white p-4"><h3 className="font-extrabold text-[#20583F]">توسّع في الفهم والتطبيق</h3><div className="mt-3 space-y-3">{worshipExpansion[current.id][lessonTopic].map((paragraph, index) => <p key={index} className="rounded-xl bg-[#F1F8F3] p-4 text-sm leading-8 text-[#426B56]">{paragraph}</p>)}</div></section>}
+                  {worshipExpansion[current.id]?.[lessonTopic] && <section className="mt-5 rounded-2xl border border-[#DCECE1] bg-white p-4"><h3 className="font-extrabold text-[#20583F]">توسّع في الفهم والتطبيق</h3><div className="mt-3 space-y-3">{worshipExpansion[current.id][lessonTopic].map((paragraph, index) => <LessonParagraph key={index} text={paragraph} />)}</div></section>}
                   {activeQuiz && lessonTopic === 'mistakes' && <section className="mt-6 rounded-2xl border border-[#DCECE1] bg-[#F7FBF8] p-4">
                     <h3 className="font-extrabold text-[#20583F]">اختبر فهمك</h3>
                     <p className="mt-2 text-sm font-semibold leading-7 text-[#426B56]">{activeQuiz.question}</p>
