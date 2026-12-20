@@ -597,7 +597,7 @@ manners:{question:'ما معنى بر الوالدين؟',options:['الإحسا
 };
 
 function LessonParagraph({ text }: { text: string }) {
-  const hasEvidence = /قال الله تعالى|قال رسول الله|قال النبي|روى .* رضي الله عنه|رواه (البخاري|مسلم|أبو داود|الترمذي|النسائي|ابن ماجه)|\u﴿|\[.*?:\s*[٠-٩0-9]+\]/u.test(text);
+  const hasEvidence = /قال الله تعالى|قال رسول الله|قال النبي|روى .* رضي الله عنه|رواه (البخاري|مسلم|أبو داود|الترمذي|النسائي|ابن ماجه)|﴿|\[.*?:\s*[٠-٩0-9]+\]/u.test(text);
   return (
     <p className={hasEvidence
       ? "rounded-2xl border-r-4 border-[#23865E] bg-[#EAF5EE] p-4 text-sm leading-8 text-[#24563E]"
