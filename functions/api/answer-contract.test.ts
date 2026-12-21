@@ -45,7 +45,7 @@ test("rejects a reference that names the work but omits its author", () => {
 
 test("rejects a reference with an invented page", () => {
   assert.equal(
-    validateFiqhAnswer(answer(khalil.text, "مختصر خليل، خليل بن إسحاق الجندي، ص 99، فصل في أحكام الغسل"), matches).valid,
+    validateFiqhAnswer(answer(khalil.text, "مختصر خليل، خليل بن إسحاق الجندي، ص 99، موضع الشاهد الرقمي PageV01P022، فصل في أحكام الغسل"), matches).valid,
     false
   );
 });
