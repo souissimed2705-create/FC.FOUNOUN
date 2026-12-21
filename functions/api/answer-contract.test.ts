@@ -4,31 +4,63 @@ import { validateFiqhAnswer, type AnswerMatch } from "./answer-contract";
 
 const khalil = {
   text: "وسننه غسل يديه أولا وصماخ أذنيه ومضمضة واستنشاق واستنثار.",
-  source: { work: "مختصر خليل" }
+  source: {
+    work: "مختصر خليل",
+    author: "خليل بن إسحاق الجندي",
+    printedPage: 23,
+    section: "فصل في أحكام الغسل"
+  }
 };
 const matches: AnswerMatch[] = [{ passage: khalil }];
+const reference = "مختصر خليل، خليل بن إسحاق الجندي، ص 23، فصل في أحكام الغسل";
 
-test("accepts the agreed three sections with a verbatim quote and matching source", () => {
-  const answer = "الجواب المبسّط\nيذكر الحكم ببساطة.\nالنص من المرجع الفقهي\nوسننه غسل يديه أولا وصماخ أذنيه ومضمضة واستنشاق واستنثار.\nالمرجع\nمختصر خليل";
-  assert.equal(validateFiqhAnswer(answer, matches).valid, true);
+function answer(quote = khalil.text, citation = reference) {
+  return "الجواب المبسّط\\nهذه سنن ذكرها خليل في صفة الغسل.\\n" +
+    "النص من المرجع الفقهي\\n" + quote + "\\nالمرجع\\n" + citation;
+}
+
+test("accepts the three agreed sections with a contiguous quotation and full locator", () => {
+  assert.equal(validateFiqhAnswer(answer(), matches).valid, true);
 });
 
-test("accepts harmless whitespace differences in a verbatim quote", () => {
-  const answer = "الجواب المبسّط\nجواب سهل.\nالنص من المرجع الفقهي\nوسننه غسل يديه أولا وصماخ أذنيه\nومضمضة واستنشاق واستنثار.\nالمرجع\nمختصر خليل";
-  assert.equal(validateFiqhAnswer(answer, matches).valid, true);
+test("accepts harmless whitespace differences in a verbatim quotation", () => {
+  const quote = "وسننه غسل يديه أولا وصماخ أذنيه\\nومضمضة واستنشاق واستنثار.";
+  assert.equal(validateFiqhAnswer(answer(quote), matches).valid, true);
 });
 
 test("rejects a paraphrased or fabricated quotation", () => {
-  const answer = "الجواب المبسّط\nجواب سهل.\nالنص من المرجع الفقهي\nيجب غسل اليدين ثم المضمضة والاستنشاق.\nالمرجع\nمختصر خليل";
-  assert.equal(validateFiqhAnswer(answer, matches).valid, false);
+  assert.equal(
+    validateFiqhAnswer(answer("يجب غسل اليدين ثم المضمضة والاستنشاق."), matches).valid,
+    false
+  );
 });
 
-test("rejects a fabricated reference", () => {
-  const answer = "الجواب المبسّط\nجواب سهل.\nالنص من المرجع الفقهي\nوسننه غسل يديه أولا وصماخ أذنيه ومضمضة واستنشاق واستنثار.\nالمرجع\nكتاب آخر";
-  assert.equal(validateFiqhAnswer(answer, matches).valid, false);
+test("rejects a reference that names the work but omits its author", () => {
+  assert.equal(
+    validateFiqhAnswer(answer(khalil.text, "مختصر خليل، ص 23، فصل في أحكام الغسل"), matches).valid,
+    false
+  );
 });
 
-test("rejects missing or misordered sections", () => {
-  const answer = "النص من المرجع الفقهي\nوسننه غسل يديه أولا وصماخ أذنيه ومضمضة واستنشاق واستنثار.\nالجواب المبسّط\nجواب.\nالمرجع\nمختصر خليل";
-  assert.equal(validateFiqhAnswer(answer, matches).valid, false);
+test("rejects a reference with an invented page", () => {
+  assert.equal(
+    validateFiqhAnswer(answer(khalil.text, "مختصر خليل، خليل بن إسحاق الجندي، ص 99، فصل في أحكام الغسل"), matches).valid,
+    false
+  );
+});
+
+test("rejects missing, duplicated, or misordered sections", () => {
+  const missing = "الجواب المبسّط\\nجواب.\\nالمرجع\\n" + reference;
+  const duplicated = answer() + "\\nالمرجع\\n" + reference;
+  const misordered = "النص من المرجع الفقهي\\n" + khalil.text +
+    "\\nالجواب المبسّط\\nجواب.\\nالمرجع\\n" + reference;
+  assert.equal(validateFiqhAnswer(missing, matches).valid, false);
+  assert.equal(validateFiqhAnswer(duplicated, matches).valid, false);
+  assert.equal(validateFiqhAnswer(misordered, matches).valid, false);
+});
+
+test("rejects an empty simplified answer", () => {
+  const empty = "الجواب المبسّط\\n\\nالنص من المرجع الفقهي\\n" +
+    khalil.text + "\\nالمرجع\\n" + reference;
+  assert.equal(validateFiqhAnswer(empty, matches).valid, false);
 });
