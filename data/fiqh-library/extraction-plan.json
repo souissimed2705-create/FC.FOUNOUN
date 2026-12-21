@@ -63,8 +63,8 @@
       "شاهد نصي لأسهل المسالك على الخزانة",
       "بيانات طبعة أسهل المسالك وموضع باب الغسل"
     ],
-    "extractedAndReviewed": "Full licensed OpenITI texts for both Mukhtasar Khalil and Minah al-Jalil have been imported with attribution. Khalil is segmented into 177 structural sections and provisionally mapped; Minah al-Jalil is imported in 19 ordered chunks and indexed by 4,919 page markers. All material remains pending scholarly and pagination review. Ashal al-Masalik remains a locator pending an independently licensed digital witness.",
-    "next": "Locate an independently licensed OpenITI or public-domain witness for Ashal al-Masalik; index its sections; then verify and classify the two imported works chapter by chapter before enabling any answer generation.",
+    "extractedAndReviewed": "Full licensed OpenITI texts for Mukhtasar Khalil and Minah al-Jalil are imported with attribution. Khalil: 177 structural sections and provisional subject mapping. Minah: 19 ordered text parts, 1,449,946 words and 4,919 page markers, now publicly accessible under CC BY-NC-SA 4.0. All sections remain pending scholarly review. Ashal al-Masalik has verified 1903 and 1914 National Library of Tunisia catalogue records and a manuscript locator, but no reusable scan/text has yet been acquired.",
+    "next": "Acquire and verify the 1903 public-domain Ashal al-Masalik witness from the National Library of Tunisia or another authorized repository; then structure and index it. In parallel, review the imported Khalil and Minah texts and keep answer generation disabled until verified passages exist.",
     "licensedWitnesses": [
       "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
     ],
@@ -97,7 +97,9 @@
         "words": 1449946,
         "pageMarkers": 4919,
         "headingMarkers": 26,
-        "reviewStatus": "all sections pending; preserve strict separation from Khalil's matn"
+        "reviewStatus": "pending",
+        "publicIndexedPath": "public/fiqh-library/minah-al-jalil/",
+        "publicTextPath": "public/fiqh-library/minah-al-jalil/part-01.txt…part-19.txt"
       }
     ]
   },
