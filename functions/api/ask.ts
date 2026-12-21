@@ -124,13 +124,13 @@ export const onRequestPost = async ({ request, env }: Context) => {
     (p.source.volume ? "، جـ " + p.source.volume : "") +
     (p.source.printedPage ? "، ص " + p.source.printedPage : "") +
     (p.source.section ? "، " + p.source.section : "") +
-    "\\nنوع النص: " + p.kind + "\\nالنص: " + p.text
-  ).join("\\n\\n");
+    "\nنوع النص: " + p.kind + "\nالنص: " + p.text
+  ).join("\n\n");
   try {
     const result = await env.AI.run(MODEL, {
       messages: [
         { role: "system", content: "أنت مساعد تعليمي في الفقه المالكي. أجب حصراً من المقاطع المرجعية المرفقة. لا تستعمل المعرفة العامة لسد النقص، ولا تخترع نصاً أو جزءاً أو صفحة. ميّز بين متن مختصر خليل وشرح منح الجليل ومادة أسهل المسالك. إن لم تكف المقاطع أو لم تحسم المسألة فقل ذلك صراحة وامتنع عن إصدار حكم جازم. لا تقدّم نفسك مفتياً ولا تحسم الخصومات القضائية. اذكر أرقام المقاطع التي استندت إليها بين معقوفين." },
-        { role: "user", content: "السؤال: " + question + "\\n\\nالمقاطع الموثقة المتاحة:\\n" + context }
+        { role: "user", content: "السؤال: " + question + "\n\nالمقاطع الموثقة المتاحة:\n" + context }
       ],
       max_tokens: 700,
       temperature: 0.1
