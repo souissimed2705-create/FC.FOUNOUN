@@ -14,7 +14,12 @@ export interface PassageMatch<T extends SearchablePassage = SearchablePassage> {
 }
 
 const DIACRITICS = /[\u064B-\u065F\u0670\u06D6-\u06EDـ]/g;
-const STOP_WORDS = new Set([\n  "ما", "ماذا", "ماهو", "ماهي", "هل", "كيف", "كيفاش", "متى", "اين", "لماذا",\n  "من", "عن", "في", "على", "الي", "الى", "به", "بها", "هو", "هي", "هذا", "هذه",\n  "الذي", "التي", "ان", "انما", "ثم", "شنو", "شنوه", "شنيا", "اش", "حكم"\n]);\n\nconst MORPHOLOGY: Record<string, string> = {
+const STOP_WORDS = new Set([
+  "ما", "ماذا", "ماهو", "ماهي", "هل", "كيف", "كيفاش", "متى", "اين", "لماذا",
+  "من", "عن", "في", "على", "الي", "الى", "به", "بها", "هو", "هي", "هذا", "هذه",
+  "الذي", "التي", "ان", "انما", "ثم", "شنو", "شنوه", "شنيا", "اش", "حكم"
+]);
+const MORPHOLOGY: Record<string, string> = {
   اغتسال: "غسل",
   اغتسل: "غسل",
   يغتسل: "غسل",
@@ -81,6 +86,7 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
 ): PassageMatch<T>[] {
   const questionGroups = tokenGroups(question);
   if (questionGroups.length === 0) return [];
+  const threshold = Math.min(minimumScore, questionGroups.length);
 
   return passages
     .filter(p => p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author)
