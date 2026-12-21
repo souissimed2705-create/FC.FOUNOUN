@@ -65,3 +65,16 @@ test("rejects an empty simplified answer", () => {
     khalil.text + "\nالمرجع\n" + reference;
   assert.equal(validateFiqhAnswer(empty, matches).valid, false);
 });
+
+test("accepts standalone section headings with a colon", () => {
+  const punctuated = answer()
+    .replace("الجواب المبسّط\\n", "الجواب المبسّط:\\n")
+    .replace("النص من المرجع الفقهي\\n", "النص من المرجع الفقهي:\\n")
+    .replace("\\nالمرجع\\n", "\\nالمرجع:\\n");
+  assert.equal(validateFiqhAnswer(punctuated, matches).valid, true);
+});
+
+test("requires the digital witness locator when the passage provides one", () => {
+  const incompleteReference = reference.replace("، موضع الشاهد الرقمي PageV01P022", "");
+  assert.equal(validateFiqhAnswer(answer(khalil.text, incompleteReference), matches).valid, false);
+});
