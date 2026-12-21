@@ -95,6 +95,10 @@ function hasBothApprovedSources(passages: FiqhPassage[]) {
   return REQUIRED_WORKS.every(work => verifiedWorks.has(work));
 }
 
+function getApprovedPassages(passages: FiqhPassage[]) {
+  return passages.filter(p => REQUIRED_WORKS.some(work => work === p.source.work));
+}
+
 export const onRequestOptions = ({ request, env }: Context) => {
   const origin = allowedOrigin(request, env);
   if (!origin) return new Response(null, { status: 403 });
@@ -166,7 +170,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     return json({ error: "LIBRARY_UNAVAILABLE", message: "تعذر الوصول إلى مكتبة المراجع حالياً." }, 503, origin);
 
   const allVerifiedPassages = getVerifiedPassages(corpus);
-  const matches = retrieveArabicPassages(question, Array.isArray(corpus.passages) ? corpus.passages : []);
+  const matches = retrieveArabicPassages(question, getApprovedPassages(Array.isArray(corpus.passages) ? corpus.passages : []));
   if (env.PUBLIC_ASK_ENABLED !== "true" || corpus.status !== "ready" ||
       !hasBothApprovedSources(allVerifiedPassages) || matches.length === 0) {
     return json({
