@@ -63,8 +63,8 @@
       "شاهد نصي لأسهل المسالك على الخزانة",
       "بيانات طبعة أسهل المسالك وموضع باب الغسل"
     ],
-    "extractedAndReviewed": "Full licensed OpenITI texts for Mukhtasar Khalil and Minah al-Jalil are imported with attribution. Khalil: 177 structural sections and provisional subject mapping. Minah: 19 ordered text parts, 1,449,946 words and 4,919 page markers, now publicly accessible under CC BY-NC-SA 4.0. All sections remain pending scholarly review. Ashal al-Masalik has verified 1903 and 1914 National Library of Tunisia catalogue records and a manuscript locator, but no reusable scan/text has yet been acquired.",
-    "next": "Acquire and verify the 1903 public-domain Ashal al-Masalik witness from the National Library of Tunisia or another authorized repository; then structure and index it. In parallel, review the imported Khalil and Minah texts and keep answer generation disabled until verified passages exist.",
+    "extractedAndReviewed": "تم إدخال شاهد مختصر خليل كاملاً، وتقسيمه إلى 177 مقطعاً بنيوياً. وتم إدخال شاهد منح الجليل كاملاً في 19 جزءاً وفهرسة 4919 علامة صفحة رقمية على 9 مجلدات. كما فُهرس 86 باباً من أسهل المسالك اعتماداً على فهرس ويكي مصدر المفتوح برخصة CC BY-SA 4.0. لم تُراجع المقاطع علمياً بعد، ولم يُستورد نص أسهل المسالك كاملاً.",
+    "next": "استيراد نص أسهل المسالك من صفحات ويكي مصدر المفتوحة وفق CC BY-SA 4.0، ثم فصل متن خليل عن شرح عليش في كل موضع، ومطابقة أرقام الأجزاء والصفحات، وإعداد مقاطع تعليمية من أسهل المسالك، ثم المراجعة الفقهية والاختبارات قبل السماح لأي جواب بالاعتماد عليها.",
     "licensedWitnesses": [
       "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
     ],
@@ -75,31 +75,28 @@
     "fullTextImported": [
       {
         "source": "مختصر خليل — OpenITI",
-        "status": "imported",
-        "textPath": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "indexPath": "data/fiqh-library/sources/khalil-openiti-index.json",
-        "sourceCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
-        "characters": 315286,
-        "structuralMarkers": 177,
-        "babMarkers": 60,
-        "fasilMarkers": 65,
-        "reviewStatus": "all sections pending; no passage approved for answer generation",
-        "publicIndexedPath": "public/fiqh-library/khalil-sections.json",
-        "provisionalSubjectLabels": 47
+        "status": "full text imported and segmented",
+        "path": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "index": "data/fiqh-library/sources/khalil-openiti-index.json",
+        "sections": 177,
+        "review": "all pending; not enabled for answers"
       },
       {
-        "source": "منح الجليل — OpenITI JK007132-ara1",
-        "status": "imported-in-ordered-parts",
-        "textPath": "data/fiqh-library/sources/minah-al-jalil-openiti/",
-        "indexPath": "data/fiqh-library/sources/minah-al-jalil-openiti-index.json",
-        "sourceCommit": "56531a03bedb2603f5fec0eae1651a112d051620",
-        "characters": 7439205,
-        "words": 1449946,
+        "source": "منح الجليل — OpenITI",
+        "status": "full text imported in 19 ordered parts",
+        "path": "data/fiqh-library/sources/minah-al-jalil-openiti/",
+        "index": "data/fiqh-library/sources/minah-al-jalil-openiti/index.json",
         "pageMarkers": 4919,
-        "headingMarkers": 26,
-        "reviewStatus": "pending",
-        "publicIndexedPath": "public/fiqh-library/minah-al-jalil/",
-        "publicTextPath": "public/fiqh-library/minah-al-jalil/part-01.txt…part-19.txt"
+        "volumes": 9,
+        "review": "all pending; page markers are digital locators"
+      },
+      {
+        "source": "أسهل المسالك — Wikisource",
+        "status": "86 chapter headings indexed; open CC BY-SA 4.0 witness located",
+        "path": "https://ar.wikisource.org/wiki/أسهل_المسالك_في_مذهب_الإمام_مالك",
+        "index": "data/fiqh-library/sources/ashal-al-masalik-wikisource-index.json",
+        "chapters": 86,
+        "review": "full text not yet imported; chapter headings pending review"
       }
     ]
   },
