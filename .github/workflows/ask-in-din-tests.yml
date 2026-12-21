@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - "data/fiqh-library/candidates/**"
+      - "data/fiqh-library/domain-coverage.json"
+      - "scripts/validate-fiqh-candidates.mjs"
       - "functions/api/answer-contract.ts"
       - "functions/api/answer-contract.test.ts"
       - "functions/api/ask.ts"
@@ -47,6 +50,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
+      - name: Validate fiqh candidate library
+        run: node scripts/validate-fiqh-candidates.mjs
       - name: Test answer contract
         run: npm run test:ask
       - name: Build application
