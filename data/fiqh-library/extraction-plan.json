@@ -63,8 +63,8 @@
       "شاهد نصي لأسهل المسالك على الخزانة",
       "بيانات طبعة أسهل المسالك وموضع باب الغسل"
     ],
-    "extractedAndReviewed": "The complete licensed OpenITI Mukhtasar Khalil witness is now imported verbatim with attribution and license notice, and its 177 structural headings are indexed. This is source ingestion, not full legal review; no public-answer corpus is enabled. Minah al-Jalil and Ashal al-Masalik remain reference locators only pending explicit reuse permission.",
-    "next": "Validate all imported Khalil sections against the edition's printed pagination and perform a chapter-by-chapter scholarly review; separately obtain explicit reuse permission for Minah al-Jalil and Ashal al-Masalik or create original reviewed notes that cite but do not reproduce protected editions.",
+    "extractedAndReviewed": "The complete licensed OpenITI Mukhtasar Khalil witness has been imported and segmented into 177 sections (60 باب, 65 فصل, 50 other headings), with provisional subject labels. The complete source and attribution are stored, and the segmented corpus is available at public/fiqh-library/khalil-sections.json. None of the sections has passed scholarly/page verification yet. Minah al-Jalil and Ashal al-Masalik remain references only pending reuse rights.",
+    "next": "Chapter-by-chapter verify the Khalil text and printed pages, then author/review legally safe original teaching notes cross-referenced to Minah al-Jalil and Ashal al-Masalik. Obtain explicit reuse permission before importing their full digital transcriptions.",
     "licensedWitnesses": [
       "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
     ],
@@ -83,7 +83,9 @@
         "structuralMarkers": 177,
         "babMarkers": 60,
         "fasilMarkers": 65,
-        "reviewStatus": "unreviewed; technical headings require scholarly review"
+        "reviewStatus": "all sections pending; no passage approved for answer generation",
+        "publicIndexedPath": "public/fiqh-library/khalil-sections.json",
+        "provisionalSubjectLabels": 47
       }
     ]
   },
