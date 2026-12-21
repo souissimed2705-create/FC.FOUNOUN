@@ -3357,10 +3357,12 @@
       "status": "not-yet-extracted"
     },
     "inheritance": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/inheritance-passages.json"
+      ],
+      "candidateCount": 3,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "oaths": {
       "candidateFiles": [],
