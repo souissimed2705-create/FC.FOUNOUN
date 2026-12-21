@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Source registry for the Maliki-only question assistant. This registry is not itself a searchable corpus and does not authorize answers until verified passages are ingested.",
+  "policy": {
+    "school": "Maliki",
+    "primaryText": "Mukhtasar Khalil",
+    "primaryCommentary": "Minah al-Jalil Sharh Mukhtasar Khalil",
+    "teachingReference": "Ashal al-Masalik fi Madhhab al-Imam Malik",
+    "answerRule": "Answer only from retrieved passages in this approved library. If no adequate passage is retrieved, abstain and say that the approved sources do not provide enough verified material.",
+    "citationRule": "Every legal conclusion must cite the work, author, edition or digital witness, and page/section when available. Never invent page numbers or quotations.",
+    "conflictRule": "Use Minah al-Jalil to explain and contextualize Khalil. Use Ashal al-Masalik for teaching and cross-checking, not to silently override a clear relied-upon treatment in the Khalil commentary.",
+    "otherSchools": "Do not present rulings from other madhhabs as Maliki rulings."
+  },
+  "sources": [
+    {
+      "id": "mukhtasar-khalil-minah-al-jalil-shamela",
+      "work": "مختصر خليل مع شرح منح الجليل",
+      "authors": ["خليل بن إسحاق الجندي", "محمد بن أحمد عليش"],
+      "role": "primary",
+      "digitalWitness": "المكتبة الشاملة",
+      "url": "https://shamela.org/pdf/e72c1689925a8bca88ac1fb6957ad3c5",
+      "verifiedMetadata": {
+        "commentaryAuthor": "محمد بن أحمد عليش",
+        "commentaryDeath": "1299 هـ",
+        "digitalBookId": "21614",
+        "pdfPages": 2777,
+        "ghuslSection": "فصل في موجبات الغسل وواجباته وسننه ومندوباته وما يناسبها",
+        "ghuslSectionPdfPage": 77
+      },
+      "ingestionStatus": "source-located; full-text extraction and page-level verification pending",
+      "notes": "The digital witness presents Mukhtasar Khalil with the commentary. Verify the matn/commentary boundary and the printed pagination before citing individual legal claims."
+    },
+    {
+      "id": "ashal-al-masalik-khizanah",
+      "work": "أسهل المسالك في مذهب الإمام مالك",
+      "author": "محمد البشار الرشيدي",
+      "role": "teaching-and-cross-check",
+      "digitalWitness": "الخزانة، النص الرقمي ضمن مجموع الرفعة",
+      "url": "https://khzanah.com/books/631/text/ar/1",
+      "sectionUrl": "https://khzanah.com/books/631?pageIndex=19",
+      "verifiedMetadata": {
+        "editor": "د. توفيق بن إبراهيم ضمرة",
+        "publisher": "دار عمار للنشر والتوزيع",
+        "edition": "الأولى، 1441 هـ - 2020 م",
+        "bookPages": 72,
+        "ghuslSection": "باب موجبات الغسل وفرائضه وسننه وفضائله",
+        "printedPages": "335-336",
+        "verses": "147-154"
+      },
+      "ingestionStatus": "text-witness located; chapter-level passage extraction and review pending",
+      "notes": "A didactic versification of Maliki fiqh. Treat as a teaching aid and cross-check, not a substitute for detailed commentary when the question depends on conditions, exceptions, or later tarjih."
+    }
+  ],
+  "scope": {
+    "initialPilot": ["الطهارة: الغسل"],
+    "excludedUntilReviewed": ["الفتاوى المعاصرة والنوازل", "المسائل الطبية ذات الأثر الفقهي", "القضاء والحقوق المتنازع عليها", "كل مسألة لا يتوفر لها نص موثق في المكتبة"]
+  }
+}
