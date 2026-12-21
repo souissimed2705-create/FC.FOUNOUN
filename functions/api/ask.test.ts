@@ -251,9 +251,12 @@ test("teaching paraphrases cannot satisfy source coverage or be quoted", async (
   assert.equal(getAiCalls(), 0);
 });
 
-test("parses the actual Workers AI chat completion choices response", async () => {
-  const { env } = environment([khalil, minah], { chatCompletion: true });
+test("parses the actual Workers AI chat completion response and privacy settings", async () => {
+  const { env, getModelInput } = environment([khalil, minah], { chatCompletion: true });
   const response = await onRequestPost({ request: postRequest(), env });
   const data = await response.json() as { status: string };
   assert.equal(data.status, "answered");
+  const input = getModelInput() as { store?: boolean; max_completion_tokens?: number };
+  assert.equal(input.store, false);
+  assert.equal(input.max_completion_tokens, 700);
 });
