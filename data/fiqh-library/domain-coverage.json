@@ -3319,10 +3319,12 @@
       "status": "pending-review"
     },
     "hajj": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/hajj-passages.json"
+      ],
+      "candidateCount": 4,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "marriage": {
       "candidateFiles": [],
