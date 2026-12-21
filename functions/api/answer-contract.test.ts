@@ -95,3 +95,10 @@ test("rejects an invented printed page when only a digital locator is known", ()
     khalil.text + "\nالمرجع\nمختصر خليل، خليل بن إسحاق الجندي، ص 22، موضع الشاهد الرقمي PageV01P022، فصل في أحكام الغسل";
   assert.equal(validateFiqhAnswer(fabricated, digitalOnlyMatches).valid, false);
 });
+
+test("rejects an overlong simplified answer", () => {
+  const long = "الجواب المبسّط\n" + "أ".repeat(501) +
+    "\nالنص من المرجع الفقهي\n" + khalil.text +
+    "\nالمرجع\n" + reference;
+  assert.equal(validateFiqhAnswer(long, matches).valid, false);
+});
