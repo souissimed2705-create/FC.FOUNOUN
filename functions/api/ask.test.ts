@@ -1,0 +1,151 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { onRequestGet, onRequestPost } from "./ask";
+
+type TestPassage = {
+  id: string;
+  text: string;
+  kind: "matn" | "commentary";
+  reviewStatus: "verified" | "pending";
+  source: {
+    work: string;
+    author: string;
+    volume?: number;
+    printedPage?: number;
+    section?: string;
+  };
+  topics?: string[];
+  keywords?: string[];
+};
+
+const khalil: TestPassage = {
+  id: "khalil-ghusl-intention",
+  text: "وواجبه نية وموالاة كالوضوء",
+  kind: "matn",
+  reviewStatus: "verified",
+  source: {
+    work: "مختصر خليل",
+    author: "خليل بن إسحاق الجندي",
+    volume: 1,
+    printedPage: 23,
+    section: "فصل الغسل"
+  },
+  topics: ["الغسل", "فرائض الغسل"]
+};
+
+const minah: TestPassage = {
+  id: "minah-ghusl-intention",
+  text: "يشرح منح الجليل وجوب النية والموالاة في الغسل",
+  kind: "commentary",
+  reviewStatus: "verified",
+  source: {
+    work: "منح الجليل شرح مختصر خليل",
+    author: "محمد بن أحمد عليش",
+    volume: 1,
+    printedPage: 120,
+    section: "شرح واجبات الغسل"
+  },
+  topics: ["الغسل", "فرائض الغسل", "النية"]
+};
+
+function environment(
+  passages: TestPassage[],
+  options: { ready?: boolean; enabled?: boolean; aiResponse?: string } = {}
+) {
+  let aiCalls = 0;
+  const env = {
+    PUBLIC_ASK_ENABLED: options.enabled === false ? "false" : "true",
+    AI: {
+      run: async () => {
+        aiCalls += 1;
+        return { response: options.aiResponse ?? (
+          "الجواب المبسّط\nالنية واجبة في الغسل بحسب النص المعتمد.\n" +
+          "النص من المرجع الفقهي\nوواجبه نية وموالاة كالوضوء\n" +
+          "المرجع\nمختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، فصل الغسل"
+        ) };
+      }
+    },
+    ASSETS: {
+      fetch: async () => new Response(JSON.stringify({
+        status: options.ready === false ? "not-ready" : "ready",
+        passages
+      }), { headers: { "content-type": "application/json" } })
+    },
+    ASK_RATE_LIMIT: {
+      get: async () => null,
+      put: async () => undefined
+    }
+  };
+  return { env, getAiCalls: () => aiCalls };
+}
+
+function postRequest(question = "ما فرائض الغسل؟") {
+  return new Request("https://example.test/api/ask", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "Origin": "https://example.test",
+      "CF-Connecting-IP": "192.0.2.10"
+    },
+    body: JSON.stringify({ question })
+  });
+}
+
+test("readiness remains false when public answering is disabled", async () => {
+  const { env } = environment([khalil, minah], { enabled: false });
+  const response = await onRequestGet({
+    request: new Request("https://example.test/api/ask"),
+    env
+  });
+  const data = await response.json() as { ready: boolean };
+  assert.equal(data.ready, false);
+});
+
+test("pending or not-ready corpus never invokes the model", async () => {
+  const pending = { ...khalil, reviewStatus: "pending" as const };
+  const { env, getAiCalls } = environment([pending, minah], { ready: false });
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string };
+  assert.equal(response.status, 200);
+  assert.equal(data.status, "insufficient_sources");
+  assert.equal(getAiCalls(), 0);
+});
+
+test("a verified answer is returned only in the exact three-section contract", async () => {
+  const { env, getAiCalls } = environment([khalil, minah]);
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string; answer: string };
+  assert.equal(response.status, 200);
+  assert.equal(data.status, "answered");
+  assert.match(data.answer, /^الجواب المبسّط/);
+  assert.ok(data.answer.indexOf("الجواب المبسّط") < data.answer.indexOf("النص من المرجع الفقهي"));
+  assert.ok(data.answer.indexOf("النص من المرجع الفقهي") < data.answer.indexOf("المرجع"));
+  assert.equal(getAiCalls(), 1);
+});
+
+test("a model quotation not found verbatim in the corpus is refused", async () => {
+  const invalid = "الجواب المبسّط\nحكم.\nالنص من المرجع الفقهي\nنص غير موجود في المصدر إطلاقاً.\nالمرجع\nمختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، فصل الغسل";
+  const { env, getAiCalls } = environment([khalil, minah], { aiResponse: invalid });
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string; answer: string };
+  assert.equal(data.status, "insufficient_sources");
+  assert.match(data.answer, /التحقق من مطابقة النص/);
+  assert.equal(getAiCalls(), 1);
+});
+
+test("foreign origins are rejected before reading the corpus", async () => {
+  const { env } = environment([khalil, minah]);
+  const response = await onRequestPost({
+    request: new Request("https://example.test/api/ask", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "Origin": "https://attacker.invalid",
+        "CF-Connecting-IP": "192.0.2.11"
+      },
+      body: JSON.stringify({ question: "ما فرائض الغسل؟" })
+    }),
+    env
+  });
+  assert.equal(response.status, 403);
+});
