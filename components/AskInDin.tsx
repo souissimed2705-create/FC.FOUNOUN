@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { MessageCircleQuestion, Send, X, BookOpen, LoaderCircle } from 'lucide-react';
+import { MessageCircleQuestion, Send, X, LoaderCircle } from 'lucide-react';
 
 type Source = {
   marker: string;
@@ -80,7 +80,7 @@ export function AskInDin() {
                 <div className="flex items-center gap-2 text-lg font-black text-[#176747]">
                   <MessageCircleQuestion className="h-5 w-5" /> اسأل في دينك
                 </div>
-                <p className="mt-1 text-xs leading-6 text-slate-500">مجيب تعليمي في الفقه المالكي، يستند إلى مختصر خليل ومنح الجليل وأسهل المسالك، ويصرّح عند نقص الدليل.</p>
+                <p className="mt-1 text-xs leading-6 text-slate-500">مجيب تعليمي في الفقه المالكي، يستند إلى مختصر خليل ومنح الجليل، ويصرّح عند نقص الدليل.</p>
               </div>
               <button type="button" onClick={() => setOpen(false)} className="rounded-full bg-slate-100 p-2 text-slate-600" aria-label="إغلاق"><X className="h-5 w-5" /></button>
             </div>
@@ -111,20 +111,7 @@ export function AskInDin() {
                   <div className="mb-2 text-xs font-black text-slate-600">{result.status === 'insufficient_sources' ? 'لم تكفِ المراجع المتاحة' : 'الجواب'}</div>
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer}</p>
                 </div>
-                {!!result.sources?.length && (
-                  <div className="rounded-2xl border border-slate-200 p-4">
-                    <div className="mb-3 flex items-center gap-2 text-sm font-black text-slate-700"><BookOpen className="h-4 w-4" /> المراجع التي استند إليها الجواب</div>
-                    <ul className="space-y-3">
-                      {result.sources.map(source => (
-                        <li key={source.marker + source.work} className="border-b border-slate-100 pb-3 last:border-0 last:pb-0">
-                          <div className="text-sm font-bold text-slate-800">{source.marker} {source.work}</div>
-                          <div className="mt-1 text-xs leading-6 text-slate-500">{source.author}{source.volume ? '، الجزء ' + source.volume : ''}{source.printedPage ? '، الصفحة ' + source.printedPage : ''}{source.section ? '، ' + source.section : ''}</div>
-                          {source.url && <a href={source.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-bold text-emerald-700 underline">فتح موضع المرجع</a>}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+
               </div>
             )}
             <p className="mt-5 text-[11px] leading-6 text-slate-400">هذه خدمة تعليمية وليست بديلاً عن سؤال أهل الاختصاص في النوازل المعقدة أو الخصومات والحقوق.</p>
