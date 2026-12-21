@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "topic": "الأيمان: الاستثناء في اليمين وشروطه",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "مقتطفان متقابلان من مختصر خليل ومنح الجليل لتوجيه المراجعة فقط. لا يُستعملان لإصدار فتوى قبل مراجعة سياق الباب وتحرير محل الخلاف والرتبة.",
+  "passages": [
+    {
+      "id": "oaths-khalil-istithna",
+      "text": "ولم يفد في غير الله: كالاستثناء بإن شاء الله إن قصده: كإلا أن يشاء الله أو يريد أو يقضي: على الأظهر وأفاد بكإلا في الجميع إن اتصل إلا لعارض ونوى الاستثناء وقصد ونطق به",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized only",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في اليمين: الاستثناء",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1364–1405",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P082"
+      },
+      "topics": [
+        "الأيمان",
+        "الاستثناء",
+        "إن شاء الله",
+        "اليمين بالله",
+        "اليمين بالطلاق"
+      ],
+      "notes": "المتن يذكر التفريق بين اليمين بالله وغيره وشروط الاستثناء. يلزم ضبط مرجع الضمير ومحل الخلاف والقيود المتصلة."
+    },
+    {
+      "id": "oaths-minah-istithna",
+      "text": "وأفاد الاستثناء بكإلا وخلا وعدا وحاشا وليس ولا يكون وما في معناه من شرط وصفة كما لابن رشد وغاية وبدل بعض نحو والله لا أكلم زيدا إلا يوم كذا أو إن ضربني أو ابن عمرو أو إلى وقت كذا في الجميع أي جميع الأيمان بالله أو بعتق أو طلاق",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "section": "شرح باب اليمين: أنواع الاستثناء وشروطه",
+        "sourceFile": "public/fiqh-library/minah-al-jalil/part-04.txt",
+        "sourceLines": "4944–4974",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "digitalLocator": "PageV03P014–PageV03P015"
+      },
+      "topics": [
+        "الأيمان",
+        "الاستثناء",
+        "ألفاظ الاستثناء",
+        "اتصال الاستثناء",
+        "اليمين بالله",
+        "اليمين بالطلاق"
+      ],
+      "notes": "المقتطف يشرح صيغ الاستثناء وبعض متعلقاته، ويذكر امتداده إلى الأيمان بالله والعتق والطلاق. يجب استكمال شروط الاتصال والقصد والنطق وما بعد هذا الموضع."
+    }
+  ],
+  "reviewChecklist": [
+    "مراجعة السياق السابق واللاحق في منح الجليل لتحديد تفصيل الاتصال والقصد والنطق والاستثناء العارض.",
+    "تحرير الفرق بين اليمين بالله واليمين بالطلاق وما يترتب على كل صورة دون تعميم.",
+    "تمييز ما هو قول مشهور وما هو خلاف منقول في شرح عليش.",
+    "عدم تحويل علامات PageV الرقمية إلى أرقام صفحات مطبوعة دون شاهد طبعة مستقل.",
+    "عدم اعتماد أي من المقتطفين علميا قبل مراجعة فقهية مستقلة."
+  ]
+}
