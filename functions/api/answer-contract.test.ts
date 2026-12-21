@@ -103,3 +103,8 @@ test("rejects an overlong simplified answer", () => {
     "\nالمرجع\n" + reference;
   assert.equal(validateFiqhAnswer(long, matches).valid, false);
 });
+
+test("requires a labeled volume instead of accepting digits inside a PageV locator", () => {
+  const missingVolume = reference.replace("، ج 1", "");
+  assert.equal(validateFiqhAnswer(answer(khalil.text, missingVolume), matches).valid, false);
+});
