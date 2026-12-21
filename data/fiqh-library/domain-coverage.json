@@ -3343,10 +3343,12 @@
       "status": "pending-review"
     },
     "finance": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/finance-passages.json"
+      ],
+      "candidateCount": 3,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "judiciary": {
       "candidateFiles": [],
