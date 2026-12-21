@@ -72,8 +72,8 @@
         "modernEditionEditor": "د. توفيق بن إبراهيم ضمرة",
         "pages": 72
       },
-      "ingestionStatus": "86 chapter titles indexed from CC BY-SA 4.0 Wikisource witness; 86 page locators generated; ghusl chapter page opened and text checked; full chapter text ingestion and legal review pending",
-      "notes": "Verified bibliographic records identify Muhammad al-Bashshar al-Rashidi (alive in 1161 AH) as author and the work as a versification of Targhib al-Murid al-Salik. The 2020 Dar Ammar edition is arranged and vocalized by Dr Tawfiq Damrah and has 72 pages. Use only as a teaching/cross-check layer. Do not copy the modern transcription until permission is established; seek the 1903/1914 public-domain scans and verify them before transcription. A complete 86-section table of contents is now indexed from the Wikisource witness, whose page explicitly displays CC BY-SA 4.0. This is a separate witness from the 2020 Khizanah/Turath edited edition; do not conflate their text or pagination. Wikisource root revision 493203 explicitly displays CC BY-SA 4.0. The 86 chapter page URLs are indexed; only the ghusl chapter page has been opened and checked so far. Do not claim full text imported. The 1903/1914 National Library of Tunisia records are additional bibliographic witnesses, but scans were not retrieved.",
+      "ingestionStatus": "86 chapter titles indexed; 5 chapter texts imported from CC BY-SA Wikisource and source-page checked; 81 chapter texts remain; legal and scholarly review pending",
+      "notes": "Verified bibliographic records identify Muhammad al-Bashshar al-Rashidi (alive in 1161 AH) as author and the work as a versification of Targhib al-Murid al-Salik. The 2020 Dar Ammar edition is arranged and vocalized by Dr Tawfiq Damrah and has 72 pages. Use only as a teaching/cross-check layer. Do not copy the modern transcription until permission is established; seek the 1903/1914 public-domain scans and verify them before transcription. A complete 86-section table of contents is now indexed from the Wikisource witness, whose page explicitly displays CC BY-SA 4.0. This is a separate witness from the 2020 Khizanah/Turath edited edition; do not conflate their text or pagination. Wikisource root revision 493203 explicitly displays CC BY-SA 4.0. The 86 chapter page URLs are indexed; only the ghusl chapter page has been opened and checked so far. Do not claim full text imported. The 1903/1914 National Library of Tunisia records are additional bibliographic witnesses, but scans were not retrieved. Five chapter texts (water, impurity removal, wudu, nullifiers of wudu, ghusl) have now been stored in a separate public file from Wikisource pages under CC BY-SA 4.0. They have not yet been checked against the old 1903/1914 print editions, and the modern 2020 edition is not copied.",
       "additionalWitnesses": [
         {
           "edition": "مطبعة حجازي، القاهرة، 1903",
@@ -112,7 +112,8 @@
       "wikisourceLicense": "CC BY-SA 4.0",
       "wikisourceIndexPath": "data/fiqh-library/sources/ashal-al-masalik-wikisource-index.json",
       "publicIndexPath": "public/fiqh-library/ashal-al-masalik/index.json",
-      "wikisourceRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك&oldid=493203"
+      "wikisourceRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك&oldid=493203",
+      "selectedChaptersPath": "public/fiqh-library/ashal-al-masalik/selected-chapters.json"
     },
     {
       "id": "mukhtasar-khalil-openiti-0767",
