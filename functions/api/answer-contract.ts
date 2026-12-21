@@ -27,7 +27,7 @@ function hasLabeledValue(reference: string, labels: string[], value: string | nu
   const expected = String(value).replace(/[٠-٩]/g, digit =>
     String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))
   );
-  return reference.split(/[،؛\n]/).some(part => {
+  return reference.split(/[،,؛\n]/).some(part => {
     const trimmed = part.trim();
     const label = labels.find(candidate => trimmed.startsWith(candidate));
     if (!label) return false;
