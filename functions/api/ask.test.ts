@@ -55,11 +55,13 @@ function environment(
   options: { ready?: boolean; enabled?: boolean; aiResponse?: string } = {}
 ) {
   let aiCalls = 0;
+  let modelInput: Record<string, unknown> | null = null;
   const env = {
     PUBLIC_ASK_ENABLED: options.enabled === false ? "false" : "true",
     AI: {
-      run: async () => {
+      run: async (_model: string, input: Record<string, unknown>) => {
         aiCalls += 1;
+        modelInput = input;
         return { response: options.aiResponse ?? (
           "الجواب المبسّط\nالنية واجبة في الغسل بحسب النص المعتمد.\n" +
           "النص من المرجع الفقهي\nوواجبه نية وموالاة كالوضوء\n" +
@@ -78,7 +80,7 @@ function environment(
       put: async () => undefined
     }
   };
-  return { env, getAiCalls: () => aiCalls };
+  return { env, getAiCalls: () => aiCalls, getModelInput: () => modelInput };
 }
 
 function postRequest(question = "ما فرائض الغسل؟") {
@@ -151,4 +153,16 @@ test("foreign origins are rejected before reading the corpus", async () => {
     env
   });
   assert.equal(response.status, 403);
+});
+
+test("third-party books are excluded from the model retrieval context", async () => {
+  const thirdParty: TestPassage = {
+    ...khalil,
+    id: "third-party-ghusl",
+    text: "هذا نص تجريبي من كتاب ثالث عن فرائض الغسل والنية",
+    source: { work: "أسهل المسالك في مذهب الإمام مالك", author: "مصدر مستبعد" }
+  };
+  const { env, getModelInput } = environment([khalil, minah, thirdParty]);
+  await onRequestPost({ request: postRequest(), env });
+  assert.equal(JSON.stringify(getModelInput()).includes("أسهل المسالك"), false);
 });
