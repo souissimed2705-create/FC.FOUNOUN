@@ -6,11 +6,16 @@ const candidateDir = path.join(root, "data/fiqh-library/candidates");
 const coveragePath = path.join(root, "data/fiqh-library/domain-coverage.json");
 const coverage = JSON.parse(fs.readFileSync(coveragePath, "utf8"));
 const approvedWorks = new Set(["مختصر خليل", "منح الجليل شرح مختصر خليل"]);
-const files = fs.readdirSync(candidateDir).filter((name) => name.endsWith(".json"));
+const referencedFiles = new Set(
+  Object.values(coverage.candidateCoverage ?? {}).flatMap((entry) => entry.candidateFiles ?? [])
+);
 const totals = new Map();
 
-for (const name of files) {
-  const relativePath = `data/fiqh-library/candidates/${name}`;
+for (const relativePath of referencedFiles) {
+  const name = path.basename(relativePath);
+  if (!relativePath.startsWith("data/fiqh-library/candidates/") || !name.endsWith(".json")) {
+    throw new Error(`Invalid candidate file path: ${relativePath}`);
+  }
   const data = JSON.parse(fs.readFileSync(path.join(candidateDir, name), "utf8"));
   if (!Array.isArray(data.passages)) throw new Error(`${relativePath}: passages must be an array`);
   const ids = new Set();
@@ -44,4 +49,4 @@ for (const [domain, entry] of Object.entries(coverage.candidateCoverage ?? {})) 
     throw new Error(`${domain}: invalid verifiedCount`);
   }
 }
-console.log(`Validated ${files.length} candidate files; all passages remain pending and coverage counts match.`);
+console.log(`Validated ${referencedFiles.size} candidate files; all passages remain pending and coverage counts match.`);
