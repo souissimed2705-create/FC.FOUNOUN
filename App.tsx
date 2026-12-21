@@ -1000,6 +1000,16 @@ export default function App() {
                   {current.id === 'debt' && <img src="/diagrams/debt-flow.svg" alt="مخطط حفظ الدين والقرض" className="mb-5 w-full rounded-2xl border border-[#DCECE1]" />}
                   {current.id === 'ghusl' && lessonTopic === 'meaning' && <>
                     <h2 className="text-2xl font-black text-[#176747]">ما هو الغُسل؟ ومتى نحتاج إليه؟</h2>
+                    <div className="mt-3 rounded-2xl border border-[#DCECE1] bg-[#F7FAF8] p-4">
+                      <h3 className="font-extrabold text-[#20583F]">قبل الدخول في الأحكام</h3>
+                      <p className="mt-2 text-sm leading-8 text-[#426B56]">سنستعمل في هذا الدرس بعض المعاني الفقهية التي يتوقف عليها فهم الأحكام:</p>
+                      <ul className="mt-2 list-disc space-y-2 pr-5 text-sm leading-8 text-[#426B56]">
+                        <li><strong>الجنابة:</strong> حالة شرعية تحصل بأسباب معيّنة، مثل الجماع أو خروج المني، وتوجب الغسل.</li>
+                        <li><strong>الحدث الأكبر:</strong> وصف شرعي يمنع من بعض العبادات التي تشترط الطهارة، ولا يرتفع إلا بالغسل أو بما يقوم مقامه عند العذر.</li>
+                        <li><strong>الفرض:</strong> ما طلب الشرع فعله طلباً لازماً؛ وفي باب الغسل نبيّن ما يلزم لصحة الغسل وما يترتب على تركه.</li>
+                        <li><strong>السنة:</strong> ما ثبت طلبه شرعاً دون أن يكون فرضاً؛ فعلُه أكمل وأفضل، ولا يكون تركه كترك الفرض.</li>
+                      </ul>
+                    </div>
                     <p className="mt-3 text-sm leading-8 text-[#426B56]">الغُسل هو أن تعمّم جسمك كله بالماء بنية الطهارة من الحدث الأكبر. ومعنى «تعميم الجسم» أن يصل الماء إلى ظاهر البدن كله، لا أن تكتفي بغسل الرأس أو الاستحمام المعتاد. وقد يكون الإنسان نظيف الجسم، لكنه يحتاج إلى الغسل حتى تصحّ منه الصلاة إذا حصل سبب يوجب الغسل.</p>
                     <div className="mt-4 rounded-2xl bg-[#F1F8F3] p-4"><p className="font-bold leading-8 text-[#24563E]">قال الله تعالى: ﴿وَإِنْ كُنْتُمْ جُنُبًا فَاطَّهَّرُوا﴾ [المائدة: ٦].</p><p className="mt-2 text-sm leading-7 text-[#426B56]">أي إذا حصلت الجنابة، وجب على المسلم أن يتطهّر بالغسل قبل الصلاة وما تشترط له الطهارة.</p></div>
                     <h3 className="mt-4 font-extrabold text-[#20583F]">الأسباب التي توجب الغسل</h3>
