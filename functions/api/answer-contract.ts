@@ -83,7 +83,10 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
       source.digitalLocator || null,
       source.section || null
     ].filter((part): part is string => Boolean(part));
-    return requiredReferenceParts.every(part => referenceSection.includes(part));
+    if (!requiredReferenceParts.every(part => referenceSection.includes(part))) return false;
+    if (source.printedPage == null && /(?:ص|صفحة)\\s*[\\d٠-٩]/u.test(referenceSection)) return false;
+    if (source.volume == null && /(?:ج|المجلد)\\s*[\\d٠-٩]/u.test(referenceSection)) return false;
+    return true;
   });
   if (!quoted) return { valid: false };
 
