@@ -3,57 +3,72 @@
   "id": "ghusl-source-crosswalk-001",
   "topic": "الغسل: موجباته وواجباته وسننه ومندوباته",
   "status": "source-aligned-candidate; not approved for public answers",
-  "policy": "مختصر خليل هو أصل تحرير الحكم. منح الجليل شرح مستقل يشرح قيود المتن. أسهل المسالك تقريب تعليمي منظوم ولا يستقل بتحرير الحكم.",
+  "policy": "المراجع المعتمدة في وظيفة اسأل في دينك هنا مرجعان فقط: مختصر خليل لتحرير الحكم ورتبته، ومنح الجليل شرح مختصر خليل لشرح المتن وقيوده. لا يدخل أي كتاب ثالث في الإجابة.",
   "sources": [
     {
       "work": "مختصر خليل",
-      "author": "خليل بن إسحاق الجندي",
+      "author": "خليل بن إسحاق الجندي المالكي",
       "layer": "matn",
-      "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م",
+      "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م وفق بيانات شاهد OpenITI",
       "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
       "section": "فصل في أحكام الغسل",
       "digitalLocator": "PageV01P022–PageV01P023",
       "sourceLines": "201–223",
       "status": "text-extracted; print-page equivalence not independently verified",
-      "excerpt": "موجباته: يجب غسل ظاهر الجسد بمنى. وإن بنوم بعد ذهاب لذة بلا جماع ولم يغتسل إلا بلا لذة أو غير معتادة ويتوضأ كمن جامع فاغتسل ثم أمنى ولا يعيد الصلاة. وبمغيب حشفة بالغ لا مراهق أو قدرها في فرج وإن من بهيمة وميت. وندب لمراهق كصغيرة وطئها بالغ لا بمني وصل للفرج ولو التذت وبحيض ونفاس بدم واستحسن وبغيره لا باستحاضة وندب لانقطاعه. واجباته: ... وواجبه نية وموالاة كالوضوء ... وتخليل شعر وضغث مضفوره لانقضه ودلك ولو بعد الماء أو بخرقة أو استنابة وإن تعذر سقط. سننه: وسننه غسل يديه أولا وصماخ أذنيه ومضمضة واستنشاق واستنثار. مندوباته: وندب بدء بإزالة الأذى ثم أعضاء وضوئه كاملة مرة وأعلاه وميامينه وتثليث رأسه وقلة الماء بلا حد."
+      "license": "CC BY-NC-SA 4.0",
+      "sourceCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+      "notes": "موضع المتن يضم موجبات الغسل، وواجباته، وسننه، ومندوباته. لم يعتمد علمياً بعد، ولا يجوز تقديم علامة PageV على أنها صفحة مطبوعة محققة."
     },
     {
       "work": "منح الجليل شرح مختصر خليل",
-      "author": "محمد بن أحمد عليش",
+      "author": "محمد بن أحمد عليش المالكي",
       "layer": "commentary",
-      "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات OpenITI",
-      "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/",
+      "edition": "دار الفكر، بيروت، 1409هـ/1989م، 9 مجلدات وفق بيانات شاهد OpenITI",
       "volume": 1,
-      "digitalLocator": "PageV01P119–PageV01P124",
-      "status": "exact digital witness range located and inspected; printed-page equivalence not independently verified; scholarly approval pending",
-      "notes": "الموضع الرقمي يشرح موجبات الغسل، خروج المني بلذة معتادة وغير معتادة، مغيب الحشفة، الحيض والنفاس والاستحاضة، والغسل عند الإسلام، ثم مسائل الشك. تم فحص حدود الشاهد من PageV01P119 إلى PageV01P124، والأسطر 2411–2525. لا تُعرض هذه العلامات الرقمية على أنها أرقام صفحات مطبوعة مستقلة، ولا يعتمد النص للإجابة قبل مراجعة الفروق مع المتن وتحرير المسائل.",
-      "sourceSha": "3951f3752864b219d5b46361af3d67048a11e2f7",
-      "sourceLines": "2411–2525 in data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt"
+      "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
+      "section": "فصل في موجبات الغسل وواجباته وسننه ومندوباته وما يناسبها",
+      "digitalLocator": "PageV01P118–PageV01P124",
+      "sourceLines": "2402–2525",
+      "status": "digital witness range located and inspected; print-page equivalence and scholarly approval pending",
+      "license": "CC BY-NC-SA 4.0",
+      "sourceCommit": "3951f3752864b219d5b46361af3d67048a11e2f7",
+      "notes": "الموضع يشرح موجبات الغسل، خروج المني، مغيب الحشفة، الحيض والنفاس والاستحاضة، ثم واجبات الغسل. يشتمل على نقول للعلماء داخل شرح عليش، ويجب عدم نسبة تلك النقول إلى خليل."
+    }
+  ],
+  "exactWitnessSamples": [
+    {
+      "id": "minah-ghusl-body-washing-sample",
+      "text": "يجب غسل جميع ظاهر الجسد ومنه طيات البطن والسرة وتكاميش الدبر",
+      "sourceLines": "2403–2404",
+      "digitalLocator": "PageV01P118",
+      "note": "نص متصل من شاهد OpenITI، مع بقاء المراجعة العلمية ومقابلة الطبعة المطبوعة."
     },
     {
-      "work": "أسهل المسالك في مذهب الإمام مالك",
-      "author": "محمد بن حسن البشار الرشيدي",
-      "layer": "teaching-poem",
-      "source": "ويكي مصدر",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://ar.wikisource.org/wiki/أسهل_المسالك_في_مذهب_الإمام_مالك/باب_موجبات_الغسل_وفرائضه_وسننه_وفضائله",
-      "status": "chapter page text checked; not a modern-edition pagination reference",
-      "excerpt": "وَمُوجِبَاتُ الْغُسْلِ عِنْدَ النَّاسِ سِتٌّ: فَقَطْعُ الْحَيْضِ وَالنِّفَاسِ، وَمِنْ مَنِيٍّ خَارِجٍ بِلَذَّةٍ مُعْتَادَةٍ فِي نَوْمٍ أَوْ فِي يَقْظَةٍ، وَمِنْ مُغِيبِ حَشْفَةٍ فِي أَيِّ مَا فَرْجٍ وَغَسْلُ الْمَيْتِ أَوْ مَنْ أَسْلَمَا. فُروضُهُ خَمْسٌ: فَتَنْوِي غُسْلَكَ وَعُمَّ كُلَّ الْجِسْمِ بِالْمَا وَادْلُكَا وَخَلِّلِ الشَّعْرَ وَوَالِ كَالْوُضُو. وَسُنَّ: الِاسْتِنْشَاقُ وَالتَّمَضْمُضُ وَغَسْلُكَ الْيَدَيْنِ لِلْكُوعَيْنِ كَذَاكَ مَسْحُ صِمْخَيِ الْأُذْنَيْنِ."
+      "id": "minah-ghusl-bannani-quotation-sample",
+      "text": "وقال البناني هذا غير صحيح بل المنصوص عليه في مني الرجل أنه لا يجب به الغسل",
+      "sourceLines": "2410–2411",
+      "digitalLocator": "PageV01P119",
+      "note": "هذا نقل أورده عليش عن البناني؛ لا ينسب إلى خليل ولا يعزل عن تتمة السياق."
     }
   ],
   "reviewChecklist": [
-    "مطابقة جميع ألفاظ المتن مع نسخة خليل المستقلة وتحديد الزيادات والقيود",
-    "مراجعة شرح عليش وبيان الخلافات والنقول دون دمج المتن بالشرح",
-    "تثبيت أرقام الصفحات المطبوعة من الطبعة نفسها لا الاكتفاء بعلامة PageV",
-    "تدقيق عبارة أسهل المسالك ومقابلتها بنسخة مطبوعة قديمة قبل اعتمادها في درس",
-    "تعيين حكم كل جزء: فرض، سنة، مندوب، أو غير ذلك وفق مختصر خليل وشرح منح الجليل"
+    "مطابقة كل مقتطف مع ملف OpenITI حرفياً، بما في ذلك الكلمات والقيود وعلامات الوقف.",
+    "مراجعة سياق المسألة في مختصر خليل ومنح الجليل وعدم اقتطاع ما يغيّر الحكم.",
+    "فصل كلام خليل عن شرح عليش، وتمييز النقول التي يوردها عليش عن كلامه.",
+    "تحرير الرتب الفقهية لكل جزئية: فرض، سنة، مندوب، أو غير ذلك وفق المرجعين.",
+    "التحقق من بيانات الطبعة والجزء والصفحات المطبوعة؛ وإلا يصرّح بأنها علامات صفحات رقمية.",
+    "اعتماد كل مقطع بعد مراجعة علمية قبل تغيير reviewStatus إلى verified."
   ],
   "auditTrail": [
     {
       "date": "2026-12-21",
-      "action": "Located and inspected the Minah al-Jalil OpenITI witness span for the ghusl section",
-      "locator": "part-01.txt lines 2411–2525; PageV01P119–PageV01P124",
-      "result": "Digital locator confirmed; print-page equivalence and legal review remain pending."
+      "action": "Inspected the OpenITI witnesses for both approved sources",
+      "result": "The digital section locators are recorded; print-page equivalence and legal review remain pending."
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Removed the third teaching source from this crosswalk",
+      "result": "Only Mukhtasar Khalil and Minah al-Jalil remain in the Ask-in-Din source map."
     }
   ]
 }
