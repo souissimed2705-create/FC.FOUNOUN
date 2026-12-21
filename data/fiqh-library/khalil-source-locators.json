@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "partial-index; not a complete extraction",
+  "status": "full-text-imported; structural index created; page and legal review pending",
   "attribution": {
     "work": "مختصر خليل",
     "author": "خليل بن إسحاق الجندي",
@@ -29,5 +29,16 @@
       "status": "located; exact page and heading checked; awaiting cross-check with Minah al-Jalil"
     }
   ],
-  "note": "The standalone OpenITI source file has been located in the repository and its metadata confirms the edition, source witness, 58,725-word length, and license. The complete file is not copied into this app repository at this stage; runtime ingestion must preserve the stated license and validate structural/page markers."
+  "note": "The full licensed OpenITI witness is now stored in the repository with a separate attribution/license file. Structural heading index is generated from OpenITI markers; all entries remain unreviewed and their technical line ranges/PageV markers must not be mistaken for printed page citations.",
+  "indexPath": "data/fiqh-library/sources/khalil-openiti-index.json",
+  "sourcePath": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+  "extractionSummary": {
+    "characters": 315286,
+    "sourceLines": 4738,
+    "headingMarkers": 177,
+    "babMarkers": 60,
+    "fasilMarkers": 65,
+    "subheadings": 50,
+    "reviewStatus": "unreviewed"
+  }
 }
