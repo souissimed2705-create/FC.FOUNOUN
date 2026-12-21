@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "topic": "الصلاة: الأذان والإقامة",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "مختصر خليل أصل تحرير الحكم ورتبته؛ ومنح الجليل شرح مستقل. هذه مقتطفات مرشحة متصلة من شاهدي OpenITI، وليست معتمدة علمياً ولا يجوز تحويلها إلى verified قبل مطابقة السياق والمراجعة.",
+  "passages": [
+    {
+      "id": "prayer-khalil-adhan-sunnah",
+      "text": "سن الأذان لجماعة طلبت غيرها في فرض وقتي ولو جمعة وهو مثنى ولو الصلاة خير من النوم مرجع الشهادتين بأرفع من صوته أولا مجزوم بلا فصل ولو بإشارة لكسلام وبنى إن لم يطل غير مقدم على الوقت إلا الصبح فبسدس الليل الأخير",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "فصل في الأذان والإقامة وما يتعلق بها، الشاهد الرقمي PageV01P028",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "312–316",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P028"
+      },
+      "topics": [
+        "الصلاة",
+        "الأذان",
+        "الأذان للجماعة",
+        "حكم الأذان"
+      ],
+      "notes": "مقتطف من متن خليل؛ يحتاج إلى استكمال قراءة السياق ومراجعة القيود، ولا سيما معنى الجماعة التي طلبت غيرها والفرض الوقتي.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
+    },
+    {
+      "id": "prayer-minah-adhan-status",
+      "text": "سن بضم السين المهملة وشد النون ونائب فاعله الأذان أي الإعلام بدخول وقت الصلاة بألفاظ مخصوصة في كل مسجد ولو تلاصقت أو علا بعضها بعضا وبكل محل جرت العادة بصلاة الجماعة فيه ويجب في كل بلد كفاية وإن تركوه فإنهم يقاتلون هذا الذي جزم به ابن عرفة وجعله المذهب خلافا للمصنف وابن الحاجب أنه سنة في كل بلد",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "volume": 1,
+        "section": "شرح قول خليل في سن الأذان للجماعة، الشاهد الرقمي PageV01P196",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
+        "sourceLines": "4070–4078",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "fullTitle": "منح الجليل شرح على مختصر سيد خليل",
+        "digitalLocator": "PageV01P196"
+      },
+      "topics": [
+        "الصلاة",
+        "الأذان",
+        "حكم الأذان",
+        "الأذان في البلد والمساجد"
+      ],
+      "notes": "شرح عليش يذكر تحريراً وخلافاً في حكم الأذان في البلد؛ لا يجوز اختزال المقطع إلى حكم واحد قبل فحص بقية السياق والنقول ومراجعة نسبة كل قول.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
+    }
+  ],
+  "reviewChecklist": [
+    "مطابقة النصين حرفياً مع ملفات OpenITI وحفظ حدود المتن والشرح.",
+    "مراجعة سياق شرح عليش كاملاً قبل تحرير حكم الأذان للفرد والجماعة والبلد.",
+    "تمييز قول ابن عرفة عن قول المصنف وابن الحاجب وعدم دمج الأقوال.",
+    "التحقق من الجزء والصفحة المطبوعة من نسخة موثوقة؛ PageV01P196 علامة رقمية وليست إثباتاً للصفحة المطبوعة.",
+    "اعتماد كل مقطع من مراجع علمي قبل تغيير reviewStatus إلى verified."
+  ]
+}
