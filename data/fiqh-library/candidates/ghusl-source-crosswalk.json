@@ -43,7 +43,8 @@
       "digitalLocator": "PageV01P118",
       "note": "نص متصل من شاهد OpenITI، مع بقاء المراجعة العلمية ومقابلة الطبعة المطبوعة.",
       "printedPage": 121,
-      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 121"
+      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 121",
+      "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/249/"
     },
     {
       "id": "minah-ghusl-bannani-quotation-sample",
@@ -52,7 +53,8 @@
       "digitalLocator": "PageV01P118–PageV01P119",
       "note": "هذا نقل أورده عليش عن البناني؛ لا ينسب إلى خليل ولا يعزل عن تتمة السياق.",
       "printedPage": 120,
-      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 120"
+      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 120",
+      "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/248/"
     },
     {
       "id": "minah-ghusl-sunnas-sample",
@@ -61,14 +63,16 @@
       "digitalLocator": "PageV01P127",
       "printedPage": 128,
       "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 128",
-      "note": "مقتطف من شرح عليش في سنن الغسل؛ لا يختزل بقية النص المتعلق بصماخ الأذنين والمضمضة والاستنشاق."
+      "note": "مقتطف من شرح عليش في سنن الغسل؛ لا يختزل بقية النص المتعلق بصماخ الأذنين والمضمضة والاستنشاق.",
+      "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/277/"
     },
     {
       "id": "minah-ghusl-intention-sample",
       "text": "ولما فرغ من موجبات الغسل شرع في واجباته فقال وواجبه أي الغسل والمفرد المضاف للضمير من صيغ العام فصح الإخبار بقوله نية وموالاة",
       "sourceLines": "2532–2534",
       "digitalLocator": "PageV01P124–PageV01P125",
-      "note": "مقتطف شرح متصل يشرح النية والموالاة؛ لا توجد صفحة مطبوعة مثبتة لهذا الموضع في الشاهد الثاني بعد."
+      "note": "مقتطف شرح متصل يشرح النية والموالاة؛ لا توجد صفحة مطبوعة مثبتة لهذا الموضع في الشاهد الثاني بعد.",
+      "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/264/"
     }
   ],
   "reviewChecklist": [
