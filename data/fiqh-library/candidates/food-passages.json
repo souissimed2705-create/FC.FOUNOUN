@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "topic": "الذكاة: تعريفها وشروط أصل الذبح",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "مقتطفان متقابلان من متن مختصر خليل وشرح منح الجليل لتوجيه المراجعة فقط؛ لا يصلحان وحدهما لإصدار جواب. تبقى جميع الحقول pending إلى حين مراجعة النص والسياق والرتبة.",
+  "passages": [
+    {
+      "id": "food-khalil-definition-dhakah",
+      "text": "الذكاة قطع مميز يناكح تمام الحلقوم والودجين من المقدم بلا رفع قبل التمام",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في الذكاة",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1287–1293",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P077–PageV01P078"
+      },
+      "topics": [
+        "الذكاة",
+        "تعريف الذكاة",
+        "الحلقوم",
+        "الودجان",
+        "شروط الذبح"
+      ],
+      "notes": "هذا صدر العبارة المختصرة فقط؛ لا يستقل ببيان أهلية الذابح والاستثناءات والآلة والتسمية وحالات الصيد."
+    },
+    {
+      "id": "food-minah-definition-dhakah",
+      "text": "وشرعا السبب لإباحة أكل لحم حيوان غير محرم وأقسامها أربعة ذبح ونحر وعقر وما يموت به نحر الجراد فالذبح قطع جنس خرج عنه الخنق والنهش",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "section": "شرح باب الذكاة: تعريفها وأقسامها",
+        "sourceFile": "public/fiqh-library/minah-al-jalil/part-04.txt",
+        "sourceLines": "2582–2584",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "digitalLocator": "PageV02P405–PageV02P406"
+      },
+      "topics": [
+        "الذكاة",
+        "تعريف الذكاة",
+        "أقسام الذكاة",
+        "الذبح",
+        "النحر",
+        "العقر"
+      ],
+      "notes": "شرح تعريفي متصل ببداية باب الذكاة؛ لا يغني عن بقية تفصيلات عليش وشروط كل نوع."
+    }
+  ],
+  "reviewChecklist": [
+    "مقابلة نص خليل وشرح عليش حرفيا مع شاهد OpenITI وحفظ الفصل بين المتن والشرح.",
+    "قراءة بقية الباب في أهلية الذابح، والآلة، والتسمية، والصيد، والاستثناءات.",
+    "تحرير معنى الحلقوم والودجين وقيود القطع من سياق منح الجليل.",
+    "عدم تحويل PageV01P077–P078 أو PageV02P405–P406 إلى أرقام صفحات مطبوعة دون شاهد طبعة مستقل.",
+    "عدم اعتماد أي حكم أو رتبة قبل المراجعة العلمية."
+  ]
+}
