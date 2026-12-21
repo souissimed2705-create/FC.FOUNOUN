@@ -30,5 +30,50 @@
     "لا يُحوّل أي مقطع إلى verified إلا بعد مطابقة النص والسياق والنسبة والرتبة الفقهية ومراجعة بشرية مختصة.",
     "لا يُستخدم هذا الملف أو المرشحات لإصدار أجوبة عامة ما دامت حالة المكتبة not-ready."
   ],
-  "lastAudited": "2026-12-21"
+  "lastAudited": "2026-12-21",
+  "candidateCount": 8,
+  "pageCrossChecks": [
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 120,
+      "digitalLocator": "PageV01P118–PageV01P119",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 121,
+      "digitalLocator": "PageV01P118",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 122,
+      "digitalLocator": "PageV01P120",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 123,
+      "digitalLocator": "PageV01P122",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 128,
+      "digitalLocator": "PageV01P127",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": null,
+      "digitalLocator": "PageV01P124–PageV01P125",
+      "status": "digital locator only; printed page not independently checked"
+    }
+  ]
 }
