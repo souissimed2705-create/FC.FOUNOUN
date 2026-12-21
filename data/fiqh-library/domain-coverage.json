@@ -3365,10 +3365,12 @@
       "status": "pending-review"
     },
     "oaths": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/oaths-passages.json"
+      ],
+      "candidateCount": 2,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "food": {
       "candidateFiles": [
