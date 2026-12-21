@@ -9,7 +9,14 @@
     "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م",
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "conditions": "Non-commercial use, attribution, and share-alike for adapted material."
+    "conditions": "Non-commercial use, attribution, and share-alike for adapted material.",
+    "openitiRepository": "https://github.com/OpenITI/0775AH",
+    "openitiCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "openitiTextPath": "data/0767KhalilIbnIshaq/0767KhalilIbnIshaq.MukhtasarKhalil/0767KhalilIbnIshaq.MukhtasarKhalil.Shamela0011355-ara1",
+    "openitiTextUrl": "https://raw.githubusercontent.com/OpenITI/0775AH/6abbc68e11b268171fdcd86b571ee6e262edce4c/data/0767KhalilIbnIshaq/0767KhalilIbnIshaq.MukhtasarKhalil/0767KhalilIbnIshaq.MukhtasarKhalil.Shamela0011355-ara1",
+    "textLengthWords": 58725,
+    "textLengthCharacters": 237362,
+    "metadataFileUrl": "https://github.com/OpenITI/0775AH/blob/6abbc68e11b268171fdcd86b571ee6e262edce4c/data/0767KhalilIbnIshaq/0767KhalilIbnIshaq.MukhtasarKhalil/0767KhalilIbnIshaq.MukhtasarKhalil.Shamela0011355-ara1.yml"
   },
   "sections": [
     {
@@ -22,5 +29,5 @@
       "status": "located; exact page and heading checked; awaiting cross-check with Minah al-Jalil"
     }
   ],
-  "note": "هذه بيانات مواضع وروابط وليست نصوصاً منسوخة. لا يصدر النظام جواباً اعتماداً على مجرد وجود رابط؛ لا بد من مقاطع موثقة ومراجعة."
+  "note": "The standalone OpenITI source file has been located in the repository and its metadata confirms the edition, source witness, 58,725-word length, and license. The complete file is not copied into this app repository at this stage; runtime ingestion must preserve the stated license and validate structural/page markers."
 }
