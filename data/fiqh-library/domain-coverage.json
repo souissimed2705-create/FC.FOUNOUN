@@ -3413,6 +3413,14 @@
       "candidateCount": 2,
       "verifiedCount": 0,
       "status": "pending-review"
+    },
+    "divorce": {
+      "candidateFiles": [
+        "data/fiqh-library/candidates/divorce-passages.json"
+      ],
+      "candidateCount": 2,
+      "verifiedCount": 0,
+      "status": "pending-review"
     }
   },
   "candidateCoverageNotice": "الأعداد تمثل مقتطفات مرشحة لا مقاطع معتمدة. لا يفتح أي مجال للإجابة العامة إلا بعد استكمال مراجعة النص والسياق والرتبة الفقهية."
