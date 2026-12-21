@@ -226,3 +226,24 @@ test("missing Workers AI binding returns unavailable without a paid fallback", a
   assert.equal(response.status, 503);
   assert.equal(getAiCalls(), 0);
 });
+
+test("teaching paraphrases cannot satisfy source coverage or be quoted", async () => {
+  const teaching: TestPassage = {
+    ...khalil,
+    id: "khalil-teaching-summary",
+    kind: "matn",
+    reviewStatus: "verified",
+    text: "تلخيص تعليمي: النية والموالاة من واجبات الغسل",
+    source: {
+      work: "مختصر خليل",
+      author: "خليل بن إسحاق الجندي",
+      digitalLocator: "PageV01P022",
+      section: "فصل الغسل"
+    }
+  };
+  const { env, getAiCalls } = environment([teaching, minah]);
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string };
+  assert.equal(data.status, "insufficient_sources");
+  assert.equal(getAiCalls(), 0);
+});
