@@ -3351,10 +3351,12 @@
       "status": "pending-review"
     },
     "judiciary": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/judiciary-passages.json"
+      ],
+      "candidateCount": 2,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "inheritance": {
       "candidateFiles": [
