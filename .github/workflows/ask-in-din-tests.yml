@@ -7,6 +7,8 @@ on:
       - "functions/api/answer-contract.ts"
       - "functions/api/answer-contract.test.ts"
       - "functions/api/ask.ts"
+      - "components/AskInDin.tsx"
+      - "App.tsx"
       - "functions/api/ask.test.ts"
       - "functions/api/arabic-search.ts"
       - "functions/api/arabic-search.test.ts"
@@ -20,6 +22,8 @@ on:
       - "functions/api/answer-contract.ts"
       - "functions/api/answer-contract.test.ts"
       - "functions/api/ask.ts"
+      - "components/AskInDin.tsx"
+      - "App.tsx"
       - "functions/api/ask.test.ts"
       - "functions/api/arabic-search.ts"
       - "functions/api/arabic-search.test.ts"
@@ -45,3 +49,5 @@ jobs:
         run: npm ci --legacy-peer-deps
       - name: Test answer contract
         run: npm run test:ask
+      - name: Build application
+        run: npm run build
