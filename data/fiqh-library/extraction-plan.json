@@ -39,6 +39,7 @@
     "سائر أبواب الفقه"
   ],
   "workflow": [
+    "فحص ترخيص كل شاهد رقمي على حدة قبل إدخاله في corpus؛ لا ينتقل ترخيص متن خليل إلى منح الجليل أو أسهل المسالك.",
     "حصر أبواب مختصر خليل وفهرستها كلها.",
     "تحديد موضع كل باب في منح الجليل وتسجيل الجزء والصفحات المطبوعة.",
     "استخراج المتن وحده، ثم شرح عليش وحده، وحفظ رابط الشاهد الرقمي.",
@@ -63,6 +64,38 @@
       "بيانات طبعة أسهل المسالك وموضع باب الغسل"
     ],
     "extractedAndReviewed": "لم يتم بعد استخراج corpus كامل لأي من المصادر؛ ملف الغسل الحالي مقتطفات تلخيصية تجريبية فقط ولا يصلح لتوليد أجوبة عامة.",
-    "next": "بناء خريطة أبواب خليل ومطابقة فهرس منح الجليل باباً باباً، ثم البدء باستخراج النصوص والتحقق منها."
-  }
+    "next": "إنشاء طبقة المتن المرخصة لخليل مع الإسناد والترخيص، واستكمال فهرسة أبوابه؛ بالتوازي طلب/التحقق من أذونات إعادة استخدام منح الجليل وأسهل المسالك قبل نسخ نصوصهما.",
+    "licensedWitnesses": [
+      "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
+    ],
+    "rightsBlockedOrUnconfirmed": [
+      "منح الجليل: موقع إسلام ويب يذكر حصوله على حقوق نشر كتبه، لكن لم يثبت إذن إعادة نشر النص الكامل في تطبيق مستقل.",
+      "أسهل المسالك: طبعة دار عمار المحققة والتفريغ الرقمي لا يحملان ترخيص إعادة استخدام واضحاً في البيانات المتاحة."
+    ]
+  },
+  "sourceReuseRegister": [
+    {
+      "source": "مختصر خليل — OpenITI witness",
+      "status": "conditional-permission",
+      "license": "CC BY-NC-SA 4.0",
+      "conditions": [
+        "استعمال غير تجاري فقط",
+        "إسناد واضح إلى OpenITI والمصدر والطبعة",
+        "إتاحة أي مادة مشتقة من النص بالترخيص نفسه"
+      ],
+      "allowedForCorpus": "yes, only if the whole application/service remains non-commercial and share-alike terms are honored"
+    },
+    {
+      "source": "منح الجليل — Islamweb text library",
+      "status": "publication-rights-claimed-by-host; third-party republication permission not established",
+      "evidence": "Islamweb states that books in its Islamic library were published with rights obtained, but that statement does not itself grant this project permission to copy and redistribute the complete text.",
+      "allowedForCorpus": "do not mirror bulk text; use verified bibliographic locators and limited quotations where lawful, or obtain explicit permission"
+    },
+    {
+      "source": "أسهل المسالك — modern edited digital text",
+      "status": "modern edition and digital transcription rights not clarified",
+      "evidence": "The available digital record identifies Dar Ammar edition 1441/2020 and the editor, but no explicit reuse license was located.",
+      "allowedForCorpus": "do not copy the full modern edited text until permission/license is confirmed; use source references and limited quotations as permitted"
+    }
+  ]
 }
