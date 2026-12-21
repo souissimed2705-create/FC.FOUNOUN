@@ -21,7 +21,253 @@
         "التيمم",
         "الجبائر والجروح والمسح عليها",
         "الحيض والنفاس والاستحاضة"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-003",
+          "title": "باب في أحكام الطهارة وما يناسبهما",
+          "kind": "باب",
+          "lineStart": 68,
+          "lineEnd": 68,
+          "pageMarker": null,
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-004",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 69,
+          "lineEnd": 89,
+          "pageMarker": "PageV01P015",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-005",
+          "title": "فصل في بيان الأعيان الطاهرة من الأعيان النجسة",
+          "kind": "فصل",
+          "lineStart": 90,
+          "lineEnd": 110,
+          "pageMarker": "PageV01P016",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-006",
+          "title": "فصل في حكم إزالة النجاسة وما يعفى عنه منها",
+          "kind": "فصل",
+          "lineStart": 111,
+          "lineEnd": 134,
+          "pageMarker": "PageV01P017",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-007",
+          "title": "فصل في فرائض الوضوء وسننه وفضائله",
+          "kind": "فصل",
+          "lineStart": 135,
+          "lineEnd": 150,
+          "pageMarker": "PageV01P018",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-008",
+          "title": "سنن الوضوء",
+          "kind": "عنوان فرعي",
+          "lineStart": 151,
+          "lineEnd": 157,
+          "pageMarker": "PageV01P019",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-009",
+          "title": "فضائل الوضوء",
+          "kind": "عنوان فرعي",
+          "lineStart": 158,
+          "lineEnd": 166,
+          "pageMarker": "PageV01P020",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-010",
+          "title": "فصل في آداب قضاء الحاجة والاستنجاء",
+          "kind": "فصل",
+          "lineStart": 167,
+          "lineEnd": 183,
+          "pageMarker": "PageV01P020",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-011",
+          "title": "فصل في نواقض الوضوء",
+          "kind": "فصل",
+          "lineStart": 184,
+          "lineEnd": 200,
+          "pageMarker": "PageV01P021",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-012",
+          "title": "فصل في أحكام الغسل",
+          "kind": "فصل",
+          "lineStart": 201,
+          "lineEnd": 223,
+          "pageMarker": "PageV01P022",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-013",
+          "title": "فصل في المسح على الخف",
+          "kind": "فصل",
+          "lineStart": 224,
+          "lineEnd": 237,
+          "pageMarker": "PageV01P023",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-014",
+          "title": "فصل في التيمم",
+          "kind": "فصل",
+          "lineStart": 238,
+          "lineEnd": 262,
+          "pageMarker": "PageV01P024",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-015",
+          "title": "فصل في المسح على الجرح أو الجبيرة أو العصابة",
+          "kind": "فصل",
+          "lineStart": 263,
+          "lineEnd": 271,
+          "pageMarker": "PageV01P025",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-016",
+          "title": "فصل في الحيض والنفاس والإستحاضة",
+          "kind": "فصل",
+          "lineStart": 272,
+          "lineEnd": 285,
+          "pageMarker": "PageV01P026",
+          "sourceDomain": "الطهارة",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 21372
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": "V01P029",
+          "offset": 29042
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 43878
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": "V01P044",
+          "offset": 51998
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": "V01P047",
+          "offset": 56093
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": "V01P049",
+          "offset": 59028
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 61568
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 73103
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 86095
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 86164
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 87347
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": "V01P074",
+          "offset": 95434
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": "V01P084",
+          "offset": 109854
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": "V01P084",
+          "offset": 109885
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": "V01P084",
+          "offset": 110009
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 110085
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 110104
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 110165
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 110392
+        },
+        {
+          "needle": "الطهارة",
+          "pageMarker": null,
+          "offset": 120832
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "prayer",
@@ -35,7 +281,438 @@
         "السهو والإتمام والقضاء",
         "صلاة الجمعة والعيدين",
         "النوافل والوتر والجنائز"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-017",
+          "title": "باب في احكام الصلاة",
+          "kind": "باب",
+          "lineStart": 286,
+          "lineEnd": 286,
+          "pageMarker": null,
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-018",
+          "title": "بيان أوقات الصلوات الخمس",
+          "kind": "عنوان فرعي",
+          "lineStart": 287,
+          "lineEnd": 311,
+          "pageMarker": "PageV01P027",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-019",
+          "title": "فصل في الأذان والإقامة ومايتعلق بها",
+          "kind": "فصل",
+          "lineStart": 312,
+          "lineEnd": 323,
+          "pageMarker": "PageV01P028",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-020",
+          "title": "فصل في شروط صحة الصلاة: طهارة الحدث والخبث",
+          "kind": "فصل",
+          "lineStart": 324,
+          "lineEnd": 337,
+          "pageMarker": "PageV01P029",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-021",
+          "title": "فصل في ستر العورة وصفة الساتر",
+          "kind": "فصل",
+          "lineStart": 338,
+          "lineEnd": 354,
+          "pageMarker": "PageV01P029",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-022",
+          "title": "فصل في استقبال القبلة وما يتعلق به",
+          "kind": "فصل",
+          "lineStart": 355,
+          "lineEnd": 368,
+          "pageMarker": "PageV01P030",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-023",
+          "title": "فصل في فرائض الصلاة وسننها ومندوباتها ومكروهاتها",
+          "kind": "فصل",
+          "lineStart": 369,
+          "lineEnd": 383,
+          "pageMarker": "PageV01P031",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-024",
+          "title": "سنن ms013 الصلاة",
+          "kind": "عنوان فرعي",
+          "lineStart": 384,
+          "lineEnd": 392,
+          "pageMarker": "PageV01P032",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-025",
+          "title": "مندوبات الصلاة",
+          "kind": "عنوان فرعي",
+          "lineStart": 393,
+          "lineEnd": 407,
+          "pageMarker": "PageV01P032",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-026",
+          "title": "مكروهات الصلاة",
+          "kind": "عنوان فرعي",
+          "lineStart": 408,
+          "lineEnd": 418,
+          "pageMarker": "PageV01P033",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-027",
+          "title": "فصل في القيام وبدله ومراتبهما",
+          "kind": "فصل",
+          "lineStart": 419,
+          "lineEnd": 431,
+          "pageMarker": "PageV01P034",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-028",
+          "title": "فصل في قضاء الفائتة مطلقا",
+          "kind": "فصل",
+          "lineStart": 432,
+          "lineEnd": 445,
+          "pageMarker": "PageV01P034",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-029",
+          "title": "فصل في حكم سجود السهو وما يتعلق به",
+          "kind": "فصل",
+          "lineStart": 446,
+          "lineEnd": 499,
+          "pageMarker": "PageV01P035",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-030",
+          "title": "فصل في سجود التلاوة",
+          "kind": "فصل",
+          "lineStart": 500,
+          "lineEnd": 515,
+          "pageMarker": "PageV01P038",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-031",
+          "title": "فصل في بيان صلاة النافلة وحكمها",
+          "kind": "فصل",
+          "lineStart": 516,
+          "lineEnd": 535,
+          "pageMarker": "PageV01P039",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-032",
+          "title": "فصل في صلاة الجماعة وما يتصل بها من أحكام",
+          "kind": "فصل",
+          "lineStart": 536,
+          "lineEnd": 583,
+          "pageMarker": "PageV01P040",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-033",
+          "title": "فصل في أحكام الإستخلاف",
+          "kind": "فصل",
+          "lineStart": 584,
+          "lineEnd": 597,
+          "pageMarker": "PageV01P042",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-034",
+          "title": "فصل في أحكام صلاة السفر",
+          "kind": "فصل",
+          "lineStart": 598,
+          "lineEnd": 628,
+          "pageMarker": "PageV01P043",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-035",
+          "title": "فصل في صلاة الجمعة",
+          "kind": "فصل",
+          "lineStart": 629,
+          "lineEnd": 629,
+          "pageMarker": null,
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-036",
+          "title": "1-",
+          "kind": "عنوان فرعي",
+          "lineStart": 630,
+          "lineEnd": 642,
+          "pageMarker": "PageV01P044",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-037",
+          "title": "2-",
+          "kind": "عنوان فرعي",
+          "lineStart": 643,
+          "lineEnd": 647,
+          "pageMarker": "PageV01P045",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-038",
+          "title": "مندوبات الجمعة",
+          "kind": "عنوان فرعي",
+          "lineStart": 648,
+          "lineEnd": 658,
+          "pageMarker": "PageV01P045",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-039",
+          "title": "مسنونات الجمعة",
+          "kind": "عنوان فرعي",
+          "lineStart": 659,
+          "lineEnd": 662,
+          "pageMarker": "PageV01P046",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-040",
+          "title": "جائزات الجمعة",
+          "kind": "عنوان فرعي",
+          "lineStart": 663,
+          "lineEnd": 667,
+          "pageMarker": "PageV01P046",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-041",
+          "title": "مكروهات الجمعة",
+          "kind": "عنوان فرعي",
+          "lineStart": 668,
+          "lineEnd": 678,
+          "pageMarker": "PageV01P046",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-042",
+          "title": "فصل في صلاة الخوف",
+          "kind": "فصل",
+          "lineStart": 679,
+          "lineEnd": 690,
+          "pageMarker": "PageV01P046",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-043",
+          "title": "فصل في صلاة العيد",
+          "kind": "فصل",
+          "lineStart": 691,
+          "lineEnd": 707,
+          "pageMarker": "PageV01P047",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-044",
+          "title": "فصل في حكم صلاة الكسوف والخسوف",
+          "kind": "فصل",
+          "lineStart": 708,
+          "lineEnd": 715,
+          "pageMarker": "PageV01P048",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-045",
+          "title": "فصل في صلاة الاستسقاء",
+          "kind": "فصل",
+          "lineStart": 716,
+          "lineEnd": 723,
+          "pageMarker": "PageV01P048",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-046",
+          "title": "فصل في صلاة الجنازة وما يتعلق بالميت",
+          "kind": "فصل",
+          "lineStart": 724,
+          "lineEnd": 795,
+          "pageMarker": "PageV01P049",
+          "sourceDomain": "الصلاة",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": null,
+          "offset": 404073
+        },
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": null,
+          "offset": 404128
+        },
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": null,
+          "offset": 439842
+        },
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": null,
+          "offset": 439991
+        },
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": null,
+          "offset": 2072809
+        },
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": null,
+          "offset": 2281155
+        },
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": null,
+          "offset": 4388367
+        },
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": "V07P491",
+          "offset": 5417853
+        },
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": "V08P011",
+          "offset": 5491086
+        },
+        {
+          "needle": "كتاب الصلاة",
+          "pageMarker": null,
+          "offset": 5725555
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": null,
+          "offset": 8325
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": null,
+          "offset": 8456
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": "V01P016",
+          "offset": 9425
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": null,
+          "offset": 11524
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": null,
+          "offset": 11906
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": null,
+          "offset": 16572
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": null,
+          "offset": 22835
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": "V01P029",
+          "offset": 29077
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": "V01P029",
+          "offset": 29164
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": "V01P029",
+          "offset": 29364
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": null,
+          "offset": 43917
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": "V01P041",
+          "offset": 47563
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": "V01P043",
+          "offset": 50742
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": "V01P044",
+          "offset": 52041
+        },
+        {
+          "needle": "الصلاة",
+          "pageMarker": null,
+          "offset": 55555
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "zakat",
@@ -46,7 +723,208 @@
         "زكاة الأنعام",
         "زكاة الفطر",
         "المصارف والنية والتعجيل"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-047",
+          "title": "باب أحكام الزكاة",
+          "kind": "باب",
+          "lineStart": 796,
+          "lineEnd": 796,
+          "pageMarker": null,
+          "sourceDomain": "الزكاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-048",
+          "title": "زكاة الماشية",
+          "kind": "عنوان فرعي",
+          "lineStart": 797,
+          "lineEnd": 832,
+          "pageMarker": "PageV01P053",
+          "sourceDomain": "الزكاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-049",
+          "title": "زكاة الحرث",
+          "kind": "عنوان فرعي",
+          "lineStart": 833,
+          "lineEnd": 850,
+          "pageMarker": "PageV01P054",
+          "sourceDomain": "الزكاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-050",
+          "title": "زكاة النقود وما يتعلق بها",
+          "kind": "عنوان فرعي",
+          "lineStart": 851,
+          "lineEnd": 871,
+          "pageMarker": "PageV01P055",
+          "sourceDomain": "الزكاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-051",
+          "title": "زكاة الدين",
+          "kind": "عنوان فرعي",
+          "lineStart": 872,
+          "lineEnd": 884,
+          "pageMarker": "PageV01P056",
+          "sourceDomain": "الزكاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-052",
+          "title": "زكاة العروض",
+          "kind": "عنوان فرعي",
+          "lineStart": 885,
+          "lineEnd": 914,
+          "pageMarker": "PageV01P057",
+          "sourceDomain": "الزكاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-053",
+          "title": "زكاة المعادن",
+          "kind": "عنوان فرعي",
+          "lineStart": 915,
+          "lineEnd": 925,
+          "pageMarker": "PageV01P058",
+          "sourceDomain": "الزكاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-054",
+          "title": "فصل في مصرف الزكاة",
+          "kind": "فصل",
+          "lineStart": 926,
+          "lineEnd": 951,
+          "pageMarker": "PageV01P059",
+          "sourceDomain": "الزكاة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-055",
+          "title": "فصل في زكاة الفطر",
+          "kind": "فصل",
+          "lineStart": 952,
+          "lineEnd": 962,
+          "pageMarker": "PageV01P060",
+          "sourceDomain": "الزكاة",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "كتاب الزكاة",
+          "pageMarker": null,
+          "offset": 6021858
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V01P195",
+          "offset": 270430
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V01P530",
+          "offset": 766685
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V01P535",
+          "offset": 774378
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 776740
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V02P004",
+          "offset": 777021
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 779217
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V02P012",
+          "offset": 786324
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V02P013",
+          "offset": 787919
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 788618
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V02P014",
+          "offset": 789416
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 789693
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V02P016",
+          "offset": 792140
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 793348
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 797003
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 797507
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 798766
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 799129
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V02P021",
+          "offset": 799496
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": null,
+          "offset": 800123
+        },
+        {
+          "needle": "الزكاة",
+          "pageMarker": "V02P022",
+          "offset": 800881
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "fasting",
@@ -57,7 +935,143 @@
         "القضاء والكفارة والفدية",
         "أحكام المرض والسفر",
         "الاعتكاف وليلة القدر"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-056",
+          "title": "باب أحكام الصيام",
+          "kind": "باب",
+          "lineStart": 963,
+          "lineEnd": 1020,
+          "pageMarker": "PageV01P061",
+          "sourceDomain": "الصيام",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-057",
+          "title": "فصل في حكم الاعتكاف",
+          "kind": "فصل",
+          "lineStart": 1021,
+          "lineEnd": 1044,
+          "pageMarker": "PageV01P064",
+          "sourceDomain": "الصيام",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "كتاب الصيام",
+          "pageMarker": null,
+          "offset": 6072928
+        },
+        {
+          "needle": "كتاب الصيام",
+          "pageMarker": "V09P550",
+          "offset": 7205542
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 22508
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 113661
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": "V01P470",
+          "offset": 675922
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": "V02P107",
+          "offset": 922659
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 923955
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 925550
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 931223
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 934973
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 939980
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 942031
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": "V02P121",
+          "offset": 943951
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 948674
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 950323
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 952196
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 964784
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 969858
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": "V02P139",
+          "offset": 970148
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": null,
+          "offset": 970784
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": "V02P147",
+          "offset": 982011
+        },
+        {
+          "needle": "الصيام",
+          "pageMarker": "V02P149",
+          "offset": 985237
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "hajj",
@@ -68,7 +1082,178 @@
         "الطواف والسعي والوقوف",
         "محظورات الإحرام والفدية",
         "الهدي والدماء والقضاء"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-058",
+          "title": "باب في أحكام كتاب الحج والعمرة",
+          "kind": "باب",
+          "lineStart": 1045,
+          "lineEnd": 1045,
+          "pageMarker": null,
+          "sourceDomain": "الحج والعمرة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-059",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 1046,
+          "lineEnd": 1169,
+          "pageMarker": "PageV01P066",
+          "sourceDomain": "الحج والعمرة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-060",
+          "title": "فصل في محظورات الإحرام",
+          "kind": "فصل",
+          "lineStart": 1170,
+          "lineEnd": 1266,
+          "pageMarker": "PageV01P072",
+          "sourceDomain": "الحج والعمرة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-061",
+          "title": "فصل في ms049 موانع الحج والعمرة بعد الإحرام",
+          "kind": "فصل",
+          "lineStart": 1267,
+          "lineEnd": 1286,
+          "pageMarker": "PageV01P076",
+          "sourceDomain": "الحج والعمرة",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "كتاب الحج",
+          "pageMarker": "V02P133",
+          "offset": 961501
+        },
+        {
+          "needle": "كتاب الحج",
+          "pageMarker": "V03P116",
+          "offset": 1661814
+        },
+        {
+          "needle": "كتاب الحج",
+          "pageMarker": null,
+          "offset": 1662438
+        },
+        {
+          "needle": "باب الحج",
+          "pageMarker": null,
+          "offset": 1229376
+        },
+        {
+          "needle": "باب الحج",
+          "pageMarker": null,
+          "offset": 1899010
+        },
+        {
+          "needle": "باب الحج",
+          "pageMarker": null,
+          "offset": 3896345
+        },
+        {
+          "needle": "باب الحج",
+          "pageMarker": "V06P081",
+          "offset": 4006988
+        },
+        {
+          "needle": "باب الحج",
+          "pageMarker": "V06P082",
+          "offset": 4008401
+        },
+        {
+          "needle": "باب الحج",
+          "pageMarker": null,
+          "offset": 4008725
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 13521
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 31149
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 31205
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 44859
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 113757
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 138859
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": "V01P104",
+          "offset": 138991
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 139922
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 140047
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": "V01P151",
+          "offset": 207334
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 210570
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 217342
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 226907
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": "V01P195",
+          "offset": 270344
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 335089
+        },
+        {
+          "needle": "الحج",
+          "pageMarker": null,
+          "offset": 335610
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "marriage",
@@ -81,7 +1266,393 @@
         "الظهار والإيلاء واللعان",
         "العدة والاستبراء والنسب",
         "الحضانة والرضاع والنفقات"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-074",
+          "title": "باب في أحكام النكاح وما يتبعه",
+          "kind": "باب",
+          "lineStart": 1621,
+          "lineEnd": 1621,
+          "pageMarker": null,
+          "sourceDomain": "الأسرة والنكاح",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-075",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 1622,
+          "lineEnd": 1754,
+          "pageMarker": "PageV01P096",
+          "sourceDomain": "الأسرة والنكاح",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-076",
+          "title": "فصل في الخيار لأحد الزوجين",
+          "kind": "فصل",
+          "lineStart": 1755,
+          "lineEnd": 1788,
+          "pageMarker": "PageV01P102",
+          "sourceDomain": "الأسرة والنكاح",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-077",
+          "title": "فصل في خيار الأمة",
+          "kind": "فصل",
+          "lineStart": 1789,
+          "lineEnd": 1797,
+          "pageMarker": "PageV01P104",
+          "sourceDomain": "الأسرة والنكاح",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-078",
+          "title": "فصل في الصداق وأحكامه",
+          "kind": "فصل",
+          "lineStart": 1798,
+          "lineEnd": 1897,
+          "pageMarker": "PageV01P104",
+          "sourceDomain": "الأسرة والنكاح",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-079",
+          "title": "فصل في بيان أحكام تنازع الزوجين",
+          "kind": "فصل",
+          "lineStart": 1898,
+          "lineEnd": 1922,
+          "pageMarker": "PageV01P109",
+          "sourceDomain": "الأسرة والنكاح",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-080",
+          "title": "فصل في الوليمة",
+          "kind": "فصل",
+          "lineStart": 1923,
+          "lineEnd": 1929,
+          "pageMarker": "PageV01P110",
+          "sourceDomain": "الأسرة والنكاح",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-081",
+          "title": "فصل في بيان القسم للزوجات وما يناسبه",
+          "kind": "فصل",
+          "lineStart": 1930,
+          "lineEnd": 1955,
+          "pageMarker": "PageV01P110",
+          "sourceDomain": "الأسرة والنكاح",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-082",
+          "title": "باب في الخلع وما يتعلق به",
+          "kind": "باب",
+          "lineStart": 1956,
+          "lineEnd": 1956,
+          "pageMarker": null,
+          "sourceDomain": "الأسرة والطلاق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-083",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 1957,
+          "lineEnd": 2011,
+          "pageMarker": "PageV01P112",
+          "sourceDomain": "الأسرة والطلاق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-084",
+          "title": "فصل في أركان الطلاق",
+          "kind": "فصل",
+          "lineStart": 2012,
+          "lineEnd": 2123,
+          "pageMarker": "PageV01P114",
+          "sourceDomain": "الأسرة والطلاق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-085",
+          "title": "فصل في أحكام الإستنابة على الطلاق وأنواعها",
+          "kind": "فصل",
+          "lineStart": 2124,
+          "lineEnd": 2152,
+          "pageMarker": "PageV01P120",
+          "sourceDomain": "الأسرة والطلاق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-086",
+          "title": "فصل في أحكام الرجعة",
+          "kind": "فصل",
+          "lineStart": 2153,
+          "lineEnd": 2176,
+          "pageMarker": "PageV01P121",
+          "sourceDomain": "الأسرة والطلاق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-087",
+          "title": "باب في الإيلاء وما يتعلق به",
+          "kind": "باب",
+          "lineStart": 2177,
+          "lineEnd": 2206,
+          "pageMarker": "PageV01P123",
+          "sourceDomain": "الأسرة والطلاق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-088",
+          "title": "باب في الظهار وأحكامه وما يتعلق به",
+          "kind": "باب",
+          "lineStart": 2207,
+          "lineEnd": 2259,
+          "pageMarker": "PageV01P125",
+          "sourceDomain": "الأسرة والطلاق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-089",
+          "title": "باب في أحكام اللعان وما يتعلق به",
+          "kind": "باب",
+          "lineStart": 2260,
+          "lineEnd": 2290,
+          "pageMarker": "PageV01P128",
+          "sourceDomain": "الأسرة والأنساب",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-090",
+          "title": "باب في العدة",
+          "kind": "باب",
+          "lineStart": 2291,
+          "lineEnd": 2291,
+          "pageMarker": null,
+          "sourceDomain": "الأسرة والعدة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-091",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 2292,
+          "lineEnd": 2325,
+          "pageMarker": "PageV01P130",
+          "sourceDomain": "الأسرة والعدة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-092",
+          "title": "فصل في مسائل زوجة المفقود",
+          "kind": "فصل",
+          "lineStart": 2326,
+          "lineEnd": 2364,
+          "pageMarker": "PageV01P131",
+          "sourceDomain": "الأسرة والعدة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-093",
+          "title": "فصل في أحكام الاستبراء",
+          "kind": "فصل",
+          "lineStart": 2365,
+          "lineEnd": 2388,
+          "pageMarker": "PageV01P133",
+          "sourceDomain": "الأسرة والعدة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-094",
+          "title": "فصل في بيان أحكام تداخل العدة والاستبراء",
+          "kind": "فصل",
+          "lineStart": 2389,
+          "lineEnd": 2400,
+          "pageMarker": "PageV01P134",
+          "sourceDomain": "الأسرة والعدة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-095",
+          "title": "باب في أحكام الرضاع",
+          "kind": "باب",
+          "lineStart": 2401,
+          "lineEnd": 2417,
+          "pageMarker": "PageV01P135",
+          "sourceDomain": "الأسرة والرضاع",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-096",
+          "title": "باب في النفقة بالنكاح والملك والقرابة",
+          "kind": "باب",
+          "lineStart": 2418,
+          "lineEnd": 2418,
+          "pageMarker": null,
+          "sourceDomain": "الأسرة والنفقات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-097",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 2419,
+          "lineEnd": 2462,
+          "pageMarker": "PageV01P136",
+          "sourceDomain": "الأسرة والنفقات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-098",
+          "title": "فصل في النفقة الرقيق والدابة والقريب وخادمه و",
+          "kind": "فصل",
+          "lineStart": 2463,
+          "lineEnd": 2463,
+          "pageMarker": null,
+          "sourceDomain": "الأسرة والنفقات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-099",
+          "title": "الحضانة",
+          "kind": "عنوان فرعي",
+          "lineStart": 2464,
+          "lineEnd": 2479,
+          "pageMarker": "PageV01P138",
+          "sourceDomain": "الأسرة والنفقات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-100",
+          "title": "الحضانة",
+          "kind": "عنوان فرعي",
+          "lineStart": 2480,
+          "lineEnd": 2498,
+          "pageMarker": "PageV01P139",
+          "sourceDomain": "الأسرة والنفقات",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "كتاب الطلاق",
+          "pageMarker": null,
+          "offset": 2467949
+        },
+        {
+          "needle": "باب الطلاق",
+          "pageMarker": null,
+          "offset": 2652602
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": null,
+          "offset": 963485
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": null,
+          "offset": 1013688
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V02P258",
+          "offset": 1147031
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P004",
+          "offset": 1498952
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P006",
+          "offset": 1501766
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": null,
+          "offset": 1511828
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P013",
+          "offset": 1512395
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P013",
+          "offset": 1512446
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P014",
+          "offset": 1513115
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P014",
+          "offset": 1513175
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": null,
+          "offset": 1514557
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": null,
+          "offset": 1514644
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": null,
+          "offset": 1514733
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P018",
+          "offset": 1518823
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P018",
+          "offset": 1518953
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P019",
+          "offset": 1520397
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P019",
+          "offset": 1520464
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P028",
+          "offset": 1531606
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": null,
+          "offset": 1534513
+        },
+        {
+          "needle": "الطلاق",
+          "pageMarker": "V03P031",
+          "offset": 1534904
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "inheritance",
@@ -92,7 +1663,153 @@
         "الحجب والعول والرد",
         "الوصايا والوقف",
         "التركات والديون"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-157",
+          "title": "باب في بيان أحكام الوقف",
+          "kind": "باب",
+          "lineStart": 3816,
+          "lineEnd": 3858,
+          "pageMarker": "PageV01P212",
+          "sourceDomain": "الوقف",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-158",
+          "title": "باب في أحكام الهبة ومتعلقاتها",
+          "kind": "باب",
+          "lineStart": 3859,
+          "lineEnd": 3893,
+          "pageMarker": "PageV01P214",
+          "sourceDomain": "الهبة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-176",
+          "title": "باب في بيان أحكام الوصية",
+          "kind": "باب",
+          "lineStart": 4581,
+          "lineEnd": 4654,
+          "pageMarker": "PageV01P256",
+          "sourceDomain": "الوصايا",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-177",
+          "title": "باب في بيان الفرائض",
+          "kind": "باب",
+          "lineStart": 4655,
+          "lineEnd": 4738,
+          "pageMarker": "PageV01P260",
+          "sourceDomain": "الفرائض والمواريث",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 116554
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": "V01P091",
+          "offset": 120253
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 268283
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 268517
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 342719
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 354407
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 417212
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": "V01P347",
+          "offset": 495258
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": "V01P462",
+          "offset": 664488
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": "V02P106",
+          "offset": 921476
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 1817586
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 1849368
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": "V03P404",
+          "offset": 2094638
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": "V07P486",
+          "offset": 5410425
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": "V07P486",
+          "offset": 5410482
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 5671935
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 5677412
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 5679881
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": null,
+          "offset": 5865557
+        },
+        {
+          "needle": "الفرائض",
+          "pageMarker": "V08P544",
+          "offset": 6327104
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "sales",
@@ -104,7 +1821,403 @@
         "الخيارات والعيوب",
         "الغرر والجهالة والاحتكار",
         "القبض والتصرف في المبيع"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-101",
+          "title": "القسم الثاني: في المعاملات",
+          "kind": "قسم",
+          "lineStart": 2499,
+          "lineEnd": 2499,
+          "pageMarker": null,
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-102",
+          "title": "باب في أحكام: البيع شروط الصحة واللزوم",
+          "kind": "باب",
+          "lineStart": 2500,
+          "lineEnd": 2500,
+          "pageMarker": null,
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-103",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 2501,
+          "lineEnd": 2508,
+          "pageMarker": "PageV01P143",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-104",
+          "title": "شروط الجواز (تتعلق بالبائع)",
+          "kind": "عنوان فرعي",
+          "lineStart": 2509,
+          "lineEnd": 2518,
+          "pageMarker": "PageV01P143",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-105",
+          "title": "شروط المشتري",
+          "kind": "عنوان فرعي",
+          "lineStart": 2519,
+          "lineEnd": 2540,
+          "pageMarker": "PageV01P143",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-106",
+          "title": "شروط الجزاف",
+          "kind": "عنوان فرعي",
+          "lineStart": 2541,
+          "lineEnd": 2548,
+          "pageMarker": "PageV01P144",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-107",
+          "title": "ما يجوز في الجزاف",
+          "kind": "عنوان فرعي",
+          "lineStart": 2549,
+          "lineEnd": 2557,
+          "pageMarker": "PageV01P145",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-108",
+          "title": "موانع البيع",
+          "kind": "عنوان فرعي",
+          "lineStart": 2558,
+          "lineEnd": 2593,
+          "pageMarker": "PageV01P145",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-109",
+          "title": "فصل في بيان ما يحرم فيه ربا الفضل والنساء من الطعام ومتعلقاته",
+          "kind": "فصل",
+          "lineStart": 2594,
+          "lineEnd": 2650,
+          "pageMarker": "PageV01P147",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-110",
+          "title": "فصل في بيع الآجال وأحكامه",
+          "kind": "فصل",
+          "lineStart": 2651,
+          "lineEnd": 2673,
+          "pageMarker": "PageV01P150",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-111",
+          "title": "فصل في بيان العينة وأحكامه",
+          "kind": "فصل",
+          "lineStart": 2674,
+          "lineEnd": 2686,
+          "pageMarker": "PageV01P151",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-112",
+          "title": "فصل في البيع بشرط الخيار",
+          "kind": "فصل",
+          "lineStart": 2687,
+          "lineEnd": 2701,
+          "pageMarker": "PageV01P152",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-113",
+          "title": "موانع شرط الخيار",
+          "kind": "عنوان فرعي",
+          "lineStart": 2702,
+          "lineEnd": 2715,
+          "pageMarker": "PageV01P153",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-114",
+          "title": "شروط بيع الاختيار (التروي)",
+          "kind": "عنوان فرعي",
+          "lineStart": 2716,
+          "lineEnd": 2721,
+          "pageMarker": "PageV01P153",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-115",
+          "title": "خيار العيب (أي رد البيع)",
+          "kind": "عنوان فرعي",
+          "lineStart": 2722,
+          "lineEnd": 2756,
+          "pageMarker": "PageV01P154",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-116",
+          "title": "أحكام التدليس",
+          "kind": "عنوان فرعي",
+          "lineStart": 2757,
+          "lineEnd": 2766,
+          "pageMarker": "PageV01P155",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-117",
+          "title": "التنازع أسباب رد المبيع",
+          "kind": "عنوان فرعي",
+          "lineStart": 2767,
+          "lineEnd": 2780,
+          "pageMarker": "PageV01P156",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-118",
+          "title": "فيما اختلف فيه (أي المشهور) عدم الرد به",
+          "kind": "عنوان فرعي",
+          "lineStart": 2781,
+          "lineEnd": 2795,
+          "pageMarker": "PageV01P156",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-119",
+          "title": "ضمان الصحيح والفاسد من البيع",
+          "kind": "عنوان فرعي",
+          "lineStart": 2796,
+          "lineEnd": 2810,
+          "pageMarker": "PageV01P157",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-120",
+          "title": "ما يحترز في قيد البيع",
+          "kind": "عنوان فرعي",
+          "lineStart": 2811,
+          "lineEnd": 2821,
+          "pageMarker": "PageV01P158",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-121",
+          "title": "فصل في أحكام المرابحة",
+          "kind": "فصل",
+          "lineStart": 2822,
+          "lineEnd": 2840,
+          "pageMarker": "PageV01P158",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-122",
+          "title": "فصل في بيان ما يتناوله البيع وما لا يتناوله",
+          "kind": "فصل",
+          "lineStart": 2841,
+          "lineEnd": 2874,
+          "pageMarker": "PageV01P159",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-123",
+          "title": "فصل في أحكام اختلاف المتبايعين",
+          "kind": "فصل",
+          "lineStart": 2875,
+          "lineEnd": 2889,
+          "pageMarker": "PageV01P161",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-124",
+          "title": "باب في بيان أحكام السلم",
+          "kind": "باب",
+          "lineStart": 2890,
+          "lineEnd": 2890,
+          "pageMarker": null,
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-125",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 2891,
+          "lineEnd": 2951,
+          "pageMarker": "PageV01P162",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-126",
+          "title": "فصل في بيان أحكام القرض ومتعلقاته",
+          "kind": "فصل",
+          "lineStart": 2952,
+          "lineEnd": 2961,
+          "pageMarker": "PageV01P164",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-127",
+          "title": "فصل ms119 في بيان المقاصة",
+          "kind": "فصل",
+          "lineStart": 2962,
+          "lineEnd": 2970,
+          "pageMarker": "PageV01P165",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-128",
+          "title": "باب في أحكام الرهن",
+          "kind": "باب",
+          "lineStart": 2971,
+          "lineEnd": 3028,
+          "pageMarker": "PageV01P166",
+          "sourceDomain": "المعاملات المالية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-146",
+          "title": "باب في حقيقة الشفعة1 وأحكامها",
+          "kind": "باب",
+          "lineStart": 3484,
+          "lineEnd": 3532,
+          "pageMarker": "PageV01P193",
+          "sourceDomain": "الشفعة",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "الربا",
+          "pageMarker": "V01P186",
+          "offset": 257838
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 303708
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 368458
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 393150
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": "V01P297",
+          "offset": 422640
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 590126
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": "V01P412",
+          "offset": 591747
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 653508
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": "V01P457",
+          "offset": 657347
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": "V01P457",
+          "offset": 657387
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": "V01P457",
+          "offset": 657545
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 1173550
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 1643710
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": "V03P104",
+          "offset": 1643912
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 1722618
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 1730418
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 1762310
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": "V03P236",
+          "offset": 1840455
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 1995014
+        },
+        {
+          "needle": "الربا",
+          "pageMarker": null,
+          "offset": 2283453
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "finance",
@@ -116,7 +2229,180 @@
         "الإجارة والكراء",
         "الجعالة والمساقاة والمزارعة",
         "الديون والوفاء والإفلاس"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-129",
+          "title": "باب في بيان أحكام إحاطة الدين بمال المدين والتفليس",
+          "kind": "باب",
+          "lineStart": 3029,
+          "lineEnd": 3085,
+          "pageMarker": "PageV01P169",
+          "sourceDomain": "الديون والإفلاس",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-130",
+          "title": "باب في بيان أسباب الحجر1 وأحكامه ومتعلقاته",
+          "kind": "باب",
+          "lineStart": 3086,
+          "lineEnd": 3119,
+          "pageMarker": "PageV01P172",
+          "sourceDomain": "الحجر وأهلية التصرف",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-132",
+          "title": "باب في بيان شروط الحوالة ومتعلقاتها",
+          "kind": "باب",
+          "lineStart": 3148,
+          "lineEnd": 3157,
+          "pageMarker": "PageV01P175",
+          "sourceDomain": "المعاملات والحوالة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-133",
+          "title": "باب في بيان الضمان وأقسامه",
+          "kind": "باب",
+          "lineStart": 3158,
+          "lineEnd": 3194,
+          "pageMarker": "PageV01P176",
+          "sourceDomain": "المعاملات والضمان",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-134",
+          "title": "باب في بيان حقيقة الشركة وأقسامها وأحكامها",
+          "kind": "باب",
+          "lineStart": 3195,
+          "lineEnd": 3195,
+          "pageMarker": null,
+          "sourceDomain": "الشركات والقراض",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-135",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 3196,
+          "lineEnd": 3252,
+          "pageMarker": "PageV01P178",
+          "sourceDomain": "الشركات والقراض",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-136",
+          "title": "فصل في بيان أحكام الشركة في الزرع",
+          "kind": "فصل",
+          "lineStart": 3253,
+          "lineEnd": 3262,
+          "pageMarker": "PageV01P180",
+          "sourceDomain": "الشركات والقراض",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-137",
+          "title": "باب في أحكام الوكالة",
+          "kind": "باب",
+          "lineStart": 3263,
+          "lineEnd": 3310,
+          "pageMarker": "PageV01P181",
+          "sourceDomain": "المعاملات والوكالة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-147",
+          "title": "باب في أحكام القسمة ومتعلقاتها",
+          "kind": "باب",
+          "lineStart": 3533,
+          "lineEnd": 3571,
+          "pageMarker": "PageV01P196",
+          "sourceDomain": "القسمة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-148",
+          "title": "باب في بيان أحكام القراض",
+          "kind": "باب",
+          "lineStart": 3572,
+          "lineEnd": 3619,
+          "pageMarker": "PageV01P198",
+          "sourceDomain": "الشركات والقراض",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-149",
+          "title": "باب في بيان أحكام المساقاة",
+          "kind": "باب",
+          "lineStart": 3620,
+          "lineEnd": 3645,
+          "pageMarker": "PageV01P201",
+          "sourceDomain": "المعاملات الزراعية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-150",
+          "title": "باب في أحكام المغارسة",
+          "kind": "باب",
+          "lineStart": 3646,
+          "lineEnd": 3666,
+          "pageMarker": "PageV01P203",
+          "sourceDomain": "المعاملات الزراعية",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-151",
+          "title": "باب في أحكام الإجارة والكراء",
+          "kind": "باب",
+          "lineStart": 3667,
+          "lineEnd": 3667,
+          "pageMarker": null,
+          "sourceDomain": "الإجارة والكراء",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-152",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 3668,
+          "lineEnd": 3723,
+          "pageMarker": "PageV01P204",
+          "sourceDomain": "الإجارة والكراء",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-153",
+          "title": "فصل في أحكام كراء الدواب",
+          "kind": "فصل",
+          "lineStart": 3724,
+          "lineEnd": 3742,
+          "pageMarker": "PageV01P206",
+          "sourceDomain": "الإجارة والكراء",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-154",
+          "title": "فصل في أحكام كراء الحمام والدار والأرض وما يناسبها",
+          "kind": "فصل",
+          "lineStart": 3743,
+          "lineEnd": 3783,
+          "pageMarker": "PageV01P207",
+          "sourceDomain": "الإجارة والكراء",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-155",
+          "title": "باب في أحكام الجعل وما يتعلق به",
+          "kind": "باب",
+          "lineStart": 3784,
+          "lineEnd": 3792,
+          "pageMarker": "PageV01P210",
+          "sourceDomain": "الجعل",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review"
     },
     {
       "id": "oaths",
@@ -127,7 +2413,168 @@
         "النذر وأحكامه",
         "كفارة اليمين",
         "الكفارات الأخرى بحسب مواضعها"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-066",
+          "title": "باب في اليمين",
+          "kind": "باب",
+          "lineStart": 1363,
+          "lineEnd": 1363,
+          "pageMarker": null,
+          "sourceDomain": "الأيمان والنذور والكفارات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-067",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 1364,
+          "lineEnd": 1452,
+          "pageMarker": "PageV01P082",
+          "sourceDomain": "الأيمان والنذور والكفارات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-068",
+          "title": "فصل في النذر ms057",
+          "kind": "فصل",
+          "lineStart": 1453,
+          "lineEnd": 1486,
+          "pageMarker": "PageV01P086",
+          "sourceDomain": "الأيمان والنذور والكفارات",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "كتاب الأيمان",
+          "pageMarker": null,
+          "offset": 2052639
+        },
+        {
+          "needle": "كتاب الأيمان",
+          "pageMarker": "V03P410",
+          "offset": 2103192
+        },
+        {
+          "needle": "كتاب الأيمان",
+          "pageMarker": null,
+          "offset": 2390846
+        },
+        {
+          "needle": "كتاب الأيمان",
+          "pageMarker": null,
+          "offset": 2421857
+        },
+        {
+          "needle": "كتاب الأيمان",
+          "pageMarker": "V04P070",
+          "offset": 2422445
+        },
+        {
+          "needle": "كتاب الأيمان",
+          "pageMarker": null,
+          "offset": 2422515
+        },
+        {
+          "needle": "كتاب الأيمان",
+          "pageMarker": null,
+          "offset": 2496197
+        },
+        {
+          "needle": "كتاب الأيمان",
+          "pageMarker": null,
+          "offset": 2531398
+        },
+        {
+          "needle": "كتاب الأيمان",
+          "pageMarker": "V08P563",
+          "offset": 6357716
+        },
+        {
+          "needle": "باب الأيمان",
+          "pageMarker": "V04P096",
+          "offset": 2461424
+        },
+        {
+          "needle": "باب الأيمان",
+          "pageMarker": null,
+          "offset": 2461552
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": "V03P014",
+          "offset": 1513166
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": "V03P015",
+          "offset": 1514054
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": null,
+          "offset": 1514302
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": "V03P018",
+          "offset": 1518746
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": "V03P018",
+          "offset": 1518977
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": null,
+          "offset": 1535460
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": "V03P032",
+          "offset": 1536203
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": "V03P032",
+          "offset": 1536241
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": null,
+          "offset": 1540263
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": "V03P105",
+          "offset": 1645977
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": null,
+          "offset": 2052644
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": null,
+          "offset": 2080435
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": "V03P410",
+          "offset": 2103197
+        },
+        {
+          "needle": "الأيمان",
+          "pageMarker": null,
+          "offset": 2384202
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "food",
@@ -138,7 +2585,153 @@
         "الصيد والآلة والتسمية",
         "الذبائح والأنعام",
         "الأشربة"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-062",
+          "title": "باب في الذكاة",
+          "kind": "باب",
+          "lineStart": 1287,
+          "lineEnd": 1287,
+          "pageMarker": null,
+          "sourceDomain": "الذبائح والأطعمة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-063",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 1288,
+          "lineEnd": 1324,
+          "pageMarker": "PageV01P078",
+          "sourceDomain": "الذبائح والأطعمة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-064",
+          "title": "فصل فيما يباح من الأطعمة والأشربة",
+          "kind": "فصل",
+          "lineStart": 1325,
+          "lineEnd": 1333,
+          "pageMarker": "PageV01P080",
+          "sourceDomain": "الذبائح والأطعمة",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 21033
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": "V01P045",
+          "offset": 53168
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": "V01P045",
+          "offset": 53290
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 125900
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": "V02P405",
+          "offset": 1362800
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": "V02P407",
+          "offset": 1365870
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": "V02P407",
+          "offset": 1366129
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1366961
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1369761
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": "V02P411",
+          "offset": 1372654
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1372849
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1372906
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1373088
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1373195
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1379816
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1380212
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": "V02P416",
+          "offset": 1380639
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1381623
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1384648
+        },
+        {
+          "needle": "الذكاة",
+          "pageMarker": null,
+          "offset": 1387428
+        },
+        {
+          "needle": "الذبائح",
+          "pageMarker": null,
+          "offset": 1375462
+        },
+        {
+          "needle": "الذبائح",
+          "pageMarker": "V02P430",
+          "offset": 1402737
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "vows",
@@ -148,7 +2741,20 @@
         "العيوب والسن والإجزاء",
         "القسمة والانتفاع",
         "العقيقة وأحكامها"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-065",
+          "title": "باب في حكم الاضحية والعقيقة",
+          "kind": "باب",
+          "lineStart": 1334,
+          "lineEnd": 1362,
+          "pageMarker": "PageV01P080",
+          "sourceDomain": "الأضحية والعقيقة",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review"
     },
     {
       "id": "judiciary",
@@ -159,7 +2765,258 @@
         "الإقرار واليمين القضائية",
         "الصلح والتحكيم",
         "اللقطة والوديعة والعارية والغصب"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-131",
+          "title": "باب في بيان أحكام أقسام الصلح",
+          "kind": "باب",
+          "lineStart": 3120,
+          "lineEnd": 3147,
+          "pageMarker": "PageV01P174",
+          "sourceDomain": "المعاملات والصلح",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-138",
+          "title": "باب في بيان أحكام الإقرار",
+          "kind": "باب",
+          "lineStart": 3311,
+          "lineEnd": 3311,
+          "pageMarker": null,
+          "sourceDomain": "الإقرار والحقوق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-139",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 3312,
+          "lineEnd": 3349,
+          "pageMarker": "PageV01P184",
+          "sourceDomain": "الإقرار والحقوق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-140",
+          "title": "فصل في بيان أحكام الاستلحاق1 (الإقرار بالنسب)",
+          "kind": "فصل",
+          "lineStart": 3350,
+          "lineEnd": 3369,
+          "pageMarker": "PageV01P185",
+          "sourceDomain": "الإقرار والحقوق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-141",
+          "title": "باب في بيان أحكام الوديعة ومتعلقاتها",
+          "kind": "باب",
+          "lineStart": 3370,
+          "lineEnd": 3400,
+          "pageMarker": "PageV01P187",
+          "sourceDomain": "الأمانات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-142",
+          "title": "باب في بيان أحكام العارية",
+          "kind": "باب",
+          "lineStart": 3401,
+          "lineEnd": 3419,
+          "pageMarker": "PageV01P189",
+          "sourceDomain": "الأمانات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-143",
+          "title": "باب في بيان حقيقة الغصب وأحكامه وما يتعلق به",
+          "kind": "باب",
+          "lineStart": 3420,
+          "lineEnd": 3420,
+          "pageMarker": null,
+          "sourceDomain": "الغصب والإتلاف",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-144",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 3421,
+          "lineEnd": 3458,
+          "pageMarker": "PageV01P190",
+          "sourceDomain": "الغصب والإتلاف",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-145",
+          "title": "فصل في بيان أحكام الإستحقاق",
+          "kind": "فصل",
+          "lineStart": 3459,
+          "lineEnd": 3483,
+          "pageMarker": "PageV01P191",
+          "sourceDomain": "الغصب والإتلاف",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-159",
+          "title": "باب في اللقطة والضالة والآبق واللقيط",
+          "kind": "باب",
+          "lineStart": 3894,
+          "lineEnd": 3928,
+          "pageMarker": "PageV01P216",
+          "sourceDomain": "اللقطة واللقيط",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-160",
+          "title": "باب في شروط القضاء وأحكامه",
+          "kind": "باب",
+          "lineStart": 3929,
+          "lineEnd": 3998,
+          "pageMarker": "PageV01P218",
+          "sourceDomain": "القضاء",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-161",
+          "title": "باب في أحكام الشهادة",
+          "kind": "باب",
+          "lineStart": 3999,
+          "lineEnd": 4143,
+          "pageMarker": "PageV01P222",
+          "sourceDomain": "الشهادات",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahKeywordLocatorCandidates": [
+        {
+          "needle": "باب القضاء",
+          "pageMarker": "V02P470",
+          "offset": 1464355
+        },
+        {
+          "needle": "باب القضاء",
+          "pageMarker": "V03P509",
+          "offset": 2250949
+        },
+        {
+          "needle": "باب القضاء",
+          "pageMarker": null,
+          "offset": 3745121
+        },
+        {
+          "needle": "باب القضاء",
+          "pageMarker": null,
+          "offset": 4648223
+        },
+        {
+          "needle": "باب القضاء",
+          "pageMarker": null,
+          "offset": 5951925
+        },
+        {
+          "needle": "باب القضاء",
+          "pageMarker": null,
+          "offset": 6281008
+        },
+        {
+          "needle": "باب القضاء",
+          "pageMarker": "V08P553",
+          "offset": 6341227
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 15144
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 15263
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 116831
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": "V01P098",
+          "offset": 130362
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 130683
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 130886
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 130925
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 131241
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 131967
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 136969
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 137014
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 220491
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 224338
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 256784
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 261142
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 261324
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": null,
+          "offset": 261531
+        },
+        {
+          "needle": "القضاء",
+          "pageMarker": "V01P200",
+          "offset": 278182
+        }
+      ],
+      "minahLocatorStatus": "keyword-hits-only-not-verified"
     },
     {
       "id": "crimes",
@@ -169,7 +3026,90 @@
         "الجراحات والأروش",
         "الحدود وشروط الإثبات",
         "التعزير والضمانات"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-162",
+          "title": "باب في أحكام الدماء والقصاص وما يتعلق بذلك",
+          "kind": "باب",
+          "lineStart": 4144,
+          "lineEnd": 4289,
+          "pageMarker": "PageV01P229",
+          "sourceDomain": "الجنايات والقصاص",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-163",
+          "title": "باب في بيان حد الباغية وأحكامها",
+          "kind": "باب",
+          "lineStart": 4290,
+          "lineEnd": 4297,
+          "pageMarker": "PageV01P237",
+          "sourceDomain": "البغي",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-164",
+          "title": "باب في بيان حقيقة الردة وأحكامها",
+          "kind": "باب",
+          "lineStart": 4298,
+          "lineEnd": 4333,
+          "pageMarker": "PageV01P238",
+          "sourceDomain": "الردة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-165",
+          "title": "باب في حد الزنا ومتعلقاته",
+          "kind": "باب",
+          "lineStart": 4334,
+          "lineEnd": 4359,
+          "pageMarker": "PageV01P240",
+          "sourceDomain": "الحدود",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-166",
+          "title": "باب في بيان أحكام القذف",
+          "kind": "باب",
+          "lineStart": 4360,
+          "lineEnd": 4375,
+          "pageMarker": "PageV01P242",
+          "sourceDomain": "الحدود",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-167",
+          "title": "باب في أحكام السرقة وما يتعلق بها",
+          "kind": "باب",
+          "lineStart": 4376,
+          "lineEnd": 4408,
+          "pageMarker": "PageV01P243",
+          "sourceDomain": "الحدود",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-168",
+          "title": "باب في بيان حقيقة المحارب وأحكامه",
+          "kind": "باب",
+          "lineStart": 4409,
+          "lineEnd": 4420,
+          "pageMarker": "PageV01P245",
+          "sourceDomain": "الحدود",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-169",
+          "title": "باب في بيان حد شارب الخمر",
+          "kind": "باب",
+          "lineStart": 4421,
+          "lineEnd": 4436,
+          "pageMarker": "PageV01P246",
+          "sourceDomain": "الحدود",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review"
     },
     {
       "id": "manumission",
@@ -179,7 +3119,70 @@
         "التدبير",
         "المكاتبة",
         "أم الولد"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-170",
+          "title": "باب في بيان أحكام الإعتاق ومتعلقاته",
+          "kind": "باب",
+          "lineStart": 4437,
+          "lineEnd": 4483,
+          "pageMarker": "PageV01P247",
+          "sourceDomain": "العتق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-171",
+          "title": "باب في بيان حقيقة التدبير وأحكامه",
+          "kind": "باب",
+          "lineStart": 4484,
+          "lineEnd": 4502,
+          "pageMarker": "PageV01P250",
+          "sourceDomain": "العتق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-172",
+          "title": "باب في بيان أحكام الكتابة والمكاتب",
+          "kind": "باب",
+          "lineStart": 4503,
+          "lineEnd": 4546,
+          "pageMarker": "PageV01P251",
+          "sourceDomain": "العتق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-173",
+          "title": "باب في بيان أحكام أم الولد",
+          "kind": "باب",
+          "lineStart": 4547,
+          "lineEnd": 4547,
+          "pageMarker": null,
+          "sourceDomain": "العتق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-174",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 4548,
+          "lineEnd": 4565,
+          "pageMarker": "PageV01P254",
+          "sourceDomain": "العتق",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-175",
+          "title": "فصل في بيان أحكام الولاء",
+          "kind": "فصل",
+          "lineStart": 4566,
+          "lineEnd": 4580,
+          "pageMarker": "PageV01P254",
+          "sourceDomain": "العتق",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review"
     },
     {
       "id": "misc",
@@ -188,12 +3191,97 @@
         "الأطعمة والذبائح إن وردت في ترتيب المصدر",
         "الأيمان والنذور في مواضعها",
         "أحكام عامة ومسائل متفرقة بحسب فهرس خليل"
-      ]
+      ],
+      "khalilSectionRefs": [
+        {
+          "id": "khalil-001",
+          "title": "مقدمة",
+          "kind": "عنوان فرعي",
+          "lineStart": 41,
+          "lineEnd": 66,
+          "pageMarker": "PageV01P011",
+          "sourceDomain": "مقدمة ومقدمات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-002",
+          "title": "القسم الأول: في العبادات وما يتعلق بها",
+          "kind": "قسم",
+          "lineStart": 67,
+          "lineEnd": 67,
+          "pageMarker": null,
+          "sourceDomain": "العبادات",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-069",
+          "title": "باب في أحكام الجهاد",
+          "kind": "باب",
+          "lineStart": 1487,
+          "lineEnd": 1487,
+          "pageMarker": null,
+          "sourceDomain": "الجهاد والسير",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-070",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "lineStart": 1488,
+          "lineEnd": 1572,
+          "pageMarker": "PageV01P088",
+          "sourceDomain": "الجهاد والسير",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-071",
+          "title": "فصل في الجزية وأحكامها",
+          "kind": "فصل",
+          "lineStart": 1573,
+          "lineEnd": 1600,
+          "pageMarker": "PageV01P092",
+          "sourceDomain": "الجهاد والسير",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-072",
+          "title": "باب في أحكام المسابقة المعينة على الجهاد",
+          "kind": "باب",
+          "lineStart": 1601,
+          "lineEnd": 1610,
+          "pageMarker": "PageV01P094",
+          "sourceDomain": "الجهاد والسير",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-073",
+          "title": "باب في خصائص النبي صلى الله عليه وسلم",
+          "kind": "باب",
+          "lineStart": 1611,
+          "lineEnd": 1620,
+          "pageMarker": "PageV01P095",
+          "sourceDomain": "الخصائص والسيرة",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "khalil-156",
+          "title": "باب في بيان إحياء الموات",
+          "kind": "باب",
+          "lineStart": 3793,
+          "lineEnd": 3815,
+          "pageMarker": "PageV01P211",
+          "sourceDomain": "إحياء الموات",
+          "reviewStatus": "pending"
+        }
+      ],
+      "khalilSectionMapStatus": "automatic-pending-review"
     }
   ],
   "statusByDomain": "all-planned-not-yet-ingested",
   "retrievalRule": "يقبل النظام السؤال من كل مجال، لكنه لا يستدعي النموذج ولا يصدر حكماً حتى يعثر على مقاطع موثقة كافية من المكتبة المعتمدة. غياب المادة يعني الامتناع مع بيان النقص.",
   "citationRule": "لا يُذكر جزء أو صفحة إلا إذا تحققا من شاهد الطبعة/النص. يحفظ نص المتن منفصلاً عن الشرح وعن المادة التعليمية.",
   "privacy": "لا تخزين للأسئلة والأجوبة افتراضياً.",
-  "cost": "Workers AI free quota only; no paid fallback; stop on quota exhaustion."
+  "cost": "Workers AI free quota only; no paid fallback; stop on quota exhaustion.",
+  "coverageMapGeneratedAt": "2026-12-21",
+  "coverageMapNotice": "روابط وحدات خليل وتصنيفات المجال آلية أولية لتوجيه المراجعة. نتائج منح الجليل مواضع بحث لفظية فقط، وليست أبواباً أو إحالات علمية معتمدة."
 }
