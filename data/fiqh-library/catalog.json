@@ -3,14 +3,14 @@
   "purpose": "Registry and coverage plan for a comprehensive Maliki fiqh retrieval library. A listed topic is a target for extraction, not evidence that its text has already been ingested or reviewed.",
   "policy": {
     "school": "Maliki",
-    "primaryText": "Mukhtasar Khalil",
-    "primaryCommentary": "Minah al-Jalil Sharh Mukhtasar Khalil",
-    "teachingReference": "Ashal al-Masalik fi Madhhab al-Imam Malik",
-    "answerRule": "Answer any question within Maliki fiqh scope only when sufficient verified passages have been retrieved from this approved library. Never restrict the question interface to currently ingested chapters; when evidence is missing or insufficient, explicitly abstain and state that the library coverage for this issue is incomplete.",
+    "primaryText": "مختصر خليل",
+    "primaryCommentary": "منح الجليل شرح مختصر خليل",
+    "teachingReference": null,
+    "answerRule": "لا تجب وظيفة اسأل في دينك إلا من مقاطع موثقة من مختصر خليل ومنح الجليل وحدهما. مختصر خليل أصل تحرير الحكم ورتبته، ومنح الجليل لشرح المتن وقيوده. إذا نقص الدليل أو تعذر توثيق النص والموضع فالواجب الامتناع، ولا يستعمل أي مصدر ثالث أو معرفة عامة لإكمال النقص.",
     "citationRule": "Every substantive legal conclusion must identify the exact source work and author, the digital witness/edition, and volume/page/section or chapter locator when verifiable. Distinguish Khalil's matn from Aliish's commentary. Never invent quotations, page numbers, or attributions.",
-    "conflictRule": "Use Minah al-Jalil to explain and contextualize Khalil. Use Ashal al-Masalik for teaching and cross-checking, not to silently override a clear relied-upon treatment in the Khalil commentary.",
+    "conflictRule": "يحرر الحكم ورتبته من مختصر خليل، ويستعمل منح الجليل لشرح المتن وقيوده ونقول الخلاف. لا ينسب كلام عليش أو نقوله إلى خليل، ولا يحسم التعارض دون مراجعة علمية.",
     "otherSchools": "Do not present rulings from other madhhabs as Maliki rulings.",
-    "licenseGuard": "Each digital witness has its own reuse status. The imported OpenITI witnesses for both Mukhtasar Khalil and Minah al-Jalil are separately identified as CC BY-NC-SA 4.0; each requires attribution, non-commercial use, and share-alike for adaptations. This does not license other editions or unrelated witnesses. The Ashal al-Masalik Wikisource witness is separately marked CC BY-SA 4.0; that license applies only to material actually taken from that witness, not to the 2020 edited edition or other transcriptions."
+    "licenseGuard": "شاهد OpenITI لمختصر خليل وشاهد OpenITI لمنح الجليل لكل منهما ترخيص مستقل CC BY-NC-SA 4.0؛ يلزم التوثيق وعدم الاستعمال التجاري ومشاركة الاشتقاقات بالترخيص نفسه. هذا لا يرخص طبعات أو شواهد أخرى."
   },
   "sources": [
     {
@@ -55,7 +55,7 @@
       "id": "ashal-al-masalik-khizanah",
       "work": "أسهل المسالك في مذهب الإمام مالك",
       "author": "محمد بن حسن بن علي بن سالم البشار الرشيدي المصري (كان حياً سنة 1161هـ)",
-      "role": "teaching-and-cross-check",
+      "role": "legacy-reference-not-approved-for-ask-in-din",
       "digitalWitness": "الخزانة، النص الرقمي ضمن مجموع الرفعة",
       "url": "https://khzanah.com/books/631/text/ar/1",
       "sectionUrl": "https://khzanah.com/books/631?pageIndex=19",
@@ -73,7 +73,7 @@
         "pages": 72
       },
       "ingestionStatus": "86 chapter titles indexed; 5 chapter texts imported from CC BY-SA Wikisource and source-page checked; 81 chapter texts remain; legal and scholarly review pending",
-      "notes": "Verified bibliographic records identify Muhammad al-Bashshar al-Rashidi (alive in 1161 AH) as author and the work as a versification of Targhib al-Murid al-Salik. The 2020 Dar Ammar edition is arranged and vocalized by Dr Tawfiq Damrah and has 72 pages. Use only as a teaching/cross-check layer. Do not copy the modern transcription until permission is established; seek the 1903/1914 public-domain scans and verify them before transcription. A complete 86-section table of contents is now indexed from the Wikisource witness, whose page explicitly displays CC BY-SA 4.0. This is a separate witness from the 2020 Khizanah/Turath edited edition; do not conflate their text or pagination. Wikisource root revision 493203 explicitly displays CC BY-SA 4.0. The 86 chapter page URLs are indexed; only the ghusl chapter page has been opened and checked so far. Do not claim full text imported. The 1903/1914 National Library of Tunisia records are additional bibliographic witnesses, but scans were not retrieved. Five chapter texts (water, impurity removal, wudu, nullifiers of wudu, ghusl) have now been stored in a separate public file from Wikisource pages under CC BY-SA 4.0. They have not yet been checked against the old 1903/1914 print editions, and the modern 2020 edition is not copied.",
+      "notes": "هذا سجل مصدر سابق محفوظ للفهرسة التاريخية فقط. لا يدخل في مكتبة الإجابة ولا يستعمل في أي جواب لأيقونة اسأل في دينك.",
       "additionalWitnesses": [
         {
           "edition": "مطبعة حجازي، القاهرة، 1903",
@@ -113,7 +113,8 @@
       "wikisourceIndexPath": "data/fiqh-library/sources/ashal-al-masalik-wikisource-index.json",
       "publicIndexPath": "public/fiqh-library/ashal-al-masalik/index.json",
       "wikisourceRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك&oldid=493203",
-      "selectedChaptersPath": "public/fiqh-library/ashal-al-masalik/selected-chapters.json"
+      "selectedChaptersPath": "public/fiqh-library/ashal-al-masalik/selected-chapters.json",
+      "answerEligibility": "excluded"
     },
     {
       "id": "mukhtasar-khalil-openiti-0767",
