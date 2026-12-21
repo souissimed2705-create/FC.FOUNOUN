@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "topic": "الوصايا والفرائض: ترتيب الحقوق من التركة وأصول الميراث",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "مقتطفات أولية من مختصر خليل فقط. لا تصلح وحدها لإصدار حكم أو قسمة تركة؛ يلزم شرح منح الجليل والتحقق من جميع الورثة والحجب والعول والوصايا والديون.",
+  "passages": [
+    {
+      "id": "inheritance-khalil-estate-priority",
+      "text": "يخرج من تركة الميت: حق تعلق بعين: كالمرهون ثم مؤن تجهيزه بالمعروف ثم تقضى ديونه ثم وصاياه من ثلث الباقي",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في بيان الفرائض، ترتيب الحقوق المتعلقة بالتركة",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "4655–4695",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P260"
+      },
+      "topics": [
+        "الميراث",
+        "التركة",
+        "الديون",
+        "الوصية",
+        "تجهيز الميت"
+      ],
+      "notes": "يجب التحقق من سياق العبارة وضوابط تعلق الحق بالعين ومقدار الثلث."
+    },
+    {
+      "id": "inheritance-khalil-spouses-shares",
+      "text": "والربع الزوج بفرع وزوجة فأكثر والثمن: لها أو لهن بفرع لاحق",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في بيان الفرائض، ميراث الزوجين",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "4655–4695",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P260"
+      },
+      "topics": [
+        "الميراث",
+        "فرض الزوج",
+        "فرض الزوجة"
+      ],
+      "notes": "لا يُستعمل لتقسيم واقعة دون حصر الورثة والفرع الوارث والحجب وبقية الفروض."
+    },
+    {
+      "id": "inheritance-khalil-mother-share",
+      "text": "والثلث: لأم وولديها فأكثر",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في بيان الفرائض، ميراث الأم",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "4655–4695",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P260"
+      },
+      "topics": [
+        "الميراث",
+        "فرض الأم",
+        "الإخوة"
+      ],
+      "notes": "المقتطف لا يبين جميع حالات فرض الأم ولا شروط الحجب؛ يلزم إتمام النص والشرح."
+    }
+  ],
+  "reviewChecklist": [
+    "استخراج شرح منح الجليل لنفس المواضع مع إثبات الجزء والموضع الرقمي.",
+    "مراجعة ترتيب الحقوق والديون والوصايا وحد الثلث.",
+    "التحقق من جميع شروط الفروض والحجب والعصبات قبل أي جواب تطبيقي.",
+    "لا تقدّم قسمة تركة بناء على مقتطف منفرد أو مع نقص بيانات الورثة."
+  ]
+}
