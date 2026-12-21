@@ -115,3 +115,4 @@
 - مراجع التحقق: https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/ وhttps://developers.cloudflare.com/workers-ai/platform/pricing/ وhttps://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/.
 - ضُبط خيار `store: false` في طلب النموذج، وأضيف اختبار يثبت ذلك مع سقف `max_completion_tokens: 700`.
 - نجح تشغيل Pull Request رقم `131` بعد إصلاح قراءة استجابة GLM-4.7-Flash؛ اجتازت اختبارات العقد وAPI والاسترجاع، ثم بناء التطبيق.
+- نجح تشغيل Push رقم `134` بعد آخر تعديل في أنواع نافذة الأيقونة؛ اجتازت اختبارات الوظيفة وبناء التطبيق.
