@@ -185,3 +185,26 @@ test("a verified passage without a usable locator does not count toward readines
   assert.equal(answerData.status, "insufficient_sources");
   assert.equal(getAiCalls(), 0);
 });
+
+test("unlocated passages cannot be quoted even when both books are otherwise covered", async () => {
+  const unlocatedRelevant: TestPassage = {
+    ...khalil,
+    source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" }
+  };
+  const locatedButUnrelated: TestPassage = {
+    ...khalil,
+    id: "khalil-other-topic",
+    text: "باب في أحكام البيع والشراء",
+    source: {
+      work: "مختصر خليل",
+      author: "خليل بن إسحاق الجندي",
+      digitalLocator: "PageV01P030",
+      section: "فصل البيع"
+    },
+    topics: ["البيع"]
+  };
+  const { env } = environment([unlocatedRelevant, locatedButUnrelated, minah]);
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string };
+  assert.equal(data.status, "insufficient_sources");
+});
