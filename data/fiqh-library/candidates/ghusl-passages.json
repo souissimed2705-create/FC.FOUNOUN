@@ -37,7 +37,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "فصل في أحكام الغسل، الشاهد الرقمي PageV01P022",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "215–217",
+        "sourceLines": "213",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
       },
@@ -57,9 +57,9 @@
         "work": "مختصر خليل",
         "author": "خليل بن إسحاق الجندي المالكي",
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
-        "section": "فصل في أحكام الغسل، الشاهد الرقمي PageV01P023",
+        "section": "فصل في أحكام الغسل، الشاهد الرقمي PageV01P022",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "219–220",
+        "sourceLines": "217",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
       },
@@ -71,7 +71,7 @@
     },
     {
       "id": "ghusl-minah-whole-body",
-      "text": "ويجب غسل جميع ظاهر الجسد بسبب مغيب بفتح الميم وكسر الغين المعجمة مصدر ميمي مضاف لمفعوله أي إغابة حشفة أي رأس ذكر بالغ ولو بلا انتشار ولا إنزال",
+      "text": "جميع ظاهر الجسد ب سبب مغيب بفتح الميم وكسر الغين المعجمة مصدر ميمي مضاف لمفعوله أي إغابة حشفة أي رأس ذكر بالغ ولو بلا انتشار ولا إنزال على ذي الحشفة وعلى المغيب فيه إن كان بالغا أنثى أو ذكرا ولو لف شيئا خفيفا لا يمنع اللذة بشرط تغييبها كلها لا بعضها ولو أكثرها ولم ينزل",
       "kind": "commentary",
       "reviewStatus": "pending",
       "source": {
@@ -81,7 +81,7 @@
         "volume": 1,
         "section": "شرح موجبات الغسل، الشاهد الرقمي PageV01P120",
         "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
-        "sourceLines": "2411–2525",
+        "sourceLines": "2443–2447",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://openiti.org/documentation/",
         "fullTitle": "منح الجليل شرح على مختصر سيد خليل"
@@ -91,11 +91,11 @@
         "الغسل",
         "مغيب الحشفة"
       ],
-      "notes": "مقتطف متصل من الشاهد الرقمي؛ لم يتحقق بعد من مقابلة الصفحة المطبوعة أو سلامة نسبة الطبعة."
+      "notes": "نص مقتطف متصل مع الحفاظ على فصل الكلمات كما في الشاهد الرقمي؛ يلزم التحقق من حدود الاقتباس والسياق الفقهي قبل اعتماده."
     },
     {
       "id": "ghusl-minah-menstruation-postpartum",
-      "text": "ويجب الغسل بسبب خروج حيض وبسبب نفاس أي وضع ولد بدم أي معه أو قبله له أو بعده فلو خرج الولد بلا دم فلا يجب عليها غسل ويندب",
+      "text": "و يجب الغسل ب سبب خروج حيض و بسبب نفاس أي وضع ولد بدم أي معه أو قبله له أو بعده فلو خرج الولد بلا دم فلا يجب عليها غسل ويندب",
       "kind": "commentary",
       "reviewStatus": "pending",
       "source": {
@@ -105,7 +105,7 @@
         "volume": 1,
         "section": "شرح موجبات الغسل، الشاهد الرقمي PageV01P122",
         "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
-        "sourceLines": "2411–2525",
+        "sourceLines": "2478–2479",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://openiti.org/documentation/",
         "fullTitle": "منح الجليل شرح على مختصر سيد خليل"
@@ -115,7 +115,7 @@
         "الحيض",
         "النفاس"
       ],
-      "notes": "مقتطف متصل من الشاهد الرقمي؛ يلزم فحص السياق الفقهي وتحديد حدود العبارة قبل اعتماده."
+      "notes": "نص مقتطف متصل بحسب الشاهد الرقمي مع إبقاء فصل الكلمات الظاهر في الملف؛ يحتاج إلى مراجعة علمية وتحديد تمام السياق."
     }
   ],
   "reviewChecklist": [
