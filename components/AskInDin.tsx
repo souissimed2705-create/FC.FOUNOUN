@@ -2,11 +2,11 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw } from 'lucide-react';
 
 type Source = {
-  marker: string;
   work: string;
   author: string;
   volume?: string | number | null;
   printedPage?: string | number | null;
+  digitalLocator?: string | null;
   section?: string | null;
   edition?: string | null;
   url?: string | null;
