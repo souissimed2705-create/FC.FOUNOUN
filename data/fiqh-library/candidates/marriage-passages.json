@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "topic": "النكاح والأسرة: الخطبة والصداق والولاية والكفاءة",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "هذه مقتطفات أولية من مختصر خليل لتوجيه المراجعة فقط؛ لا تصلح وحدها لإصدار جواب. يلزم استخراج شرح منح الجليل ومراجعة السياق والقيود والرتبة قبل أي اعتماد.",
+  "passages": [
+    {
+      "id": "marriage-khalil-recommendation",
+      "text": "ندب لمحتاج ذي أهبة نكاح بكر ونظر وجهها وكفيها فقط بعلم",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام النكاح وما يتبعه، مدخل",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1621–1705",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P096"
+      },
+      "topics": [
+        "النكاح",
+        "حكم النكاح",
+        "الاستطاعة للزواج"
+      ],
+      "notes": "مقتطف مختصر لا يغني عن قراءة السياق المتصل وشرح منح الجليل."
+    },
+    {
+      "id": "marriage-khalil-pillars",
+      "text": "وركنه ولي وصداق ومحل وصيغة",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام النكاح وما يتبعه، أركان النكاح",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1621–1705",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P097"
+      },
+      "topics": [
+        "النكاح",
+        "أركان النكاح",
+        "الولي",
+        "الصداق"
+      ],
+      "notes": "مقتطف مختصر لا يغني عن قراءة السياق المتصل وشرح منح الجليل."
+    },
+    {
+      "id": "marriage-khalil-consent",
+      "text": "ورضاء البكر صمت: كتفويضها وندب إعلامها به",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام النكاح وما يتبعه، رضا الزوجة",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1621–1705",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P097"
+      },
+      "topics": [
+        "النكاح",
+        "رضا البكر",
+        "الإذن في الزواج"
+      ],
+      "notes": "مقتطف مختصر لا يغني عن قراءة السياق المتصل وشرح منح الجليل."
+    },
+    {
+      "id": "marriage-khalil-compatibility",
+      "text": "والكفاءة الدين والحال ولها وللولي تركها",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام النكاح وما يتبعه، الكفاءة",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1621–1705",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P099"
+      },
+      "topics": [
+        "النكاح",
+        "الكفاءة",
+        "الدين والحال"
+      ],
+      "notes": "مقتطف مختصر لا يغني عن قراءة السياق المتصل وشرح منح الجليل."
+    }
+  ],
+  "reviewChecklist": [
+    "استخراج شرح منح الجليل للمسائل الأربع مع قراءة ما قبل النص وما بعده.",
+    "تمييز الندب من الشروط والأركان، وعدم جعل العبارة الموجزة حكماً مستقلاً.",
+    "مراجعة اختلاف الصور المتعلقة بالولي ورضا البكر والكفاءة.",
+    "لا تُحوّل علامات PageV الرقمية إلى أرقام صفحات مطبوعة دون شاهد طبعة مستقل."
+  ]
+}
