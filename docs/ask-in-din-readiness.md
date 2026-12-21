@@ -106,3 +106,10 @@
 - أُضيفت مواضع بحث لفظية مرشحة لمنح الجليل بحسب المجالات؛ صُنفت صراحةً على أنها hits آلية غير متحققة، وليست حدود أبواب أو إحالات صالحة للاستشهاد.
 - هذه الخريطة تجعل فجوات التغطية قابلة للرصد، لكنها لا تغيّر حالة أي نص من pending إلى verified ولا تفتح الإجابة العامة.
 - كما نجح تشغيل Pull Request رقم `117` بعد التحقق من النسخة الحالية؛ اجتازت الاختبارات وبناء التطبيق دون فشل.
+
+## توافق Workers AI والتكلفة — 2026-12-21
+- تم التحقق من معرّف النموذج `@cf/zai-org/glm-4.7-flash` في فهرس Cloudflare الرسمي؛ النموذج متعدد اللغات ومتاح على Workers AI.
+- استجابة هذا النموذج بصيغة Chat Completion داخل `choices[0].message.content`؛ عُدّل الاستخراج لدعم هذا الشكل مع إبقاء التوافق مع استجابة `response` القديمة.
+- استُبدل `max_tokens` المهمل بـ`max_completion_tokens`.
+- النموذج متاح على Workers Free ضمن الحصة اليومية المجانية البالغة 10,000 Neurons؛ إذا نفدت الحصة تتوقف الإجابة وتظهر رسالة تعذر مؤقت، ولا يوجد ترحيل تلقائي إلى خطة مدفوعة أو مزود مدفوع.
+- مراجع التحقق: https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/ وhttps://developers.cloudflare.com/workers-ai/platform/pricing/ وhttps://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/.
