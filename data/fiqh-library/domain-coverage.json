@@ -3327,16 +3327,20 @@
       "status": "pending-review"
     },
     "marriage": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/marriage-passages.json"
+      ],
+      "candidateCount": 4,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "sales": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/sales-passages.json"
+      ],
+      "candidateCount": 4,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "finance": {
       "candidateFiles": [],
