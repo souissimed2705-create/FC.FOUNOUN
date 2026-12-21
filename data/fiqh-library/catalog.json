@@ -96,12 +96,13 @@
         "printedPages": 272,
         "sourceId": "0767.KhalilIbnIshaq.MukhtasarKhalil"
       },
-      "ingestionStatus": "full-text-imported-and-194-structural-headings-indexed; legal review and printed-page verification pending",
-      "notes": "Full 315,286-character OpenITI text imported verbatim under CC BY-NC-SA 4.0 with attribution file. 194 structural heading markers indexed automatically. The index includes technical source line ranges and nearby PageV markers; these are not a substitute for printed pagination or scholarly verification. Non-commercial and share-alike conditions apply to this source and adaptations.",
+      "ingestionStatus": "full-text-imported; 177 structural sections indexed; provisional domain mapping added; legal review pending",
+      "notes": "Imported the complete 315,286-character OpenITI witness under CC BY-NC-SA 4.0 with attribution. 177 structural headings (60 باب, 65 فصل, 50 other headings) were segmented into a public static corpus and mapped provisionally to 47 subject labels. Every segment remains pending review; the automatic subject labels and technical PageV/line locators are not legal verification or printed-page citations. This license applies only to the OpenITI Khalil witness.",
       "repositoryPath": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
       "indexPath": "data/fiqh-library/sources/khalil-openiti-index.json",
       "sourceCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
-      "importedAt": "2026-12-21"
+      "importedAt": "2026-12-21",
+      "publicIndexedPath": "public/fiqh-library/khalil-sections.json"
     }
   ],
   "scope": {
