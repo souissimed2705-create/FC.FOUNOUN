@@ -3283,5 +3283,107 @@
   "privacy": "لا تخزين للأسئلة والأجوبة افتراضياً.",
   "cost": "Workers AI free quota only; no paid fallback; stop on quota exhaustion.",
   "coverageMapGeneratedAt": "2026-12-21",
-  "coverageMapNotice": "روابط وحدات خليل وتصنيفات المجال آلية أولية لتوجيه المراجعة. نتائج منح الجليل مواضع بحث لفظية فقط، وليست أبواباً أو إحالات علمية معتمدة."
+  "coverageMapNotice": "روابط وحدات خليل وتصنيفات المجال آلية أولية لتوجيه المراجعة. نتائج منح الجليل مواضع بحث لفظية فقط، وليست أبواباً أو إحالات علمية معتمدة.",
+  "candidateCoverage": {
+    "tahara": {
+      "candidateFiles": [
+        "data/fiqh-library/candidates/ghusl-passages.json",
+        "data/fiqh-library/candidates/tahara-passages.json"
+      ],
+      "candidateCount": 12,
+      "verifiedCount": 0,
+      "status": "pending-review"
+    },
+    "prayer": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "zakat": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "fasting": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "hajj": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "marriage": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "sales": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "finance": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "judiciary": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "inheritance": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "oaths": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "food": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "crimes": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "manumission": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "vows": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    },
+    "misc": {
+      "candidateFiles": [],
+      "candidateCount": 0,
+      "verifiedCount": 0,
+      "status": "not-yet-extracted"
+    }
+  },
+  "candidateCoverageNotice": "الأعداد تمثل مقتطفات مرشحة لا مقاطع معتمدة. لا يفتح أي مجال للإجابة العامة إلا بعد استكمال مراجعة النص والسياق والرتبة الفقهية."
 }
