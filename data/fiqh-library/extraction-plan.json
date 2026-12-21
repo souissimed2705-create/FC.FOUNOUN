@@ -63,8 +63,8 @@
       "شاهد نصي لأسهل المسالك على الخزانة",
       "بيانات طبعة أسهل المسالك وموضع باب الغسل"
     ],
-    "extractedAndReviewed": "تم إدخال شاهد مختصر خليل كاملاً، وتقسيمه إلى 177 مقطعاً بنيوياً. وتم إدخال شاهد منح الجليل كاملاً في 19 جزءاً وفهرسة 4919 علامة صفحة رقمية على 9 مجلدات. كما فُهرس 86 باباً من أسهل المسالك اعتماداً على فهرس ويكي مصدر المفتوح برخصة CC BY-SA 4.0. لم تُراجع المقاطع علمياً بعد، ولم يُستورد نص أسهل المسالك كاملاً.",
-    "next": "Continue acquiring the complete CC BY-SA Wikisource text of Ashal al-Masalik as 86 separate chapters, preserving attribution and page/source URLs; then verify the Khalil matn / Minah commentary boundaries and page references chapter by chapter. Do not enable public answers until reviewed passages are approved.",
+    "extractedAndReviewed": "Full source witnesses have been imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers and provisional topic locators. Ashal al-Masalik has 86 CC BY-SA 4.0 Wikisource chapter locators; the ghusl chapter has been opened and text-checked, but the complete 86-chapter text is not yet imported. One ghusl cross-source candidate has been prepared, but is not legally or scholarly approved.",
+    "next": "Continue importing the full 86 Wikisource Ashal chapters, preserve CC BY-SA attribution, and verify chapter text. Then conduct chapter-by-chapter legal review of Khalil and Minah, check printed pagination, and create reviewed passages. Public answering remains disabled until the reviewed corpus is ready.",
     "licensedWitnesses": [
       "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
     ],
@@ -98,7 +98,25 @@
         "chapters": 86,
         "review": "full text not yet imported; chapter headings pending review"
       }
-    ]
+    ],
+    "crossSourceCandidates": [
+      {
+        "id": "ghusl-source-crosswalk-001",
+        "path": "data/fiqh-library/candidates/ghusl-source-crosswalk.json",
+        "status": "source passages aligned for review; not approved for answer generation"
+      }
+    ],
+    "sourceInventory": {
+      "khalil": {
+        "status": "full source imported; 177 structural segments; provisional domain map; scholarly review pending"
+      },
+      "minah": {
+        "status": "full OpenITI commentary imported in 19 parts; 4919 digital page markers; candidate topic locators; printed-page verification pending"
+      },
+      "ashal": {
+        "status": "86 chapter titles and page locators indexed from CC BY-SA Wikisource; one chapter page text checked; full chapter extraction pending"
+      }
+    }
   },
   "sourceReuseRegister": [
     {
