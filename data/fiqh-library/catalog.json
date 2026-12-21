@@ -103,6 +103,31 @@
       "sourceCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
       "importedAt": "2026-12-21",
       "publicIndexedPath": "public/fiqh-library/khalil-sections.json"
+    },
+    {
+      "id": "minah-al-jalil-openiti-1299",
+      "work": "منح الجليل شرح مختصر خليل",
+      "author": "محمد بن أحمد عليش المالكي",
+      "role": "primary-commentary",
+      "digitalWitness": "OpenITI, version JK007132-ara1",
+      "edition": "دار الفكر، بيروت، 1409هـ/1989م، 9 مجلدات",
+      "sourceProject": "https://openiti.org",
+      "repository": "https://github.com/OpenITI/1300AH",
+      "openitiUri": "1299MuhammadCulayshMaliki.MinahJalil",
+      "sourcePath": "data/fiqh-library/sources/minah-al-jalil-openiti/",
+      "indexPath": "data/fiqh-library/sources/minah-al-jalil-openiti-index.json",
+      "sourceCommit": "56531a03bedb2603f5fec0eae1651a112d051620",
+      "sourceCharacters": 7439205,
+      "sourceWords": 1449946,
+      "pageMarkers": 4919,
+      "headingMarkers": 26,
+      "license": {
+        "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+        "code": "CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "ingestionStatus": "full-text-imported-in-19-ordered-parts; 4919 page markers indexed; legal review pending",
+      "notes": "OpenITI Clean metadata says paratextual elements such as introductions, footnotes, and indices were removed. Structural headings are sparse in this witness; page-level indexing is available but needs scholarly validation. Keep this commentary separate from Khalil's matn."
     }
   ],
   "scope": {
