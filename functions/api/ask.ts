@@ -207,11 +207,26 @@ export const onRequestPost = async ({ request, env }: Context) => {
 
     const answer = typeof result?.response === "string" ? result.response.trim() : "";
     if (!answer) throw new Error("empty model response");
-    return json({
-      status: "answered",
-      answer,
-      sources: matches.map(({ passage: p }, i) => ({
-        marker: "[" + (i + 1) + "]",
+
+    // A model response is not accepted as a sourced answer unless it cites
+    // at least one retrieved passage and every cited marker maps to that
+    // exact retrieval set. This blocks unsupported free-form answers and
+    // fabricated source markers from being presented as verified.
+    const citedNumbers = [...answer.matchAll(/\[(\d+)\]/g)].map(match => Number(match[1]));
+    const validNumbers = new Set(matches.map((_, i) => i + 1));
+    const uniqueCited = [...new Set(citedNumbers)];
+    if (uniqueCited.length === 0 || uniqueCited.some(n => !validNumbers.has(n))) {
+      return json({
+        status: "insufficient_sources",
+        answer: "لم أتمكن من ربط الجواب بمقاطع محددة من المراجع الموثقة ربطاً واضحاً. لذلك لن أنسب حكماً إلى المذهب دون إحالة قابلة للتحقق.",
+        sources: []
+      }, 200, origin);
+    }
+
+    const citedSources = uniqueCited.map(n => {
+      const p = matches[n - 1].passage;
+      return {
+        marker: "[" + n + "]",
         work: p.source.work,
         author: p.source.author,
         volume: p.source.volume ?? null,
@@ -220,7 +235,12 @@ export const onRequestPost = async ({ request, env }: Context) => {
         edition: p.source.edition ?? null,
         url: p.source.url ?? null,
         kind: p.kind
-      }))
+      };
+    });
+    return json({
+      status: "answered",
+      answer,
+      sources: citedSources
     }, 200, origin);
   } catch {
     return json({ error: "AI_TEMPORARILY_UNAVAILABLE", message: "تعذر توليد الجواب حالياً. لم يتم تحويل السؤال إلى خدمة مدفوعة." }, 503, origin);
