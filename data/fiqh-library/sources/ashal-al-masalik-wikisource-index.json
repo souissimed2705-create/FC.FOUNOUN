@@ -97,9 +97,9 @@
     "باب جمل من الفرائض والسنن والآداب"
   ],
   "editionNote": "يوجد شاهد حديث في مجموع الرفعة، دار عمار، 1441هـ/2020م، جمعه ورتبه وضبطه د. توفيق ضمرة، 72 صفحة؛ لم ننقل تحرير هذه الطبعة.",
-  "status": "86 chapter titles indexed; five chapter texts imported; an additional fiqh chapter page (chapter 7, qada al-hajah) was confirmed accessible and text-checked during review but not yet imported; remaining chapter pages require individual availability checks and extraction.",
+  "status": "86 chapter titles indexed; six chapter texts imported from CC BY-SA Wikisource and source-page checked; 80 chapter texts remain unimported; legal and scholarly review pending.",
   "reviewStatus": "pending",
-  "note": "Wikisource root revision 493203 displays CC BY-SA license. The chapter URLs are generated from its 86-entry table of contents; except the ghusl chapter, page content has not yet been fetched or checked. Keep this witness distinct from the modern 2020 Dar Ammar edition and its pagination. Review correction 2026-12-21: chapter 7 (باب قضاء الحاجة) is accessible on Wikisource revision 493202; it was not included in the five previously imported texts. Do not describe unvisited chapter pages as unavailable; mark them unverified until checked.",
+  "note": "Wikisource root revision 493203 explicitly displays CC BY-SA 4.0. The chapter URLs are indexed from its 86-entry table of contents. Six chapter texts are now imported and checked against their Wikisource pages: chapters 2, 4, 5, 6, 7, and 8. The imported witness remains separate from the modern 2020 Dar Ammar edition and its pagination. The remaining 80 chapter pages have not all been fetched or checked; do not describe them as unavailable without individual verification.",
   "sourceRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك&oldid=493203",
   "chapterPages": [
     {
@@ -142,7 +142,7 @@
       "number": 7,
       "title": "باب قضاء الحاجة",
       "url": "https://ar.wikisource.org/wiki/%D8%A3%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83_%D9%81%D9%8A_%D9%85%D8%B0%D9%87%D8%A8_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8_%D9%82%D8%B6%D8%A7%D8%A1_%D8%A7%D9%84%D8%AD%D8%A7%D8%AC%D8%A9",
-      "status": "page-opened-and-text-checked-in-review; not-yet-imported-into-project-corpus",
+      "status": "text-imported-and-checked",
       "checkedRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك/باب_قضاء_الحاجة&oldid=493202"
     },
     {
