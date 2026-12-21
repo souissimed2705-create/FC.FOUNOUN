@@ -3311,10 +3311,12 @@
       "status": "pending-review"
     },
     "fasting": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/fasting-passages.json"
+      ],
+      "candidateCount": 5,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "hajj": {
       "candidateFiles": [],
