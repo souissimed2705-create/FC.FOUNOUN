@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "topic": "الطهارة / الغسل",
+  "status": "pilot-excerpts-only-not-ready-for-public-answering",
+  "retrievalPolicy": "These passages may be used only for the narrow points they directly support. Do not infer missing rulings. In particular, this pilot does not yet cover all causes of ghusl, all obligations, sunnahs, recommended acts, hair details, menstruation/postpartum details, wounds, or repair of missed obligations.",
+  "passages": [
+    {
+      "id": "minah-ghusl-appearance-of-mani",
+      "sourceId": "mukhtasar-khalil-minah-al-jalil-shamela",
+      "work": "منح الجليل شرح مختصر خليل",
+      "author": "محمد بن أحمد عليش",
+      "volume": 1,
+      "printedPage": 120,
+      "section": "فصل في موجبات الغسل وواجباته وسننه ومندوباته وما يناسبها",
+      "url": "https://www.islamweb.net/ar/library/content/24/248/",
+      "text": "يشرح عليش قول خليل في وجوب الغسل بخروج المني، ويفصّل معنى الخروج والبروز، وينقل خلافاً في بعض صور مني المرأة، ثم يذكر نقل البناني في أن الغسل لا يجب حتى يبرز المني خارجاً. ويذكر أن خروج المني في النوم موجب للغسل، وأن مجرد اللذة من غير جماع لا توجب الغسل حتى يخرج المني.",
+      "kind": "faithful-paraphrase-not-verbatim",
+      "reviewStatus": "metadata-and-page-context-checked; scholarly review required before production"
+    },
+    {
+      "id": "ashal-ghusl-causes-and-obligations",
+      "sourceId": "ashal-al-masalik-khizanah",
+      "work": "أسهل المسالك في مذهب الإمام مالك",
+      "author": "محمد البشار الرشيدي",
+      "editor": "توفيق بن إبراهيم ضمرة",
+      "publisher": "دار عمار للنشر والتوزيع",
+      "edition": "الأولى، 1441 هـ / 2020 م",
+      "printedPages": "335-336",
+      "verses": "147-154",
+      "url": "https://khzanah.com/books/631?pageIndex=19",
+      "text": "يعرض الناظم موجبات الغسل، ثم يذكر فرائضه: النية، وتعميم الجسم بالماء، والدلك، وتخليل الشعر، والموالاة؛ ثم يذكر الاستنشاق والمضمضة وغسل اليدين إلى الكوعين ومسح صماخي الأذنين ضمن السنن، ويذكر جملة من الفضائل في الأبيات التالية.",
+      "kind": "faithful-paraphrase-not-verbatim",
+      "reviewStatus": "section-and-edition-metadata-checked; compare the full commentary in Minah al-Jalil before any legal answer"
+    }
+  ],
+  "notices": [
+    "This file contains short paraphrases, not a complete transcription of either book.",
+    "The Ashal al-Masalik verses are listed as a locator; do not use this paraphrase to settle edge cases or disagreements.",
+    "Do not expose an Ask-in-Din feature to end users while status is pilot-excerpts-only-not-ready-for-public-answering."
+  ]
+}
