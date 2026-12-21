@@ -97,7 +97,7 @@
     "باب جمل من الفرائض والسنن والآداب"
   ],
   "editionNote": "يوجد شاهد حديث في مجموع الرفعة، دار عمار، 1441هـ/2020م، جمعه ورتبه وضبطه د. توفيق ضمرة، 72 صفحة؛ لم ننقل تحرير هذه الطبعة.",
-  "status": "86 chapter titles and individual Wikisource page locators indexed; one chapter page text checked; full text extraction pending",
+  "status": "86 chapter titles and locators indexed; 5 chapter texts imported from CC BY-SA Wikisource; 81 chapter texts remain to be fetched and checked",
   "reviewStatus": "pending",
   "note": "Wikisource root revision 493203 displays CC BY-SA license. The chapter URLs are generated from its 86-entry table of contents; except the ghusl chapter, page content has not yet been fetched or checked. Keep this witness distinct from the modern 2020 Dar Ammar edition and its pagination.",
   "sourceRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك&oldid=493203",
@@ -618,5 +618,14 @@
       "url": "https://ar.wikisource.org/wiki/%D8%A3%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83_%D9%81%D9%8A_%D9%85%D8%B0%D9%87%D8%A8_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8_%D8%AC%D9%85%D9%84_%D9%85%D9%86_%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%A6%D8%B6_%D9%88%D8%A7%D9%84%D8%B3%D9%86%D9%86_%D9%88%D8%A7%D9%84%D8%A2%D8%AF%D8%A7%D8%A8",
       "status": "toc-entry-indexed-page-not-yet-fetched"
     }
-  ]
+  ],
+  "selectedChaptersPath": "selected-chapters.json",
+  "selectedChaptersImported": [
+    2,
+    4,
+    5,
+    6,
+    8
+  ],
+  "selectedChaptersStatus": "5 chapter texts transcribed from page content and checked against live Wikisource pages; not compared against a printed witness"
 }
