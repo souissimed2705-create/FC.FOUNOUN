@@ -68,8 +68,40 @@
         "printedPages": "335-336",
         "verses": "147-154"
       },
-      "ingestionStatus": "text-witness located; chapter-level passage extraction and review pending",
-      "notes": "A didactic versification of Maliki fiqh. Treat as a teaching aid and cross-check, not a substitute for detailed commentary when the question depends on conditions, exceptions, or later tarjih. The Khizanah index places the chapter at printed pages 335–336, verses 147–154; this is a verse-level teaching locator, not a full legal commentary."
+      "ingestionStatus": "digital text witness located on Khizanah; older print editions (1903, 1914) and manuscript catalogues located; no licensed text file acquired yet",
+      "notes": "Do not bulk copy the modern Khizanah transcription until reuse permission is clarified. The 1903 and 1914 editions are bibliographically verified in the National Library of Tunisia catalogue, but their digitized files were not retrievable from the catalogue export during this pass. The 1903 edition is a promising public-domain witness if a scan can be obtained and checked.",
+      "additionalWitnesses": [
+        {
+          "edition": "مطبعة حجازي، القاهرة، 1903",
+          "pages": 22,
+          "record": "https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5583500",
+          "shelfmarks": [
+            "A-8-42608",
+            "A-8-53359",
+            "A-8-53360",
+            "A-8-53361"
+          ],
+          "status": "bibliographic record verified; scan/text not retrieved"
+        },
+        {
+          "edition": "المطبعة الجمالية، القاهرة، 1914",
+          "pages": 87,
+          "record": "https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5591636",
+          "shelfmark": "A-KA-2450",
+          "status": "bibliographic record verified; scan/text not retrieved"
+        },
+        {
+          "type": "manuscript",
+          "record": "https://amgadcenter.com/faharas/103215/اسهل-المسالك-في-مذهب-الامام-مالك",
+          "library": "المكتبة الأزهرية ومكتبة جامعة الإمام محمد بن سعود الإسلامية",
+          "shelfmarks": [
+            "1210",
+            "19054",
+            "265,292"
+          ],
+          "status": "catalogue locator only"
+        }
+      ]
     },
     {
       "id": "mukhtasar-khalil-openiti-0767",
@@ -126,8 +158,10 @@
         "code": "CC BY-NC-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
       },
-      "ingestionStatus": "full-text-imported-in-19-ordered-parts; 4919 page markers indexed; legal review pending",
-      "notes": "OpenITI Clean metadata says paratextual elements such as introductions, footnotes, and indices were removed. Structural headings are sparse in this witness; page-level indexing is available but needs scholarly validation. Keep this commentary separate from Khalil's matn."
+      "ingestionStatus": "full-text-imported-in-19-ordered-parts; 4919 page markers indexed; publicly accessible under CC BY-NC-SA 4.0; legal review pending",
+      "notes": "OpenITI Clean metadata says paratextual elements such as introductions, footnotes, and indices were removed. Structural headings are sparse in this witness; page-level indexing is available but needs scholarly validation. Keep this commentary separate from Khalil's matn.",
+      "publicTextPath": "public/fiqh-library/minah-al-jalil/",
+      "publicIndexPath": "public/fiqh-library/minah-al-jalil/index.json"
     }
   ],
   "scope": {
