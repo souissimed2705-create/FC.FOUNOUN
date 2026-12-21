@@ -7,13 +7,20 @@ export interface SearchablePassage {
   keywords?: string[];
 }
 
-export interface PassageMatch {
-  passage: SearchablePassage;
+export interface PassageMatch<T extends SearchablePassage = SearchablePassage> {
+  passage: T;
   score: number;
   matchedTerms: string[];
 }
 
-const DIACRITICS = /[\\u064B-\\u065F\\u0670\\u06D6-\\u06EDـ]/g;
+const DIACRITICS = /[\u064B-\u065F\u0670\u06D6-\u06EDـ]/g;
+const MORPHOLOGY: Record<string, string> = {
+  اغتسال: "غسل",
+  اغتسل: "غسل",
+  يغتسل: "غسل",
+  اغتسلت: "غسل",
+  يغتسلان: "غسل"
+};
 
 export function normalizeArabic(value: string): string {
   return value
@@ -25,47 +32,55 @@ export function normalizeArabic(value: string): string {
     .replace(/ؤ/g, "و")
     .replace(/ئ/g, "ي")
     .replace(/ة/g, "ه")
-    .replace(/[^\\p{L}\\p{N}\\s]/gu, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
-const MORPHOLOGY: Record<string, string> = {\n  اغتسال: "غسل",\n  اغتسل: "غسل",\n  يغتسل: "غسل",\n  اغتسلت: "غسل",\n  يغتسلان: "غسل"\n};\n\nfunction tokenForms(token: string): string[] {
-  const forms = [token];\n  if (MORPHOLOGY[token]) forms.push(MORPHOLOGY[token]);
+function tokenForms(token: string): string[] {
+  const forms = [token];
+  if (MORPHOLOGY[token]) forms.push(MORPHOLOGY[token]);
+
   let stem = token;
-  // Remove one attached conjunction, then the definite article.
   if (stem.length > 4 && /^[وف]/.test(stem)) {
     stem = stem.slice(1);
     forms.push(stem);
+    if (MORPHOLOGY[stem]) forms.push(MORPHOLOGY[stem]);
   }
   if (stem.length > 4 && /^ال/.test(stem)) {
     stem = stem.slice(2);
     forms.push(stem);
+    if (MORPHOLOGY[stem]) forms.push(MORPHOLOGY[stem]);
   }
-  // Common attached prepositions are handled conservatively.
   if (token.length > 5 && /^[بكل]/.test(token)) {
     const withoutPrep = token.slice(1);
     forms.push(withoutPrep);
     if (withoutPrep.length > 4 && withoutPrep.startsWith("ال")) {
-      forms.push(withoutPrep.slice(2));
+      const bare = withoutPrep.slice(2);
+      forms.push(bare);
+      if (MORPHOLOGY[bare]) forms.push(MORPHOLOGY[bare]);
     }
   }
   return [...new Set(forms.filter(x => x.length > 1))];
 }
 
-export function arabicSearchTokens(value: string): string[] {
+function tokenGroups(value: string): Array<{ original: string; forms: string[] }> {
   const tokens = normalizeArabic(value).split(" ").filter(x => x.length > 1);
-  return [...new Set(tokens.flatMap(tokenForms))];
+  return [...new Set(tokens)].map(original => ({ original, forms: tokenForms(original) }));
 }
 
-export function retrieveArabicPassages(
+export function arabicSearchTokens(value: string): string[] {
+  return [...new Set(tokenGroups(value).flatMap(group => group.forms))];
+}
+
+export function retrieveArabicPassages<T extends SearchablePassage>(
   question: string,
-  passages: SearchablePassage[],
+  passages: T[],
   minimumScore = 2,
   limit = 5
-): PassageMatch[] {
-  const questionTokens = new Set(arabicSearchTokens(question));
-  if (questionTokens.size === 0) return [];
+): PassageMatch<T>[] {
+  const questionGroups = tokenGroups(question);
+  if (questionGroups.length === 0) return [];
 
   return passages
     .filter(p => p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author)
@@ -75,7 +90,9 @@ export function retrieveArabicPassages(
         ...(p.topics || []),
         ...(p.keywords || [])
       ].join(" ")));
-      const matchedTerms = [...questionTokens].filter(token => haystack.has(token));
+      const matchedTerms = questionGroups
+        .filter(group => group.forms.some(token => haystack.has(token)))
+        .map(group => group.original);
       return { passage: p, score: matchedTerms.length, matchedTerms };
     })
     .filter(match => match.score >= minimumScore)
