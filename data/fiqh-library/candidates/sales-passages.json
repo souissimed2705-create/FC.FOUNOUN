@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "topic": "البيع والقرض والإجارة: الرضا وشروط المعقود عليه ومنفعة القرض",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "هذه مقتطفات أولية من مختصر خليل لتوجيه المراجعة فقط؛ لا تصلح وحدها لإصدار جواب. يلزم استخراج شرح منح الجليل ومراجعة السياق والقيود والرتبة قبل أي اعتماد.",
+  "passages": [
+    {
+      "id": "sales-khalil-consent",
+      "text": "ينعقد البيع بما يدل على الرضا وإن بمعاطاة",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام البيع شروط الصحة واللزوم، انعقاد البيع",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "2500–2560",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P143"
+      },
+      "topics": [
+        "البيع",
+        "انعقاد البيع",
+        "المعاطاة",
+        "الرضا"
+      ],
+      "notes": "مقتطف مختصر لا يغني عن قراءة السياق المتصل وشرح منح الجليل."
+    },
+    {
+      "id": "sales-khalil-subject-conditions",
+      "text": "وشرط للمعقود عليه: طهارة لا: كزبل وزيت تنجس وانتفاع",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام البيع، شروط المعقود عليه",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "2500–2560",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P143"
+      },
+      "topics": [
+        "البيع",
+        "شروط المبيع",
+        "طهارة المبيع",
+        "الانتفاع"
+      ],
+      "notes": "مقتطف مختصر لا يغني عن قراءة السياق المتصل وشرح منح الجليل."
+    },
+    {
+      "id": "sales-khalil-riba",
+      "text": "وحرم في نقد وطعام: ربا فضل ونسا",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام البيع، موانع البيع",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "2500–2560",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P145"
+      },
+      "topics": [
+        "البيع",
+        "الربا",
+        "ربا الفضل",
+        "ربا النسيئة"
+      ],
+      "notes": "مقتطف مختصر لا يغني عن قراءة السياق المتصل وشرح منح الجليل."
+    },
+    {
+      "id": "sales-khalil-loan-benefit",
+      "text": "وحرم هديته إن لم يتقدم مثلها أو يحدث موجب",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "فصل في بيان أحكام القرض ومتعلقاته",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "2952–2970",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P164"
+      },
+      "topics": [
+        "القرض",
+        "هدية المقترض",
+        "جر المنفعة"
+      ],
+      "notes": "مقتطف مختصر لا يغني عن قراءة السياق المتصل وشرح منح الجليل."
+    }
+  ],
+  "reviewChecklist": [
+    "استخراج شرح منح الجليل لكل مقتطف مع سياق أحكام الربا والقرض.",
+    "فصل أنواع الربا وشروط اتحاد الجنس والحلول والقبض وعدم التوسع في الاقتباس.",
+    "التحقق من القيود والاستثناءات وعدم تعميم عبارة مختصرة على كل صور البيع والقرض.",
+    "لا تُحوّل علامات PageV الرقمية إلى أرقام صفحات مطبوعة دون شاهد طبعة مستقل."
+  ]
+}
