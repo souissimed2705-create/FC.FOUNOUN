@@ -21,6 +21,7 @@ type AskResult = {
 
 export function AskInDin() {
   const [available, setAvailable] = useState(false);
+  const [availabilityChecked, setAvailabilityChecked] = useState(false);
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState('');
   const [result, setResult] = useState<AskResult | null>(null);
@@ -31,17 +32,24 @@ export function AskInDin() {
     let active = true;
     fetch('/api/ask', { method: 'GET', cache: 'no-store' })
       .then(r => r.ok ? r.json() : null)
-      .then(data => { if (active) setAvailable(data?.ready === true); })
-      .catch(() => { if (active) setAvailable(false); });
+      .then(data => {
+        if (!active) return;
+        setAvailable(data?.ready === true);
+        setAvailabilityChecked(true);
+      })
+      .catch(() => {
+        if (active) {
+          setAvailable(false);
+          setAvailabilityChecked(true);
+        }
+      });
     return () => { active = false; };
   }, []);
-
-  if (!available) return null;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const clean = question.trim();
-    if (!clean || loading) return;
+    if (!clean || loading || !available) return;
     setLoading(true);
     setError('');
     setResult(null);
@@ -84,6 +92,18 @@ export function AskInDin() {
               </div>
               <button type="button" onClick={() => setOpen(false)} className="rounded-full bg-slate-100 p-2 text-slate-600" aria-label="إغلاق"><X className="h-5 w-5" /></button>
             </div>
+
+            {!available && (
+              <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900" role="status">
+                <div className="font-extrabold">{availabilityChecked ? 'الأيقونة جاهزة، والمجيب العلمي قيد الاستكمال' : 'جارٍ التحقق من جاهزية المراجع...'}</div>
+                <p className="mt-1 text-xs leading-6">
+                  {availabilityChecked
+                    ? 'لن نقبل الأسئلة أو نولّد أجوبة قبل اعتماد النصوص الفقهية والتحقق من مواضعها في مختصر خليل ومنح الجليل؛ حتى لا يظهر جواب غير موثّق.'
+                    : 'نتحقق من اتصال خدمة المراجع قبل إتاحة إرسال السؤال.'}
+                </p>
+              </div>
+            )}
+
             <form onSubmit={submit} className="space-y-3">
               <label htmlFor="ask-fiqh-question" className="block text-sm font-bold text-slate-700">اكتب سؤالك الفقهي</label>
               <textarea
@@ -95,12 +115,13 @@ export function AskInDin() {
                 placeholder="اكتب المسألة كما وقعت، واذكر التفاصيل التي قد تؤثر في الحكم..."
                 className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 outline-none transition focus:border-emerald-500 focus:bg-white"
                 required
+                disabled={!available || loading}
               />
               <div className="flex items-center justify-between text-[11px] text-slate-400">
                 <span>لا تكتب معلومات شخصية لا تحتاجها المسألة.</span>
                 <span>{question.length}/1200</span>
               </div>
-              <button type="submit" disabled={loading || !question.trim()} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50">
+              <button type="submit" disabled={!available || loading || !question.trim()} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50">
                 {loading ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في المراجع...</> : <><Send className="h-4 w-4" /> إرسال السؤال</>}
               </button>
             </form>
@@ -111,7 +132,6 @@ export function AskInDin() {
                   <div className="mb-2 text-xs font-black text-slate-600">{result.status === 'insufficient_sources' ? 'لم تكفِ المراجع المتاحة' : 'الجواب'}</div>
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer}</p>
                 </div>
-
               </div>
             )}
             <p className="mt-5 text-[11px] leading-6 text-slate-400">هذه خدمة تعليمية وليست بديلاً عن سؤال أهل الاختصاص في النوازل المعقدة أو الخصومات والحقوق.</p>
