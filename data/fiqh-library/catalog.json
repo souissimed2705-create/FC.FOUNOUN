@@ -10,7 +10,7 @@
     "citationRule": "Every substantive legal conclusion must identify the exact source work and author, the digital witness/edition, and volume/page/section or chapter locator when verifiable. Distinguish Khalil's matn from Aliish's commentary. Never invent quotations, page numbers, or attributions.",
     "conflictRule": "Use Minah al-Jalil to explain and contextualize Khalil. Use Ashal al-Masalik for teaching and cross-checking, not to silently override a clear relied-upon treatment in the Khalil commentary.",
     "otherSchools": "Do not present rulings from other madhhabs as Maliki rulings.",
-    "licenseGuard": "Each source has its own reuse status. The OpenITI Khalil witness is CC BY-NC-SA 4.0, which restricts commercial use and requires share-alike attribution. This license does not extend to the Minah al-Jalil or Ashal al-Masalik witnesses."
+    "licenseGuard": "Each digital witness has its own reuse status. The imported OpenITI witnesses for both Mukhtasar Khalil and Minah al-Jalil are separately identified as CC BY-NC-SA 4.0; each requires attribution, non-commercial use, and share-alike for adaptations. This does not license other editions or unrelated witnesses. The Ashal al-Masalik Wikisource witness is separately marked CC BY-SA 4.0; that license applies only to material actually taken from that witness, not to the 2020 edited edition or other transcriptions."
   },
   "sources": [
     {
