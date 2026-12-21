@@ -596,6 +596,33 @@ rights:{question:'ما التصرف الصحيح في الأمانة؟',options:
 manners:{question:'ما معنى بر الوالدين؟',options:['الإحسان إليهما بالقول والعمل','طاعتهما في المعصية','إعطاؤهما المال فقط'],answer:'الإحسان إليهما بالقول والعمل',explanation:'البر يشمل الكلمة الطيبة والخدمة والرحمة والدعاء، وليس المال وحده.'}
 };
 
+const ghuslPracticalCases = [
+  {
+    id: 'dry-spot',
+    title: 'الحالة الأولى: تذكّرت بعد الفراغ موضعاً متيقناً أنه بقي جافاً',
+    question: 'ما التصرف الصحيح؟',
+    options: ['أتجاهل الأمر ولو تيقنت بقاء الموضع جافاً', 'أغسل الموضع مع مراعاة الدلك والموالاة، وأنظر في أثر الفصل والصلاة بحسب وقت التذكر', 'أعيد كل شيء دائماً دون تفصيل'],
+    answer: 'أغسل الموضع مع مراعاة الدلك والموالاة، وأنظر في أثر الفصل والصلاة بحسب وقت التذكر',
+    explanation: 'اليقين بترك فرض ليس كالشك العابر. يجب تدارك ما تُرك، وتفصيل أثر الفصل والموالاة وما يلزم للصلاة يتبع وقت التذكر والقدرة؛ فلا نعمّم الإعادة الكاملة على كل صورة.'
+  },
+  {
+    id: 'barrier',
+    title: 'الحالة الثانية: وجدت بعد الغسل طبقة شمع تمنع الماء عن جزء من الجلد',
+    question: 'ما الذي ينبغي فعله؟',
+    options: ['يكفي أن أبلل الطبقة من الخارج', 'أزيل الطبقة العازلة وأوصل الماء إلى البشرة، ثم أراعي حكم التدارك', 'لا أثر لها ما دمت استعملت الصابون'],
+    answer: 'أزيل الطبقة العازلة وأوصل الماء إلى البشرة، ثم أراعي حكم التدارك',
+    explanation: 'العبرة بوصول الماء إلى ما يجب غسله. وجود طبقة تمنع وصوله يختلف عن مجرد لون أو أثر لا يكوّن حاجزاً، وتفاصيل التدارك تُراعى فيها الموالاة والفصل.'
+  },
+  {
+    id: 'doubt',
+    title: 'الحالة الثالثة: انتهيت من الغسل ثم خطر لك احتمال أنك نسيت موضعاً، من غير علامة أو تذكّر محدد',
+    question: 'هل تعيد الغسل لمجرد هذا الاحتمال؟',
+    options: ['نعم، أعيده كلما خطر احتمال', 'لا ألتفت إلى الشك العابر بعد الفراغ', 'أعيده ثلاث مرات للاحتياط'],
+    answer: 'لا ألتفت إلى الشك العابر بعد الفراغ',
+    explanation: 'لا يُفتح باب الوسوسة بإعادة العبادة لمجرد احتمال عابر. أما التذكر المتيقن لترك فرض فمسألة أخرى لها حكمها.'
+  }
+];
+
 function LessonParagraph({ text }: { text: string }) {
   const hasEvidence = /قال الله تعالى|قال رسول الله|قال النبي|روى .* رضي الله عنه|رواه (البخاري|مسلم|أبو داود|الترمذي|النسائي|ابن ماجه)|﴿|\[.*?:\s*[٠-٩0-9]+\]/u.test(text);
   return (
@@ -618,6 +645,8 @@ export default function App() {
   const [lessonTopic, setLessonTopic] = useState<string | null>(null);
   const [quizSelections, setQuizSelections] = useState<Record<string, string>>({});
   const [quizSubmitted, setQuizSubmitted] = useState<Record<string, boolean>>({});
+  const [ghuslCaseAnswers, setGhuslCaseAnswers] = useState<Record<string, string>>({});
+  const [ghuslCaseChecked, setGhuslCaseChecked] = useState<Record<string, boolean>>({});
   const [completedLessons, setCompletedLessons] = useState<string[]>(() => {
     try { return JSON.parse(localStorage.getItem('zad-completed-lessons') || '[]') as string[]; } catch { return []; }
   });
@@ -1600,6 +1629,21 @@ export default function App() {
                     <div className="mt-3 space-y-2">{activeQuiz.options.map((option) => <button key={option} onClick={() => { setQuizSelections(prev => ({...prev, [quizKey]: option})); setQuizSubmitted(prev => ({...prev, [quizKey]: false})); }} className={`w-full rounded-xl border p-3 text-right text-sm transition ${quizSelections[quizKey] === option ? 'border-[#23865E] bg-[#E2F3E8] font-bold text-[#176747]' : 'border-[#DCECE1] bg-white text-[#426B56]'}`}>{option}</button>)}</div>
                     <button disabled={!quizSelections[quizKey]} onClick={() => setQuizSubmitted(prev => ({...prev, [quizKey]: true}))} className="mt-3 rounded-xl bg-[#176747] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40">تحقق من الإجابة</button>
                     {quizSubmitted[quizKey] && <p className="mt-3 rounded-xl bg-white p-3 text-sm leading-7 text-[#426B56]">{quizSelections[quizKey] === activeQuiz.answer ? 'أحسنت! إجابة صحيحة. ' : 'ليست هذه الإجابة الصحيحة. '} {activeQuiz.explanation}</p>}
+                  </section>}
+                  {current.id === 'ghusl' && lessonTopic === 'mistakes' && <section className="mt-6 rounded-2xl border border-[#B9DDC6] bg-[#F3FAF5] p-4">
+                    <h3 className="font-extrabold text-[#20583F]">تدرّب على مواقف من الحياة</h3>
+                    <p className="mt-2 text-sm leading-7 text-[#426B56]">اقرأ كل حالة كما قد تقع في الواقع، واختر التصرف الأقرب للحكم. الحكم العام لا يغني عن فهم تفاصيل الواقعة.</p>
+                    <div className="mt-4 space-y-4">
+                      {ghuslPracticalCases.map((item, index) => <div key={item.id} className="rounded-2xl border border-[#DCECE1] bg-white p-3">
+                        <p className="font-bold leading-7 text-[#24563E]">{index + 1}. {item.title}</p>
+                        <p className="mt-2 text-sm font-semibold text-[#426B56]">{item.question}</p>
+                        <div className="mt-2 space-y-2">
+                          {item.options.map(option => <button key={option} onClick={() => { setGhuslCaseAnswers(prev => ({...prev, [item.id]: option})); setGhuslCaseChecked(prev => ({...prev, [item.id]: false})); }} className={`w-full rounded-xl border p-3 text-right text-sm leading-6 transition ${ghuslCaseAnswers[item.id] === option ? 'border-[#23865E] bg-[#E2F3E8] font-bold text-[#176747]' : 'border-[#DCECE1] bg-[#F9FCFA] text-[#426B56]'}`}>{option}</button>)}
+                        </div>
+                        <button disabled={!ghuslCaseAnswers[item.id]} onClick={() => setGhuslCaseChecked(prev => ({...prev, [item.id]: true}))} className="mt-3 rounded-xl bg-[#176747] px-4 py-2 text-sm font-bold text-white disabled:opacity-40">تحقق من الحالة</button>
+                        {ghuslCaseChecked[item.id] && <p className="mt-3 rounded-xl bg-[#F1F8F3] p-3 text-sm leading-7 text-[#426B56]">{ghuslCaseAnswers[item.id] === item.answer ? 'أحسنت، هذا هو الاختيار الصحيح. ' : 'هذا الاختيار غير دقيق. '} {item.explanation}</p>}
+                      </div>)}
+                    </div>
                   </section>}
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#CDE6D6] bg-[#F7FBF8] p-4">
                     <div><h3 className="font-extrabold text-[#20583F]">أنهيت قراءة هذا الجزء؟</h3><p className="mt-1 text-xs text-[#668073]">يسجّل التطبيق الأجزاء التي قرأتها حتى تعود إلى ما بقي عليك.</p></div>
