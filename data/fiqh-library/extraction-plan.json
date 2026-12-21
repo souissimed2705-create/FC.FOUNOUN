@@ -64,7 +64,7 @@
       "بيانات طبعة أسهل المسالك وموضع باب الغسل"
     ],
     "extractedAndReviewed": "تم إدخال شاهد مختصر خليل كاملاً، وتقسيمه إلى 177 مقطعاً بنيوياً. وتم إدخال شاهد منح الجليل كاملاً في 19 جزءاً وفهرسة 4919 علامة صفحة رقمية على 9 مجلدات. كما فُهرس 86 باباً من أسهل المسالك اعتماداً على فهرس ويكي مصدر المفتوح برخصة CC BY-SA 4.0. لم تُراجع المقاطع علمياً بعد، ولم يُستورد نص أسهل المسالك كاملاً.",
-    "next": "استيراد نص أسهل المسالك من صفحات ويكي مصدر المفتوحة وفق CC BY-SA 4.0، ثم فصل متن خليل عن شرح عليش في كل موضع، ومطابقة أرقام الأجزاء والصفحات، وإعداد مقاطع تعليمية من أسهل المسالك، ثم المراجعة الفقهية والاختبارات قبل السماح لأي جواب بالاعتماد عليها.",
+    "next": "Continue acquiring the complete CC BY-SA Wikisource text of Ashal al-Masalik as 86 separate chapters, preserving attribution and page/source URLs; then verify the Khalil matn / Minah commentary boundaries and page references chapter by chapter. Do not enable public answers until reviewed passages are approved.",
     "licensedWitnesses": [
       "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
     ],
