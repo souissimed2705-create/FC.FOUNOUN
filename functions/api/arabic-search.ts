@@ -30,8 +30,8 @@ export function normalizeArabic(value: string): string {
     .trim();
 }
 
-function tokenForms(token: string): string[] {
-  const forms = [token];
+const MORPHOLOGY: Record<string, string> = {\n  اغتسال: "غسل",\n  اغتسل: "غسل",\n  يغتسل: "غسل",\n  اغتسلت: "غسل",\n  يغتسلان: "غسل"\n};\n\nfunction tokenForms(token: string): string[] {
+  const forms = [token];\n  if (MORPHOLOGY[token]) forms.push(MORPHOLOGY[token]);
   let stem = token;
   // Remove one attached conjunction, then the definite article.
   if (stem.length > 4 && /^[وف]/.test(stem)) {
