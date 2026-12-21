@@ -71,5 +71,35 @@
       "القضاء والحقوق المتنازع عليها",
       "كل مسألة لا يتوفر لها نص موثق في المكتبة"
     ]
+  },
+  "runtimeCandidate": {
+    "provider": "Cloudflare Workers AI",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "selectionStatus": "candidate-verified-in-account-model-catalog",
+    "evidence": {
+      "modelListedInAccount": true,
+      "modelRequiresPaidPlan": false,
+      "officialFreePlanAvailability": "Cloudflare changelog explicitly lists this model among models remaining available on Workers Free.",
+      "dailyFreeAllowanceNeurons": 10000,
+      "resetTime": "00:00 UTC",
+      "overQuotaBehavior": "Workers AI requests fail after the free daily allocation is exhausted on the Free plan; no automatic paid overage.",
+      "sources": [
+        "https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/",
+        "https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/",
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      ]
+    },
+    "billingGuardrails": [
+      "Do not enable a Paid Workers plan or attach a paid billing method.",
+      "Do not use models marked as requiring a paid plan.",
+      "On quota exhaustion, return a clear unavailable-until-reset response; never retry through a paid provider.",
+      "Use 00:00 UTC as the quota reset boundary only after verifying the runtime error is the daily free-neuron exhaustion."
+    ],
+    "nextSteps": [
+      "Complete verified extraction and review of the full Minah al-Jalil ghusl section (entries 248-289).",
+      "Verify the Ashal al-Masalik chapter against its printed edition and confirm reuse conditions for the digital witness.",
+      "Implement a server-side endpoint with request-size limits, origin/CORS controls, abuse protection, retrieval-only context and strict abstention.",
+      "Bind AI to a preview-only backend and test quota handling before exposing any user-facing entry point."
+    ]
   }
 }
