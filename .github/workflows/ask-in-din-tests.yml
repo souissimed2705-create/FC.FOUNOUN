@@ -1,11 +1,13 @@
 name: Ask in Din contract tests
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "functions/api/answer-contract.ts"
       - "functions/api/answer-contract.test.ts"
       - "functions/api/ask.ts"
+      - "functions/api/ask.test.ts"
       - "functions/api/arabic-search.ts"
       - "functions/api/arabic-search.test.ts"
       - "package.json"
