@@ -227,7 +227,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     const answer = typeof result?.response === "string" ? result.response.trim() : "";
     if (!answer) throw new Error("empty model response");
 
-    // Accept only a response with the exact three user-approved sections.
+    // Require the exact three user-approved sections, in order.
     const requiredHeadings = ["الجواب المبسّط", "النص من المرجع الفقهي", "المرجع"];
     const headingPositions = requiredHeadings.map(heading => answer.indexOf(heading));
     const headingsValid = headingPositions.every((position, i) =>
@@ -241,8 +241,27 @@ export const onRequestPost = async ({ request, env }: Context) => {
       }, 200, origin);
     }
 
-    const citedSources = matches.map(({ passage: p }, i) => ({
-      marker: "[" + (i + 1) + "]",
+    const quoteSection = answer.slice(
+      headingPositions[1] + requiredHeadings[1].length,
+      headingPositions[2]
+    ).replace(/^[:：\s*"'«»]+|[:：\s*"'«»]+$/g, "").trim();
+    const referenceSection = answer.slice(headingPositions[2] + requiredHeadings[2].length).trim();
+    const compact = (value: string) => value.replace(/\s+/g, " ").trim();
+    const quotedMatch = matches.find(({ passage: p }) =>
+      quoteSection.length >= 20 && compact(p.text).includes(compact(quoteSection))
+    );
+    const referenceMatches = quotedMatch &&
+      referenceSection.includes(quotedMatch.passage.source.work);
+    if (!quotedMatch || !referenceMatches) {
+      return json({
+        status: "insufficient_sources",
+        answer: "لم أتمكن من التحقق من مطابقة النص المنقول واسم مرجعه للمكتبة؛ لذلك لن أعرض اقتباساً أو إحالة قد تكون غير دقيقة.",
+        sources: []
+      }, 200, origin);
+    }
+
+    const p = quotedMatch.passage;
+    const citedSources = [{
       work: p.source.work,
       author: p.source.author,
       volume: p.source.volume ?? null,
@@ -251,7 +270,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       edition: p.source.edition ?? null,
       url: p.source.url ?? null,
       kind: p.kind
-    }));
+    }];
     return json({
       status: "answered",
       answer,
