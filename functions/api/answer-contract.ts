@@ -5,6 +5,7 @@ export interface AnswerPassage {
     author: string;
     volume?: string | number;
     printedPage?: string | number;
+    digitalLocator?: string;
     section?: string;
   };
 }
@@ -79,6 +80,7 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
     source.author,
     source.volume == null ? null : String(source.volume),
     source.printedPage == null ? null : String(source.printedPage),
+    source.digitalLocator || null,
     source.section || null
   ].filter((part): part is string => Boolean(part));
 
