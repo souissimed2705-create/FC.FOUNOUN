@@ -19,7 +19,11 @@
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
       },
-      "topics": ["الطهارة", "الغسل", "موجبات الغسل"],
+      "topics": [
+        "الطهارة",
+        "الغسل",
+        "موجبات الغسل"
+      ],
       "notes": "نُسّقت فواصل الأسطر فقط؛ يلزم التحقق من حدود النص والقيود الفقهية ومقابلته بالشاهد قبل اعتماده."
     },
     {
@@ -37,7 +41,11 @@
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
       },
-      "topics": ["الغسل", "نية الغسل", "موالاة الغسل"],
+      "topics": [
+        "الغسل",
+        "نية الغسل",
+        "موالاة الغسل"
+      ],
       "notes": "مقتطف قصير متصل؛ يحتاج إلى قراءة سياقه الكامل قبل تحديد ما يجيب عنه بدقة."
     },
     {
@@ -55,7 +63,10 @@
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
       },
-      "topics": ["الغسل", "سنن الغسل"],
+      "topics": [
+        "الغسل",
+        "سنن الغسل"
+      ],
       "notes": "مقتطف متصل بحسب الشاهد الرقمي؛ يحتاج إلى مراجعة علمية."
     },
     {
@@ -64,7 +75,7 @@
       "kind": "commentary",
       "reviewStatus": "pending",
       "source": {
-        "work": "منح الجليل شرح على مختصر سيد خليل",
+        "work": "منح الجليل شرح مختصر خليل",
         "author": "محمد بن أحمد عليش المالكي",
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
         "volume": 1,
@@ -72,9 +83,14 @@
         "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
         "sourceLines": "2411–2525",
         "license": "CC BY-NC-SA 4.0",
-        "sourceUrl": "https://openiti.org/documentation/"
+        "sourceUrl": "https://openiti.org/documentation/",
+        "fullTitle": "منح الجليل شرح على مختصر سيد خليل"
       },
-      "topics": ["الطهارة", "الغسل", "مغيب الحشفة"],
+      "topics": [
+        "الطهارة",
+        "الغسل",
+        "مغيب الحشفة"
+      ],
       "notes": "مقتطف متصل من الشاهد الرقمي؛ لم يتحقق بعد من مقابلة الصفحة المطبوعة أو سلامة نسبة الطبعة."
     },
     {
@@ -83,7 +99,7 @@
       "kind": "commentary",
       "reviewStatus": "pending",
       "source": {
-        "work": "منح الجليل شرح على مختصر سيد خليل",
+        "work": "منح الجليل شرح مختصر خليل",
         "author": "محمد بن أحمد عليش المالكي",
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
         "volume": 1,
@@ -91,9 +107,14 @@
         "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
         "sourceLines": "2411–2525",
         "license": "CC BY-NC-SA 4.0",
-        "sourceUrl": "https://openiti.org/documentation/"
+        "sourceUrl": "https://openiti.org/documentation/",
+        "fullTitle": "منح الجليل شرح على مختصر سيد خليل"
       },
-      "topics": ["الغسل", "الحيض", "النفاس"],
+      "topics": [
+        "الغسل",
+        "الحيض",
+        "النفاس"
+      ],
       "notes": "مقتطف متصل من الشاهد الرقمي؛ يلزم فحص السياق الفقهي وتحديد حدود العبارة قبل اعتماده."
     }
   ],
