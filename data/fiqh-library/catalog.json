@@ -32,9 +32,13 @@
         "ghuslPrintedPageStart": 120
       },
       "ingestionStatus": "source-located; full-text extraction and page-level verification pending",
-      "notes": "The digital witness presents Mukhtasar Khalil with the commentary. Verify the matn/commentary boundary and the printed pagination before citing individual legal claims. A browsable text witness is also available on Islamweb; the opening passage begins at printed page 120. Cross-check its text against the Shamela PDF before finalizing extracted passages.",
+      "notes": "The digital witness presents Mukhtasar Khalil with the commentary. Verify the matn/commentary boundary and the printed pagination before citing individual legal claims. A browsable text witness is also available on Islamweb; the opening passage begins at printed page 120. Cross-check its text against the Shamela PDF before finalizing extracted passages. The chapter index exposes a contiguous range of 42 entries (248–289); individual entries must be fetched and reconciled against the Shamela witness, including the matn/commentary distinction and page references.",
       "textWitness": "إسلام ويب، المكتبة الإسلامية",
-      "textUrl": "https://www.islamweb.net/ar/library/content/24/248/"
+      "textUrl": "https://www.islamweb.net/ar/library/content/24/248/",
+      "sectionIndexRange": {
+        "from": 248,
+        "to": 289
+      }
     },
     {
       "id": "ashal-al-masalik-khizanah",
@@ -54,7 +58,7 @@
         "verses": "147-154"
       },
       "ingestionStatus": "text-witness located; chapter-level passage extraction and review pending",
-      "notes": "A didactic versification of Maliki fiqh. Treat as a teaching aid and cross-check, not a substitute for detailed commentary when the question depends on conditions, exceptions, or later tarjih."
+      "notes": "A didactic versification of Maliki fiqh. Treat as a teaching aid and cross-check, not a substitute for detailed commentary when the question depends on conditions, exceptions, or later tarjih. The Khizanah index places the chapter at printed pages 335–336, verses 147–154; this is a verse-level teaching locator, not a full legal commentary."
     }
   ],
   "scope": {
