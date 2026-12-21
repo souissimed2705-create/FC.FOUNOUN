@@ -53,6 +53,22 @@
       "note": "هذا نقل أورده عليش عن البناني؛ لا ينسب إلى خليل ولا يعزل عن تتمة السياق.",
       "printedPage": 120,
       "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 120"
+    },
+    {
+      "id": "minah-ghusl-sunnas-sample",
+      "text": "وسننه أي الغسل ولو مندوبا لكعيد غسل يديه إلى كوعيه مرة ويندب الشفع والتثليث",
+      "sourceLines": "2588–2589",
+      "digitalLocator": "PageV01P127",
+      "printedPage": 128,
+      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 128",
+      "note": "مقتطف من شرح عليش في سنن الغسل؛ لا يختزل بقية النص المتعلق بصماخ الأذنين والمضمضة والاستنشاق."
+    },
+    {
+      "id": "minah-ghusl-intention-sample",
+      "text": "ولما فرغ من موجبات الغسل شرع في واجباته فقال وواجبه أي الغسل والمفرد المضاف للضمير من صيغ العام فصح الإخبار بقوله نية وموالاة",
+      "sourceLines": "2532–2534",
+      "digitalLocator": "PageV01P124–PageV01P125",
+      "note": "مقتطف شرح متصل يشرح النية والموالاة؛ لا توجد صفحة مطبوعة مثبتة لهذا الموضع في الشاهد الثاني بعد."
     }
   ],
   "reviewChecklist": [
@@ -78,6 +94,11 @@
       "date": "2026-12-21",
       "action": "Cross-checked Minah al-Jalil ghusl excerpt pagination against the browsable text witness",
       "result": "The quoted passage on mani emergence is shown at p.120 and the commentary opening on washing the whole body at p.121; this confirms page locators only, not scholarly approval."
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added exact Minah candidate locators for the ghusl sunnahs and intention commentary",
+      "result": "Digital source lines inspected; sunnah excerpt cross-checked to printed p.128; intention excerpt remains digital-locator-only."
     }
   ]
 }
