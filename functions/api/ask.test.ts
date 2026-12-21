@@ -166,3 +166,22 @@ test("third-party books are excluded from the model retrieval context", async ()
   await onRequestPost({ request: postRequest(), env });
   assert.equal(JSON.stringify(getModelInput()).includes("أسهل المسالك"), false);
 });
+
+test("a verified passage without a usable locator does not count toward readiness", async () => {
+  const unlocated: TestPassage = {
+    ...khalil,
+    source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" }
+  };
+  const { env, getAiCalls } = environment([unlocated, minah]);
+  const readiness = await onRequestGet({
+    request: new Request("https://example.test/api/ask"),
+    env
+  });
+  const readyData = await readiness.json() as { ready: boolean };
+  assert.equal(readyData.ready, false);
+
+  const response = await onRequestPost({ request: postRequest(), env });
+  const answerData = await response.json() as { status: string };
+  assert.equal(answerData.status, "insufficient_sources");
+  assert.equal(getAiCalls(), 0);
+});
