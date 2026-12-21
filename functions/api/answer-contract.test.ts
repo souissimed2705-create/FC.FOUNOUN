@@ -8,11 +8,12 @@ const khalil = {
     work: "مختصر خليل",
     author: "خليل بن إسحاق الجندي",
     printedPage: 23,
+    digitalLocator: "PageV01P022",
     section: "فصل في أحكام الغسل"
   }
 };
 const matches: AnswerMatch[] = [{ passage: khalil }];
-const reference = "مختصر خليل، خليل بن إسحاق الجندي، ص 23، فصل في أحكام الغسل";
+const reference = "مختصر خليل، خليل بن إسحاق الجندي، ص 23، موضع الشاهد الرقمي PageV01P022، فصل في أحكام الغسل";
 
 function answer(quote = khalil.text, citation = reference) {
   return "الجواب المبسّط\nهذه سنن ذكرها خليل في صفة الغسل.\n" +
