@@ -3395,10 +3395,12 @@
       "status": "not-yet-extracted"
     },
     "vows": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/vows-passages.json"
+      ],
+      "candidateCount": 2,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "misc": {
       "candidateFiles": [],
