@@ -15,7 +15,10 @@
     {
       "id": "mukhtasar-khalil-minah-al-jalil-shamela",
       "work": "مختصر خليل مع شرح منح الجليل",
-      "authors": ["خليل بن إسحاق الجندي", "محمد بن أحمد عليش"],
+      "authors": [
+        "خليل بن إسحاق الجندي",
+        "محمد بن أحمد عليش"
+      ],
       "role": "primary",
       "digitalWitness": "المكتبة الشاملة",
       "url": "https://shamela.org/pdf/e72c1689925a8bca88ac1fb6957ad3c5",
@@ -25,10 +28,13 @@
         "digitalBookId": "21614",
         "pdfPages": 2777,
         "ghuslSection": "فصل في موجبات الغسل وواجباته وسننه ومندوباته وما يناسبها",
-        "ghuslSectionPdfPage": 77
+        "ghuslSectionPdfPage": 77,
+        "ghuslPrintedPageStart": 120
       },
       "ingestionStatus": "source-located; full-text extraction and page-level verification pending",
-      "notes": "The digital witness presents Mukhtasar Khalil with the commentary. Verify the matn/commentary boundary and the printed pagination before citing individual legal claims."
+      "notes": "The digital witness presents Mukhtasar Khalil with the commentary. Verify the matn/commentary boundary and the printed pagination before citing individual legal claims. A browsable text witness is also available on Islamweb; the opening passage begins at printed page 120. Cross-check its text against the Shamela PDF before finalizing extracted passages.",
+      "textWitness": "إسلام ويب، المكتبة الإسلامية",
+      "textUrl": "https://www.islamweb.net/ar/library/content/24/248/"
     },
     {
       "id": "ashal-al-masalik-khizanah",
@@ -52,7 +58,14 @@
     }
   ],
   "scope": {
-    "initialPilot": ["الطهارة: الغسل"],
-    "excludedUntilReviewed": ["الفتاوى المعاصرة والنوازل", "المسائل الطبية ذات الأثر الفقهي", "القضاء والحقوق المتنازع عليها", "كل مسألة لا يتوفر لها نص موثق في المكتبة"]
+    "initialPilot": [
+      "الطهارة: الغسل"
+    ],
+    "excludedUntilReviewed": [
+      "الفتاوى المعاصرة والنوازل",
+      "المسائل الطبية ذات الأثر الفقهي",
+      "القضاء والحقوق المتنازع عليها",
+      "كل مسألة لا يتوفر لها نص موثق في المكتبة"
+    ]
   }
 }
