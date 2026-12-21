@@ -64,7 +64,7 @@
       "بيانات طبعة أسهل المسالك وموضع باب الغسل"
     ],
     "extractedAndReviewed": "Full source witnesses have been imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers and provisional topic locators. Ashal al-Masalik has 86 CC BY-SA 4.0 Wikisource chapter locators; the ghusl chapter has been opened and text-checked, but the complete 86-chapter text is not yet imported. One ghusl cross-source candidate has been prepared, but is not legally or scholarly approved.",
-    "next": "Continue importing the full 86 Wikisource Ashal chapters, preserve CC BY-SA attribution, and verify chapter text. Then conduct chapter-by-chapter legal review of Khalil and Minah, check printed pagination, and create reviewed passages. Public answering remains disabled until the reviewed corpus is ready.",
+    "next": "Extract the remaining 81 Ashal al-Masalik chapters from the CC BY-SA Wikisource witness and compare the 86-chapter text against an older printed witness where available. Continue legal review and page verification for Khalil and Minah. Public answers remain disabled.",
     "licensedWitnesses": [
       "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
     ],
@@ -114,7 +114,8 @@
         "status": "full OpenITI commentary imported in 19 parts; 4919 digital page markers; candidate topic locators; printed-page verification pending"
       },
       "ashal": {
-        "status": "86 chapter titles and page locators indexed from CC BY-SA Wikisource; one chapter page text checked; full chapter extraction pending"
+        "status": "86 TOC/page locators; 5 chapters text-imported and source-page checked under CC BY-SA 4.0; 81 chapters still need extraction; print comparison and scholarly review pending",
+        "path": "public/fiqh-library/ashal-al-masalik/selected-chapters.json"
       }
     }
   },
