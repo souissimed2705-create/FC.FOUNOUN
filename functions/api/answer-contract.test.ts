@@ -68,9 +68,9 @@ test("rejects an empty simplified answer", () => {
 
 test("accepts standalone section headings with a colon", () => {
   const punctuated = answer()
-    .replace("الجواب المبسّط\\n", "الجواب المبسّط:\\n")
-    .replace("النص من المرجع الفقهي\\n", "النص من المرجع الفقهي:\\n")
-    .replace("\\nالمرجع\\n", "\\nالمرجع:\\n");
+    .replace("الجواب المبسّط\n", "الجواب المبسّط:\n")
+    .replace("النص من المرجع الفقهي\n", "النص من المرجع الفقهي:\n")
+    .replace("\nالمرجع\n", "\nالمرجع:\n");
   assert.equal(validateFiqhAnswer(punctuated, matches).valid, true);
 });
 
