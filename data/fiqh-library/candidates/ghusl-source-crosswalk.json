@@ -24,10 +24,11 @@
       "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات OpenITI",
       "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/",
       "volume": 1,
-      "digitalLocator": "PageV01P120–PageV01P123",
-      "status": "text-extracted; printed-page equivalence and commentary boundaries require review",
-      "notes": "الموضع يشرح خروج المني بلذة معتادة وغير معتادة، ومغيب الحشفة، وموجبات الحيض والنفاس، والاستحاضة، ويشرح واجبات الغسل. يجب أن يعرض الشرح مستقلاً عن متن خليل، مع مراجعة كل قيد قبل اعتماده.",
-      "sourceSha": "3951f3752864b219d5b46361af3d67048a11e2f7"
+      "digitalLocator": "PageV01P119–PageV01P124",
+      "status": "exact digital witness range located and inspected; printed-page equivalence not independently verified; scholarly approval pending",
+      "notes": "الموضع الرقمي يشرح موجبات الغسل، خروج المني بلذة معتادة وغير معتادة، مغيب الحشفة، الحيض والنفاس والاستحاضة، والغسل عند الإسلام، ثم مسائل الشك. تم فحص حدود الشاهد من PageV01P119 إلى PageV01P124، والأسطر 2411–2525. لا تُعرض هذه العلامات الرقمية على أنها أرقام صفحات مطبوعة مستقلة، ولا يعتمد النص للإجابة قبل مراجعة الفروق مع المتن وتحرير المسائل.",
+      "sourceSha": "3951f3752864b219d5b46361af3d67048a11e2f7",
+      "sourceLines": "2411–2525 in data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt"
     },
     {
       "work": "أسهل المسالك في مذهب الإمام مالك",
@@ -46,5 +47,13 @@
     "تثبيت أرقام الصفحات المطبوعة من الطبعة نفسها لا الاكتفاء بعلامة PageV",
     "تدقيق عبارة أسهل المسالك ومقابلتها بنسخة مطبوعة قديمة قبل اعتمادها في درس",
     "تعيين حكم كل جزء: فرض، سنة، مندوب، أو غير ذلك وفق مختصر خليل وشرح منح الجليل"
+  ],
+  "auditTrail": [
+    {
+      "date": "2026-12-21",
+      "action": "Located and inspected the Minah al-Jalil OpenITI witness span for the ghusl section",
+      "locator": "part-01.txt lines 2411–2525; PageV01P119–PageV01P124",
+      "result": "Digital locator confirmed; print-page equivalence and legal review remain pending."
+    }
   ]
 }
