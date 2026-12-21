@@ -166,7 +166,7 @@
         "digitalLocator": "PageV01P127",
         "section": "شرح سنن الغسل",
         "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
-        "sourceLines": "2588–2595",
+        "sourceLines": "2587–2595",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/1300AH",
         "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/277/"
@@ -180,7 +180,7 @@
         "الاستنشاق",
         "الاستنثار"
       ],
-      "notes": "ضُبطت علامات الشرح والعبارات بمقابلة الشاهد الثاني؛ صفحة 128 مطابقة. بقيت المراجعة الفقهية واعتماد المقطع pending."
+      "notes": "ضُبطت علامات الشرح والعبارات بمقابلة الشاهد الثاني؛ صفحة 128 مطابقة. بقيت المراجعة الفقهية واعتماد المقطع pending. نطاق الأسطر يشمل سطر افتتاح عبارة «وسننه» في شاهد OpenITI."
     },
     {
       "id": "ghusl-minah-intention-continuity-detail",
