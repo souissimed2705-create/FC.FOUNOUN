@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "topic": "الزكاة: نصاب زكاة الحرث",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "المقتطفات من مختصر خليل ومنح الجليل فقط؛ تبقى pending حتى المراجعة العلمية والسياقية.",
+  "passages": [
+    {
+      "id": "zakat-khalil-harvest-nisab",
+      "text": "وفي خمسة أوسق فأكثر وإن بأرض خراجية",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب أحكام الزكاة، زكاة الحرث",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "833–835",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P054"
+      },
+      "topics": [
+        "الزكاة",
+        "زكاة الحرث",
+        "نصاب الزروع والثمار",
+        "خمسة أوسق"
+      ],
+      "notes": "مقتطف من متن خليل في نصاب زكاة الحرث؛ لا يوضح وحده تفاصيل حساب الوسق ولا الأصناف ولا شروط الوجوب.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; exact short matn segment"
+    },
+    {
+      "id": "zakat-minah-harvest-nisab",
+      "text": "وفي خمسة أوسق بفتح فسكون فضم جمع وسق بفتح فسكون معناه لغة الجمع وشرعا مجموع ستين صاعا فأكثر ذكره مع علمه من سابقه لإفادة أن لا وقص في الحب والثمر إن زرع بأرض غير خراجية بل وإن زرع بأرض خراجية",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "section": "شرح نصاب زكاة الحرث",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-03.txt",
+        "sourceLines": "111–120",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "digitalLocator": "PageV02P026–PageV02P027"
+      },
+      "topics": [
+        "الزكاة",
+        "زكاة الحرث",
+        "نصاب الزروع والثمار",
+        "الوسق",
+        "الصاع"
+      ],
+      "notes": "يشرح عليش الوسق بأنه ستون صاعاً ويذكر عدم الوقص في الحب والثمر، مع تفصيل الأرض الخراجية بعد ذلك. يلزم استكمال قراءة المقطع وتحرير القيود قبل اعتماد جواب.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
+    }
+  ],
+  "reviewChecklist": [
+    "التحقق من مقدار الصاع المعتمد في المذهب وكيفية تحويله إلى الأوسق دون خلط مقادير الروايات.",
+    "مراجعة بقية كلام عليش في الأرض الخراجية والأصناف التي تجب فيها الزكاة.",
+    "عدم استنتاج شروط الوجوب الأخرى من هذا المقتطف وحده.",
+    "عدم اختلاق صفحة مطبوعة؛ PageV02P026 علامة رقمية من الشاهد."
+  ]
+}
