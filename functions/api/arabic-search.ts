@@ -14,7 +14,7 @@ export interface PassageMatch<T extends SearchablePassage = SearchablePassage> {
 }
 
 const DIACRITICS = /[\u064B-\u065F\u0670\u06D6-\u06EDـ]/g;
-const MORPHOLOGY: Record<string, string> = {
+const STOP_WORDS = new Set([\n  "ما", "ماذا", "ماهو", "ماهي", "هل", "كيف", "كيفاش", "متى", "اين", "لماذا",\n  "من", "عن", "في", "على", "الي", "الى", "به", "بها", "هو", "هي", "هذا", "هذه",\n  "الذي", "التي", "ان", "انما", "ثم", "شنو", "شنوه", "شنيا", "اش", "حكم"\n]);\n\nconst MORPHOLOGY: Record<string, string> = {
   اغتسال: "غسل",
   اغتسل: "غسل",
   يغتسل: "غسل",
@@ -65,7 +65,7 @@ function tokenForms(token: string): string[] {
 }
 
 function tokenGroups(value: string): Array<{ original: string; forms: string[] }> {
-  const tokens = normalizeArabic(value).split(" ").filter(x => x.length > 1);
+  const tokens = normalizeArabic(value).split(" ").filter(x => x.length > 1 && !STOP_WORDS.has(x));
   return [...new Set(tokens)].map(original => ({ original, forms: tokenForms(original) }));
 }
 
@@ -95,7 +95,7 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
         .map(group => group.original);
       return { passage: p, score: matchedTerms.length, matchedTerms };
     })
-    .filter(match => match.score >= minimumScore)
+    .filter(match => match.score >= threshold)
     .sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id))
     .slice(0, limit);
 }
