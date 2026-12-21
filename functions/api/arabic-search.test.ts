@@ -54,7 +54,14 @@ test("does not return a passage below the minimum relevance threshold", () => {
 
 test("one inflected query word contributes at most one relevance point", () => {
   const result = retrieveArabicPassages("الاغتسال", [verified], 2);
-  assert.deepEqual(result, []);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].score, 1);
+});
+
+test("supports common Tunisian question fillers without scoring them", () => {
+  const result = retrieveArabicPassages("شنوة حكم الغسل؟", [verified]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].score, 1);
 });
 
 test("reports matched terms and respects result limit", () => {
