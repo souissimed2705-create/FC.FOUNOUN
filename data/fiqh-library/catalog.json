@@ -145,7 +145,8 @@
       "indexPath": "data/fiqh-library/sources/khalil-openiti-index.json",
       "sourceCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
       "importedAt": "2026-12-21",
-      "publicIndexedPath": "public/fiqh-library/khalil-sections.json"
+      "publicIndexedPath": "public/fiqh-library/khalil-sections.json",
+      "crosswalkPath": "data/fiqh-library/source-crosswalk.json"
     },
     {
       "id": "minah-al-jalil-openiti-1299",
@@ -169,11 +170,12 @@
         "code": "CC BY-NC-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
       },
-      "ingestionStatus": "full-text-imported-in-19-ordered-parts; 4919 digital page markers indexed; topic locators provisional; scholarly review pending",
-      "notes": "The source is the OpenITI cleaned witness, not the Islamweb/Shamela transcription. It is the commentary layer and must remain distinct from Khalil's matn. Candidate topic hits and PageV markers require manual review against the printed edition before citation. OpenITI license CC BY-NC-SA 4.0 applies to this witness.",
+      "ingestionStatus": "full text publicly imported in 19 ordered parts; 4919 digital page markers indexed; legal review pending",
+      "notes": "The source is the OpenITI cleaned witness, not the Islamweb/Shamela transcription. It is the commentary layer and must remain distinct from Khalil's matn. Candidate topic hits and PageV markers require manual review against the printed edition before citation. OpenITI license CC BY-NC-SA 4.0 applies to this witness. The full text parts, LICENSE.md, manifest.json, and page index are present in public/fiqh-library/minah-al-jalil/.",
       "publicIndexPath": "public/fiqh-library/minah-al-jalil/index.json",
       "repositoryPath": "data/fiqh-library/sources/minah-al-jalil-openiti/",
-      "publicPath": "public/fiqh-library/minah-al-jalil/"
+      "publicPath": "public/fiqh-library/minah-al-jalil/",
+      "publicTextPath": "public/fiqh-library/minah-al-jalil/part-01.txt … part-19.txt"
     }
   ],
   "scope": {
