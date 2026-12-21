@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "topic": "الصلاة: الأذان والإقامة والجماعة",
+  "topic": "الصلاة: الأذان والإقامة والجماعة وأوقات الصلاة",
   "status": "candidate-only; no passages approved for public answers",
   "policy": "مختصر خليل أصل تحرير الحكم ورتبته؛ ومنح الجليل شرح مستقل. هذه مقتطفات مرشحة متصلة من شاهدي OpenITI، وليست معتمدة علمياً ولا يجوز تحويلها إلى verified قبل مطابقة السياق والمراجعة.",
   "passages": [
@@ -107,6 +107,58 @@
         "السنة"
       ],
       "notes": "ينقل الشرح ظاهر كلام المصنف وطريقة الأكثر ثم ينقل قول ابن رشد وابن بشير. يجب فحص تتمة السياق وتحرير المعتمد قبل أي جواب؛ لا يُختزل الخلاف في حكم واحد.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
+    },
+    {
+      "id": "prayer-khalil-isha-time",
+      "text": "وللعشاء من غروب حمرة الشفق للثلث الأول",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام الصلاة، بيان أوقات الصلوات الخمس",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "292–296",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P026–PageV01P027"
+      },
+      "topics": [
+        "الصلاة",
+        "وقت العشاء",
+        "الوقت المختار",
+        "الشفق"
+      ],
+      "notes": "مقتطف من متن خليل يحدد بداية الوقت المختار للعشاء ونهايته؛ يجب مراجعة القيود والتفصيل في الشرح قبل صياغة جواب.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; exact short matn segment"
+    },
+    {
+      "id": "prayer-minah-isha-time",
+      "text": "وينتهي مختار العشاء لآخر الثلث الأول من الليل من غروب الشمس وقيل اختياريها ممتد للفجر فلا ضرورة لها",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "section": "شرح وقت العشاء المختار",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
+        "sourceLines": "3760–3762",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "digitalLocator": "PageV01P181"
+      },
+      "topics": [
+        "الصلاة",
+        "وقت العشاء",
+        "الثلث الأول من الليل",
+        "وقت مختار"
+      ],
+      "notes": "الشرح يذكر المشهور ثم ينقل قولاً آخر في امتداد الوقت المختار؛ يلزم قراءة ما قبله وما بعده وتحرير ما اعتمده عليش قبل اعتماد جواب.",
       "scholarlyReviewStatus": "pending",
       "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
     }
