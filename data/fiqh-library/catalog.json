@@ -72,8 +72,8 @@
         "modernEditionEditor": "د. توفيق بن إبراهيم ضمرة",
         "pages": 72
       },
-      "ingestionStatus": "digital text witness located on Khizanah; older print editions (1903, 1914) and manuscript catalogues located; no licensed text file acquired yet",
-      "notes": "Verified bibliographic records identify Muhammad al-Bashshar al-Rashidi (alive in 1161 AH) as author and the work as a versification of Targhib al-Murid al-Salik. The 2020 Dar Ammar edition is arranged and vocalized by Dr Tawfiq Damrah and has 72 pages. Use only as a teaching/cross-check layer. Do not copy the modern transcription until permission is established; seek the 1903/1914 public-domain scans and verify them before transcription.",
+      "ingestionStatus": "86 chapter headings indexed from Wikisource; CC BY-SA 4.0 witness located; full text import and review pending",
+      "notes": "Verified bibliographic records identify Muhammad al-Bashshar al-Rashidi (alive in 1161 AH) as author and the work as a versification of Targhib al-Murid al-Salik. The 2020 Dar Ammar edition is arranged and vocalized by Dr Tawfiq Damrah and has 72 pages. Use only as a teaching/cross-check layer. Do not copy the modern transcription until permission is established; seek the 1903/1914 public-domain scans and verify them before transcription. A complete 86-section table of contents is now indexed from the Wikisource witness, whose page explicitly displays CC BY-SA 4.0. This is a separate witness from the 2020 Khizanah/Turath edited edition; do not conflate their text or pagination.",
       "additionalWitnesses": [
         {
           "edition": "مطبعة حجازي، القاهرة، 1903",
@@ -107,7 +107,11 @@
         }
       ],
       "rightsStatus": "modern digital transcription and 2020 edited edition reuse permission not established; do not bulk ingest",
-      "publicDomainPath": "Older print witnesses are catalogued by the National Library of Tunisia (1903, 1914), but no digitized scan was retrieved. The underlying 12th-century composition is public domain; modern editorial additions and transcription rights remain separate."
+      "publicDomainPath": "Older print witnesses are catalogued by the National Library of Tunisia (1903, 1914), but no digitized scan was retrieved. The underlying 12th-century composition is public domain; modern editorial additions and transcription rights remain separate.",
+      "wikisourceWitness": "https://ar.wikisource.org/wiki/أسهل_المسالك_في_مذهب_الإمام_مالك",
+      "wikisourceLicense": "CC BY-SA 4.0",
+      "wikisourceIndexPath": "data/fiqh-library/sources/ashal-al-masalik-wikisource-index.json",
+      "publicIndexPath": "public/fiqh-library/ashal-al-masalik/index.json"
     },
     {
       "id": "mukhtasar-khalil-openiti-0767",
