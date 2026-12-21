@@ -19,7 +19,7 @@ interface Corpus { status: string; passages: FiqhPassage[] }
 interface Env {
   AI?: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
   ASSETS: { fetch(request: Request): Promise<Response> };
-  ALLOWED_ORIGINS?: string;
+  ALLOWED_ORIGINS?: string;\n  PUBLIC_ASK_ENABLED?: string;\n  ASK_RATE_LIMIT?: { get(key: string): Promise<string | null>; put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void> };
 }
 interface Context { request: Request; env: Env }
 const MODEL = "@cf/zai-org/glm-4.7-flash";
@@ -67,92 +67,37 @@ function retrieve(question: string, passages: FiqhPassage[]) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 5);
 }
-function rateLimit(request: Request) {
-  const key = request.headers.get("CF-Connecting-IP") || "unknown";
-  const now = Date.now();
-  const item = recent.get(key);
-  if (!item || now - item.start >= WINDOW_MS) {
-    recent.set(key, { start: now, count: 1 });
-    return true;
-  }
-  if (item.count >= MAX_PER_WINDOW) return false;
-  item.count += 1;
+async function rateLimit(request: Request, env: Env) {
+  if (!env.ASK_RATE_LIMIT) return false;
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+  const hash = Array.from(new Uint8Array(digest)).map(x => x.toString(16).padStart(2, "0")).join("");
+  const bucket = Math.floor(Date.now() / WINDOW_MS);
+  const key = "ask-rate:" + hash + ":" + bucket;
+  const count = Number(await env.ASK_RATE_LIMIT.get(key) || "0");
+  if (count >= MAX_PER_WINDOW) return false;
+  await env.ASK_RATE_LIMIT.put(key, String(count + 1), { expirationTtl: 120 });
   return true;
 }
-export const onRequestOptions = ({ request, env }: Context) => {
-  const origin = allowedOrigin(request, env);
-  if (!origin) return new Response(null, { status: 403 });
-  return new Response(null, { status: 204, headers: { "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "Content-Type", "vary": "Origin" } });
-};
-export const onRequestPost = async ({ request, env }: Context) => {
-  const origin = allowedOrigin(request, env);
-  if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
-  if (!rateLimit(request)) return json({ error: "RATE_LIMITED", message: "تجاوزت عدد المحاولات المؤقتة. حاول بعد قليل." }, 429, origin);
-  if (!request.headers.get("content-type")?.includes("application/json"))
-    return json({ error: "JSON_REQUIRED" }, 415, origin);
-  let body: { question?: unknown };
-  try { body = await request.json() as { question?: unknown }; }
-  catch { return json({ error: "INVALID_JSON" }, 400, origin); }
-  if (typeof body.question !== "string" || !body.question.trim())
-    return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin);
-  const question = body.question.trim();
-  if (question.length > MAX_QUESTION_CHARS)
-    return json({ error: "QUESTION_TOO_LONG", message: "الحد الأقصى للسؤال 1200 حرف." }, 413, origin);
-
-  let corpus: Corpus;
+async function loadCorpus(request: Request, env: Env): Promise<Corpus | null> {
   try {
     const url = new URL("/fiqh-library/verified-passages.json", request.url);
     const response = await env.ASSETS.fetch(new Request(url));
-    if (!response.ok) throw new Error("corpus asset unavailable");
-    corpus = await response.json() as Corpus;
-  } catch {
-    return json({ error: "LIBRARY_UNAVAILABLE", message: "تعذر الوصول إلى مكتبة المراجع حالياً." }, 503, origin);
-  }
-  const passages = Array.isArray(corpus.passages) ? corpus.passages : [];
-  const matches = retrieve(question, passages);
-  if (corpus.status !== "ready" || matches.length === 0) {
-    return json({
-      status: "insufficient_sources",
-      answer: "لم أجد في النصوص الموثقة المتاحة مادة كافية للإجابة عن هذه المسألة. المكتبة العلمية ما زالت قيد الاستكمال، ولا أريد أن أنسب إلى المذهب المالكي حكماً بلا سند.",
-      sources: []
-    }, 200, origin);
-  }
-  if (!env.AI) return json({ error: "AI_BINDING_MISSING", message: "خدمة الذكاء غير مهيأة في بيئة النشر." }, 503, origin);
-
-  const context = matches.map(({ passage: p }, i) =>
-    "[" + (i + 1) + "] " + p.source.work + " — " + p.source.author +
-    (p.source.volume ? "، جـ " + p.source.volume : "") +
-    (p.source.printedPage ? "، ص " + p.source.printedPage : "") +
-    (p.source.section ? "، " + p.source.section : "") +
-    "\nنوع النص: " + p.kind + "\nالنص: " + p.text
-  ).join("\n\n");
-  try {
-    const result = await env.AI.run(MODEL, {
-      messages: [
-        { role: "system", content: "أنت مساعد تعليمي في الفقه المالكي. أجب حصراً من المقاطع المرجعية المرفقة. لا تستعمل المعرفة العامة لسد النقص، ولا تخترع نصاً أو جزءاً أو صفحة. ميّز بين متن مختصر خليل وشرح منح الجليل ومادة أسهل المسالك. إن لم تكف المقاطع أو لم تحسم المسألة فقل ذلك صراحة وامتنع عن إصدار حكم جازم. لا تقدّم نفسك مفتياً ولا تحسم الخصومات القضائية. اذكر أرقام المقاطع التي استندت إليها بين معقوفين." },
-        { role: "user", content: "السؤال: " + question + "\n\nالمقاطع الموثقة المتاحة:\n" + context }
-      ],
-      max_tokens: 700,
-      temperature: 0.1
-    }) as { response?: string };
-    const answer = typeof result?.response === "string" ? result.response.trim() : "";
-    if (!answer) throw new Error("empty model response");
-    return json({
-      status: "answered",
-      answer,
-      sources: matches.map(({ passage: p }, i) => ({
-        marker: "[" + (i + 1) + "]",
-        work: p.source.work,
-        author: p.source.author,
-        volume: p.source.volume ?? null,
-        printedPage: p.source.printedPage ?? null,
-        section: p.source.section ?? null,
-        edition: p.source.edition ?? null,
-        url: p.source.url ?? null,
-        kind: p.kind
-      }))
-    }, 200, origin);
-  } catch {
-    return json({ error: "AI_TEMPORARILY_UNAVAILABLE", message: "تعذر توليد الجواب حالياً. لم يتم تحويل السؤال إلى خدمة مدفوعة." }, 503, origin);
-  }
+    if (!response.ok) return null;
+    return await response.json() as Corpus;
+  } catch { return null; }
+}
+export const onRequestGet = async ({ request, env }: Context) => {
+  const origin = allowedOrigin(request, env);
+  if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
+  const corpus = await loadCorpus(request, env);
+  const verifiedCount = corpus?.passages?.filter(p => p.reviewStatus === "verified").length || 0;
+  const ready = env.PUBLIC_ASK_ENABLED === "true" &&
+    corpus?.status === "ready" && verifiedCount > 0 &&
+    Boolean(env.AI) && Boolean(env.ASK_RATE_LIMIT);
+  return json({
+    ready,
+    status: ready ? "ready" : "preparing",
+    message: ready ? "الخدمة متاحة" : "يجري استكمال المكتبة العلمية والتهيئة التقنية قبل إتاحة الإجابة.",
+  }, 200, origin);
 };
