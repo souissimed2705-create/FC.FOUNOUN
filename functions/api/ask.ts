@@ -32,6 +32,7 @@ const MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_QUESTION_CHARS = 1200;
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 8;
+const REQUIRED_WORKS = ["مختصر خليل", "منح الجليل شرح مختصر خليل"] as const;
 
 function json(data: unknown, status: number, origin: string | null) {
   const headers = new Headers({
@@ -106,6 +107,16 @@ async function loadCorpus(request: Request, env: Env): Promise<Corpus | null> {
   }
 }
 
+function getVerifiedPassages(corpus: Corpus | null) {
+  return corpus?.passages?.filter(p =>
+    p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author
+  ) || [];
+}
+function hasBothApprovedSources(passages: FiqhPassage[]) {
+  const verifiedWorks = new Set(passages.map(p => p.source.work));
+  return REQUIRED_WORKS.every(work => verifiedWorks.has(work));
+}
+
 export const onRequestOptions = ({ request, env }: Context) => {
   const origin = allowedOrigin(request, env);
   if (!origin) return new Response(null, { status: 403 });
@@ -124,26 +135,20 @@ export const onRequestGet = async ({ request, env }: Context) => {
   const origin = allowedOrigin(request, env);
   if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
   const corpus = await loadCorpus(request, env);
-  const verified = corpus?.passages?.filter(p =>
-    p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author
-  ) || [];
-  const requiredWorks = new Set([
-    "مختصر خليل",
-    "منح الجليل شرح مختصر خليل",
-    "أسهل المسالك في مذهب الإمام مالك"
-  ]);
-  const verifiedWorks = new Set(verified.map(p => p.source.work));
-  const hasAllApprovedSources = [...requiredWorks].every(work => verifiedWorks.has(work));
+  const verified = getVerifiedPassages(corpus);
+  const coveredSources = REQUIRED_WORKS.filter(work =>
+    verified.some(p => p.source.work === work)
+  );
   const ready = env.PUBLIC_ASK_ENABLED === "true" &&
-    corpus?.status === "ready" && verified.length > 0 && hasAllApprovedSources &&
+    corpus?.status === "ready" && verified.length > 0 && hasBothApprovedSources(verified) &&
     Boolean(env.AI) && Boolean(env.ASK_RATE_LIMIT);
   return json({
     ready,
     status: ready ? "ready" : "preparing",
     message: ready ? "الخدمة متاحة" : "يجري استكمال المكتبة العلمية والتهيئة التقنية قبل إتاحة الإجابة.",
     verifiedPassages: verified.length,
-    approvedSourcesCovered: [...requiredWorks].filter(work => verifiedWorks.has(work)).length,
-    approvedSourcesRequired: requiredWorks.size
+    approvedSourcesCovered: coveredSources.length,
+    approvedSourcesRequired: REQUIRED_WORKS.length
   }, 200, origin);
 };
 
@@ -182,21 +187,10 @@ export const onRequestPost = async ({ request, env }: Context) => {
   if (!corpus)
     return json({ error: "LIBRARY_UNAVAILABLE", message: "تعذر الوصول إلى مكتبة المراجع حالياً." }, 503, origin);
 
-  const allVerifiedPassages = Array.isArray(corpus.passages)
-    ? corpus.passages.filter(p =>
-        p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author
-      )
-    : [];
-  const requiredWorks = [
-    "مختصر خليل",
-    "منح الجليل شرح مختصر خليل",
-    "أسهل المسالك في مذهب الإمام مالك"
-  ];
-  const verifiedWorks = new Set(allVerifiedPassages.map(p => p.source.work));
-  const hasAllApprovedSources = requiredWorks.every(work => verifiedWorks.has(work));
+  const allVerifiedPassages = getVerifiedPassages(corpus);
   const matches = retrieve(question, Array.isArray(corpus.passages) ? corpus.passages : []);
   if (env.PUBLIC_ASK_ENABLED !== "true" || corpus.status !== "ready" ||
-      !hasAllApprovedSources || matches.length === 0) {
+      !hasBothApprovedSources(allVerifiedPassages) || matches.length === 0) {
     return json({
       status: "insufficient_sources",
       answer: "لم أجد في النصوص الموثقة المتاحة مادة كافية للإجابة عن هذه المسألة. المكتبة العلمية ما زالت قيد الاستكمال، ولا أريد أن أنسب إلى المذهب المالكي حكماً بلا سند.",
@@ -211,7 +205,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     (p.source.volume ? "، جـ " + p.source.volume : "") +
     (p.source.printedPage ? "، ص " + p.source.printedPage : "") +
     (p.source.section ? "، " + p.source.section : "") +
-    "\nنوع النص: " + p.kind + "\nالنص: " + p.text
+    "\nنوع النص: " + p.kind + "\nالنص الأصلي كما في الشاهد: " + p.text
   ).join("\n\n");
 
   try {
@@ -219,7 +213,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       messages: [
         {
           role: "system",
-          content: "أنت مساعد تعليمي في الفقه المالكي. أجب حصراً من المقاطع المرجعية المرفقة. لا تستعمل المعرفة العامة لسد النقص، ولا تخترع نصاً أو جزءاً أو صفحة. ميّز بين متن مختصر خليل وشرح منح الجليل ومادة أسهل المسالك. إن لم تكف المقاطع أو لم تحسم المسألة فقل ذلك صراحة وامتنع عن إصدار حكم جازم. لا تقدّم نفسك مفتياً ولا تحسم الخصومات القضائية. اذكر أرقام المقاطع التي استندت إليها بين معقوفين."
+          content: "أنت مساعد تعليمي يشرح الفقه المالكي بلغة عربية سهلة. أجب حصراً من المقاطع المرجعية المرفقة، ولا تستعمل المعرفة العامة لسد النقص، ولا تخترع حكماً أو نصاً أو جزءاً أو صفحة. صيغة الجواب إلزامية وبالترتيب التالي فقط: (1) عنوان «الجواب المبسّط» ثم جواب مباشر سهل من مفهوم النصوص، لا تنقل عبارة خليل المعقدة هنا ولا تنشئ حكماً لا تسنده المقاطع. (2) عنوان «النص من المرجع الفقهي» ثم انقل نصاً متصلاً حرفياً كما ورد في أحد المقاطع الموثقة، دون تصحيح أو إعادة صياغة أو دمج أجزاء متباعدة أو حذف بعلامة إيهام؛ إذا كان المقطع يحتوي اختصاراً أو نقاط حذف فلا تعرضه على أنه نص كامل. (3) عنوان «المرجع» ثم اسم الكتاب ومؤلفه والجزء والصفحة/الموضع فقط بحسب البيانات المرفقة. لا تضف قسماً رابعاً أو خاتمة أو قائمة أدلة. ميّز بدقة بين متن مختصر خليل وشرح منح الجليل. إذا لم يتوفر نص حرفي متصل كافٍ أو لم تحسم المقاطع المسألة، فقل إن المادة المتاحة لا تكفي وامتنع. لا تقدّم نفسك مفتياً ولا تحسم الخصومات القضائية. لا تضع أرقام إحالات داخل متن الجواب؛ يكفي قسم المرجع الأخير."
         },
         {
           role: "user",
@@ -233,35 +227,31 @@ export const onRequestPost = async ({ request, env }: Context) => {
     const answer = typeof result?.response === "string" ? result.response.trim() : "";
     if (!answer) throw new Error("empty model response");
 
-    // A model response is not accepted as a sourced answer unless it cites
-    // at least one retrieved passage and every cited marker maps to that
-    // exact retrieval set. This blocks unsupported free-form answers and
-    // fabricated source markers from being presented as verified.
-    const citedNumbers = [...answer.matchAll(/\[(\d+)\]/g)].map(match => Number(match[1]));
-    const validNumbers = new Set(matches.map((_, i) => i + 1));
-    const uniqueCited = [...new Set(citedNumbers)];
-    if (uniqueCited.length === 0 || uniqueCited.some(n => !validNumbers.has(n))) {
+    // Accept only a response with the exact three user-approved sections.
+    const requiredHeadings = ["الجواب المبسّط", "النص من المرجع الفقهي", "المرجع"];
+    const headingPositions = requiredHeadings.map(heading => answer.indexOf(heading));
+    const headingsValid = headingPositions.every((position, i) =>
+      position >= 0 && (i === 0 || position > headingPositions[i - 1])
+    );
+    if (!headingsValid) {
       return json({
         status: "insufficient_sources",
-        answer: "لم أتمكن من ربط الجواب بمقاطع محددة من المراجع الموثقة ربطاً واضحاً. لذلك لن أنسب حكماً إلى المذهب دون إحالة قابلة للتحقق.",
+        answer: "لم أتمكن من إعداد جواب يلتزم بالصيغة المطلوبة ويرتبط بنص موثق؛ لذلك لن أنسب حكماً إلى المذهب دون إحالة قابلة للتحقق.",
         sources: []
       }, 200, origin);
     }
 
-    const citedSources = uniqueCited.map(n => {
-      const p = matches[n - 1].passage;
-      return {
-        marker: "[" + n + "]",
-        work: p.source.work,
-        author: p.source.author,
-        volume: p.source.volume ?? null,
-        printedPage: p.source.printedPage ?? null,
-        section: p.source.section ?? null,
-        edition: p.source.edition ?? null,
-        url: p.source.url ?? null,
-        kind: p.kind
-      };
-    });
+    const citedSources = matches.map(({ passage: p }, i) => ({
+      marker: "[" + (i + 1) + "]",
+      work: p.source.work,
+      author: p.source.author,
+      volume: p.source.volume ?? null,
+      printedPage: p.source.printedPage ?? null,
+      section: p.source.section ?? null,
+      edition: p.source.edition ?? null,
+      url: p.source.url ?? null,
+      kind: p.kind
+    }));
     return json({
       status: "answered",
       answer,
