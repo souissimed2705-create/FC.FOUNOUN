@@ -1,17 +1,27 @@
 {
-  "schemaVersion": 1,
-  "purpose": "Source registry for the Maliki-only question assistant. This registry is not itself a searchable corpus and does not authorize answers until verified passages are ingested.",
+  "schemaVersion": 2,
+  "purpose": "Registry and coverage plan for a comprehensive Maliki fiqh retrieval library. A listed topic is a target for extraction, not evidence that its text has already been ingested or reviewed.",
   "policy": {
     "school": "Maliki",
     "primaryText": "Mukhtasar Khalil",
     "primaryCommentary": "Minah al-Jalil Sharh Mukhtasar Khalil",
     "teachingReference": "Ashal al-Masalik fi Madhhab al-Imam Malik",
-    "answerRule": "Answer only from retrieved passages in this approved library. If no adequate passage is retrieved, abstain and say that the approved sources do not provide enough verified material.",
-    "citationRule": "Every legal conclusion must cite the work, author, edition or digital witness, and page/section when available. Never invent page numbers or quotations.",
+    "answerRule": "Answer any question within Maliki fiqh scope only when sufficient verified passages have been retrieved from this approved library. Never restrict the question interface to currently ingested chapters; when evidence is missing or insufficient, explicitly abstain and state that the library coverage for this issue is incomplete.",
+    "citationRule": "Every substantive legal conclusion must identify the exact source work and author, the digital witness/edition, and volume/page/section or chapter locator when verifiable. Distinguish Khalil's matn from Aliish's commentary. Never invent quotations, page numbers, or attributions.",
     "conflictRule": "Use Minah al-Jalil to explain and contextualize Khalil. Use Ashal al-Masalik for teaching and cross-checking, not to silently override a clear relied-upon treatment in the Khalil commentary.",
     "otherSchools": "Do not present rulings from other madhhabs as Maliki rulings."
   },
   "sources": [
+    {
+      "id": "mukhtasar-khalil-matn-separate-layer",
+      "work": "مختصر خليل (المتن)",
+      "author": "خليل بن إسحاق الجندي",
+      "role": "primary-matn-layer",
+      "digitalWitness": "المكتبة الشاملة، ضمن النسخة الرقمية التي تجمع المتن بشرح منح الجليل",
+      "url": "https://shamela.org/pdf/e72c1689925a8bca88ac1fb6957ad3c5",
+      "ingestionStatus": "source-located; independent matn segmentation and full chapter extraction not yet completed",
+      "notes": "This is a logical separate layer for Khalil's matn, not a claim that a separate standalone digital file has been verified. Extract the exact matn wording and preserve boundaries from Aliish's commentary; verify against the printed edition or another reliable witness before production."
+    },
     {
       "id": "mukhtasar-khalil-minah-al-jalil-shamela",
       "work": "مختصر خليل مع شرح منح الجليل",
@@ -62,14 +72,155 @@
     }
   ],
   "scope": {
-    "initialPilot": [
-      "الطهارة: الغسل"
+    "coveragePolicy": "All major chapters of Maliki fiqh are in scope for questions. Coverage status is tracked per chapter and per source; a target chapter is not considered answerable until relevant passages are extracted, checked, cited, and reviewed. Missing coverage triggers abstention, not a refusal to accept the question.",
+    "domains": [
+      {
+        "id": "tahara",
+        "title": "الطهارة",
+        "chapters": [
+          "المياه",
+          "النجاسات وإزالتها",
+          "الغسل",
+          "الوضوء",
+          "التيمم",
+          "الحيض والاستحاضة والنفاس",
+          "الجبائر والجروح وأحكام العجز"
+        ]
+      },
+      {
+        "id": "prayer",
+        "title": "الصلاة",
+        "chapters": [
+          "الأوقات والأذان والإقامة",
+          "شروط الصلاة",
+          "فرائض الصلاة وسننها وفضائلها",
+          "السهو وسجود السهو",
+          "الجماعة والإمامة",
+          "الجمعة والعيدان",
+          "الجنائز",
+          "صلاة المسافر والمريض والخوف",
+          "النوافل"
+        ]
+      },
+      {
+        "id": "zakat",
+        "title": "الزكاة",
+        "chapters": [
+          "زكاة العين والنقد",
+          "عروض التجارة",
+          "الحرث والثمار",
+          "الماشية",
+          "زكاة الفطر",
+          "مصارف الزكاة وأحكام الأداء"
+        ]
+      },
+      {
+        "id": "fasting",
+        "title": "الصيام",
+        "chapters": [
+          "ثبوت الشهر والنية",
+          "المفطرات",
+          "الأعذار والقضاء",
+          "الكفارات",
+          "الاعتكاف"
+        ]
+      },
+      {
+        "id": "hajj",
+        "title": "الحج والعمرة",
+        "chapters": [
+          "الإحرام والمواقيت",
+          "المناسك والواجبات والسنن",
+          "محظورات الإحرام والفدية",
+          "الهدي والأضحية",
+          "النيابة والأعذار"
+        ]
+      },
+      {
+        "id": "family",
+        "title": "الأسرة",
+        "chapters": [
+          "النكاح وأركانه وشروطه",
+          "الصداق والحقوق الزوجية",
+          "الطلاق والخلع",
+          "الرجعة والعدة والاستبراء",
+          "الرضاع والحضانة والنفقات",
+          "الأنساب والولاية",
+          "الوصايا والمواريث"
+        ]
+      },
+      {
+        "id": "transactions",
+        "title": "المعاملات المالية",
+        "chapters": [
+          "البيع وشروطه وخياراته",
+          "الربا والصرف",
+          "السلم",
+          "الكراء والإجارة",
+          "القرض والرهن",
+          "الشركة والقراض",
+          "الوكالة والضمان والكفالة",
+          "الوديعة والعارية",
+          "الغصب والإتلاف",
+          "الشفعة والإقالة",
+          "الصلح والحوالة",
+          "الديون والإفلاس والحجر"
+        ]
+      },
+      {
+        "id": "oaths",
+        "title": "الأيمان والنذور والكفارات",
+        "chapters": [
+          "الأيمان",
+          "النذر",
+          "الظهار",
+          "الإيلاء",
+          "اللعان",
+          "كفارات الأيمان وغيرها"
+        ]
+      },
+      {
+        "id": "food",
+        "title": "الأطعمة والذبائح",
+        "chapters": [
+          "الذكاة وشروطها",
+          "الصيد",
+          "الأطعمة والأشربة",
+          "المحرمات والضرورات"
+        ]
+      },
+      {
+        "id": "judiciary",
+        "title": "القضاء والشهادات والحقوق",
+        "chapters": [
+          "القضاء وآداب القاضي",
+          "الدعاوى والبينات",
+          "الشهادات",
+          "الإقرار",
+          "الصلح والتحكيم"
+        ]
+      },
+      {
+        "id": "other_fiqh",
+        "title": "أبواب فقهية أخرى",
+        "chapters": [
+          "الوقف والهبة",
+          "اللقطة واللقيط",
+          "العتق وأحكامه",
+          "الحدود والجنايات والديات",
+          "الفرائض",
+          "الأدب والآداب ذات الحكم الفقهي"
+        ]
+      }
     ],
-    "excludedUntilReviewed": [
-      "الفتاوى المعاصرة والنوازل",
-      "المسائل الطبية ذات الأثر الفقهي",
-      "القضاء والحقوق المتنازع عليها",
-      "كل مسألة لا يتوفر لها نص موثق في المكتبة"
+    "excludedOrSpecialHandling": [
+      "النوازل المعاصرة التي لا تتناولها النصوص المتاحة: لا يصدر فيها حكم جازم دون مادة مؤهلة ومراجعة مختصة.",
+      "الطب والمسائل الطبية ذات الأثر الفقهي: يوضح حدود المادة ويطلب تفاصيل لازمة ولا يقدم تشخيصاً طبياً.",
+      "القضاء والحقوق المتنازع عليها والحدود والجنايات: تعليم عام فقط، ولا يحل محل القضاء أو الفتوى المؤهلة ولا يوجه إلى تنفيذ عقوبة.",
+      "كل مسألة لا يتوفر لها نص كاف موثق في المصادر الثلاثة: يصرح بعدم كفاية المكتبة."
+    ],
+    "previousInitialPilot": [
+      "الطهارة: الغسل"
     ]
   },
   "runtimeCandidate": {
@@ -96,10 +247,44 @@
       "Use 00:00 UTC as the quota reset boundary only after verifying the runtime error is the daily free-neuron exhaustion."
     ],
     "nextSteps": [
-      "Complete verified extraction and review of the full Minah al-Jalil ghusl section (entries 248-289).",
-      "Verify the Ashal al-Masalik chapter against its printed edition and confirm reuse conditions for the digital witness.",
-      "Implement a server-side endpoint with request-size limits, origin/CORS controls, abuse protection, retrieval-only context and strict abstention.",
-      "Bind AI to a preview-only backend and test quota handling before exposing any user-facing entry point."
+      "Build a complete chapter index from Mukhtasar Khalil and map every chapter to corresponding Minah al-Jalil sections.",
+      "Extract Khalil's matn and Minah al-Jalil commentary into separate passage layers, with page-level source verification.",
+      "Extract relevant Ashal al-Masalik passages as a teaching layer, retaining edition and printed-page locators.",
+      "Check digital-witness and modern-edition reuse rights before committing substantial full-text content.",
+      "Create retrieval tests across every fiqh domain, including negative tests where the correct behavior is abstention.",
+      "Only then implement and bind the preview-only AI endpoint; do not expose the feature while the corpus is incomplete."
     ]
+  },
+  "ingestionPlan": {
+    "sequence": "بناء فهرس شامل لجميع أبواب مختصر خليل أولاً، ثم استخراج المتن والشرح في طبقتين منفصلتين، ثم مطابقة المواضع مع أسهل المسالك حيث توجد مادة تعليمية، ثم مراجعة وتفعيل تدريجي.",
+    "passageFields": [
+      "passageId",
+      "domainId",
+      "chapterId",
+      "sourceId",
+      "work",
+      "author",
+      "textKind (matn/commentary/teaching)",
+      "exactText",
+      "volume",
+      "printedPageStart",
+      "printedPageEnd",
+      "digitalLocator",
+      "witnessUrl",
+      "edition",
+      "verificationStatus",
+      "reviewStatus",
+      "topicTags"
+    ],
+    "requiredChecks": [
+      "صحة نسبة النص للمصدر",
+      "الفصل بين المتن والشرح",
+      "مطابقة النص مع الشاهد الرقمي أو الطبعة",
+      "التحقق من رقم الجزء والصفحة المطبوعة",
+      "عدم تحويل التلخيص إلى اقتباس حرفي",
+      "مراجعة فقهية للمسائل التي يترتب عليها حكم"
+    ],
+    "rightsGate": "قبل إدراج نسخ نصية واسعة أو نشرها ضمن التطبيق، نتحقق من حالة حقوق النسخة الرقمية والطبعة المحققة وشروط إعادة الاستخدام؛ قدم النصوص المقتبسة بالقدر اللازم أو اطلب الإذن عند الحاجة. لا نفترض أن قدم المؤلف يعني أن كل طبعة أو تفريغ رقمي حديث متاح لإعادة النشر.",
+    "releaseGate": "لا يفتح المجيب للمستخدمين حتى توجد مجموعة passages موثقة كافية، واختبارات استرجاع وامتناع، واختبار مصدر/صفحة لكل جواب."
   }
 }
