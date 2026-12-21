@@ -124,14 +124,26 @@ export const onRequestGet = async ({ request, env }: Context) => {
   const origin = allowedOrigin(request, env);
   if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
   const corpus = await loadCorpus(request, env);
-  const verifiedCount = corpus?.passages?.filter(p => p.reviewStatus === "verified").length || 0;
+  const verified = corpus?.passages?.filter(p =>
+    p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author
+  ) || [];
+  const requiredWorks = new Set([
+    "مختصر خليل",
+    "منح الجليل شرح مختصر خليل",
+    "أسهل المسالك في مذهب الإمام مالك"
+  ]);
+  const verifiedWorks = new Set(verified.map(p => p.source.work));
+  const hasAllApprovedSources = [...requiredWorks].every(work => verifiedWorks.has(work));
   const ready = env.PUBLIC_ASK_ENABLED === "true" &&
-    corpus?.status === "ready" && verifiedCount > 0 &&
+    corpus?.status === "ready" && verified.length > 0 && hasAllApprovedSources &&
     Boolean(env.AI) && Boolean(env.ASK_RATE_LIMIT);
   return json({
     ready,
     status: ready ? "ready" : "preparing",
-    message: ready ? "الخدمة متاحة" : "يجري استكمال المكتبة العلمية والتهيئة التقنية قبل إتاحة الإجابة."
+    message: ready ? "الخدمة متاحة" : "يجري استكمال المكتبة العلمية والتهيئة التقنية قبل إتاحة الإجابة.",
+    verifiedPassages: verified.length,
+    approvedSourcesCovered: [...requiredWorks].filter(work => verifiedWorks.has(work)).length,
+    approvedSourcesRequired: requiredWorks.size
   }, 200, origin);
 };
 
