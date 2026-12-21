@@ -23,6 +23,15 @@ function compact(value: string) {
   return value.replace(/\s+/g, " ").trim();
 }
 
+function hasLabeledValue(reference: string, labels: string, value: string | number): boolean {
+  const escaped = String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\function compact(value: string) {
+  return value.replace(/\s+/g, " ").trim();
+}
+");
+  const pattern = "(?:^|[،\\s])(?:" + labels + ")\\s*" + escaped + "(?![\\p{L}\\p{N}])";
+  return new RegExp(pattern, "u").test(reference);
+}
+
 function locateHeadings(answer: string): number[] {
   const positions = HEADINGS.map(() => -1);
   const counts = HEADINGS.map(() => 0);
@@ -75,17 +84,19 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
       return false;
     }
     const source = passage.source;
-    const requiredReferenceParts = [
+    const requiredTextParts = [
       source.work,
       source.author,
-      source.volume == null ? null : String(source.volume),
-      source.printedPage == null ? null : String(source.printedPage),
       source.digitalLocator || null,
       source.section || null
     ].filter((part): part is string => Boolean(part));
-    if (!requiredReferenceParts.every(part => referenceSection.includes(part))) return false;
-    if (source.printedPage == null && /(?:ص|صفحة)\s*[\d٠-٩]/u.test(referenceSection)) return false;
-    if (source.volume == null && /(?:ج|المجلد)\s*[\d٠-٩]/u.test(referenceSection)) return false;
+    if (!requiredTextParts.every(part => referenceSection.includes(part))) return false;
+    if (source.printedPage != null &&
+        !hasLabeledValue(referenceSection, "ص|صفحة|الصفحة", source.printedPage)) return false;
+    if (source.volume != null &&
+        !hasLabeledValue(referenceSection, "جـ?|الجزء|المجلد", source.volume)) return false;
+    if (source.printedPage == null && /(?:ص|صفحة|الصفحة)\s*[\d٠-٩]/u.test(referenceSection)) return false;
+    if (source.volume == null && /(?:جـ?|الجزء|المجلد)\s*[\d٠-٩]/u.test(referenceSection)) return false;
     return true;
   });
   if (!quoted) return { valid: false };
