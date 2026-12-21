@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Heart, ChevronLeft, GraduationCap, ShieldCheck, WifiOff } from 'lucide-react';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { PWAInstallBadge } from './components/PWAInstallBadge';
+import { AskInDin } from './components/AskInDin';
 
 const worshipLessons = [
   { id: 'ghusl', title: 'الغُسل', subtitle: 'تعلّم الطهارة خطوة بخطوة', icon: Droplets, color: 'from-cyan-500 to-teal-500', status: 'البداية' },
@@ -722,7 +723,7 @@ export default function App() {
               <div className="text-[11px] font-semibold text-[#729084]">علمٌ موثّق، وفهمٌ واضح، وتطبيقٌ في الحياة</div>
             </div>
           </div>
-          <PWAInstallBadge />
+          <div className="flex items-center gap-2"><AskInDin /><PWAInstallBadge /></div>
         </div>
       </header>
 
