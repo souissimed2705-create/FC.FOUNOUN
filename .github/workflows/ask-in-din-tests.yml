@@ -1,0 +1,40 @@
+name: Ask in Din contract tests
+
+on:
+  pull_request:
+    paths:
+      - "functions/api/answer-contract.ts"
+      - "functions/api/answer-contract.test.ts"
+      - "functions/api/ask.ts"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/ask-in-din-tests.yml"
+  push:
+    branches:
+      - "rebrand/zad-islamic-learning"
+    paths:
+      - "functions/api/answer-contract.ts"
+      - "functions/api/answer-contract.test.ts"
+      - "functions/api/ask.ts"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/ask-in-din-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  answer-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Test answer contract
+        run: npm run test:ask
