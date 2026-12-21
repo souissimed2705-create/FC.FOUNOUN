@@ -54,7 +54,7 @@
     {
       "id": "ashal-al-masalik-khizanah",
       "work": "أسهل المسالك في مذهب الإمام مالك",
-      "author": "محمد البشار الرشيدي",
+      "author": "محمد بن حسن بن علي بن سالم البشار الرشيدي المصري (كان حياً سنة 1161هـ)",
       "role": "teaching-and-cross-check",
       "digitalWitness": "الخزانة، النص الرقمي ضمن مجموع الرفعة",
       "url": "https://khzanah.com/books/631/text/ar/1",
@@ -62,14 +62,18 @@
       "verifiedMetadata": {
         "editor": "د. توفيق بن إبراهيم ضمرة",
         "publisher": "دار عمار للنشر والتوزيع",
-        "edition": "الأولى، 1441 هـ - 2020 م",
+        "edition": "الأولى، 1441هـ/2020م",
         "bookPages": 72,
         "ghuslSection": "باب موجبات الغسل وفرائضه وسننه وفضائله",
         "printedPages": "335-336",
-        "verses": "147-154"
+        "verses": "147-154",
+        "authorDeath": "بعد 1161هـ",
+        "originalWork": "نظم لمتن ترغيب المريد السالك إلى مذهب الإمام مالك لإبراهيم السهائي الأزهري (ت 1080هـ)",
+        "modernEditionEditor": "د. توفيق بن إبراهيم ضمرة",
+        "pages": 72
       },
       "ingestionStatus": "digital text witness located on Khizanah; older print editions (1903, 1914) and manuscript catalogues located; no licensed text file acquired yet",
-      "notes": "Do not bulk copy the modern Khizanah transcription until reuse permission is clarified. The 1903 and 1914 editions are bibliographically verified in the National Library of Tunisia catalogue, but their digitized files were not retrievable from the catalogue export during this pass. The 1903 edition is a promising public-domain witness if a scan can be obtained and checked.",
+      "notes": "Verified bibliographic records identify Muhammad al-Bashshar al-Rashidi (alive in 1161 AH) as author and the work as a versification of Targhib al-Murid al-Salik. The 2020 Dar Ammar edition is arranged and vocalized by Dr Tawfiq Damrah and has 72 pages. Use only as a teaching/cross-check layer. Do not copy the modern transcription until permission is established; seek the 1903/1914 public-domain scans and verify them before transcription.",
       "additionalWitnesses": [
         {
           "edition": "مطبعة حجازي، القاهرة، 1903",
@@ -101,7 +105,9 @@
           ],
           "status": "catalogue locator only"
         }
-      ]
+      ],
+      "rightsStatus": "modern digital transcription and 2020 edited edition reuse permission not established; do not bulk ingest",
+      "publicDomainPath": "Older print witnesses are catalogued by the National Library of Tunisia (1903, 1914), but no digitized scan was retrieved. The underlying 12th-century composition is public domain; modern editorial additions and transcription rights remain separate."
     },
     {
       "id": "mukhtasar-khalil-openiti-0767",
@@ -147,7 +153,7 @@
       "repository": "https://github.com/OpenITI/1300AH",
       "openitiUri": "1299MuhammadCulayshMaliki.MinahJalil",
       "sourcePath": "data/fiqh-library/sources/minah-al-jalil-openiti/",
-      "indexPath": "data/fiqh-library/sources/minah-al-jalil-openiti-index.json",
+      "indexPath": "data/fiqh-library/sources/minah-al-jalil-openiti/index.json",
       "sourceCommit": "56531a03bedb2603f5fec0eae1651a112d051620",
       "sourceCharacters": 7439205,
       "sourceWords": 1449946,
@@ -158,8 +164,8 @@
         "code": "CC BY-NC-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
       },
-      "ingestionStatus": "full-text-imported-in-19-ordered-parts; 4919 page markers indexed; publicly accessible under CC BY-NC-SA 4.0; legal review pending",
-      "notes": "OpenITI Clean metadata says paratextual elements such as introductions, footnotes, and indices were removed. Structural headings are sparse in this witness; page-level indexing is available but needs scholarly validation. Keep this commentary separate from Khalil's matn.",
+      "ingestionStatus": "full-text-imported-in-19-ordered-parts; 4919 volume/page markers indexed; legal review pending",
+      "notes": "OpenITI Clean metadata states that paratextual elements such as introductions, footnotes, and indices were removed. The text is stored in 19 ordered parts with attribution and CC BY-NC-SA 4.0 notice. The page index records 4919 PageV locators across nine volumes. These are digital witness locators, not independently verified printed-page citations. Structural headings are sparse; keep this commentary separate from Khalil's matn.",
       "publicTextPath": "public/fiqh-library/minah-al-jalil/",
       "publicIndexPath": "public/fiqh-library/minah-al-jalil/index.json"
     }
@@ -382,11 +388,13 @@
   },
   "lastResearchUpdate": {
     "date": "2026-12-21",
-    "finding": "A separate OpenITI text witness for Mukhtasar Khalil is identified with an explicit CC BY-NC-SA 4.0 license, 234 texts, 176 chapters, and a stated 2005 edition. This allows a non-commercial, attributed, share-alike corpus layer, subject to license compliance.",
+    "finding": "Full OpenITI witnesses for Mukhtasar Khalil and Minah al-Jalil imported under CC BY-NC-SA 4.0 with attribution; Khalil segmented into 177 structural sections, Minah indexed at 4919 digital page markers. Ashal al-Masalik bibliographic identity clarified and older 1903/1914 print editions found in the National Library of Tunisia catalogue; no scan or reuse permission for the modern transcription yet.",
     "references": [
-      "https://babelmadina.com/livre/s_fkhalil",
       "https://openiti.org",
-      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      "https://github.com/OpenITI/1300AH",
+      "https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5583500",
+      "https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5591636",
+      "https://www.khzanah.com/books/631/text/ar/1"
     ]
   }
 }
