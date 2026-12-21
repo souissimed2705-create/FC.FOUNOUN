@@ -39,27 +39,27 @@ export function normalizeArabic(value: string): string {
 
 function tokenForms(token: string): string[] {
   const forms = [token];
-  if (MORPHOLOGY[token]) forms.push(MORPHOLOGY[token]);
-
   let stem = token;
+
+  const addMorphology = (value: string) => {
+    if (MORPHOLOGY[value]) forms.push(MORPHOLOGY[value]);
+  };
+  addMorphology(stem);
+
   if (stem.length > 4 && /^[وف]/.test(stem)) {
     stem = stem.slice(1);
     forms.push(stem);
-    if (MORPHOLOGY[stem]) forms.push(MORPHOLOGY[stem]);
+    addMorphology(stem);
+  }
+  if (stem.length > 4 && /^[بكل]/.test(stem)) {
+    stem = stem.slice(1);
+    forms.push(stem);
+    addMorphology(stem);
   }
   if (stem.length > 4 && /^ال/.test(stem)) {
     stem = stem.slice(2);
     forms.push(stem);
-    if (MORPHOLOGY[stem]) forms.push(MORPHOLOGY[stem]);
-  }
-  if (token.length > 5 && /^[بكل]/.test(token)) {
-    const withoutPrep = token.slice(1);
-    forms.push(withoutPrep);
-    if (withoutPrep.length > 4 && withoutPrep.startsWith("ال")) {
-      const bare = withoutPrep.slice(2);
-      forms.push(bare);
-      if (MORPHOLOGY[bare]) forms.push(MORPHOLOGY[bare]);
-    }
+    addMorphology(stem);
   }
   return [...new Set(forms.filter(x => x.length > 1))];
 }
