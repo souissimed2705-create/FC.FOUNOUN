@@ -1,4 +1,5 @@
 import { validateFiqhAnswer } from "./answer-contract";
+import { retrieveArabicPassages } from "./arabic-search";
 interface FiqhPassage {
   id: string;
   text: string;
@@ -58,31 +59,6 @@ function allowedOrigin(request: Request, env: Env): string | null {
   return allow.has(origin) ? origin : null;
 }
 
-function normalize(s: string) {
-  return s.toLocaleLowerCase("ar")
-    .replace(/[\u064B-\u065F\u0670ـ]/g, "")
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-function tokens(s: string) {
-  return normalize(s).split(" ").filter(x => x.length > 1);
-}
-
-function retrieve(question: string, passages: FiqhPassage[]) {
-  const q = new Set(tokens(question));
-  return passages
-    .filter(p => p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author)
-    .map(p => {
-      const hay = new Set(tokens([p.text, ...(p.topics || []), ...(p.keywords || [])].join(" ")));
-      let score = 0;
-      for (const token of q) if (hay.has(token)) score += 1;
-      return { passage: p, score };
-    })
-    .filter(x => x.score >= 2)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 5);
-}
 
 async function rateLimit(request: Request, env: Env) {
   if (!env.ASK_RATE_LIMIT) throw new Error("rate limit binding missing");
@@ -189,7 +165,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     return json({ error: "LIBRARY_UNAVAILABLE", message: "تعذر الوصول إلى مكتبة المراجع حالياً." }, 503, origin);
 
   const allVerifiedPassages = getVerifiedPassages(corpus);
-  const matches = retrieve(question, Array.isArray(corpus.passages) ? corpus.passages : []);
+  const matches = retrieveArabicPassages(question, Array.isArray(corpus.passages) ? corpus.passages : []);
   if (env.PUBLIC_ASK_ENABLED !== "true" || corpus.status !== "ready" ||
       !hasBothApprovedSources(allVerifiedPassages) || matches.length === 0) {
     return json({
