@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "status": "not-ready",
+  "notice": "This is intentionally empty. Do not enable public answering until verified passages from the three approved sources have been extracted, page-checked, and reviewed.",
+  "approvedSources": [
+    "مختصر خليل",
+    "منح الجليل شرح مختصر خليل",
+    "أسهل المسالك في مذهب الإمام مالك"
+  ],
+  "passages": []
+}
