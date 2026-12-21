@@ -97,9 +97,9 @@
     "باب جمل من الفرائض والسنن والآداب"
   ],
   "editionNote": "يوجد شاهد حديث في مجموع الرفعة، دار عمار، 1441هـ/2020م، جمعه ورتبه وضبطه د. توفيق ضمرة، 72 صفحة؛ لم ننقل تحرير هذه الطبعة.",
-  "status": "86 chapter titles and individual Wikisource page locators indexed; one chapter page text checked; full text extraction pending",
+  "status": "86 chapter titles indexed; five chapter texts imported; an additional fiqh chapter page (chapter 7, qada al-hajah) was confirmed accessible and text-checked during review but not yet imported; remaining chapter pages require individual availability checks and extraction.",
   "reviewStatus": "pending",
-  "note": "Wikisource root revision 493203 displays CC BY-SA license. The chapter URLs are generated from its 86-entry table of contents; except the ghusl chapter, page content has not yet been fetched or checked. Keep this witness distinct from the modern 2020 Dar Ammar edition and its pagination.",
+  "note": "Wikisource root revision 493203 displays CC BY-SA license. The chapter URLs are generated from its 86-entry table of contents; except the ghusl chapter, page content has not yet been fetched or checked. Keep this witness distinct from the modern 2020 Dar Ammar edition and its pagination. Review correction 2026-12-21: chapter 7 (باب قضاء الحاجة) is accessible on Wikisource revision 493202; it was not included in the five previously imported texts. Do not describe unvisited chapter pages as unavailable; mark them unverified until checked.",
   "sourceRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك&oldid=493203",
   "chapterPages": [
     {
@@ -142,7 +142,8 @@
       "number": 7,
       "title": "باب قضاء الحاجة",
       "url": "https://ar.wikisource.org/wiki/%D8%A3%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83_%D9%81%D9%8A_%D9%85%D8%B0%D9%87%D8%A8_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8_%D9%82%D8%B6%D8%A7%D8%A1_%D8%A7%D9%84%D8%AD%D8%A7%D8%AC%D8%A9",
-      "status": "toc-entry-indexed-page-not-yet-fetched"
+      "status": "page-opened-and-text-checked-in-review; not-yet-imported-into-project-corpus",
+      "checkedRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك/باب_قضاء_الحاجة&oldid=493202"
     },
     {
       "number": 8,
