@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "topic": "الصلاة: الأذان والإقامة",
+  "topic": "الصلاة: الأذان والإقامة والجماعة",
   "status": "candidate-only; no passages approved for public answers",
   "policy": "مختصر خليل أصل تحرير الحكم ورتبته؛ ومنح الجليل شرح مستقل. هذه مقتطفات مرشحة متصلة من شاهدي OpenITI، وليست معتمدة علمياً ولا يجوز تحويلها إلى verified قبل مطابقة السياق والمراجعة.",
   "passages": [
@@ -55,6 +55,58 @@
         "الأذان في البلد والمساجد"
       ],
       "notes": "شرح عليش يذكر تحريراً وخلافاً في حكم الأذان في البلد؛ لا يجوز اختزال المقطع إلى حكم واحد قبل فحص بقية السياق والنقول ومراجعة نسبة كل قول.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
+    },
+    {
+      "id": "prayer-khalil-congregation-status",
+      "text": "الجماعة بفرض غير جمعة سنة",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "فصل في صلاة الجماعة وما يتصل بها من أحكام",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "535–536",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P039"
+      },
+      "topics": [
+        "الصلاة",
+        "صلاة الجماعة",
+        "حكم صلاة الجماعة"
+      ],
+      "notes": "مقتطف قصير من صدر فصل الجماعة. لا يستقل وحده بتفصيل حكم الجماعة أو شروطها؛ يلزم ضم سياق الشرح والتحقق العلمي.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; exact short matn segment"
+    },
+    {
+      "id": "prayer-minah-congregation-status",
+      "text": "وظاهر كلام المصنف أنها سنة في البلد وفي كل مسجد ولكل مصل وهذه طريقة الأكثر ويقاتل تاركوها لتفريطهم في السنة والشعيرة وقال ابن رشد وابن بشير فرض كفاية في البلد يقاتل أهله إن تركوه وسنة في كل مسجد ومندوبة للرجل في خاصة نفسه",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "section": "شرح قول خليل: الجماعة بفرض غير جمعة سنة",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-02.txt",
+        "sourceLines": "1588–1602",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "digitalLocator": "PageV01P350–PageV01P351"
+      },
+      "topics": [
+        "الصلاة",
+        "صلاة الجماعة",
+        "حكم صلاة الجماعة",
+        "فرض كفاية",
+        "السنة"
+      ],
+      "notes": "ينقل الشرح ظاهر كلام المصنف وطريقة الأكثر ثم ينقل قول ابن رشد وابن بشير. يجب فحص تتمة السياق وتحرير المعتمد قبل أي جواب؛ لا يُختزل الخلاف في حكم واحد.",
       "scholarlyReviewStatus": "pending",
       "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
     }
