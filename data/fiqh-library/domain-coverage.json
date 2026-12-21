@@ -3405,6 +3405,14 @@
       "candidateCount": 0,
       "verifiedCount": 0,
       "status": "not-yet-extracted"
+    },
+    "testimony": {
+      "candidateFiles": [
+        "data/fiqh-library/candidates/testimony-passages.json"
+      ],
+      "candidateCount": 2,
+      "verifiedCount": 0,
+      "status": "pending-review"
     }
   },
   "candidateCoverageNotice": "الأعداد تمثل مقتطفات مرشحة لا مقاطع معتمدة. لا يفتح أي مجال للإجابة العامة إلا بعد استكمال مراجعة النص والسياق والرتبة الفقهية."
