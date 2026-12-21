@@ -63,8 +63,8 @@
       "شاهد نصي لأسهل المسالك على الخزانة",
       "بيانات طبعة أسهل المسالك وموضع باب الغسل"
     ],
-    "extractedAndReviewed": "The complete licensed OpenITI Mukhtasar Khalil witness has been imported and segmented into 177 sections (60 باب, 65 فصل, 50 other headings), with provisional subject labels. The complete source and attribution are stored, and the segmented corpus is available at public/fiqh-library/khalil-sections.json. None of the sections has passed scholarly/page verification yet. Minah al-Jalil and Ashal al-Masalik remain references only pending reuse rights.",
-    "next": "Chapter-by-chapter verify the Khalil text and printed pages, then author/review legally safe original teaching notes cross-referenced to Minah al-Jalil and Ashal al-Masalik. Obtain explicit reuse permission before importing their full digital transcriptions.",
+    "extractedAndReviewed": "Full licensed OpenITI texts for both Mukhtasar Khalil and Minah al-Jalil have been imported with attribution. Khalil is segmented into 177 structural sections and provisionally mapped; Minah al-Jalil is imported in 19 ordered chunks and indexed by 4,919 page markers. All material remains pending scholarly and pagination review. Ashal al-Masalik remains a locator pending an independently licensed digital witness.",
+    "next": "Locate an independently licensed OpenITI or public-domain witness for Ashal al-Masalik; index its sections; then verify and classify the two imported works chapter by chapter before enabling any answer generation.",
     "licensedWitnesses": [
       "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
     ],
@@ -86,6 +86,18 @@
         "reviewStatus": "all sections pending; no passage approved for answer generation",
         "publicIndexedPath": "public/fiqh-library/khalil-sections.json",
         "provisionalSubjectLabels": 47
+      },
+      {
+        "source": "منح الجليل — OpenITI JK007132-ara1",
+        "status": "imported-in-ordered-parts",
+        "textPath": "data/fiqh-library/sources/minah-al-jalil-openiti/",
+        "indexPath": "data/fiqh-library/sources/minah-al-jalil-openiti-index.json",
+        "sourceCommit": "56531a03bedb2603f5fec0eae1651a112d051620",
+        "characters": 7439205,
+        "words": 1449946,
+        "pageMarkers": 4919,
+        "headingMarkers": 26,
+        "reviewStatus": "all sections pending; preserve strict separation from Khalil's matn"
       }
     ]
   },
