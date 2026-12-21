@@ -89,15 +89,15 @@ export const onRequestPost = async ({ request, env }: Context) => {
   if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
   if (!rateLimit(request)) return json({ error: "RATE_LIMITED", message: "تجاوزت عدد المحاولات المؤقتة. حاول بعد قليل." }, 429, origin);
   if (!request.headers.get("content-type")?.includes("application/json"))
-    return json({ error: "JSON_REQUIRED" }, 415, origin, "");
+    return json({ error: "JSON_REQUIRED" }, 415, origin);
   let body: { question?: unknown };
   try { body = await request.json() as { question?: unknown }; }
-  catch { return json({ error: "INVALID_JSON" }, 400, origin, ""); }
+  catch { return json({ error: "INVALID_JSON" }, 400, origin); }
   if (typeof body.question !== "string" || !body.question.trim())
-    return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin, "");
+    return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin);
   const question = body.question.trim();
   if (question.length > MAX_QUESTION_CHARS)
-    return json({ error: "QUESTION_TOO_LONG", message: "الحد الأقصى للسؤال 1200 حرف." }, 413, origin, "");
+    return json({ error: "QUESTION_TOO_LONG", message: "الحد الأقصى للسؤال 1200 حرف." }, 413, origin);
 
   let corpus: Corpus;
   try {
@@ -106,7 +106,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     if (!response.ok) throw new Error("corpus asset unavailable");
     corpus = await response.json() as Corpus;
   } catch {
-    return json({ error: "LIBRARY_UNAVAILABLE", message: "تعذر الوصول إلى مكتبة المراجع حالياً." }, 503, origin, "");
+    return json({ error: "LIBRARY_UNAVAILABLE", message: "تعذر الوصول إلى مكتبة المراجع حالياً." }, 503, origin);
   }
   const passages = Array.isArray(corpus.passages) ? corpus.passages : [];
   const matches = retrieve(question, passages);
@@ -115,9 +115,9 @@ export const onRequestPost = async ({ request, env }: Context) => {
       status: "insufficient_sources",
       answer: "لم أجد في النصوص الموثقة المتاحة مادة كافية للإجابة عن هذه المسألة. المكتبة العلمية ما زالت قيد الاستكمال، ولا أريد أن أنسب إلى المذهب المالكي حكماً بلا سند.",
       sources: []
-    }, 200, origin, "");
+    }, 200, origin);
   }
-  if (!env.AI) return json({ error: "AI_BINDING_MISSING", message: "خدمة الذكاء غير مهيأة في بيئة النشر." }, 503, origin, "");
+  if (!env.AI) return json({ error: "AI_BINDING_MISSING", message: "خدمة الذكاء غير مهيأة في بيئة النشر." }, 503, origin);
 
   const context = matches.map(({ passage: p }, i) =>
     "[" + (i + 1) + "] " + p.source.work + " — " + p.source.author +
@@ -151,8 +151,8 @@ export const onRequestPost = async ({ request, env }: Context) => {
         url: p.source.url ?? null,
         kind: p.kind
       }))
-    }, 200, origin, "");
+    }, 200, origin);
   } catch {
-    return json({ error: "AI_TEMPORARILY_UNAVAILABLE", message: "تعذر توليد الجواب حالياً. لم يتم تحويل السؤال إلى خدمة مدفوعة." }, 503, origin, "");
+    return json({ error: "AI_TEMPORARILY_UNAVAILABLE", message: "تعذر توليد الجواب حالياً. لم يتم تحويل السؤال إلى خدمة مدفوعة." }, 503, origin);
   }
 };
