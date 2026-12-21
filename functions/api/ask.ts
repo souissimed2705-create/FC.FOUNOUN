@@ -182,8 +182,21 @@ export const onRequestPost = async ({ request, env }: Context) => {
   if (!corpus)
     return json({ error: "LIBRARY_UNAVAILABLE", message: "تعذر الوصول إلى مكتبة المراجع حالياً." }, 503, origin);
 
+  const allVerifiedPassages = Array.isArray(corpus.passages)
+    ? corpus.passages.filter(p =>
+        p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author
+      )
+    : [];
+  const requiredWorks = [
+    "مختصر خليل",
+    "منح الجليل شرح مختصر خليل",
+    "أسهل المسالك في مذهب الإمام مالك"
+  ];
+  const verifiedWorks = new Set(allVerifiedPassages.map(p => p.source.work));
+  const hasAllApprovedSources = requiredWorks.every(work => verifiedWorks.has(work));
   const matches = retrieve(question, Array.isArray(corpus.passages) ? corpus.passages : []);
-  if (env.PUBLIC_ASK_ENABLED !== "true" || corpus.status !== "ready" || matches.length === 0) {
+  if (env.PUBLIC_ASK_ENABLED !== "true" || corpus.status !== "ready" ||
+      !hasAllApprovedSources || matches.length === 0) {
     return json({
       status: "insufficient_sources",
       answer: "لم أجد في النصوص الموثقة المتاحة مادة كافية للإجابة عن هذه المسألة. المكتبة العلمية ما زالت قيد الاستكمال، ولا أريد أن أنسب إلى المذهب المالكي حكماً بلا سند.",
