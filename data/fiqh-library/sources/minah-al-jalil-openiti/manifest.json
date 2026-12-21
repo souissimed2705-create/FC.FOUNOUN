@@ -14,7 +14,8 @@
   "chunkOrder": "part-01.txt through part-19.txt",
   "license": "CC BY-NC-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-  "status": "full-text-imported; structural indexing pending",
+  "status": "full-text-imported-in-19-ordered-parts; 4919 page markers indexed; candidate topic locators generated",
   "reviewStatus": "pending",
-  "notes": "OpenITI metadata states paratextual material was removed by Clean operation in 2023. This source has not yet been structurally indexed or scholarly reviewed."
+  "notes": "Full OpenITI witness is stored in 19 ordered parts. The index contains 4,919 PageV locators across 9 volumes and candidate keyword hits for major fiqh topics. Candidate hits are not confirmed chapter boundaries or verified printed-page citations. OpenITI Clean metadata says paratext was removed in 2023.",
+  "indexPath": "public/fiqh-library/minah-al-jalil/index.json"
 }
