@@ -3303,10 +3303,12 @@
       "status": "pending-review"
     },
     "zakat": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/zakat-passages.json"
+      ],
+      "candidateCount": 2,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "fasting": {
       "candidateFiles": [],
