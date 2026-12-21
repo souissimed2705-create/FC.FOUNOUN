@@ -207,11 +207,17 @@ export const onRequestPost = async ({ request, env }: Context) => {
           content: "السؤال: " + question + "\n\nالمقاطع الموثقة المتاحة:\n" + context
         }
       ],
-      max_tokens: 700,
+      max_completion_tokens: 700,
       temperature: 0.1
-    }) as { response?: string };
+    }) as {
+      response?: string;
+      choices?: Array<{ message?: { content?: string | null } }>;
+    };
 
-    const answer = typeof result?.response === "string" ? result.response.trim() : "";
+    const rawAnswer = typeof result?.choices?.[0]?.message?.content === "string"
+      ? result.choices[0].message.content
+      : result?.response;
+    const answer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
     if (!answer) throw new Error("empty model response");
 
     const validation = validateFiqhAnswer(answer, matches);
