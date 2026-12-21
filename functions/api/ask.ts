@@ -28,7 +28,7 @@ const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 8;
 const recent = new Map<string, { start: number; count: number }>();
 
-function json(data: unknown, status: number, origin: string | null, requestOrigin: string) {
+function json(data: unknown, status: number, origin: string | null) {
   const headers = new Headers({
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
@@ -82,12 +82,12 @@ function rateLimit(request: Request) {
 export const onRequestOptions = ({ request, env }: Context) => {
   const origin = allowedOrigin(request, env);
   if (!origin) return new Response(null, { status: 403 });
-  return json({ ok: true }, 204, origin, request.headers.get("Origin") || "");
+  return new Response(null, { status: 204, headers: { "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "Content-Type", "vary": "Origin" } });
 };
 export const onRequestPost = async ({ request, env }: Context) => {
   const origin = allowedOrigin(request, env);
-  if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null, "");
-  if (!rateLimit(request)) return json({ error: "RATE_LIMITED", message: "تجاوزت عدد المحاولات المؤقتة. حاول بعد قليل." }, 429, origin, "");
+  if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
+  if (!rateLimit(request)) return json({ error: "RATE_LIMITED", message: "تجاوزت عدد المحاولات المؤقتة. حاول بعد قليل." }, 429, origin);
   if (!request.headers.get("content-type")?.includes("application/json"))
     return json({ error: "JSON_REQUIRED" }, 415, origin, "");
   let body: { question?: unknown };
