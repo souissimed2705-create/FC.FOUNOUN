@@ -9,7 +9,8 @@
     "answerRule": "Answer any question within Maliki fiqh scope only when sufficient verified passages have been retrieved from this approved library. Never restrict the question interface to currently ingested chapters; when evidence is missing or insufficient, explicitly abstain and state that the library coverage for this issue is incomplete.",
     "citationRule": "Every substantive legal conclusion must identify the exact source work and author, the digital witness/edition, and volume/page/section or chapter locator when verifiable. Distinguish Khalil's matn from Aliish's commentary. Never invent quotations, page numbers, or attributions.",
     "conflictRule": "Use Minah al-Jalil to explain and contextualize Khalil. Use Ashal al-Masalik for teaching and cross-checking, not to silently override a clear relied-upon treatment in the Khalil commentary.",
-    "otherSchools": "Do not present rulings from other madhhabs as Maliki rulings."
+    "otherSchools": "Do not present rulings from other madhhabs as Maliki rulings.",
+    "licenseGuard": "Each source has its own reuse status. The OpenITI Khalil witness is CC BY-NC-SA 4.0, which restricts commercial use and requires share-alike attribution. This license does not extend to the Minah al-Jalil or Ashal al-Masalik witnesses."
   },
   "sources": [
     {
@@ -69,6 +70,34 @@
       },
       "ingestionStatus": "text-witness located; chapter-level passage extraction and review pending",
       "notes": "A didactic versification of Maliki fiqh. Treat as a teaching aid and cross-check, not a substitute for detailed commentary when the question depends on conditions, exceptions, or later tarjih. The Khizanah index places the chapter at printed pages 335–336, verses 147–154; this is a verse-level teaching locator, not a full legal commentary."
+    },
+    {
+      "id": "mukhtasar-khalil-openiti-0767",
+      "work": "مختصر خليل",
+      "author": "خليل بن إسحاق الجندي",
+      "role": "primary-matn-layer",
+      "digitalWitness": "مشروع OpenITI، النص منقول عن المكتبة الشاملة رقم 11355",
+      "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م",
+      "url": "https://babelmadina.com/livre/s_fkhalil",
+      "sourceProject": "https://openiti.org",
+      "license": {
+        "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+        "code": "CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "conditions": [
+          "نسبة المصدر والمشروع والطبعة",
+          "عدم الاستعمال التجاري",
+          "مشاركة المشتقات بالترخيص نفسه"
+        ]
+      },
+      "verifiedMetadata": {
+        "texts": 234,
+        "chapters": 176,
+        "printedPages": 272,
+        "sourceId": "0767.KhalilIbnIshaq.MukhtasarKhalil"
+      },
+      "ingestionStatus": "text-and-license-metadata-verified; chapter-level extraction and attribution packaging pending",
+      "notes": "This is a separate digital matn witness and solves the previous need to distinguish Khalil's wording from Aliish's commentary. Its stated license is non-commercial and share-alike; do not use for a commercial deployment or relicense derived text under incompatible terms. Preserve attribution and the source edition. This does not grant rights to Minah al-Jalil or Ashal al-Masalik."
     }
   ],
   "scope": {
@@ -286,5 +315,14 @@
     ],
     "rightsGate": "قبل إدراج نسخ نصية واسعة أو نشرها ضمن التطبيق، نتحقق من حالة حقوق النسخة الرقمية والطبعة المحققة وشروط إعادة الاستخدام؛ قدم النصوص المقتبسة بالقدر اللازم أو اطلب الإذن عند الحاجة. لا نفترض أن قدم المؤلف يعني أن كل طبعة أو تفريغ رقمي حديث متاح لإعادة النشر.",
     "releaseGate": "لا يفتح المجيب للمستخدمين حتى توجد مجموعة passages موثقة كافية، واختبارات استرجاع وامتناع، واختبار مصدر/صفحة لكل جواب."
+  },
+  "lastResearchUpdate": {
+    "date": "2026-12-21",
+    "finding": "A separate OpenITI text witness for Mukhtasar Khalil is identified with an explicit CC BY-NC-SA 4.0 license, 234 texts, 176 chapters, and a stated 2005 edition. This allows a non-commercial, attributed, share-alike corpus layer, subject to license compliance.",
+    "references": [
+      "https://babelmadina.com/livre/s_fkhalil",
+      "https://openiti.org",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
   }
 }
