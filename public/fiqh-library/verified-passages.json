@@ -1,11 +1,10 @@
 {
   "schemaVersion": 1,
   "status": "not-ready",
-  "notice": "This is intentionally empty. Do not enable public answering until verified passages from the three approved sources have been extracted, page-checked, and reviewed.",
+  "notice": "لا تُفعّل الإجابة العامة قبل استخراج مقاطع حرفية متصلة من المرجعين المعتمدين، والتحقق من مواضعها ومراجعتها علمياً.",
   "approvedSources": [
     "مختصر خليل",
-    "منح الجليل شرح مختصر خليل",
-    "أسهل المسالك في مذهب الإمام مالك"
+    "منح الجليل شرح مختصر خليل"
   ],
   "passages": [
     {
@@ -40,7 +39,7 @@
         "الدلك"
       ],
       "rights": "CC BY-NC-SA 4.0 — OpenITI attribution and share-alike required; non-commercial use only",
-      "notes": "ملخص فهرسي منظم، لا نص حرفي؛ لا يستخدم للإفتاء قبل مطابقة شرح منح الجليل ومراجعة فقهية."
+      "notes": "ملخص فهرسي منظم، لا نص حرفي؛ لا يستخدم للإجابة العامة."
     }
   ],
   "lastUpdated": "2026-12-21"
