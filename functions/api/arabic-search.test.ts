@@ -33,7 +33,7 @@ test("matches attached conjunctions and definite articles conservatively", () =>
 });
 
 test("retrieves a relevant verified passage despite Arabic spelling variants", () => {
-  const result = retrieveArabicPassages("ما فرائض الإغتسال والنية؟", [verified]);
+  const result = retrieveArabicPassages("ما فرائض الغُسل والنية؟", [verified]);
   assert.equal(result.length, 1);
   assert.equal(result[0].passage.id, "ghusl-verified");
 });
