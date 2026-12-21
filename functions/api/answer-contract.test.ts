@@ -15,8 +15,8 @@ const matches: AnswerMatch[] = [{ passage: khalil }];
 const reference = "مختصر خليل، خليل بن إسحاق الجندي، ص 23، فصل في أحكام الغسل";
 
 function answer(quote = khalil.text, citation = reference) {
-  return "الجواب المبسّط\\nهذه سنن ذكرها خليل في صفة الغسل.\\n" +
-    "النص من المرجع الفقهي\\n" + quote + "\\nالمرجع\\n" + citation;
+  return "الجواب المبسّط\nهذه سنن ذكرها خليل في صفة الغسل.\n" +
+    "النص من المرجع الفقهي\n" + quote + "\nالمرجع\n" + citation;
 }
 
 test("accepts the three agreed sections with a contiguous quotation and full locator", () => {
@@ -24,7 +24,7 @@ test("accepts the three agreed sections with a contiguous quotation and full loc
 });
 
 test("accepts harmless whitespace differences in a verbatim quotation", () => {
-  const quote = "وسننه غسل يديه أولا وصماخ أذنيه\\nومضمضة واستنشاق واستنثار.";
+  const quote = "وسننه غسل يديه أولا وصماخ أذنيه\nومضمضة واستنشاق واستنثار.";
   assert.equal(validateFiqhAnswer(answer(quote), matches).valid, true);
 });
 
@@ -50,17 +50,17 @@ test("rejects a reference with an invented page", () => {
 });
 
 test("rejects missing, duplicated, or misordered sections", () => {
-  const missing = "الجواب المبسّط\\nجواب.\\nالمرجع\\n" + reference;
-  const duplicated = answer() + "\\nالمرجع\\n" + reference;
-  const misordered = "النص من المرجع الفقهي\\n" + khalil.text +
-    "\\nالجواب المبسّط\\nجواب.\\nالمرجع\\n" + reference;
+  const missing = "الجواب المبسّط\nجواب.\nالمرجع\n" + reference;
+  const duplicated = answer() + "\nالمرجع\n" + reference;
+  const misordered = "النص من المرجع الفقهي\n" + khalil.text +
+    "\nالجواب المبسّط\nجواب.\nالمرجع\n" + reference;
   assert.equal(validateFiqhAnswer(missing, matches).valid, false);
   assert.equal(validateFiqhAnswer(duplicated, matches).valid, false);
   assert.equal(validateFiqhAnswer(misordered, matches).valid, false);
 });
 
 test("rejects an empty simplified answer", () => {
-  const empty = "الجواب المبسّط\\n\\nالنص من المرجع الفقهي\\n" +
-    khalil.text + "\\nالمرجع\\n" + reference;
+  const empty = "الجواب المبسّط\n\nالنص من المرجع الفقهي\n" +
+    khalil.text + "\nالمرجع\n" + reference;
   assert.equal(validateFiqhAnswer(empty, matches).valid, false);
 });
