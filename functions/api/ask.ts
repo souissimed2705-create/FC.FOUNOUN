@@ -10,6 +10,7 @@ interface FiqhPassage {
     author: string;
     volume?: string | number;
     printedPage?: string | number;
+    digitalLocator?: string;
     section?: string;
     edition?: string;
     url?: string;
@@ -181,6 +182,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     "[" + (i + 1) + "] " + p.source.work + " — " + p.source.author +
     (p.source.volume ? "، جـ " + p.source.volume : "") +
     (p.source.printedPage ? "، ص " + p.source.printedPage : "") +
+    (p.source.digitalLocator ? "، موضع الشاهد الرقمي: " + p.source.digitalLocator : "") +
     (p.source.section ? "، " + p.source.section : "") +
     "\nنوع النص: " + p.kind + "\nالنص الأصلي كما في الشاهد: " + p.text
   ).join("\n\n");
@@ -219,6 +221,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       author: p.source.author,
       volume: p.source.volume ?? null,
       printedPage: p.source.printedPage ?? null,
+      digitalLocator: p.source.digitalLocator ?? null,
       section: p.source.section ?? null,
       edition: p.source.edition ?? null,
       url: p.source.url ?? null,
