@@ -97,7 +97,10 @@ function hasBothApprovedSources(passages: FiqhPassage[]) {
 }
 
 function getApprovedPassages(passages: FiqhPassage[]) {
-  return passages.filter(p => REQUIRED_WORKS.some(work => work === p.source.work));
+  return passages.filter(p =>
+    REQUIRED_WORKS.some(work => work === p.source.work) &&
+    (p.source.printedPage || p.source.digitalLocator || p.source.section)
+  );
 }
 
 export const onRequestOptions = ({ request, env }: Context) => {
