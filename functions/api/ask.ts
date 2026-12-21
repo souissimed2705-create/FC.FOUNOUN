@@ -208,7 +208,8 @@ export const onRequestPost = async ({ request, env }: Context) => {
         }
       ],
       max_completion_tokens: 700,
-      temperature: 0.1
+      temperature: 0.1,
+      store: false
     }) as {
       response?: string;
       choices?: Array<{ message?: { content?: string | null } }>;
