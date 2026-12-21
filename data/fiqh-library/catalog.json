@@ -162,16 +162,16 @@
       "sourceCharacters": 7439205,
       "sourceWords": 1449946,
       "pageMarkers": 4919,
-      "headingMarkers": 26,
+      "headingMarkers": 0,
       "license": {
         "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
         "code": "CC BY-NC-SA 4.0",
         "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
       },
       "ingestionStatus": "full-text-imported-in-19-ordered-parts; 4919 volume/page markers indexed; legal review pending",
-      "notes": "OpenITI Clean metadata states that paratextual elements such as introductions, footnotes, and indices were removed. The text is stored in 19 ordered parts with attribution and CC BY-NC-SA 4.0 notice. The page index records 4919 PageV locators across nine volumes. These are digital witness locators, not independently verified printed-page citations. Structural headings are sparse; keep this commentary separate from Khalil's matn.",
-      "publicTextPath": "public/fiqh-library/minah-al-jalil/",
-      "publicIndexPath": "public/fiqh-library/minah-al-jalil/index.json"
+      "notes": "OpenITI Clean metadata states that paratextual elements such as introductions, footnotes, and indices were removed. The text is stored in 19 ordered parts with attribution and CC BY-NC-SA 4.0 notice. The page index records 4919 PageV locators across nine volumes. These are digital witness locators, not independently verified printed-page citations. Structural headings are sparse; keep this commentary separate from Khalil's matn. Full text remains in the repository's data source directory, not in public static assets; only the page locator index is published under public/fiqh-library/minah-al-jalil/index.json.",
+      "publicIndexPath": "public/fiqh-library/minah-al-jalil/index.json",
+      "repositoryPath": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt … part-19.txt"
     }
   ],
   "scope": {
