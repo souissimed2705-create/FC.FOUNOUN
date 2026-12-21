@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "topic": "الصيام والاعتكاف: ثبوت الشهر والنية والمفسدات والرخص",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "مقتطفات أولية من مختصر خليل فقط لتوجيه المراجعة؛ لا تصلح وحدها لإصدار جواب. يلزم استخراج شرح منح الجليل ومقابلة السياق والرتبة قبل أي اعتماد.",
+  "passages": [
+    {
+      "id": "fasting-khalil-ramadan-establishment",
+      "text": "يثبت رمضان بكمال شعبان أو برؤية عدلين",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب أحكام الصيام",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "963–980",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P061"
+      },
+      "topics": [
+        "الصيام",
+        "ثبوت رمضان",
+        "رؤية الهلال",
+        "كمال شعبان"
+      ],
+      "notes": "مقتطف قصير من أول باب الصيام؛ لا يستقل ببيان جميع شروط الشهادة وأحوال اختلاف المطالع."
+    },
+    {
+      "id": "fasting-khalil-intention",
+      "text": "وصحته مطلقا بنية مبيتة أو مع الفجر",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب أحكام الصيام، فصل في صحة الصوم والنية",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "981–1000",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P061"
+      },
+      "topics": [
+        "الصيام",
+        "نية الصوم",
+        "تبييت النية"
+      ],
+      "notes": "يلزم قراءة تتمة العبارة وما بعدها لتفصيل أنواع الصوم التي تختلف فيها أحكام النية."
+    },
+    {
+      "id": "fasting-khalil-invalidators",
+      "text": "وبترك جماع وإخراج: مني ومذي وقيء وإيصال متحلل أو غيره على المختار",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب أحكام الصيام، فصل في شروط صحة الصوم ومفسداته",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "981–1000",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P061–PageV01P062"
+      },
+      "topics": [
+        "الصيام",
+        "مفسدات الصوم",
+        "الجماع",
+        "القيء",
+        "الإيصال"
+      ],
+      "notes": "عبارة مختصرة تتبعها تفصيلات واستثناءات؛ لا يجوز تعميمها قبل قراءة السياق وشرح عليش."
+    },
+    {
+      "id": "fasting-khalil-travel-excuse",
+      "text": "وفطر بسفر قصر شرع فيه قبل الفجر ولم ينوه فيه",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب أحكام الصيام، فصل في الرخص والقضاء",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1001–1020",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P062"
+      },
+      "topics": [
+        "الصيام",
+        "الفطر في السفر",
+        "سفر القصر",
+        "القضاء"
+      ],
+      "notes": "لا يستقل بتحديد جميع شروط الرخصة ولا حكم من أنشأ السفر بعد الفجر؛ يجب استكمال السياق."
+    },
+    {
+      "id": "fasting-khalil-illness-excuse",
+      "text": "وبمرض خاف: زيادته أو تماديه ووجب إن خاف هلاكا أو شديد أذى",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب أحكام الصيام، فصل في الرخص المتعلقة بالمرض",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1001–1020",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P062"
+      },
+      "topics": [
+        "الصيام",
+        "المرض",
+        "رخصة الفطر",
+        "خوف الضرر"
+      ],
+      "notes": "لا يحدد المقتطف وحده معيار الخوف ولا أحكام القضاء والفدية لكل صورة؛ يلزم شرح منح الجليل ومراجعة فقهية."
+    }
+  ],
+  "reviewChecklist": [
+    "استخراج النصوص المقابلة من منح الجليل مع حفظ الفصل بين متن خليل وشرح عليش.",
+    "التحقق من سياق كل عبارة والقيود والاستثناءات المتصلة بها قبل اعتماد أي حكم.",
+    "مراجعة أحكام ثبوت الهلال والنية واختلاف أنواع الصوم على المعتمد في المذهب.",
+    "مراجعة مفسدات الصوم وأحكام القضاء والكفارة دون جمع صور مختلفة في حكم واحد.",
+    "تحرير رخصة السفر والمرض وأحكام القضاء والفدية من النصين معاً.",
+    "عدم اختلاق صفحة مطبوعة؛ PageV01P061–P062 مواضع رقمية من شاهد OpenITI."
+  ]
+}
