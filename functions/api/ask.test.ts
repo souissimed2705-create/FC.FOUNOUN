@@ -260,3 +260,13 @@ test("parses the actual Workers AI chat completion response and privacy settings
   assert.equal(input.store, false);
   assert.equal(input.max_completion_tokens, 700);
 });
+
+test("missing KV rate-limit binding fails closed before model inference", async () => {
+  const { env, getAiCalls } = environment([khalil, minah]);
+  const response = await onRequestPost({
+    request: postRequest(),
+    env: { ...env, ASK_RATE_LIMIT: undefined }
+  });
+  assert.equal(response.status, 503);
+  assert.equal(getAiCalls(), 0);
+});
