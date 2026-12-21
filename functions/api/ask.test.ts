@@ -5,7 +5,7 @@ import { onRequestGet, onRequestPost } from "./ask";
 type TestPassage = {
   id: string;
   text: string;
-  kind: "matn" | "commentary";
+  kind: "matn" | "commentary" | "teaching";
   reviewStatus: "verified" | "pending";
   source: {
     work: string;
@@ -231,7 +231,7 @@ test("teaching paraphrases cannot satisfy source coverage or be quoted", async (
   const teaching: TestPassage = {
     ...khalil,
     id: "khalil-teaching-summary",
-    kind: "matn",
+    kind: "teaching",
     reviewStatus: "verified",
     text: "تلخيص تعليمي: النية والموالاة من واجبات الغسل",
     source: {
