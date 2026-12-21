@@ -41,14 +41,18 @@
       "text": "يجب غسل جميع ظاهر الجسد ومنه طيات البطن والسرة وتكاميش الدبر",
       "sourceLines": "2403–2404",
       "digitalLocator": "PageV01P118",
-      "note": "نص متصل من شاهد OpenITI، مع بقاء المراجعة العلمية ومقابلة الطبعة المطبوعة."
+      "note": "نص متصل من شاهد OpenITI، مع بقاء المراجعة العلمية ومقابلة الطبعة المطبوعة.",
+      "printedPage": 121,
+      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 121"
     },
     {
       "id": "minah-ghusl-bannani-quotation-sample",
       "text": "وقال البناني هذا غير صحيح بل المنصوص عليه في مني الرجل أنه لا يجب به الغسل",
       "sourceLines": "2410–2411",
       "digitalLocator": "PageV01P118–PageV01P119",
-      "note": "هذا نقل أورده عليش عن البناني؛ لا ينسب إلى خليل ولا يعزل عن تتمة السياق."
+      "note": "هذا نقل أورده عليش عن البناني؛ لا ينسب إلى خليل ولا يعزل عن تتمة السياق.",
+      "printedPage": 120,
+      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 120"
     }
   ],
   "reviewChecklist": [
@@ -69,6 +73,11 @@
       "date": "2026-12-21",
       "action": "Removed the third teaching source from this crosswalk",
       "result": "Only Mukhtasar Khalil and Minah al-Jalil remain in the Ask-in-Din source map."
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Cross-checked Minah al-Jalil ghusl excerpt pagination against the browsable text witness",
+      "result": "The quoted passage on mani emergence is shown at p.120 and the commentary opening on washing the whole body at p.121; this confirms page locators only, not scholarly approval."
     }
   ]
 }
