@@ -114,3 +114,4 @@
 - النموذج متاح على Workers Free ضمن الحصة اليومية المجانية البالغة 10,000 Neurons؛ إذا نفدت الحصة تتوقف الإجابة وتظهر رسالة تعذر مؤقت، ولا يوجد ترحيل تلقائي إلى خطة مدفوعة أو مزود مدفوع.
 - مراجع التحقق: https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/ وhttps://developers.cloudflare.com/workers-ai/platform/pricing/ وhttps://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/.
 - ضُبط خيار `store: false` في طلب النموذج، وأضيف اختبار يثبت ذلك مع سقف `max_completion_tokens: 700`.
+- نجح تشغيل Pull Request رقم `131` بعد إصلاح قراءة استجابة GLM-4.7-Flash؛ اجتازت اختبارات العقد وAPI والاسترجاع، ثم بناء التطبيق.
