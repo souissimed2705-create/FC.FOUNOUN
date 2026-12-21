@@ -22,6 +22,9 @@ on:
     branches:
       - "rebrand/zad-islamic-learning"
     paths:
+      - "data/fiqh-library/candidates/**"
+      - "data/fiqh-library/domain-coverage.json"
+      - "scripts/validate-fiqh-candidates.mjs"
       - "functions/api/answer-contract.ts"
       - "functions/api/answer-contract.test.ts"
       - "functions/api/ask.ts"
