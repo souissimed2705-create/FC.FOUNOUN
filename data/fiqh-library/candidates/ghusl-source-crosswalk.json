@@ -27,12 +27,12 @@
       "volume": 1,
       "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
       "section": "فصل في موجبات الغسل وواجباته وسننه ومندوباته وما يناسبها",
-      "digitalLocator": "PageV01P118–PageV01P124",
-      "sourceLines": "2402–2525",
+      "digitalLocator": "PageV01P118–PageV01P127",
+      "sourceLines": "2402–2595 (selected excerpts, not one continuous passage)",
       "status": "digital witness range located and inspected; print-page equivalence and scholarly approval pending",
       "license": "CC BY-NC-SA 4.0",
       "sourceCommit": "3951f3752864b219d5b46361af3d67048a11e2f7",
-      "notes": "الموضع يشرح موجبات الغسل، خروج المني، مغيب الحشفة، الحيض والنفاس والاستحاضة، ثم واجبات الغسل. يشتمل على نقول للعلماء داخل شرح عليش، ويجب عدم نسبة تلك النقول إلى خليل."
+      "notes": "المواضع المرشحة تمتد من موجبات الغسل وخروج المني إلى واجباته وسننه. علامات PageV مواضع رقمية، وقد تمت مطابقة بعض الصفحات المطبوعة مع شاهد إسلام ويب؛ لا يعني ذلك اعتماد الحكم أو النص علمياً."
     }
   ],
   "exactWitnessSamples": [
