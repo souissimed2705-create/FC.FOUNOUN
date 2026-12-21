@@ -26,16 +26,22 @@ test("normalizes Arabic hamza forms, diacritics and alif maqsura", () => {
   assert.equal(normalizeArabic("إِنَّىٰ أُؤَدِّي"), "اني اودي");
 });
 
-test("matches attached conjunctions and definite articles conservatively", () => {
+test("matches stacked conjunction, preposition and definite article", () => {
   const queryTokens = arabicSearchTokens("وبالغُسْلِ");
   assert.ok(queryTokens.includes("غسل"));
   assert.ok(queryTokens.includes("الغسل"));
 });
 
+test("maps common inflections of ghusl to the same retrieval term", () => {
+  const queryTokens = arabicSearchTokens("الاغتسال");
+  assert.ok(queryTokens.includes("غسل"));
+});
+
 test("retrieves a relevant verified passage despite Arabic spelling variants", () => {
-  const result = retrieveArabicPassages("ما فرائض الغُسل والنية؟", [verified]);
+  const result = retrieveArabicPassages("ما فرائض الاغتسال والنية؟", [verified]);
   assert.equal(result.length, 1);
   assert.equal(result[0].passage.id, "ghusl-verified");
+  assert.equal(result[0].score, 3);
 });
 
 test("never retrieves pending passages", () => {
@@ -44,6 +50,11 @@ test("never retrieves pending passages", () => {
 
 test("does not return a passage below the minimum relevance threshold", () => {
   assert.deepEqual(retrieveArabicPassages("حكم البيع", [verified]), []);
+});
+
+test("one inflected query word contributes at most one relevance point", () => {
+  const result = retrieveArabicPassages("الاغتسال", [verified], 2);
+  assert.deepEqual(result, []);
 });
 
 test("reports matched terms and respects result limit", () => {
