@@ -12,6 +12,7 @@ type TestPassage = {
     author: string;
     volume?: number;
     printedPage?: number;
+    digitalLocator?: string;
     section?: string;
   };
   topics?: string[];
@@ -28,6 +29,7 @@ const khalil: TestPassage = {
     author: "خليل بن إسحاق الجندي",
     volume: 1,
     printedPage: 23,
+    digitalLocator: "PageV01P022",
     section: "فصل الغسل"
   },
   topics: ["الغسل", "فرائض الغسل"]
@@ -61,7 +63,7 @@ function environment(
         return { response: options.aiResponse ?? (
           "الجواب المبسّط\nالنية واجبة في الغسل بحسب النص المعتمد.\n" +
           "النص من المرجع الفقهي\nوواجبه نية وموالاة كالوضوء\n" +
-          "المرجع\nمختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، فصل الغسل"
+          "المرجع\nمختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، موضع الشاهد الرقمي PageV01P022، فصل الغسل"
         ) };
       }
     },
@@ -114,12 +116,13 @@ test("pending or not-ready corpus never invokes the model", async () => {
 test("a verified answer is returned only in the exact three-section contract", async () => {
   const { env, getAiCalls } = environment([khalil, minah]);
   const response = await onRequestPost({ request: postRequest(), env });
-  const data = await response.json() as { status: string; answer: string };
+  const data = await response.json() as { status: string; answer: string; sources: Array<{ digitalLocator?: string | null }> };
   assert.equal(response.status, 200);
   assert.equal(data.status, "answered");
   assert.match(data.answer, /^الجواب المبسّط/);
   assert.ok(data.answer.indexOf("الجواب المبسّط") < data.answer.indexOf("النص من المرجع الفقهي"));
   assert.ok(data.answer.indexOf("النص من المرجع الفقهي") < data.answer.indexOf("المرجع"));
+  assert.equal(data.sources[0].digitalLocator, "PageV01P022");
   assert.equal(getAiCalls(), 1);
 });
 
