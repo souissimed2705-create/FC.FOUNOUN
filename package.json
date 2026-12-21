@@ -10,7 +10,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "tsx tests/run_tests.ts",
-    "test:ask": "tsx --test functions/api/answer-contract.test.ts functions/api/arabic-search.test.ts"
+    "test:ask": "tsx --test functions/api/answer-contract.test.ts functions/api/arabic-search.test.ts functions/api/ask.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
