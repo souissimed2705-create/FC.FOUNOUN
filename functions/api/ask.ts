@@ -87,7 +87,7 @@ async function loadCorpus(request: Request, env: Env): Promise<Corpus | null> {
 
 function getVerifiedPassages(corpus: Corpus | null) {
   return corpus?.passages?.filter(p =>
-    p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author &&
+    p.reviewStatus === "verified" && p.kind !== "teaching" && p.text?.trim() && p.source?.work && p.source?.author &&
     (p.source.printedPage || p.source.digitalLocator || p.source.section)
   ) || [];
 }
@@ -98,7 +98,7 @@ function hasBothApprovedSources(passages: FiqhPassage[]) {
 
 function getApprovedPassages(passages: FiqhPassage[]) {
   return passages.filter(p =>
-    REQUIRED_WORKS.some(work => work === p.source.work) &&
+    REQUIRED_WORKS.some(work => work === p.source.work) && p.kind !== "teaching" &&
     (p.source.printedPage || p.source.digitalLocator || p.source.section)
   );
 }
