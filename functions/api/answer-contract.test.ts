@@ -78,3 +78,20 @@ test("requires the digital witness locator when the passage provides one", () =>
   const incompleteReference = reference.replace("، موضع الشاهد الرقمي PageV01P022", "");
   assert.equal(validateFiqhAnswer(answer(khalil.text, incompleteReference), matches).valid, false);
 });
+
+test("rejects an invented printed page when only a digital locator is known", () => {
+  const digitalOnlyMatches: AnswerMatch[] = [{
+    passage: {
+      text: khalil.text,
+      source: {
+        work: "مختصر خليل",
+        author: "خليل بن إسحاق الجندي",
+        digitalLocator: "PageV01P022",
+        section: "فصل في أحكام الغسل"
+      }
+    }
+  }];
+  const fabricated = "الجواب المبسّط\nجواب موجز.\nالنص من المرجع الفقهي\n" +
+    khalil.text + "\nالمرجع\nمختصر خليل، خليل بن إسحاق الجندي، ص 22، موضع الشاهد الرقمي PageV01P022، فصل في أحكام الغسل";
+  assert.equal(validateFiqhAnswer(fabricated, digitalOnlyMatches).valid, false);
+});
