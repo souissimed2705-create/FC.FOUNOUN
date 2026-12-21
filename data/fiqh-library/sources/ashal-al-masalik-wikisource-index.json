@@ -97,9 +97,9 @@
     "باب جمل من الفرائض والسنن والآداب"
   ],
   "editionNote": "يوجد شاهد حديث في مجموع الرفعة، دار عمار، 1441هـ/2020م، جمعه ورتبه وضبطه د. توفيق ضمرة، 72 صفحة؛ لم ننقل تحرير هذه الطبعة.",
-  "status": "86 chapter titles indexed; six chapter texts imported from CC BY-SA Wikisource and source-page checked; 80 chapter texts remain unimported; legal and scholarly review pending.",
+  "status": "86 chapter titles indexed; seven chapter texts imported and checked against their cited Wikisource revisions; 79 chapter texts remain unimported; scholarly/legal review pending.",
   "reviewStatus": "pending",
-  "note": "Wikisource root revision 493203 explicitly displays CC BY-SA 4.0. The chapter URLs are indexed from its 86-entry table of contents. Six chapter texts are now imported and checked against their Wikisource pages: chapters 2, 4, 5, 6, 7, and 8. The imported witness remains separate from the modern 2020 Dar Ammar edition and its pagination. The remaining 80 chapter pages have not all been fetched or checked; do not describe them as unavailable without individual verification.",
+  "note": "Wikisource root revision 493203 displays CC BY-SA 4.0. Seven chapter texts are imported in selected-chapters.json and source-page checked: chapters 2–8 excluding chapter 1. Each chapter remains a separate witness and is not represented as a modern printed edition. The remaining 79 chapter pages have not all been fetched or checked; do not describe them as unavailable without individual verification. Scholarly comparison against Mukhtasar Khalil and Minah al-Jalil is still required before legal-answer use.",
   "sourceRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك&oldid=493203",
   "chapterPages": [
     {
@@ -112,44 +112,50 @@
       "number": 2,
       "title": "باب أقسام المياه وما يرفع الحدث",
       "url": "https://ar.wikisource.org/wiki/%D8%A3%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83_%D9%81%D9%8A_%D9%85%D8%B0%D9%87%D8%A8_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8_%D8%A3%D9%82%D8%B3%D8%A7%D9%85_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_%D9%88%D9%85%D8%A7_%D9%8A%D8%B1%D9%81%D8%B9_%D8%A7%D9%84%D8%AD%D8%AF%D8%AB",
-      "status": "toc-entry-indexed-page-not-yet-fetched"
+      "status": "text-imported-and-checked",
+      "checkedRevision": "https://ar.wikisource.org/w/index.php?title=%D8%A3%D8%B3%D9%87%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D8%B0%D9%87%D8%A8%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8%20%D8%A3%D9%82%D8%B3%D8%A7%D9%85%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20%D9%88%D9%85%D8%A7%20%D9%8A%D8%B1%D9%81%D8%B9%20%D8%A7%D9%84%D8%AD%D8%AF%D8%AB&oldid=493184"
     },
     {
       "number": 3,
       "title": "باب الأعيان الطاهرة والنجسة وما يجوز من التحلية",
       "url": "https://ar.wikisource.org/wiki/%D8%A3%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83_%D9%81%D9%8A_%D9%85%D8%B0%D9%87%D8%A8_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8_%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D9%86_%D8%A7%D9%84%D8%B7%D8%A7%D9%87%D8%B1%D8%A9_%D9%88%D8%A7%D9%84%D9%86%D8%AC%D8%B3%D8%A9_%D9%88%D9%85%D8%A7_%D9%8A%D8%AC%D9%88%D8%B2_%D9%85%D9%86_%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D8%A9",
-      "status": "toc-entry-indexed-page-not-yet-fetched"
+      "status": "text-imported-and-checked",
+      "checkedRevision": "https://ar.wikisource.org/w/index.php?title=%D8%A3%D8%B3%D9%87%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D8%B0%D9%87%D8%A8%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D8%B7%D8%A7%D9%87%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D9%86%D8%AC%D8%B3%D8%A9%20%D9%88%D9%85%D8%A7%20%D9%8A%D8%AC%D9%88%D8%B2%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AA%D8%AD%D9%84%D9%8A%D8%A9&oldid=493187"
     },
     {
       "number": 4,
       "title": "باب إزالة النجاسة وما يعفى عنه منها",
       "url": "https://ar.wikisource.org/wiki/%D8%A3%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83_%D9%81%D9%8A_%D9%85%D8%B0%D9%87%D8%A8_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8_%D8%A5%D8%B2%D8%A7%D9%84%D8%A9_%D8%A7%D9%84%D9%86%D8%AC%D8%A7%D8%B3%D8%A9_%D9%88%D9%85%D8%A7_%D9%8A%D8%B9%D9%81%D9%89_%D8%B9%D9%86%D9%87_%D9%85%D9%86%D9%87%D8%A7",
-      "status": "toc-entry-indexed-page-not-yet-fetched"
+      "status": "text-imported-and-checked",
+      "checkedRevision": "https://ar.wikisource.org/w/index.php?title=%D8%A3%D8%B3%D9%87%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D8%B0%D9%87%D8%A8%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8%20%D8%A5%D8%B2%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D9%86%D8%AC%D8%A7%D8%B3%D8%A9%20%D9%88%D9%85%D8%A7%20%D9%8A%D8%B9%D9%81%D9%89%20%D8%B9%D9%86%D9%87%20%D9%85%D9%86%D9%87%D8%A7&oldid=493188"
     },
     {
       "number": 5,
       "title": "باب فرائض الوضوء وسننه وفضائله",
       "url": "https://ar.wikisource.org/wiki/%D8%A3%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83_%D9%81%D9%8A_%D9%85%D8%B0%D9%87%D8%A8_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8_%D9%81%D8%B1%D8%A7%D8%A6%D8%B6_%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1_%D9%88%D8%B3%D9%86%D9%86%D9%87_%D9%88%D9%81%D8%B6%D8%A7%D8%A6%D9%84%D9%87",
-      "status": "toc-entry-indexed-page-not-yet-fetched"
+      "status": "text-imported-and-checked",
+      "checkedRevision": "https://ar.wikisource.org/w/index.php?title=%D8%A3%D8%B3%D9%87%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D8%B0%D9%87%D8%A8%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8%20%D9%81%D8%B1%D8%A7%D8%A6%D8%B6%20%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1%20%D9%88%D8%B3%D9%86%D9%86%D9%87%20%D9%88%D9%81%D8%B6%D8%A7%D8%A6%D9%84%D9%87&oldid=493198"
     },
     {
       "number": 6,
       "title": "باب نواقض الوضوء",
       "url": "https://ar.wikisource.org/wiki/%D8%A3%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83_%D9%81%D9%8A_%D9%85%D8%B0%D9%87%D8%A8_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8_%D9%86%D9%88%D8%A7%D9%82%D8%B6_%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1",
-      "status": "toc-entry-indexed-page-not-yet-fetched"
+      "status": "text-imported-and-checked",
+      "checkedRevision": "https://ar.wikisource.org/w/index.php?title=%D8%A3%D8%B3%D9%87%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D8%B0%D9%87%D8%A8%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8%20%D9%86%D9%88%D8%A7%D9%82%D8%B6%20%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%A1&oldid=493199"
     },
     {
       "number": 7,
       "title": "باب قضاء الحاجة",
       "url": "https://ar.wikisource.org/wiki/%D8%A3%D8%B3%D9%87%D9%84_%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83_%D9%81%D9%8A_%D9%85%D8%B0%D9%87%D8%A8_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85_%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8_%D9%82%D8%B6%D8%A7%D8%A1_%D8%A7%D9%84%D8%AD%D8%A7%D8%AC%D8%A9",
       "status": "text-imported-and-checked",
-      "checkedRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك/باب_قضاء_الحاجة&oldid=493202"
+      "checkedRevision": "https://ar.wikisource.org/w/index.php?title=%D8%A3%D8%B3%D9%87%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D8%B0%D9%87%D8%A8%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8%20%D9%82%D8%B6%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D8%A7%D8%AC%D8%A9&oldid=493202"
     },
     {
       "number": 8,
       "title": "باب موجبات الغسل وفرائضه وسننه وفضائله",
       "url": "https://ar.wikisource.org/wiki/أسهل_المسالك_في_مذهب_الإمام_مالك/باب_موجبات_الغسل_وفرائضه_وسننه_وفضائله",
-      "status": "page-opened-and-text-checked"
+      "status": "text-imported-and-checked",
+      "checkedRevision": "https://ar.wikisource.org/w/index.php?title=%D8%A3%D8%B3%D9%87%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83%20%D9%81%D9%8A%20%D9%85%D8%B0%D9%87%D8%A8%20%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D9%85%20%D9%85%D8%A7%D9%84%D9%83%2F%D8%A8%D8%A7%D8%A8%20%D9%85%D9%88%D8%AC%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%BA%D8%B3%D9%84%20%D9%88%D9%81%D8%B1%D8%A7%D8%A6%D8%B6%D9%87%20%D9%88%D8%B3%D9%86%D9%86%D9%87%20%D9%88%D9%81%D8%B6%D8%A7%D8%A6%D9%84%D9%87&oldid=493205"
     },
     {
       "number": 9,
