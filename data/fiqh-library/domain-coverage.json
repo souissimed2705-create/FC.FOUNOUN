@@ -3277,7 +3277,7 @@
       "khalilSectionMapStatus": "automatic-pending-review"
     }
   ],
-  "statusByDomain": "all-planned-not-yet-ingested",
+  "statusByDomain": "Khalil-177-sections-mapped; Minah-keyword-locators-candidate-only; no approved answer passages",
   "retrievalRule": "يقبل النظام السؤال من كل مجال، لكنه لا يستدعي النموذج ولا يصدر حكماً حتى يعثر على مقاطع موثقة كافية من المكتبة المعتمدة. غياب المادة يعني الامتناع مع بيان النقص.",
   "citationRule": "لا يُذكر جزء أو صفحة إلا إذا تحققا من شاهد الطبعة/النص. يحفظ نص المتن منفصلاً عن الشرح وعن المادة التعليمية.",
   "privacy": "لا تخزين للأسئلة والأجوبة افتراضياً.",
