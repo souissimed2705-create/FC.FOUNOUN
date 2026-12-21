@@ -3371,10 +3371,12 @@
       "status": "not-yet-extracted"
     },
     "food": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/food-passages.json"
+      ],
+      "candidateCount": 2,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "crimes": {
       "candidateFiles": [],
