@@ -19,7 +19,7 @@ export interface AnswerValidation {
 const HEADINGS = ["الجواب المبسّط", "النص من المرجع الفقهي", "المرجع"];
 
 function compact(value: string) {
-  return value.replace(/\\s+/g, " ").trim();
+  return value.replace(/\s+/g, " ").trim();
 }
 
 function countOccurrences(value: string, needle: string) {
@@ -42,11 +42,11 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
   const simpleAnswer = answer.slice(
     positions[0] + HEADINGS[0].length,
     positions[1]
-  ).replace(/^[:：\\s*]+|[:：\\s*]+$/g, "").trim();
+  ).replace(/^[:：\s*]+|[:：\s*]+$/g, "").trim();
   const quoteSection = answer.slice(
     positions[1] + HEADINGS[1].length,
     positions[2]
-  ).replace(/^[:：\\s*"''«»]+|[:：\\s*"''«»]+$/g, "").trim();
+  ).replace(/^[:：\s*"''«»]+|[:：\s*"''«»]+$/g, "").trim();
   const referenceSection = answer.slice(positions[2] + HEADINGS[2].length).trim();
 
   if (!simpleAnswer || !referenceSection || quoteSection.length < 20) {
