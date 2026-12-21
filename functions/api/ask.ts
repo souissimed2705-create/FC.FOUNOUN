@@ -26,7 +26,6 @@ const MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_QUESTION_CHARS = 1200;
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 8;
-const recent = new Map<string, { start: number; count: number }>();
 
 function json(data: unknown, status: number, origin: string | null) {
   const headers = new Headers({
