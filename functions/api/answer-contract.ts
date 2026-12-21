@@ -65,28 +65,27 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
   ).replace(/^[:：\s*"''«»]+|[:：\s*"''«»]+$/g, "").trim();
   const referenceSection = answer.slice(positions[2] + HEADINGS[2].length).trim();
 
-  if (!simpleAnswer || !referenceSection || quoteSection.length < 20) {
+  if (!simpleAnswer || simpleAnswer.length > 500 || !referenceSection ||
+      referenceSection.length > 600 || quoteSection.length < 20) {
     return { valid: false };
   }
 
-  const quoted = matches.find(({ passage }) =>
-    passage.text?.trim() && compact(passage.text).includes(compact(quoteSection))
-  );
+  const quoted = matches.find(({ passage }) => {
+    if (!passage.text?.trim() || !compact(passage.text).includes(compact(quoteSection))) {
+      return false;
+    }
+    const source = passage.source;
+    const requiredReferenceParts = [
+      source.work,
+      source.author,
+      source.volume == null ? null : String(source.volume),
+      source.printedPage == null ? null : String(source.printedPage),
+      source.digitalLocator || null,
+      source.section || null
+    ].filter((part): part is string => Boolean(part));
+    return requiredReferenceParts.every(part => referenceSection.includes(part));
+  });
   if (!quoted) return { valid: false };
-
-  const source = quoted.passage.source;
-  const requiredReferenceParts = [
-    source.work,
-    source.author,
-    source.volume == null ? null : String(source.volume),
-    source.printedPage == null ? null : String(source.printedPage),
-    source.digitalLocator || null,
-    source.section || null
-  ].filter((part): part is string => Boolean(part));
-
-  if (!requiredReferenceParts.every(part => referenceSection.includes(part))) {
-    return { valid: false };
-  }
 
   return { valid: true, passage: quoted.passage };
 }
