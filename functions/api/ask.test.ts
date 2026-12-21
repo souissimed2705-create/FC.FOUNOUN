@@ -52,7 +52,7 @@ const minah: TestPassage = {
 
 function environment(
   passages: TestPassage[],
-  options: { ready?: boolean; enabled?: boolean; aiResponse?: string } = {}
+  options: { ready?: boolean; enabled?: boolean; aiResponse?: string; chatCompletion?: boolean } = {}
 ) {
   let aiCalls = 0;
   let modelInput: Record<string, unknown> | null = null;
@@ -62,11 +62,14 @@ function environment(
       run: async (_model: string, input: Record<string, unknown>) => {
         aiCalls += 1;
         modelInput = input;
-        return { response: options.aiResponse ?? (
+        const answer = options.aiResponse ?? (
           "الجواب المبسّط\nالنية واجبة في الغسل بحسب النص المعتمد.\n" +
           "النص من المرجع الفقهي\nوواجبه نية وموالاة كالوضوء\n" +
           "المرجع\nمختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، موضع الشاهد الرقمي PageV01P022، فصل الغسل"
-        ) };
+        );
+        return options.chatCompletion
+          ? { choices: [{ message: { content: answer } }] }
+          : { response: answer };
       }
     },
     ASSETS: {
@@ -246,4 +249,11 @@ test("teaching paraphrases cannot satisfy source coverage or be quoted", async (
   const data = await response.json() as { status: string };
   assert.equal(data.status, "insufficient_sources");
   assert.equal(getAiCalls(), 0);
+});
+
+test("parses the actual Workers AI chat completion choices response", async () => {
+  const { env } = environment([khalil, minah], { chatCompletion: true });
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string };
+  assert.equal(data.status, "answered");
 });
