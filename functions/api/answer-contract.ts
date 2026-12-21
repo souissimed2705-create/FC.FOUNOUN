@@ -23,13 +23,19 @@ function compact(value: string) {
   return value.replace(/\s+/g, " ").trim();
 }
 
-function hasLabeledValue(reference: string, labels: string, value: string | number): boolean {
-  const escaped = String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\function compact(value: string) {
-  return value.replace(/\s+/g, " ").trim();
-}
-");
-  const pattern = "(?:^|[،\\s])(?:" + labels + ")\\s*" + escaped + "(?![\\p{L}\\p{N}])";
-  return new RegExp(pattern, "u").test(reference);
+function hasLabeledValue(reference: string, labels: string[], value: string | number): boolean {
+  const expected = String(value).replace(/[٠-٩]/g, digit =>
+    String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+  );
+  return reference.split(/[،؛\n]/).some(part => {
+    const trimmed = part.trim();
+    const label = labels.find(candidate => trimmed.startsWith(candidate));
+    if (!label) return false;
+    const actual = trimmed.slice(label.length).trim().replace(/[٠-٩]/g, digit =>
+      String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+    );
+    return actual === expected;
+  });
 }
 
 function locateHeadings(answer: string): number[] {
@@ -92,9 +98,9 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
     ].filter((part): part is string => Boolean(part));
     if (!requiredTextParts.every(part => referenceSection.includes(part))) return false;
     if (source.printedPage != null &&
-        !hasLabeledValue(referenceSection, "ص|صفحة|الصفحة", source.printedPage)) return false;
+        !hasLabeledValue(referenceSection, ["ص", "صفحة", "الصفحة"], source.printedPage)) return false;
     if (source.volume != null &&
-        !hasLabeledValue(referenceSection, "جـ?|الجزء|المجلد", source.volume)) return false;
+        !hasLabeledValue(referenceSection, ["جـ", "ج", "الجزء", "المجلد"], source.volume)) return false;
     if (source.printedPage == null && /(?:ص|صفحة|الصفحة)\s*[\d٠-٩]/u.test(referenceSection)) return false;
     if (source.volume == null && /(?:جـ?|الجزء|المجلد)\s*[\d٠-٩]/u.test(referenceSection)) return false;
     return true;
