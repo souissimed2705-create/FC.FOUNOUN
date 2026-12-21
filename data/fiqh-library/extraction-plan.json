@@ -63,14 +63,28 @@
       "شاهد نصي لأسهل المسالك على الخزانة",
       "بيانات طبعة أسهل المسالك وموضع باب الغسل"
     ],
-    "extractedAndReviewed": "لم يتم بعد استخراج corpus كامل لأي من المصادر؛ ملف الغسل الحالي مقتطفات تلخيصية تجريبية فقط ولا يصلح لتوليد أجوبة عامة.",
-    "next": "إنشاء طبقة المتن المرخصة لخليل مع الإسناد والترخيص، واستكمال فهرسة أبوابه؛ بالتوازي طلب/التحقق من أذونات إعادة استخدام منح الجليل وأسهل المسالك قبل نسخ نصوصهما.",
+    "extractedAndReviewed": "The complete licensed OpenITI Mukhtasar Khalil witness is now imported verbatim with attribution and license notice, and its 177 structural headings are indexed. This is source ingestion, not full legal review; no public-answer corpus is enabled. Minah al-Jalil and Ashal al-Masalik remain reference locators only pending explicit reuse permission.",
+    "next": "Validate all imported Khalil sections against the edition's printed pagination and perform a chapter-by-chapter scholarly review; separately obtain explicit reuse permission for Minah al-Jalil and Ashal al-Masalik or create original reviewed notes that cite but do not reproduce protected editions.",
     "licensedWitnesses": [
       "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
     ],
     "rightsBlockedOrUnconfirmed": [
       "منح الجليل: موقع إسلام ويب يذكر حصوله على حقوق نشر كتبه، لكن لم يثبت إذن إعادة نشر النص الكامل في تطبيق مستقل.",
       "أسهل المسالك: طبعة دار عمار المحققة والتفريغ الرقمي لا يحملان ترخيص إعادة استخدام واضحاً في البيانات المتاحة."
+    ],
+    "fullTextImported": [
+      {
+        "source": "مختصر خليل — OpenITI",
+        "status": "imported",
+        "textPath": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "indexPath": "data/fiqh-library/sources/khalil-openiti-index.json",
+        "sourceCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+        "characters": 315286,
+        "structuralMarkers": 177,
+        "babMarkers": 60,
+        "fasilMarkers": 65,
+        "reviewStatus": "unreviewed; technical headings require scholarly review"
+      }
     ]
   },
   "sourceReuseRegister": [
