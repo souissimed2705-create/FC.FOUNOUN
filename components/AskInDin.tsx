@@ -1,5 +1,5 @@
-import { FormEvent, useEffect, useState } from 'react';
-import { MessageCircleQuestion, Send, X, LoaderCircle } from 'lucide-react';
+import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw } from 'lucide-react';
 
 type Source = {
   marker: string;
@@ -22,29 +22,40 @@ type AskResult = {
 export function AskInDin() {
   const [available, setAvailable] = useState(false);
   const [availabilityChecked, setAvailabilityChecked] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState('');
   const [result, setResult] = useState<AskResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    let active = true;
-    fetch('/api/ask', { method: 'GET', cache: 'no-store' })
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (!active) return;
-        setAvailable(data?.ready === true);
-        setAvailabilityChecked(true);
-      })
-      .catch(() => {
-        if (active) {
-          setAvailable(false);
-          setAvailabilityChecked(true);
-        }
-      });
-    return () => { active = false; };
+  const checkAvailability = useCallback(async () => {
+    setChecking(true);
+    setAvailabilityChecked(false);
+    try {
+      const response = await fetch('/api/ask', { method: 'GET', cache: 'no-store' });
+      const data = response.ok ? await response.json() as { ready?: boolean } : null;
+      setAvailable(data?.ready === true);
+    } catch {
+      setAvailable(false);
+    } finally {
+      setAvailabilityChecked(true);
+      setChecking(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void checkAvailability();
+  }, [checkAvailability]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !loading) setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, loading]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,6 +72,9 @@ export function AskInDin() {
       });
       const data = await response.json() as AskResult;
       if (!response.ok) throw new Error(data.message || 'تعذر إرسال السؤال حالياً.');
+      if (data.status !== 'answered' && data.status !== 'insufficient_sources') {
+        throw new Error(data.message || 'وصل رد غير مكتمل من خدمة الأسئلة.');
+      }
       setResult(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.');
@@ -74,46 +88,89 @@ export function AskInDin() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-[#176747] transition hover:bg-emerald-100"
+        className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-[#176747] transition hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
         aria-label="اسأل في دينك"
+        aria-haspopup="dialog"
       >
         <MessageCircleQuestion className="h-4 w-4" />
         <span>اسأل في دينك</span>
       </button>
+
       {open && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="اسأل في دينك">
-          <section className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-7" dir="rtl">
+        <div
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          role="presentation"
+          onMouseDown={event => {
+            if (event.target === event.currentTarget && !loading) setOpen(false);
+          }}
+        >
+          <section
+            className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-7"
+            dir="rtl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ask-in-din-title"
+            aria-describedby="ask-in-din-description"
+          >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 text-lg font-black text-[#176747]">
+                <div id="ask-in-din-title" className="flex items-center gap-2 text-lg font-black text-[#176747]">
                   <MessageCircleQuestion className="h-5 w-5" /> اسأل في دينك
                 </div>
-                <p className="mt-1 text-xs leading-6 text-slate-500">مجيب تعليمي في الفقه المالكي، يستند إلى مختصر خليل ومنح الجليل، ويصرّح عند نقص الدليل.</p>
+                <p id="ask-in-din-description" className="mt-1 text-xs leading-6 text-slate-500">
+                  مجيب تعليمي في الفقه المالكي، يستند إلى مختصر خليل ومنح الجليل، ويصرّح عند نقص الدليل.
+                </p>
               </div>
-              <button type="button" onClick={() => setOpen(false)} className="rounded-full bg-slate-100 p-2 text-slate-600" aria-label="إغلاق"><X className="h-5 w-5" /></button>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                disabled={loading}
+                className="rounded-full bg-slate-100 p-2 text-slate-600 transition hover:bg-slate-200 disabled:opacity-50"
+                aria-label="إغلاق"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
 
             {!available && (
-              <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900" role="status">
-                <div className="font-extrabold">{availabilityChecked ? 'الأيقونة جاهزة، والمجيب العلمي قيد الاستكمال' : 'جارٍ التحقق من جاهزية المراجع...'}</div>
+              <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900" role="status" aria-live="polite">
+                <div className="font-extrabold">
+                  {checking || !availabilityChecked
+                    ? 'جارٍ التحقق من جاهزية المراجع...'
+                    : 'الأيقونة جاهزة، والمجيب العلمي قيد الاستكمال'}
+                </div>
                 <p className="mt-1 text-xs leading-6">
                   {availabilityChecked
                     ? 'لن نقبل الأسئلة أو نولّد أجوبة قبل اعتماد النصوص الفقهية والتحقق من مواضعها في مختصر خليل ومنح الجليل؛ حتى لا يظهر جواب غير موثّق.'
                     : 'نتحقق من اتصال خدمة المراجع قبل إتاحة إرسال السؤال.'}
                 </p>
+                {availabilityChecked && (
+                  <button
+                    type="button"
+                    onClick={() => void checkAvailability()}
+                    disabled={checking}
+                    className="mt-3 inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-bold text-amber-900 transition hover:bg-amber-100 disabled:opacity-50"
+                  >
+                    {checking ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+                    إعادة فحص الجاهزية
+                  </button>
+                )}
               </div>
             )}
 
             <form onSubmit={submit} className="space-y-3">
-              <label htmlFor="ask-fiqh-question" className="block text-sm font-bold text-slate-700">اكتب سؤالك الفقهي</label>
+              <label htmlFor="ask-fiqh-question" className="block text-sm font-bold text-slate-700">
+                اكتب سؤالك الفقهي
+              </label>
               <textarea
                 id="ask-fiqh-question"
                 value={question}
-                onChange={e => setQuestion(e.target.value)}
+                onChange={event => setQuestion(event.target.value)}
                 maxLength={1200}
                 rows={4}
+                autoFocus
                 placeholder="اكتب المسألة كما وقعت، واذكر التفاصيل التي قد تؤثر في الحكم..."
-                className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 outline-none transition focus:border-emerald-500 focus:bg-white"
+                className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 outline-none transition focus:border-emerald-500 focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
                 required
                 disabled={!available || loading}
               />
@@ -121,20 +178,39 @@ export function AskInDin() {
                 <span>لا تكتب معلومات شخصية لا تحتاجها المسألة.</span>
                 <span>{question.length}/1200</span>
               </div>
-              <button type="submit" disabled={!available || loading || !question.trim()} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-50">
-                {loading ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في المراجع...</> : <><Send className="h-4 w-4" /> إرسال السؤال</>}
+              <button
+                type="submit"
+                disabled={!available || loading || !question.trim()}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#10563a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {loading
+                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في المراجع...</>
+                  : <><Send className="h-4 w-4" /> إرسال السؤال</>}
               </button>
             </form>
-            {error && <p role="alert" className="mt-4 rounded-xl bg-rose-50 p-3 text-sm leading-6 text-rose-700">{error}</p>}
+
+            {error && (
+              <p role="alert" className="mt-4 rounded-xl bg-rose-50 p-3 text-sm leading-6 text-rose-700">
+                {error}
+              </p>
+            )}
+
             {result && (
-              <div className="mt-5 space-y-4">
-                <div className={result.status === 'insufficient_sources' ? 'rounded-2xl border border-amber-200 bg-amber-50 p-4' : 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'}>
-                  <div className="mb-2 text-xs font-black text-slate-600">{result.status === 'insufficient_sources' ? 'لم تكفِ المراجع المتاحة' : 'الجواب'}</div>
+              <div className="mt-5 space-y-4" aria-live="polite">
+                <div className={result.status === 'insufficient_sources'
+                  ? 'rounded-2xl border border-amber-200 bg-amber-50 p-4'
+                  : 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'}>
+                  <div className="mb-2 text-xs font-black text-slate-600">
+                    {result.status === 'insufficient_sources' ? 'لم تكفِ المراجع المتاحة' : 'الجواب'}
+                  </div>
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer}</p>
                 </div>
               </div>
             )}
-            <p className="mt-5 text-[11px] leading-6 text-slate-400">هذه خدمة تعليمية وليست بديلاً عن سؤال أهل الاختصاص في النوازل المعقدة أو الخصومات والحقوق.</p>
+
+            <p className="mt-5 text-[11px] leading-6 text-slate-400">
+              هذه خدمة تعليمية وليست بديلاً عن سؤال أهل الاختصاص في النوازل المعقدة أو الخصومات والحقوق.
+            </p>
           </section>
         </div>
       )}
