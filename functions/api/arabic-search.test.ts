@@ -405,3 +405,19 @@ test("retrieves verified standing and illness prayer rules from Arabic and Tunis
   assert.equal(arabic[0]?.passage.id, "prayer-standing-illness-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-standing-illness-verified");
 });
+
+const missedPrayerOrder: SearchablePassage = {
+  id: "missed-prayer-order-verified",
+  text: "قضاء الصلاة الفائتة وترتيب الحاضرتين والفوائت واليسير منها مع الحاضرة وحكم النسيان والشك",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "قضاء الصلاة", "ترتيب الفوائت"],
+  keywords: ["فائتة", "نسيان", "شك", "حاضرة", "قضاء"]
+};
+
+test("retrieves verified missed prayer ordering rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("كيف أقضي الصلاة الفائتة وما ترتيبها؟", [missedPrayerOrder]);
+  const tunisian = retrieveArabicPassages("كيفاش نقضي صلاة فاتتني؟", [missedPrayerOrder]);
+  assert.equal(arabic[0]?.passage.id, "missed-prayer-order-verified");
+  assert.equal(tunisian[0]?.passage.id, "missed-prayer-order-verified");
+});
