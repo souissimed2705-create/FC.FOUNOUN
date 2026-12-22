@@ -19,18 +19,23 @@ for (const relativePath of referencedFiles) {
   const data = JSON.parse(fs.readFileSync(path.join(candidateDir, name), "utf8"));
   if (!Array.isArray(data.passages)) throw new Error(`${relativePath}: passages must be an array`);
   const ids = new Set();
+  const worksInFile = new Set();
   for (const passage of data.passages) {
     if (!passage.id || ids.has(passage.id)) throw new Error(`${relativePath}: missing or duplicate passage id`);
     ids.add(passage.id);
     if (!passage.text || !passage.source || !approvedWorks.has(passage.source.work)) {
       throw new Error(`${relativePath}: passage lacks text/source or uses an unapproved work`);
     }
+    worksInFile.add(passage.source.work);
     if (!passage.source.author || !passage.source.sourceFile || !passage.source.digitalLocator) {
       throw new Error(`${relativePath}: incomplete source attribution/locator for ${passage.id}`);
     }
     if (passage.reviewStatus !== "pending" || passage.scholarlyReviewStatus !== "pending") {
       throw new Error(`${relativePath}: candidate ${passage.id} must remain pending until scholarly approval`);
     }
+  }
+  if (![...approvedWorks].every((work) => worksInFile.has(work))) {
+    throw new Error(`${relativePath}: candidate file must contain passages from both approved works`);
   }
   totals.set(relativePath, data.passages.length);
 }
