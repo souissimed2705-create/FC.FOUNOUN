@@ -27,7 +27,8 @@
         "النية",
         "الموالاة",
         "تخليل الشعر",
-        "الدلك"
+        "الدلك",
+        "فرائض الغسل"
       ],
       "keywords": [
         "غسل",
@@ -35,7 +36,11 @@
         "موالاة",
         "شعر",
         "ضغث",
-        "دلك"
+        "دلك",
+        "فرائض",
+        "فرض",
+        "واجب",
+        "واجبات"
       ],
       "rights": "CC BY-NC-SA 4.0 — OpenITI attribution and share-alike required; non-commercial use only",
       "verification": "طوبق النص حرفياً مع public/fiqh-library/khalil-sections.json، المقطع khalil-012، والأسطر الرقمية 201–223؛ موضعا PageV01P022 وPageV01P023 مثبتان في النص الرقمي."
@@ -57,13 +62,18 @@
         "الغسل",
         "واجبات الغسل",
         "النية",
-        "الموالاة"
+        "الموالاة",
+        "فرائض الغسل"
       ],
       "keywords": [
         "غسل",
         "نية",
         "موالاة",
-        "رفع الحدث الأكبر"
+        "رفع الحدث الأكبر",
+        "فرائض",
+        "فرض",
+        "واجب",
+        "واجبات"
       ],
       "rights": "CC BY-NC-SA 4.0 — OpenITI attribution and share-alike required; non-commercial use only",
       "verification": "طوبق النص حرفياً مع public/fiqh-library/minah-al-jalil/part-01.txt؛ يبدأ الشاهد بعد PageV01P124 ويمتد عبر PageV01P125. لم تُنسب إليه صفحة مطبوعة."
