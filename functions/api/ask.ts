@@ -252,7 +252,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
         : result?.response;
       simpleAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
     }
-    if (!simpleAnswer || simpleAnswer.length > 1800) {
+    if (!simpleAnswer || simpleAnswer.length > 500) {
       return json({
         status: "insufficient_sources",
         answer: "لم تكفِ المقاطع الموثقة المتاحة لصياغة جواب مبسّط منضبط عن هذه المسألة.",
@@ -260,34 +260,56 @@ export const onRequestPost = async ({ request, env }: Context) => {
       }, 200, origin);
     }
 
-    // Present the learner-friendly meaning only; do not reproduce the
-    // original classical passage in the answer. Show a printed page only
-    // when the corpus contains a verified printed-page value.
-    const p = primaryMatch.passage;
-    const citedSources = REQUIRED_WORKS.map(work => {
-      const match = matches.find(({ passage }) => passage.source.work === work);
-      if (!match) return null;
-      const source = match.passage;
-      return {
-        work: source.source.work,
-        author: source.source.author,
-        volume: source.source.volume ?? null,
-        printedPage: source.source.printedPage ?? null,
-        digitalLocator: source.source.digitalLocator ?? null,
-        section: source.source.section ?? null,
-        edition: source.source.edition ?? null,
-        url: source.source.url ?? null,
-        kind: source.kind
-      };
-    }).filter((source): source is NonNullable<typeof source> => source !== null);
-    const referenceParts = citedSources.map(source =>
-      source.work + (source.printedPage ? "، ص " + source.printedPage : "")
+    const citedMatches = REQUIRED_WORKS.map(work =>
+      matches.find(({ passage }) => passage.source.work === work)
     );
+    if (citedMatches.some(match => !match)) {
+      return json({
+        status: "insufficient_sources",
+        answer: "لم تتوفر نصوص موثقة من المرجعين معاً لهذه المسألة؛ لذلك لن أنسب إليها حكماً.",
+        sources: []
+      }, 200, origin);
+    }
+    const exactMatches = citedMatches as typeof matches;
+    const quoteSection = exactMatches.map(({ passage }) =>
+      passage.source.work + "\\n" + passage.text
+    ).join("\\n\\n");
+    const citedSources = exactMatches.map(({ passage }) => ({
+      work: passage.source.work,
+      author: passage.source.author,
+      volume: passage.source.volume ?? null,
+      printedPage: passage.source.printedPage ?? null,
+      digitalLocator: passage.source.digitalLocator ?? null,
+      section: passage.source.section ?? null,
+      edition: passage.source.edition ?? null,
+      url: passage.source.url ?? null,
+      kind: passage.kind
+    }));
+    const referenceSection = citedSources.map(source => [
+      source.work,
+      source.author,
+      source.volume != null ? "جـ " + source.volume : null,
+      source.printedPage != null ? "ص " + source.printedPage : null,
+      source.digitalLocator ? "موضع الشاهد الرقمي " + source.digitalLocator : null,
+      source.section ? "الباب/المسألة: " + source.section : null,
+      source.edition ? "الطبعة: " + source.edition : null
+    ].filter(Boolean).join("، ")).join("\\n");
     const answer = [
-      "الإجابة كما ورد معناها في نص من مرجع مختصر خليل",
+      "الجواب المبسّط",
       simpleAnswer,
-      "المرجع: " + referenceParts.join("، ")
-    ].join("\n");
+      "النص من المرجع الفقهي",
+      quoteSection,
+      "المرجع",
+      referenceSection
+    ].join("\\n");
+    const validation = validateFiqhAnswer(answer, exactMatches);
+    if (!validation.valid) {
+      return json({
+        status: "insufficient_sources",
+        answer: "تعذر التحقق من مطابقة النصوص والإحالات للمرجعين؛ لم أعرض جواباً غير موثق.",
+        sources: []
+      }, 200, origin);
+    }
     return json({
       status: "answered",
       answer,
