@@ -30,7 +30,12 @@ const MORPHOLOGY: Record<string, string> = {
   ينقضه: "نقض",
   نواقض: "نقض",
   // Common Arabic spelling slip: "وجبات الغسل" for "واجبات الغسل".
-  وجبات: "واجبات"
+  وجبات: "واجبات",
+  // Tunisian phrasing for making up a missed prayer.
+  نقضي: "قضاء",
+  فاتتني: "فائتة",
+  فاتني: "فائتة",
+  فاتت: "فائتة"
 };
 
 export function normalizeArabic(value: string): string {
