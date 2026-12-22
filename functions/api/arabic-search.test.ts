@@ -261,3 +261,19 @@ test("retrieves verified prayer times from Arabic and Tunisian questions", () =>
   assert.equal(arabic[0]?.passage.id, "prayer-times-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-times-verified");
 });
+
+const prayerTimes: SearchablePassage = {
+  id: "prayer-times-verified",
+  text: "أوقات الصلوات الخمس وقت الظهر من زوال الشمس والعصر إلى اصفرار الشمس والمغرب من الغروب والعشاء من ذهاب الحمرة والصبح من الفجر الصادق",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "أوقات الصلاة", "الوقت المختار", "الوقت الضروري"],
+  keywords: ["الظهر", "العصر", "المغرب", "العشاء", "الصبح", "الفجر", "الشفق", "الزوال"]
+};
+
+test("retrieves verified prayer times from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما أوقات الصلوات الخمس ووقت الظهر والعصر؟", [prayerTimes]);
+  const tunisian = retrieveArabicPassages("شنوة أوقات الصلاة ووقت الظهر والعصر؟", [prayerTimes]);
+  assert.equal(arabic[0]?.passage.id, "prayer-times-verified");
+  assert.equal(tunisian[0]?.passage.id, "prayer-times-verified");
+});
