@@ -12,6 +12,7 @@ const verified: SearchablePassage = {
   text: "ومن فرائض الغسل النية وتعميم الجسد بالماء والدلك",
   reviewStatus: "verified",
   scholarlyReviewStatus: "approved",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق" },
   topics: ["الطهارة", "الغسل"],
   keywords: ["النية", "الدلك"]
@@ -87,6 +88,7 @@ const waterDefinition: SearchablePassage = {
   id: "water-definition-verified",
   text: "وهو ما صدق عليه اسم ماء بلا قيد",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "المياه", "الماء المطلق", "تعريف الماء المطلق"],
   keywords: ["ماء", "مطلق", "بلا قيد"]
@@ -108,6 +110,7 @@ const waterSources: SearchablePassage = {
   id: "water-sources-verified",
   text: "وهو ما صدق عليه اسم ماء بلا قيد وإن جمع من ندى",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "المياه", "الماء المطلق", "أنواع الماء"],
   keywords: ["ماء البحر", "ماء المطر", "ماء العين", "ماء الغدير", "الندى"]
@@ -129,6 +132,7 @@ const wuduSunnahs: SearchablePassage = {
   id: "wudu-sunnahs-verified",
   text: "سنن الوضوء غسل اليدين أولا والمضمضة والاستنشاق والاستنثار ومسح وجهي الأذنين وتجديد مائهما ورد مسح الرأس وترتيب السنن",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "الوضوء", "سنن الوضوء"],
   keywords: ["مضمضة", "استنشاق", "استنثار", "مسح الأذنين", "رد مسح الرأس"]
@@ -150,6 +154,7 @@ const istinjaAdab: SearchablePassage = {
   id: "istinja-adab-verified",
   text: "آداب قضاء الحاجة والاستنجاء والاستبراء والاستجمار",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "آداب قضاء الحاجة", "الاستنجاء"],
   keywords: ["قضاء الحاجة", "استنجاء", "استبراء", "الاستجمار"]
@@ -166,6 +171,7 @@ const wuduNullifiers: SearchablePassage = {
   id: "wudu-nullifiers-verified",
   text: "نواقض الوضوء الحدث والخارج المعتاد والسلس وزوال العقل والنوم الثقيل واللمس والقبلة ومس الذكر والردة والشك",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "الوضوء", "نواقض الوضوء"],
   keywords: ["حدث", "سلس", "نوم", "لمس", "قبلة", "مس الذكر", "ردة", "شك"]
@@ -182,6 +188,7 @@ const ghuslCauses: SearchablePassage = {
   id: "ghusl-causes-verified",
   text: "موجبات الغسل خروج المني بلذة معتادة ومغيب الحشفة والحيض والنفاس",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "الغسل", "موجبات الغسل"],
   keywords: ["مني", "جنابة", "جماع", "حيض", "نفاس", "غسل", "واجب", "يجب", "يلزم"]
@@ -198,6 +205,7 @@ const footwearWiping: SearchablePassage = {
   id: "footwear-wiping-verified",
   text: "رخص المسح على الخف والجورب بشروط الطهارة والستر وإمكان المشي",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "المسح على الخفين", "المسح على الجورب"],
   keywords: ["مسح", "خف", "جورب", "سفر", "حضر"]
@@ -214,6 +222,7 @@ const tayammumRules: SearchablePassage = {
   id: "tayammum-verified",
   text: "التيمم طهارة صعيدية بالمسح على الوجه واليدين بنية عند فقد الماء أو العجز عن استعماله",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "التيمم"],
   keywords: ["شروط", "فقد الماء", "العجز عن استعمال الماء", "يجوز"]
@@ -230,6 +239,7 @@ const woundDressing: SearchablePassage = {
   id: "wound-dressing-verified",
   text: "المسح على الجرح والجبيرة والعصابة عند خوف الضرر من الغسل",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "الجرح", "الجبيرة", "العصابة"],
   keywords: ["المسح", "الضماد", "الضرر", "التيمم"]
@@ -246,6 +256,7 @@ const menstruationRules: SearchablePassage = {
   id: "menstruation-rules-verified",
   text: "أحكام الحيض والنفاس والاستحاضة والصفرة والكدرة والجفوف والقصة البيضاء",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "الحيض", "النفاس", "الاستحاضة"],
   keywords: ["حيض", "نفاس", "استحاضة", "صفرة", "كدرة", "جفوف", "قصة"]
@@ -262,6 +273,7 @@ const prayerTimes: SearchablePassage = {
   id: "prayer-times-verified",
   text: "أوقات الصلوات الخمس وقت الظهر بالزوال والعصر للقامة والمغرب لغروب الشمس والعشاء لغروب حمرة الشفق والصبح للفجر الصادق والوقت المختار والضروري",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "أوقات الصلاة", "الوقت المختار", "الوقت الضروري"],
   keywords: ["ظهر", "عصر", "مغرب", "عشاء", "صبح", "زوال", "فجر", "وقت"]
@@ -278,6 +290,7 @@ const adhanIqama: SearchablePassage = {
   id: "adhan-iqama-verified",
   text: "الأذان والإقامة إعلام بدخول وقت الصلاة وألفاظ الأذان وحكاية السامع وإقامة الجماعة",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "الأذان", "الإقامة"],
   keywords: ["مؤذن", "الصلاة خير من النوم", "الشهادتين", "المسافر"]
@@ -294,6 +307,7 @@ const prayerPurityBleeding: SearchablePassage = {
   id: "prayer-purity-bleeding-verified",
   text: "شروط صحة الصلاة طهارة الحدث والخبث وأحكام الرعاف والدم أثناء الصلاة وقطع الصلاة والبناء",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "شروط الصلاة", "طهارة الحدث", "طهارة الخبث", "الرعاف"],
   keywords: ["دم", "نزيف", "أنف", "طهارة", "مسجد", "قطع", "بناء"]
@@ -310,6 +324,7 @@ const prayerAwrah: SearchablePassage = {
   id: "prayer-awrah-verified",
   text: "ستر العورة شرط لصحة الصلاة ويختلف حكم عورة الرجل والمرأة والحرة والأمة بحسب المصلي والناظر",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "ستر العورة", "عورة الرجل", "عورة المرأة"],
   keywords: ["ساتر", "كشف", "رأس", "حرير", "ذهب", "محرم", "أجنبي"]
@@ -326,6 +341,7 @@ const qiblaDirection: SearchablePassage = {
   id: "qibla-direction-verified",
   text: "استقبال عين الكعبة لمن بمكة وجهتها بالاجتهاد لمن بعد عنها وحكم المحراب والتقليد والدابة والسفينة",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "استقبال القبلة", "الاجتهاد في القبلة"],
   keywords: ["الكعبة", "مكة", "جهة", "اجتهاد", "محراب", "تقليد", "مسافر"]
@@ -342,6 +358,7 @@ const prayerPillars: SearchablePassage = {
   id: "prayer-pillars-verified",
   text: "فرائض الصلاة تكبيرة الإحرام والنية والفاتحة والقيام والركوع والسجود والطمأنينة وترتيب الأداء والسلام",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "فرائض الصلاة", "أركان الصلاة"],
   keywords: ["تكبير", "نية", "فاتحة", "ركوع", "سجود", "سلام"]
@@ -358,6 +375,7 @@ const prayerSunnahs: SearchablePassage = {
   id: "prayer-sunnahs-verified",
   text: "سنن الصلاة السورة بعد الفاتحة والجهر والإسرار والتكبير والتشهد والجلوس الأول والطمأنينة ورد السلام والسترة والإنصات",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "سنن الصلاة"],
   keywords: ["الفاتحة", "إمام", "مأموم", "سترة", "تكبير", "تشهد"]
@@ -374,6 +392,7 @@ const prayerMandubats: SearchablePassage = {
   id: "prayer-mandubats-verified",
   text: "مندوبات الصلاة رفع اليدين وتطويل القراءة والتسبيح والتأمين والقنوت والتكبير وهيئات الجلوس والدعاء في التشهد",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "مندوبات الصلاة"],
   keywords: ["رفع اليدين", "قراءة", "قنوت", "تسبيح", "تشهد", "دعاء"]
@@ -390,6 +409,7 @@ const prayerDisliked: SearchablePassage = {
   id: "prayer-disliked-verified",
   text: "مكروهات الصلاة الدعاء في مواضع معينة والالتفات وتشبيك الأصابع وفرقعتها والإقعاء وقراءة القرآن في الركوع والسجود",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "مكروهات الصلاة"],
   keywords: ["دعاء", "التفات", "تشبيك", "إقعاء", "ركوع", "سجود"]
@@ -406,6 +426,7 @@ const prayerStandingIllness: SearchablePassage = {
   id: "prayer-standing-illness-verified",
   text: "القيام في الفرض واجب للقادر ثم الاستناد والجلوس والاضطجاع والإيماء عند العجز أو الضرر",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "القيام", "صلاة المريض", "الإيماء"],
   keywords: ["عجز", "مرض", "مشقّة", "ركوع", "سجود"]
@@ -422,6 +443,7 @@ const missedPrayerOrder: SearchablePassage = {
   id: "missed-prayer-order-verified",
   text: "قضاء الصلاة الفائتة وترتيب الحاضرتين والفوائت واليسير منها مع الحاضرة وحكم النسيان والشك",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "قضاء الصلاة", "ترتيب الفوائت"],
   keywords: ["فائتة", "نسيان", "شك", "حاضرة", "قضاء"]
@@ -438,6 +460,7 @@ const prostrationRecitation: SearchablePassage = {
   id: "prostration-recitation-verified",
   text: "سجدة التلاوة للقارئ والمستمع القاصد للتعلم وشروطها ومواضعها وحكم قراءتها في الفرض والنفل",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "سجدة التلاوة"],
   keywords: ["آية السجدة", "قارئ", "مستمع", "تعلم", "المسجد"]
@@ -454,6 +477,7 @@ const voluntaryPrayerRules: SearchablePassage = {
   id: "voluntary-prayer-verified",
   text: "النفل والرواتب والضحى وتحية المسجد والتراويح والوتر والشفع وقيام الليل",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "النفل", "الرواتب", "الوتر", "التراويح"],
   keywords: ["رغيبة", "ضحى", "مسجد", "قيام", "شفع"]
@@ -470,6 +494,7 @@ const imamSubstitution: SearchablePassage = {
   id: "imam-substitution-verified",
   text: "استخلاف الإمام عند العجز والرعاف وسبق الحدث وخوف تلف المال أو النفس واستخلاف الأقرب",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "الجماعة", "استخلاف الإمام"],
   keywords: ["مأموم", "خليفة", "رعاف", "حدث", "عجز"]
@@ -486,6 +511,7 @@ const travelPrayerRules: SearchablePassage = {
   id: "travel-prayer-verified",
   text: "أحكام صلاة السفر وقصر الصلاة أربعة برد ونية الإقامة وجمع الظهرين والمغرب والعشاء للمسافر",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "صلاة السفر", "قصر الصلاة", "جمع الصلوات"],
   keywords: ["مسافر", "مقيم", "أربعة برد", "السفر", "مطر", "جمع"]
@@ -502,6 +528,7 @@ const fridayValidity: SearchablePassage = {
   id: "friday-validity-verified",
   text: "شروط صحة الجمعة وقتها والخطبتان والجامع واستيطان البلد والجماعة والإمام الخطيب",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "الجمعة", "شروط صحة الجمعة"],
   keywords: ["اثنا عشر", "الرحبة", "الطرق", "الخطبة", "المقيم"]
@@ -518,6 +545,7 @@ const fridayObligation: SearchablePassage = {
   id: "friday-obligation-verified",
   text: "تجب الجمعة على المكلف الحر الذكر بلا عذر المتوطن في بلد الجمعة وما يلحق به",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "الجمعة", "شروط وجوب الجمعة"],
   keywords: ["مسافر", "إقامة", "النداء", "الزوال", "البلوغ"]
@@ -534,6 +562,7 @@ const congregationRules: SearchablePassage = {
   id: "congregation-rules-verified",
   text: "حكم صلاة الجماعة وفضلها وشروط الإمام والمأموم وموضع الصفوف ونية الاقتداء ومتابعة الإمام والمسبوق",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الصلاة", "الجماعة", "الإمامة", "الاقتداء"],
   keywords: ["الإمام الراتب", "النافلة", "المسبوق", "الصف", "الركوع", "السجود"]
