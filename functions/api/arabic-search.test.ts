@@ -149,3 +149,19 @@ test("retrieves verified toilet etiquette from Arabic and Tunisian queries", () 
   assert.equal(arabic[0]?.passage.id, "istinja-adab-verified");
   assert.equal(tunisian[0]?.passage.id, "istinja-adab-verified");
 });
+
+const wuduNullifiers: SearchablePassage = {
+  id: "wudu-nullifiers-verified",
+  text: "نواقض الوضوء الحدث والخارج المعتاد والسلس وزوال العقل والنوم الثقيل واللمس والقبلة ومس الذكر والردة والشك",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "الوضوء", "نواقض الوضوء"],
+  keywords: ["حدث", "سلس", "نوم", "لمس", "قبلة", "مس الذكر", "ردة", "شك"]
+};
+
+test("retrieves verified nullifiers of ablution from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما نواقض الوضوء؟", [wuduNullifiers]);
+  const tunisian = retrieveArabicPassages("شنوة ينقض الوضوء؟", [wuduNullifiers]);
+  assert.equal(arabic[0]?.passage.id, "wudu-nullifiers-verified");
+  assert.equal(tunisian[0]?.passage.id, "wudu-nullifiers-verified");
+});
