@@ -20,12 +20,13 @@
       "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م",
       "sourceLicense": "CC BY-NC-SA 4.0",
       "inventory": {
-        "sections": 177,
-        "nonEmptySections": 155,
-        "reviewedSections": 27,
-        "partiallyReviewedSections": 1
+        "sourceTextVerifiedSections": 27,
+        "partiallySourceTextVerifiedSections": 1,
+        "scholarlyApprovedSections": 0,
+        "totalIndexedSections": 177,
+        "nonEmptySections": 155
       },
-      "note": "سبعة وعشرون فصلاً راجعت شواهدها في حدود ما صُرّح به في كل شاهد، وفصل واحد فيه شواهد جزئية فقط؛ بقية المقاطع المفهرسة لا تستخدم حتى المراجعة."
+      "note": "أعداد sourceTextVerified تعني مطابقة الشاهد الرقمي للنص في حدود المراجعة المسجلة، ولا تعني مراجعة فقهية علمية أو اعتماداً للإجابة. لا يُستعمل أي قسم حتى اجتياز المراجعة العلمية."
     },
     {
       "work": "منح الجليل شرح مختصر خليل",
@@ -44,10 +45,11 @@
       "edition": "دار الفكر، بيروت، 1409هـ/1989م",
       "sourceLicense": "CC BY-NC-SA 4.0",
       "inventory": {
-        "digitalSegments": 9,
-        "reviewedPassages": 35
+        "digitalSegments": 19,
+        "sourceTextVerifiedPassages": 35,
+        "scholarlyApprovedPassages": 0
       },
-      "note": "ملفات نصية رقمية للمراجعة واستخراج الشواهد. لا تُعامل أسماء الملفات على أنها أرقام مجلدات مطبوعة، ولا تُخترع أرقام صفحات."
+      "note": "ملفات نصية رقمية للمراجعة واستخراج الشواهد. sourceTextVerified تعني التحقق من النص الرقمي فقط، لا الاعتماد الفقهي. لا تُعامل أسماء الملفات على أنها أرقام مجلدات مطبوعة، ولا تُخترع أرقام صفحات."
     }
   ],
   "topicIndex": [
