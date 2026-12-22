@@ -110,9 +110,12 @@ export function AskInDin() {
         className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-[#176747] transition hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
         aria-label="اسأل في دينك"
         aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls="ask-in-din-dialog"
       >
-        <MessageCircleQuestion className="h-4 w-4" />
-        <span>اسأل في دينك</span>
+        <MessageCircleQuestion className="h-4 w-4 shrink-0" />
+        <span className="sm:hidden">اسأل</span>
+        <span className="hidden sm:inline">اسأل في دينك</span>
       </button>
 
       {open && (
@@ -125,6 +128,7 @@ export function AskInDin() {
         >
           <section
             ref={dialogRef}
+            id="ask-in-din-dialog"
             className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-7"
             dir="rtl"
             role="dialog"
