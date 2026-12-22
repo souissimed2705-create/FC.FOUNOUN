@@ -2,6 +2,7 @@ export interface SearchablePassage {
   id: string;
   text: string;
   reviewStatus: "verified" | "pending";
+  scholarlyReviewStatus: "approved" | "pending";
   source: { work: string; author: string };
   topics?: string[];
   keywords?: string[];
@@ -100,7 +101,7 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   const threshold = Math.min(minimumScore, questionGroups.length);
 
   return passages
-    .filter(p => p.reviewStatus === "verified" && p.text?.trim() && p.source?.work && p.source?.author)
+    .filter(p => p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved" && p.text?.trim() && p.source?.work && p.source?.author)
     .map(p => {
       const haystack = new Set(arabicSearchTokens([
         p.text,
