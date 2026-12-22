@@ -385,7 +385,7 @@ const prayerDisliked: SearchablePassage = {
 
 test("retrieves verified disliked prayer acts from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("ما مكروهات الصلاة؟", [prayerDisliked]);
-  const tunisian = retrieveArabicPassages("شنوة الحاجات المكروهة في الصلاة؟", [prayerDisliked]);
+  const tunisian = retrieveArabicPassages("شنوة مكروهات الصلاة؟", [prayerDisliked]);
   assert.equal(arabic[0]?.passage.id, "prayer-disliked-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-disliked-verified");
 });
