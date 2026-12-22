@@ -56,6 +56,60 @@
         "حقوق الغرماء"
       ],
       "notes": "شرح عليش يفرق بين الحجر للسفه أو الرق وبين الحجر للدين أو الزوجية أو المرض، ويذكر توقف اللزوم على الإجازة. لا يحول إلى جواب عام قبل مراجعة كامل الباب وتحرير القيود."
+    },
+    {
+      "id": "manumission-khalil-definition-tadbir",
+      "text": "التدبير: تعليق مكلف رشيد",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; verbatim excerpt",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في بيان حقيقة التدبير وأحكامه",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "4484–4485",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P250"
+      },
+      "topics": [
+        "العتق",
+        "التدبير",
+        "تعريف التدبير",
+        "أهلية المدبر"
+      ],
+      "notes": "تعريف مختصر للتدبير؛ لا يبين وحده شروط التعليق وآثاره."
+    },
+    {
+      "id": "manumission-minah-definition-tadbir-openiti",
+      "text": "# في بيان حقيقة التدبير وأحكامه التدبير أي حقيقته شرعا تعليق شخص مكلف أي\n~~ملزم بما فيه كلفة فخرج تعليق صغير ومجنون ودخل تعليق السكران بحرام لأنه\n~~مكلف\n# المصنف الأقرب لزوم تدبيره كعتقه رشيد يخرج تعليق السفيه إن لم يكن زوجة\n~~في زائد على الثلث بل وإن كان المكلف زوجة فيلزم تدبيرها في رقيق زائد\n~~القيمة على الثلث لمالها فليس لزوجها رده لبقائه على حكم الرق لموتها فيخرج\n~~من ثلث مالها فلا حجة لزوجها هذا أحد قولي الإمام مالك رضي الله عنه\n# ابن القاسم ولو لم يكن لها مال سواه ومفعول تعليق المضاف لفاعله قوله\n~~العتق أخرج تعليق غيره كطلاق وصدقة ومشي لمكة وصلة تعليق بموته أي المكلف\n~~أخرج تعليق المكلف الرشيد العتق بغيره ولا بد من كون التعليق على وجه\n~~اللزوم لا على وجه وصية غير لازمة له الرجوع عنها أخرج الوصية بالعتق",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "copied-verbatim-from-local-OpenITI-witness; contiguous excerpt",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات شاهد OpenITI",
+        "section": "شرح تعريف التدبير وشروط التعليق واللزوم",
+        "sourceFile": "public/fiqh-library/minah-al-jalil/part-18.txt",
+        "sourceLines": "3525–3535",
+        "digitalLocator": "PageV09P420–PageV09P421",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1"
+      },
+      "topics": [
+        "العتق",
+        "التدبير",
+        "تعريف التدبير",
+        "التعليق",
+        "اللزوم"
+      ],
+      "notes": "مقطع متصل يشرح تعريف التدبير ويبين بعض شروط المكلف واللزوم؛ لا يغطي جميع أحكام التدبير."
     }
   ],
   "reviewChecklist": [
