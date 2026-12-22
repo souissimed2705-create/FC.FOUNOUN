@@ -101,3 +101,21 @@ test("rejects an overlong simplified answer", () => {
 test("requires both agreed books for every answer", () => {
   assert.equal(validateFiqhAnswer(answer(), [{ passage: khalil }]).valid, false);
 });
+
+test("allows verified printed pagination for one source when the other has only a digital locator", () => {
+  const mixed: AnswerMatch[] = [
+    { passage: khalil },
+    { passage: {
+      text: minah.text,
+      source: {
+        work: minah.source.work,
+        author: minah.source.author,
+        digitalLocator: minah.source.digitalLocator,
+        section: minah.source.section
+      }
+    } }
+  ];
+  const mixedReference = "مختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، موضع الشاهد الرقمي PageV01P022، فصل في أحكام الغسل\\n" +
+    "منح الجليل شرح مختصر خليل، محمد عليش، موضع الشاهد الرقمي PageV01P124، شرح واجبات الغسل";
+  assert.equal(validateFiqhAnswer(answer(quote, mixedReference), mixed).valid, true);
+});
