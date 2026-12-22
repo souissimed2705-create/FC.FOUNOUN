@@ -261,3 +261,19 @@ test("retrieves verified wound-dressing rules from Arabic and Tunisian questions
   assert.equal(arabic[0]?.passage.id, "wound-dressing-verified");
   assert.equal(tunisian[0]?.passage.id, "wound-dressing-verified");
 });
+
+const menstruationRules: SearchablePassage = {
+  id: "menstruation-rules-verified",
+  text: "أحكام الحيض والنفاس والاستحاضة والصفرة والكدرة والجفوف والقصة البيضاء",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "الحيض", "النفاس", "الاستحاضة"],
+  keywords: ["حيض", "نفاس", "استحاضة", "صفرة", "كدرة", "جفوف", "قصة"]
+};
+
+test("retrieves verified menstruation and nifas rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما الفرق بين الحيض والاستحاضة والنفاس؟", [menstruationRules]);
+  const tunisian = retrieveArabicPassages("كيفاش نعرف اللي الطهر صار من الحيض؟", [menstruationRules]);
+  assert.equal(arabic[0]?.passage.id, "menstruation-rules-verified");
+  assert.equal(tunisian[0]?.passage.id, "menstruation-rules-verified");
+});
