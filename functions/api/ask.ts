@@ -207,7 +207,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
           content: "السؤال: " + question + "\n\nالمقاطع الموثقة المتاحة:\n" + context
         }
       ],
-      max_completion_tokens: 480,
+      max_completion_tokens: 900,
       temperature: 0.1,
       reasoning_effort: null,
       chat_template_kwargs: { enable_thinking: false },
@@ -221,8 +221,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       ? result.choices[0].message.content
       : result?.response;
     const simpleAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
-    if (!simpleAnswer || simpleAnswer.length > 500 ||
-        /المادة المتاحة لا تكفي/.test(simpleAnswer)) {
+    if (!simpleAnswer || simpleAnswer.length > 1800) {
       return json({
         status: "insufficient_sources",
         answer: "لم تكفِ المقاطع الموثقة المتاحة لصياغة جواب مبسّط منضبط عن هذه المسألة.",
