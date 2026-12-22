@@ -245,3 +245,19 @@ test("retrieves verified menstruation and nifas rules from Arabic and Tunisian q
   assert.equal(arabic[0]?.passage.id, "menstruation-rules-verified");
   assert.equal(tunisian[0]?.passage.id, "menstruation-rules-verified");
 });
+
+const prayerTimes: SearchablePassage = {
+  id: "prayer-times-verified",
+  text: "أوقات الصلوات الخمس وقت الظهر بالزوال والعصر للقامة والمغرب لغروب الشمس والعشاء لغروب حمرة الشفق والصبح للفجر الصادق والوقت المختار والضروري",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "أوقات الصلاة", "الوقت المختار", "الوقت الضروري"],
+  keywords: ["ظهر", "عصر", "مغرب", "عشاء", "صبح", "زوال", "فجر", "وقت"]
+};
+
+test("retrieves verified prayer times from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("متى يبدأ وقت الظهر والعصر؟", [prayerTimes]);
+  const tunisian = retrieveArabicPassages("وقتاش يدخل وقت المغرب والعشاء؟", [prayerTimes]);
+  assert.equal(arabic[0]?.passage.id, "prayer-times-verified");
+  assert.equal(tunisian[0]?.passage.id, "prayer-times-verified");
+});
