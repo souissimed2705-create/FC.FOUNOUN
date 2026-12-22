@@ -723,7 +723,7 @@ export default function App() {
               <div className="text-[11px] font-semibold text-[#729084]">علمٌ موثّق، وفهمٌ واضح، وتطبيقٌ في الحياة</div>
             </div>
           </div>
-          <div className="flex items-center gap-2"><AskInDin /><PWAInstallBadge /></div>
+          <div className="flex items-center gap-2"><PWAInstallBadge /></div>
         </div>
       </header>
 
@@ -747,6 +747,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <div className="mt-5"><AskInDin /></div>
 
         <section className="mt-6 rounded-3xl border border-[#DCECE1] bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-center gap-2">
