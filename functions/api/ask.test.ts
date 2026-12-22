@@ -118,6 +118,16 @@ test("pending or not-ready corpus never invokes the model", async () => {
   assert.equal(getAiCalls(), 0);
 });
 
+test("a passage without scholarly approval never reaches the model", async () => {
+  const unreviewedCommentary = { ...minah, scholarlyReviewStatus: "pending" as const };
+  const { env, getAiCalls } = environment([khalil, unreviewedCommentary]);
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string };
+  assert.equal(response.status, 200);
+  assert.equal(data.status, "insufficient_sources");
+  assert.equal(getAiCalls(), 0);
+});
+
 test("a verified answer includes a simple explanation, verbatim text from both books, and references", async () => {
   const { env, getAiCalls } = environment([khalil, minah]);
   const response = await onRequestPost({ request: postRequest(), env });
