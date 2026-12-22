@@ -121,22 +121,23 @@ test("a verified answer is returned only in the exact three-section contract", a
   const data = await response.json() as { status: string; answer: string; sources: Array<{ digitalLocator?: string | null }> };
   assert.equal(response.status, 200);
   assert.equal(data.status, "answered");
-  assert.match(data.answer, /^الجواب المبسّط/);
-  assert.ok(data.answer.indexOf("الجواب المبسّط") < data.answer.indexOf("النص من المرجع الفقهي"));
-  assert.ok(data.answer.indexOf("النص من المرجع الفقهي") < data.answer.indexOf("المرجع"));
+  assert.match(data.answer, /^الإجابة كما ورد معناها في نص من مرجع مختصر خليل/);
+  assert.ok(data.answer.indexOf("الإجابة كما ورد معناها") < data.answer.indexOf("المرجع:"));
+  assert.equal(data.answer.includes(khalil.text), false);
   assert.equal(data.sources[0].digitalLocator, "PageV01P022–PageV01P023");
   assert.equal(getAiCalls(), 1);
 });
 
-test("quotation and citation are assembled verbatim from the retrieved passage", async () => {
+test("the displayed answer contains the learner explanation and reference, not the original passage", async () => {
   const { env } = environment([khalil, minah], {
     aiResponse: "النية والموالاة من واجبات الغسل."
   });
   const response = await onRequestPost({ request: postRequest(), env });
   const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string; digitalLocator?: string | null }> };
   assert.equal(data.status, "answered");
-  assert.ok(data.answer.includes(khalil.text));
+  assert.ok(data.answer.includes("النية والموالاة من واجبات الغسل"));
   assert.ok(data.answer.includes("مختصر خليل"));
+  assert.equal(data.answer.includes(khalil.text), false);
   assert.equal(data.answer.includes("PageV01P022–PageV01P023"), false);
   assert.equal(data.sources[0].work, "مختصر خليل");
 });
@@ -258,7 +259,7 @@ test("parses the actual Workers AI chat completion response and privacy settings
   assert.equal(data.status, "answered");
   const input = getModelInput() as { store?: boolean; max_completion_tokens?: number };
   assert.equal(input.store, false);
-  assert.equal(input.max_completion_tokens, 700);
+  assert.equal(input.max_completion_tokens, 900);
 });
 
 test("missing KV rate-limit binding fails closed before model inference", async () => {
