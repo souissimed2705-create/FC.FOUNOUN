@@ -181,3 +181,19 @@ test("retrieves verified causes of ghusl from Arabic and Tunisian questions", ()
   assert.equal(arabic[0]?.passage.id, "ghusl-causes-verified");
   assert.equal(tunisian[0]?.passage.id, "ghusl-causes-verified");
 });
+
+const footwearWiping: SearchablePassage = {
+  id: "footwear-wiping-verified",
+  text: "رخص المسح على الخف والجورب بشروط الطهارة والستر وإمكان المشي",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "المسح على الخفين", "المسح على الجورب"],
+  keywords: ["مسح", "خف", "جورب", "سفر", "حضر"]
+};
+
+test("retrieves verified wiping-over-footwear rules from Arabic and Tunisian queries", () => {
+  const arabic = retrieveArabicPassages("ما حكم المسح على الخفين؟", [footwearWiping]);
+  const tunisian = retrieveArabicPassages("نجم نعمل مسح على الخفين؟", [footwearWiping]);
+  assert.equal(arabic[0]?.passage.id, "footwear-wiping-verified");
+  assert.equal(tunisian[0]?.passage.id, "footwear-wiping-verified");
+});
