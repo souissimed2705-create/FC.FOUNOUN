@@ -357,3 +357,19 @@ test("retrieves verified prayer sunnahs from Arabic and Tunisian questions", () 
   assert.equal(arabic[0]?.passage.id, "prayer-sunnahs-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-sunnahs-verified");
 });
+
+const prayerMandubats: SearchablePassage = {
+  id: "prayer-mandubats-verified",
+  text: "مندوبات الصلاة رفع اليدين وتطويل القراءة والتسبيح والتأمين والقنوت والتكبير وهيئات الجلوس والدعاء في التشهد",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "مندوبات الصلاة"],
+  keywords: ["رفع اليدين", "قراءة", "قنوت", "تسبيح", "تشهد", "دعاء"]
+};
+
+test("retrieves verified prayer mandubats from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما مندوبات الصلاة؟", [prayerMandubats]);
+  const tunisian = retrieveArabicPassages("شنوة المندوبات في الصلاة؟", [prayerMandubats]);
+  assert.equal(arabic[0]?.passage.id, "prayer-mandubats-verified");
+  assert.equal(tunisian[0]?.passage.id, "prayer-mandubats-verified");
+});
