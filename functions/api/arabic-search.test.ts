@@ -262,22 +262,6 @@ test("retrieves verified prayer times from Arabic and Tunisian questions", () =>
   assert.equal(tunisian[0]?.passage.id, "prayer-times-verified");
 });
 
-const prayerTimes: SearchablePassage = {
-  id: "prayer-times-verified",
-  text: "أوقات الصلوات الخمس وقت الظهر من زوال الشمس والعصر إلى اصفرار الشمس والمغرب من الغروب والعشاء من ذهاب الحمرة والصبح من الفجر الصادق",
-  reviewStatus: "verified",
-  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
-  topics: ["الصلاة", "أوقات الصلاة", "الوقت المختار", "الوقت الضروري"],
-  keywords: ["الظهر", "العصر", "المغرب", "العشاء", "الصبح", "الفجر", "الشفق", "الزوال"]
-};
-
-test("retrieves verified prayer times from Arabic and Tunisian questions", () => {
-  const arabic = retrieveArabicPassages("ما أوقات الصلوات الخمس ووقت الظهر والعصر؟", [prayerTimes]);
-  const tunisian = retrieveArabicPassages("شنوة أوقات الصلاة ووقت الظهر والعصر؟", [prayerTimes]);
-  assert.equal(arabic[0]?.passage.id, "prayer-times-verified");
-  assert.equal(tunisian[0]?.passage.id, "prayer-times-verified");
-});
-
 const adhanIqama: SearchablePassage = {
   id: "adhan-iqama-verified",
   text: "الأذان والإقامة إعلام بدخول وقت الصلاة وألفاظ الأذان وحكاية السامع وإقامة الجماعة",
@@ -290,22 +274,6 @@ const adhanIqama: SearchablePassage = {
 test("retrieves verified adhan and iqama rules from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("ما حكم الأذان والإقامة؟", [adhanIqama]);
   const tunisian = retrieveArabicPassages("شنوة شروط المؤذن وكيفاش الإقامة؟", [adhanIqama]);
-  assert.equal(arabic[0]?.passage.id, "adhan-iqama-verified");
-  assert.equal(tunisian[0]?.passage.id, "adhan-iqama-verified");
-});
-
-const adhanIqama: SearchablePassage = {
-  id: "adhan-iqama-verified",
-  text: "سن الأذان لجماعة طلبت غيرها في فرض وقتي والإقامة قبل الصلاة",
-  reviewStatus: "verified",
-  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
-  topics: ["الصلاة", "الأذان", "الإقامة"],
-  keywords: ["مؤذن", "الصلاة خير من النوم", "جماعة", "الفجر"]
-};
-
-test("retrieves verified adhan and iqama rules from Arabic and Tunisian questions", () => {
-  const arabic = retrieveArabicPassages("ما حكم الأذان والإقامة وشروط المؤذن؟", [adhanIqama]);
-  const tunisian = retrieveArabicPassages("شنوة حكم الأذان والإقامة؟", [adhanIqama]);
   assert.equal(arabic[0]?.passage.id, "adhan-iqama-verified");
   assert.equal(tunisian[0]?.passage.id, "adhan-iqama-verified");
 });
