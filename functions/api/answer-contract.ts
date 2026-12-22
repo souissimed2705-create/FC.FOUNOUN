@@ -94,16 +94,17 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
       return { valid: false };
     }
     const source = passage.source;
+    const sourceReference = referenceSection.split(/\r?\n/).find(line => line.includes(source.work)) || "";
     const requiredTextParts = [
       source.work, source.author, source.digitalLocator || null, source.section || null
     ].filter((part): part is string => Boolean(part));
-    if (!requiredTextParts.every(part => referenceSection.includes(part))) return { valid: false };
+    if (!requiredTextParts.every(part => sourceReference.includes(part))) return { valid: false };
     if (source.printedPage != null &&
-        !hasLabeledValue(referenceSection, ["ص", "صفحة", "الصفحة"], source.printedPage)) return { valid: false };
+        !hasLabeledValue(sourceReference, ["ص", "صفحة", "الصفحة"], source.printedPage)) return { valid: false };
     if (source.volume != null &&
-        !hasLabeledValue(referenceSection, ["جـ", "ج", "الجزء", "المجلد"], source.volume)) return { valid: false };
-    if (source.printedPage == null && /(?:ص|صفحة|الصفحة)\s*[\d٠-٩]/u.test(referenceSection)) return { valid: false };
-    if (source.volume == null && /(?:جـ?|الجزء|المجلد)\s*[\d٠-٩]/u.test(referenceSection)) return { valid: false };
+        !hasLabeledValue(sourceReference, ["جـ", "ج", "الجزء", "المجلد"], source.volume)) return { valid: false };
+    if (source.printedPage == null && /(?:ص|صفحة|الصفحة)\s*[\d٠-٩]/u.test(sourceReference)) return { valid: false };
+    if (source.volume == null && /(?:جـ?|الجزء|المجلد)\s*[\d٠-٩]/u.test(sourceReference)) return { valid: false };
   }
 
   return { valid: true, passage: matches[0].passage };
