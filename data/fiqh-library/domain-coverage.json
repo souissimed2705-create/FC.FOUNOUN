@@ -3323,7 +3323,7 @@
   "privacy": "لا تخزين للأسئلة والأجوبة افتراضياً.",
   "cost": "Workers AI free quota only; no paid fallback; stop on quota exhaustion.",
   "coverageMapGeneratedAt": "2026-12-21",
-  "coverageMapNotice": "روابط وحدات خليل وتصنيفات المجال آلية أولية لتوجيه المراجعة. نتائج منح الجليل مواضع بحث لفظية فقط، وليست أبواباً أو إحالات علمية معتمدة. تم تحديث أعداد المرشحات آلياً من ملفات JSON الفعلية؛ تبقى جميعها pending ولا يعني العدد مراجعة أو اعتماداً. وأضيف مقطع مرشح من منح الجليل في شرح ربا الفضل وربا النساء عند PageV04P492، وبقي pending.",
+  "coverageMapNotice": "روابط وحدات خليل وتصنيفات المجال آلية أولية لتوجيه المراجعة. نتائج منح الجليل مواضع بحث لفظية فقط، وليست أبواباً أو إحالات علمية معتمدة. تم تحديث أعداد المرشحات آلياً من ملفات JSON الفعلية؛ تبقى جميعها pending ولا يعني العدد مراجعة أو اعتماداً. وأضيف مقطع مرشح من منح الجليل في شرح ربا الفضل وربا النساء عند PageV04P492، وبقي pending. أضيفت مرشحات في السرقة من متن خليل وشرح منح الجليل، وبقيت جميعها pending.",
   "candidateCoverage": {
     "tahara": {
       "candidateFiles": [
@@ -3427,7 +3427,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/crimes-passages.json"
       ],
-      "candidateCount": 2,
+      "candidateCount": 4,
       "verifiedCount": 0,
       "status": "pending-review"
     },
@@ -3435,7 +3435,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/manumission-passages.json"
       ],
-      "candidateCount": 2,
+      "candidateCount": 4,
       "verifiedCount": 0,
       "status": "pending-review"
     },
