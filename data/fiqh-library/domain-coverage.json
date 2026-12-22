@@ -3094,7 +3094,17 @@
           "offset": 278182
         }
       ],
-      "minahLocatorStatus": "keyword-hits-only-not-verified"
+      "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "judiciary-minah-acknowledgment-to-heir-in-health-openiti",
+          "file": "data/fiqh-library/candidates/judiciary-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-12.txt",
+          "sourceLines": "2235–2290",
+          "digitalLocator": "PageV06P428–PageV06P429",
+          "reviewStatus": "pending"
+        }
+      ]
     },
     {
       "id": "crimes",
@@ -3479,7 +3489,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/judiciary-passages.json"
       ],
-      "candidateCount": 2,
+      "candidateCount": 4,
       "verifiedCount": 0,
       "status": "pending-review"
     },
