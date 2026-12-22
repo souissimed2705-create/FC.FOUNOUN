@@ -62,9 +62,7 @@ function environment(
         aiCalls += 1;
         modelInput = input;
         const answer = options.aiResponse ?? (
-          "الجواب المبسّط\nالنية والموالاة من واجبات الغسل، كما يذكر المتن المعتمد.\n" +
-          "النص من المرجع الفقهي\nوواجبه نية وموالاة كالوضوء\n" +
-          "المرجع\nمختصر خليل، خليل بن إسحاق الجندي، موضع الشاهد الرقمي PageV01P022–PageV01P023، فصل في أحكام الغسل"
+          "النية والموالاة من واجبات الغسل، كما يذكر المتن المعتمد."
         );
         return options.chatCompletion
           ? { choices: [{ message: { content: answer } }] }
@@ -130,14 +128,17 @@ test("a verified answer is returned only in the exact three-section contract", a
   assert.equal(getAiCalls(), 1);
 });
 
-test("a model quotation not found verbatim in the corpus is refused", async () => {
-  const invalid = "الجواب المبسّط\nحكم.\nالنص من المرجع الفقهي\nنص غير موجود في المصدر إطلاقاً.\nالمرجع\nمختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، فصل الغسل";
-  const { env, getAiCalls } = environment([khalil, minah], { aiResponse: invalid });
+test("quotation and citation are assembled verbatim from the retrieved passage", async () => {
+  const { env } = environment([khalil, minah], {
+    aiResponse: "النية والموالاة من واجبات الغسل."
+  });
   const response = await onRequestPost({ request: postRequest(), env });
-  const data = await response.json() as { status: string; answer: string };
-  assert.equal(data.status, "insufficient_sources");
-  assert.match(data.answer, /التحقق من مطابقة النص/);
-  assert.equal(getAiCalls(), 1);
+  const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string; digitalLocator?: string | null }> };
+  assert.equal(data.status, "answered");
+  assert.ok(data.answer.includes(khalil.text));
+  assert.ok(data.answer.includes("مختصر خليل"));
+  assert.ok(data.answer.includes("PageV01P022–PageV01P023"));
+  assert.equal(data.sources[0].work, "مختصر خليل");
 });
 
 test("foreign origins are rejected before reading the corpus", async () => {
