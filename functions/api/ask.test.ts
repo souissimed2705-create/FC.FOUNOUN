@@ -121,9 +121,11 @@ test("a verified answer includes a simple explanation, verbatim text from both b
   const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string; digitalLocator?: string | null }> };
   assert.equal(response.status, 200);
   assert.equal(data.status, "answered");
-  assert.match(data.answer, /^الإجابة كما ورد معناها في نص من مرجع مختصر خليل/);
-  assert.ok(data.answer.indexOf("الإجابة كما ورد معناها") < data.answer.indexOf("المرجع:"));
-  assert.equal(data.answer.includes(khalil.text), false);
+  assert.ok(data.answer.startsWith("الجواب المبسّط"));
+  assert.ok(data.answer.indexOf("الجواب المبسّط") < data.answer.indexOf("النص من المرجع الفقهي"));
+  assert.ok(data.answer.indexOf("النص من المرجع الفقهي") < data.answer.indexOf("المرجع"));
+  assert.ok(data.answer.includes(khalil.text));
+  assert.ok(data.answer.includes(minah.text));
   assert.equal(data.sources.length, 2);
   assert.equal(data.sources[0].work, "مختصر خليل");
   assert.equal(data.sources[1].work, "منح الجليل شرح مختصر خليل");
@@ -140,9 +142,10 @@ test("the displayed answer preserves the exact source passages after the learner
   const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string; digitalLocator?: string | null }> };
   assert.equal(data.status, "answered");
   assert.ok(data.answer.includes("النية والموالاة من واجبات الغسل"));
+  assert.ok(data.answer.includes(khalil.text));
+  assert.ok(data.answer.includes(minah.text));
   assert.ok(data.answer.includes("مختصر خليل"));
-  assert.equal(data.answer.includes(khalil.text), false);
-  assert.equal(data.answer.includes("PageV01P022–PageV01P023"), false);
+  assert.ok(data.answer.includes("PageV01P022–PageV01P023"));
   assert.equal(data.sources.length, 2);
   assert.equal(data.sources[0].work, "مختصر خليل");
   assert.equal(data.sources[1].work, "منح الجليل شرح مختصر خليل");
