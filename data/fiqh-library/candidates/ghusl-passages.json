@@ -108,7 +108,7 @@
     },
     {
       "id": "ghusl-minah-menstruation-postpartum",
-      "text": "( و ) يجب الغسل ( ب ) سبب خروج ( حيض و ) بسبب ( نفاس ) أي وضع ولد ( بدم ) أي معه أو قبله له أو بعده فلو خرج الولد بلا دم فلا يجب عليها غسل ويندب",
+      "text": "و يجب الغسل ب سبب خروج حيض و بسبب نفاس أي وضع ولد بدم أي معه أو قبله له أو بعده فلو خرج الولد بلا دم فلا يجب عليها غسل ويندب",
       "kind": "commentary",
       "reviewStatus": "pending",
       "source": {
@@ -123,7 +123,6 @@
         "sourceUrl": "https://openiti.org/documentation/",
         "fullTitle": "منح الجليل شرح على مختصر سيد خليل",
         "digitalLocator": "PageV01P122",
-        "printedPage": 123,
         "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/264/"
       },
       "topics": [
@@ -131,9 +130,9 @@
         "الحيض",
         "النفاس"
       ],
-      "notes": "ضُبط فصل الكلمات وعلامات الشرح بمقابلة الشاهد الثاني؛ صفحة 123 مطابقة. بقيت المراجعة الفقهية واعتماد المقطع pending.",
+      "notes": "نص الشرح من الشاهد الرقمي مباشرة؛ لا تثبت له صفحة مطبوعة هنا. بقي المقطع pending ويحتاج مراجعة فقهية مستقلة.",
       "scholarlyReviewStatus": "pending",
-      "textVerificationStatus": "cross-checked-against-OpenITI-and-secondary-text-witness"
+      "textVerificationStatus": "copied-verbatim-from-OpenITI-source-lines; original line wrapping normalized only"
     },
     {
       "id": "ghusl-minah-mani-emergence",
