@@ -70,3 +70,24 @@ test("reports matched terms and respects result limit", () => {
   assert.equal(result.length, 1);
   assert.ok(result[0].matchedTerms.length >= 2);
 });
+
+const waterDefinition: SearchablePassage = {
+  id: "water-definition-verified",
+  text: "وهو ما صدق عليه اسم ماء بلا قيد",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "المياه", "الماء المطلق", "تعريف الماء المطلق"],
+  keywords: ["ماء", "مطلق", "بلا قيد"]
+};
+
+test("retrieves the verified definition of unrestricted water", () => {
+  const result = retrieveArabicPassages("ما هو الماء المطلق؟", [waterDefinition]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].passage.id, "water-definition-verified");
+});
+
+test("retrieves the verified water definition from a simple Tunisian phrasing", () => {
+  const result = retrieveArabicPassages("شنوة المقصود بالماء المطلق", [waterDefinition]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].passage.id, "water-definition-verified");
+});
