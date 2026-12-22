@@ -437,3 +437,19 @@ test("retrieves verified prostration of recitation rules from Arabic and Tunisia
   assert.equal(arabic[0]?.passage.id, "prostration-recitation-verified");
   assert.equal(tunisian[0]?.passage.id, "prostration-recitation-verified");
 });
+
+const voluntaryPrayerRules: SearchablePassage = {
+  id: "voluntary-prayer-verified",
+  text: "النفل والرواتب والضحى وتحية المسجد والتراويح والوتر والشفع وقيام الليل",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "النفل", "الرواتب", "الوتر", "التراويح"],
+  keywords: ["رغيبة", "ضحى", "مسجد", "قيام", "شفع"]
+};
+
+test("retrieves verified voluntary prayer rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما أحكام النفل والرواتب والوتر؟", [voluntaryPrayerRules]);
+  const tunisian = retrieveArabicPassages("شنوة حكم صلاة النفل والوتر؟", [voluntaryPrayerRules]);
+  assert.equal(arabic[0]?.passage.id, "voluntary-prayer-verified");
+  assert.equal(tunisian[0]?.passage.id, "voluntary-prayer-verified");
+});
