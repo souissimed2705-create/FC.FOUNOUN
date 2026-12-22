@@ -341,3 +341,19 @@ test("retrieves verified prayer pillars from Arabic and Tunisian questions", () 
   assert.equal(arabic[0]?.passage.id, "prayer-pillars-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-pillars-verified");
 });
+
+const prayerSunnahs: SearchablePassage = {
+  id: "prayer-sunnahs-verified",
+  text: "سنن الصلاة السورة بعد الفاتحة والجهر والإسرار والتكبير والتشهد والجلوس الأول والطمأنينة ورد السلام والسترة والإنصات",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "سنن الصلاة"],
+  keywords: ["الفاتحة", "إمام", "مأموم", "سترة", "تكبير", "تشهد"]
+};
+
+test("retrieves verified prayer sunnahs from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما سنن الصلاة؟", [prayerSunnahs]);
+  const tunisian = retrieveArabicPassages("شنوة السنن في الصلاة؟", [prayerSunnahs]);
+  assert.equal(arabic[0]?.passage.id, "prayer-sunnahs-verified");
+  assert.equal(tunisian[0]?.passage.id, "prayer-sunnahs-verified");
+});
