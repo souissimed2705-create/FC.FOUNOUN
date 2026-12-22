@@ -245,3 +245,19 @@ test("retrieves verified tayammum rules from Arabic and Tunisian questions", () 
   assert.equal(arabic[0]?.passage.id, "tayammum-rules-verified");
   assert.equal(tunisian[0]?.passage.id, "tayammum-rules-verified");
 });
+
+const woundDressing: SearchablePassage = {
+  id: "wound-dressing-verified",
+  text: "المسح على الجرح والجبيرة والعصابة عند الخوف من الضرر وغسل الصحيح أو التيمم",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "المسح على الجرح", "الجبيرة", "العصابة"],
+  keywords: ["جرح", "جبيرة", "عصابة", "ضماد", "مرض", "ضرر", "تيمم"]
+};
+
+test("retrieves verified wound-dressing rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("كيف يمسح على الجبيرة والجرح؟", [woundDressing]);
+  const tunisian = retrieveArabicPassages("كان عندي جرح ومربوط، نغسلو والا نمسح عليه؟", [woundDressing]);
+  assert.equal(arabic[0]?.passage.id, "wound-dressing-verified");
+  assert.equal(tunisian[0]?.passage.id, "wound-dressing-verified");
+});
