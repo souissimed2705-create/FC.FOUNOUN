@@ -230,38 +230,6 @@ test("retrieves verified wound-dressing rules from Arabic and Tunisian queries",
   assert.equal(tunisian[0]?.passage.id, "wound-dressing-verified");
 });
 
-const tayammumRules: SearchablePassage = {
-  id: "tayammum-rules-verified",
-  text: "أحكام التيمم فقد الماء والمرض والخوف ووقت الصلاة ونية استباحة الصلاة ومسح الوجه والكفين ومبطلات التيمم",
-  reviewStatus: "verified",
-  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
-  topics: ["الطهارة", "التيمم"],
-  keywords: ["تيمم", "صعيد", "تراب", "فقد الماء", "مرض", "نية", "مسح", "وجود الماء"]
-};
-
-test("retrieves verified tayammum rules from Arabic and Tunisian questions", () => {
-  const arabic = retrieveArabicPassages("متى يجوز التيمم وما شروطه؟", [tayammumRules]);
-  const tunisian = retrieveArabicPassages("وقتاش نجم نتيمم وكيفاش؟", [tayammumRules]);
-  assert.equal(arabic[0]?.passage.id, "tayammum-rules-verified");
-  assert.equal(tunisian[0]?.passage.id, "tayammum-rules-verified");
-});
-
-const woundDressing: SearchablePassage = {
-  id: "wound-dressing-verified",
-  text: "المسح على الجرح والجبيرة والعصابة عند الخوف من الضرر وغسل الصحيح أو التيمم",
-  reviewStatus: "verified",
-  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
-  topics: ["الطهارة", "المسح على الجرح", "الجبيرة", "العصابة"],
-  keywords: ["جرح", "جبيرة", "عصابة", "ضماد", "مرض", "ضرر", "تيمم"]
-};
-
-test("retrieves verified wound-dressing rules from Arabic and Tunisian questions", () => {
-  const arabic = retrieveArabicPassages("كيف يمسح على الجبيرة والجرح؟", [woundDressing]);
-  const tunisian = retrieveArabicPassages("كان عندي جرح ومربوط، نغسلو والا نمسح عليه؟", [woundDressing]);
-  assert.equal(arabic[0]?.passage.id, "wound-dressing-verified");
-  assert.equal(tunisian[0]?.passage.id, "wound-dressing-verified");
-});
-
 const menstruationRules: SearchablePassage = {
   id: "menstruation-rules-verified",
   text: "أحكام الحيض والنفاس والاستحاضة والصفرة والكدرة والجفوف والقصة البيضاء",
@@ -274,22 +242,6 @@ const menstruationRules: SearchablePassage = {
 test("retrieves verified menstruation and nifas rules from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("ما الفرق بين الحيض والاستحاضة والنفاس؟", [menstruationRules]);
   const tunisian = retrieveArabicPassages("كيفاش نعرف اللي الطهر صار من الحيض؟", [menstruationRules]);
-  assert.equal(arabic[0]?.passage.id, "menstruation-rules-verified");
-  assert.equal(tunisian[0]?.passage.id, "menstruation-rules-verified");
-});
-
-const menstruationRules: SearchablePassage = {
-  id: "menstruation-rules-verified",
-  text: "الحيض والنفاس والاستحاضة وعلامة الطهر والجفوف والقصة البيضاء وأحكام الدم المتقطع",
-  reviewStatus: "verified",
-  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
-  topics: ["الطهارة", "الحيض", "النفاس", "الاستحاضة"],
-  keywords: ["حيض", "نفاس", "استحاضة", "طهر", "جفوف", "قصة", "دم", "عادة"]
-};
-
-test("retrieves verified menstruation and postpartum rules from Arabic and Tunisian questions", () => {
-  const arabic = retrieveArabicPassages("ما علامة الطهر من الحيض وما أحكام النفاس؟", [menstruationRules]);
-  const tunisian = retrieveArabicPassages("كيفاش نعرف اللي طهرت من الحيض وشنوة حكم النفاس؟", [menstruationRules]);
   assert.equal(arabic[0]?.passage.id, "menstruation-rules-verified");
   assert.equal(tunisian[0]?.passage.id, "menstruation-rules-verified");
 });
