@@ -5,6 +5,7 @@ interface FiqhPassage {
   text: string;
   kind: "matn" | "commentary" | "teaching";
   reviewStatus: "verified" | "pending";
+  scholarlyReviewStatus: "approved" | "pending";
   source: {
     work: string;
     author: string;
@@ -88,7 +89,7 @@ async function loadCorpus(request: Request, env: Env): Promise<Corpus | null> {
 
 function getVerifiedPassages(corpus: Corpus | null) {
   return corpus?.passages?.filter(p =>
-    p.reviewStatus === "verified" && p.kind !== "teaching" && p.text?.trim() && p.source?.work && p.source?.author &&
+    p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved" && p.kind !== "teaching" && p.text?.trim() && p.source?.work && p.source?.author &&
     (p.source.printedPage || p.source.digitalLocator || p.source.section)
   ) || [];
 }
@@ -100,6 +101,7 @@ function hasBothApprovedSources(passages: FiqhPassage[]) {
 function getApprovedPassages(passages: FiqhPassage[]) {
   return passages.filter(p =>
     p.reviewStatus === "verified" &&
+    p.scholarlyReviewStatus === "approved" &&
     REQUIRED_WORKS.some(work => work === p.source.work) &&
     p.kind !== "teaching" && p.text?.trim() &&
     p.source?.work && p.source?.author &&
@@ -191,7 +193,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       /(واجب|فرض|فرائض|موجبات)/.test(normalizedQuestion);
     if (asksGhuslObligations) {
       matches = approvedPassages
-        .filter(p => p.reviewStatus === "verified" &&
+        .filter(p => p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved" &&
           (p.topics || []).some(topic => /واجبات الغسل|فرائض الغسل|الغسل/.test(topic)) &&
           /غسل/.test(p.text))
         .map(p => ({ passage: p, score: 1, matchedTerms: ["موضوع واجبات الغسل"] }))
