@@ -3390,9 +3390,10 @@
     },
     "oaths": {
       "candidateFiles": [
-        "data/fiqh-library/candidates/oaths-passages.json"
+        "data/fiqh-library/candidates/oaths-passages.json",
+        "data/fiqh-library/candidates/vows-passages.json"
       ],
-      "candidateCount": 2,
+      "candidateCount": 6,
       "verifiedCount": 0,
       "status": "pending-review"
     },
@@ -3405,22 +3406,26 @@
       "status": "pending-review"
     },
     "crimes": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/crimes-passages.json"
+      ],
+      "candidateCount": 2,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "manumission": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/manumission-passages.json"
+      ],
+      "candidateCount": 2,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review"
     },
     "vows": {
       "candidateFiles": [
-        "data/fiqh-library/candidates/vows-passages.json"
+        "data/fiqh-library/candidates/sacrifice-passages.json"
       ],
-      "candidateCount": 4,
+      "candidateCount": 2,
       "verifiedCount": 0,
       "status": "pending-review"
     },
@@ -3447,5 +3452,5 @@
       "status": "pending-review"
     }
   },
-  "candidateCoverageNotice": "الأعداد تمثل مقتطفات مرشحة لا مقاطع معتمدة. لا يفتح أي مجال للإجابة العامة إلا بعد استكمال مراجعة النص والسياق والرتبة الفقهية."
+  "candidateCoverageNotice": "Candidate counts are computed from the listed files and indicate extraction candidates only. All candidate passages remain pending and are excluded from the operational corpus. No domain is considered complete from candidate counts alone."
 }
