@@ -255,9 +255,6 @@ export function AskInDin() {
               </div>
             )}
 
-            <p className="mt-5 text-[11px] leading-6 text-slate-400">
-              هذه خدمة تعليمية وليست بديلاً عن سؤال أهل الاختصاص في النوازل المعقدة أو الخصومات والحقوق.
-            </p>
           </section>
         </div>
       )}
