@@ -17,6 +17,7 @@ interface FiqhPassage {
   };
   topics?: string[];
   keywords?: string[];
+  learnerExplanation?: string;
 }
 interface Corpus { status: string; passages: FiqhPassage[] }
 interface Env {
@@ -215,31 +216,34 @@ export const onRequestPost = async ({ request, env }: Context) => {
   ).join("\n\n");
 
   try {
-    const result = await env.AI.run(MODEL, {
-      messages: [
-        {
-          role: "system",
-          content: "أنت معلّم يشرح الفقه المالكي لقارئ مبتدئ. اكتب جواباً عربياً واضحاً جداً وسهل القراءة، في فقرات قصيرة ونقاط مرتبة عند الحاجة، وبشرح كافٍ لا يقل عن التفصيل اللازم لفهم العمل. تجنب الألفاظ الفقهية القديمة أو الغريبة مثل الموالاة والتخليل والاستنابة دون شرح معناها فوراً بكلمات يومية بسيطة. اشرح للقارئ ماذا يفعل عملياً، وفسّر كل مصطلح صعب بمثال واضح إذا كان المثال مستفاداً من النص. اعتمد حصراً على المقاطع المرجعية المرفقة، ولا تضف حكماً أو تفصيلاً غير موجود فيها. إذا كان في النص أمر مثل الدلك أو تخليل الشعر أو حكم الضفائر، فاشرحه بلغة بسيطة ولا تسقطه. بيّن رتبة الحكم فقط إذا صرّح بها النص. لا تكتب نصاً متكلّفاً أو مختصراً اختصاراً يخل بالفهم. لا تذكر أرقام أجزاء أو صفحات أو رموزاً أجنبية. لا تذكر اسم المرجع في الجواب المبسط لأن التطبيق سيضيفه منفصلاً. إذا لم تكف المقاطع لتحديد جواب صحيح فقل بوضوح إن النصوص المتاحة لا تكفي، ولا تخمّن."
-        },
-        {
-          role: "user",
-          content: "السؤال: " + question + "\n\nالمقاطع الموثقة المتاحة:\n" + context
-        }
-      ],
-      max_completion_tokens: 900,
-      temperature: 0.1,
-      reasoning_effort: null,
-      chat_template_kwargs: { enable_thinking: false },
-      store: false
-    }) as {
-      response?: string;
-      choices?: Array<{ message?: { content?: string | null } }>;
-    };
-
-    const rawAnswer = typeof result?.choices?.[0]?.message?.content === "string"
-      ? result.choices[0].message.content
-      : result?.response;
-    const simpleAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
+    const curatedExplanation = matches[0].passage.learnerExplanation?.trim();
+    let simpleAnswer = curatedExplanation || "";
+    if (!simpleAnswer) {
+      const result = await env.AI.run(MODEL, {
+        messages: [
+          {
+            role: "system",
+            content: "أنت معلّم يشرح الفقه المالكي لقارئ مبتدئ. اكتب جواباً عربياً واضحاً جداً وسهل القراءة، في فقرات قصيرة ونقاط مرتبة عند الحاجة، وبشرح كافٍ لا يقل عن التفصيل اللازم لفهم العمل. تجنب الألفاظ الفقهية القديمة أو الغريبة مثل الموالاة والتخليل والاستنابة دون شرح معناها فوراً بكلمات يومية بسيطة. اشرح للقارئ ماذا يفعل عملياً، وفسّر كل مصطلح صعب بمثال واضح إذا كان المثال مستفاداً من النص. اعتمد حصراً على المقاطع المرجعية المرفقة، ولا تضف حكماً أو تفصيلاً غير موجود فيها. إذا كان في النص أمر مثل الدلك أو تخليل الشعر أو حكم الضفائر، فاشرحه بلغة بسيطة ولا تسقطه. بيّن رتبة الحكم فقط إذا صرّح بها النص. لا تكتب نصاً متكلّفاً أو مختصراً اختصاراً يخل بالفهم. لا تذكر أرقام أجزاء أو صفحات أو رموزاً أجنبية. لا تذكر اسم المرجع في الجواب المبسط لأن التطبيق سيضيفه منفصلاً. إذا لم تكف المقاطع لتحديد جواب صحيح فقل بوضوح إن النصوص المتاحة لا تكفي، ولا تخمّن."
+          },
+          {
+            role: "user",
+            content: "السؤال: " + question + "\\n\\nالمقاطع الموثقة المتاحة:\\n" + context
+          }
+        ],
+        max_completion_tokens: 900,
+        temperature: 0.1,
+        reasoning_effort: null,
+        chat_template_kwargs: { enable_thinking: false },
+        store: false
+      }) as {
+        response?: string;
+        choices?: Array<{ message?: { content?: string | null } }>;
+      };
+      const rawAnswer = typeof result?.choices?.[0]?.message?.content === "string"
+        ? result.choices[0].message.content
+        : result?.response;
+      simpleAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
+    }
     if (!simpleAnswer || simpleAnswer.length > 1800) {
       return json({
         status: "insufficient_sources",
