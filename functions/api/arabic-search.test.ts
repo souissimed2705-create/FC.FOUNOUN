@@ -91,3 +91,24 @@ test("retrieves the verified water definition from a simple Tunisian phrasing", 
   assert.equal(result.length, 1);
   assert.equal(result[0].passage.id, "water-definition-verified");
 });
+
+const waterSources: SearchablePassage = {
+  id: "water-sources-verified",
+  text: "وهو ما صدق عليه اسم ماء بلا قيد وإن جمع من ندى",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "المياه", "الماء المطلق", "أنواع الماء"],
+  keywords: ["ماء البحر", "ماء المطر", "ماء العين", "ماء الغدير", "الندى"]
+};
+
+test("retrieves examples of unrestricted water from a clear Arabic question", () => {
+  const result = retrieveArabicPassages("هل ماء البحر وماء المطر من الماء المطلق؟", [waterSources]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].passage.id, "water-sources-verified");
+});
+
+test("retrieves examples of unrestricted water from Tunisian phrasing", () => {
+  const result = retrieveArabicPassages("ماء البحر والمطر يدخلوا في الماء المطلق؟", [waterSources]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].passage.id, "water-sources-verified");
+});
