@@ -1,0 +1,1530 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-22",
+  "title": "فهرس مكتبة اسأل في دينك",
+  "policy": {
+    "approvedWorks": [
+      "مختصر خليل",
+      "منح الجليل شرح مختصر خليل"
+    ],
+    "answerRule": "لا يُستعمل لإجابة فقهية إلا المقطع الذي يحمل reviewStatus=verified في verified-passages.json. وجود النص في الفهرس أو في ملفات المصدر لا يعني اعتماده.",
+    "citationRule": "لا تُعرض صفحة مطبوعة أو مجلد أو نسبة تفصيلية إلا إذا تحققت من الطبعة نفسها. مواضع OpenITI الرقمية مراجع تقنية داخلية وليست أرقام صفحات مطبوعة.",
+    "rulingGradeRule": "لا تُسند رتبة فرض أو سنة أو مندوب أو مكروه إلا إذا دل عليها نص معتمد واضح، مع تمييز الخلاف عند ثبوته.",
+    "explanationRule": "يحفظ المصطلح المالكي كما هو ثم يشرح بلغة سهلة، ولا تُضاف أحكام تطبيقية غير مسندة."
+  },
+  "works": [
+    {
+      "work": "مختصر خليل",
+      "author": "خليل بن إسحاق الجندي",
+      "sourceFile": "public/fiqh-library/khalil-sections.json",
+      "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م",
+      "sourceLicense": "CC BY-NC-SA 4.0",
+      "inventory": {
+        "sections": 177,
+        "nonEmptySections": 155,
+        "reviewedSections": 0
+      },
+      "note": "فهرس رقمي مقسّم إلى مقاطع. التقسيم والعناوين آليان، وجميع المقاطع غير المعتمدة تبقى خارج البحث الفقهي."
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "author": "محمد بن أحمد عليش",
+      "sourceFiles": [
+        "public/fiqh-library/minah-al-jalil/part-01.txt",
+        "public/fiqh-library/minah-al-jalil/part-02.txt",
+        "public/fiqh-library/minah-al-jalil/part-03.txt",
+        "public/fiqh-library/minah-al-jalil/part-04.txt",
+        "public/fiqh-library/minah-al-jalil/part-05.txt",
+        "public/fiqh-library/minah-al-jalil/part-06.txt",
+        "public/fiqh-library/minah-al-jalil/part-07.txt",
+        "public/fiqh-library/minah-al-jalil/part-08.txt",
+        "public/fiqh-library/minah-al-jalil/part-09.txt"
+      ],
+      "edition": "دار الفكر، بيروت، 1409هـ/1989م",
+      "sourceLicense": "CC BY-NC-SA 4.0",
+      "inventory": {
+        "digitalSegments": 9,
+        "reviewedPassages": 1
+      },
+      "note": "ملفات نصية رقمية للمراجعة واستخراج الشواهد. لا تُعامل أسماء الملفات على أنها أرقام مجلدات مطبوعة، ولا تُخترع أرقام صفحات."
+    }
+  ],
+  "topicIndex": [
+    {
+      "domain": "مقدمة ومقدمات",
+      "sections": [
+        {
+          "id": "khalil-001",
+          "title": "مقدمة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P011",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "العبادات",
+      "sections": [
+        {
+          "id": "khalil-002",
+          "title": "القسم الأول: في العبادات وما يتعلق بها",
+          "kind": "قسم",
+          "pageMarker": null,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الطهارة",
+      "sections": [
+        {
+          "id": "khalil-003",
+          "title": "باب في أحكام الطهارة وما يناسبهما",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-004",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P015",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-005",
+          "title": "فصل في بيان الأعيان الطاهرة من الأعيان النجسة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P016",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-006",
+          "title": "فصل في حكم إزالة النجاسة وما يعفى عنه منها",
+          "kind": "فصل",
+          "pageMarker": "PageV01P017",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-007",
+          "title": "فصل في فرائض الوضوء وسننه وفضائله",
+          "kind": "فصل",
+          "pageMarker": "PageV01P018",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-008",
+          "title": "سنن الوضوء",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P019",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-009",
+          "title": "فضائل الوضوء",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P020",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-010",
+          "title": "فصل في آداب قضاء الحاجة والاستنجاء",
+          "kind": "فصل",
+          "pageMarker": "PageV01P020",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-011",
+          "title": "فصل في نواقض الوضوء",
+          "kind": "فصل",
+          "pageMarker": "PageV01P021",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-012",
+          "title": "فصل في أحكام الغسل",
+          "kind": "فصل",
+          "pageMarker": "PageV01P022",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-013",
+          "title": "فصل في المسح على الخف",
+          "kind": "فصل",
+          "pageMarker": "PageV01P023",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-014",
+          "title": "فصل في التيمم",
+          "kind": "فصل",
+          "pageMarker": "PageV01P024",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-015",
+          "title": "فصل في المسح على الجرح أو الجبيرة أو العصابة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P025",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-016",
+          "title": "فصل في الحيض والنفاس والإستحاضة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P026",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الصلاة",
+      "sections": [
+        {
+          "id": "khalil-017",
+          "title": "باب في احكام الصلاة",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-018",
+          "title": "بيان أوقات الصلوات الخمس",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P027",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-019",
+          "title": "فصل في الأذان والإقامة ومايتعلق بها",
+          "kind": "فصل",
+          "pageMarker": "PageV01P028",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-020",
+          "title": "فصل في شروط صحة الصلاة: طهارة الحدث والخبث",
+          "kind": "فصل",
+          "pageMarker": "PageV01P029",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-021",
+          "title": "فصل في ستر العورة وصفة الساتر",
+          "kind": "فصل",
+          "pageMarker": "PageV01P029",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-022",
+          "title": "فصل في استقبال القبلة وما يتعلق به",
+          "kind": "فصل",
+          "pageMarker": "PageV01P030",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-023",
+          "title": "فصل في فرائض الصلاة وسننها ومندوباتها ومكروهاتها",
+          "kind": "فصل",
+          "pageMarker": "PageV01P031",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-024",
+          "title": "سنن ms013 الصلاة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P032",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-025",
+          "title": "مندوبات الصلاة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P032",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-026",
+          "title": "مكروهات الصلاة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P033",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-027",
+          "title": "فصل في القيام وبدله ومراتبهما",
+          "kind": "فصل",
+          "pageMarker": "PageV01P034",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-028",
+          "title": "فصل في قضاء الفائتة مطلقا",
+          "kind": "فصل",
+          "pageMarker": "PageV01P034",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-029",
+          "title": "فصل في حكم سجود السهو وما يتعلق به",
+          "kind": "فصل",
+          "pageMarker": "PageV01P035",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-030",
+          "title": "فصل في سجود التلاوة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P038",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-031",
+          "title": "فصل في بيان صلاة النافلة وحكمها",
+          "kind": "فصل",
+          "pageMarker": "PageV01P039",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-032",
+          "title": "فصل في صلاة الجماعة وما يتصل بها من أحكام",
+          "kind": "فصل",
+          "pageMarker": "PageV01P040",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-033",
+          "title": "فصل في أحكام الإستخلاف",
+          "kind": "فصل",
+          "pageMarker": "PageV01P042",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-034",
+          "title": "فصل في أحكام صلاة السفر",
+          "kind": "فصل",
+          "pageMarker": "PageV01P043",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-035",
+          "title": "فصل في صلاة الجمعة",
+          "kind": "فصل",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-036",
+          "title": "1-",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P044",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-037",
+          "title": "2-",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P045",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-038",
+          "title": "مندوبات الجمعة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P045",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-039",
+          "title": "مسنونات الجمعة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P046",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-040",
+          "title": "جائزات الجمعة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P046",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-041",
+          "title": "مكروهات الجمعة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P046",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-042",
+          "title": "فصل في صلاة الخوف",
+          "kind": "فصل",
+          "pageMarker": "PageV01P046",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-043",
+          "title": "فصل في صلاة العيد",
+          "kind": "فصل",
+          "pageMarker": "PageV01P047",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-044",
+          "title": "فصل في حكم صلاة الكسوف والخسوف",
+          "kind": "فصل",
+          "pageMarker": "PageV01P048",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-045",
+          "title": "فصل في صلاة الاستسقاء",
+          "kind": "فصل",
+          "pageMarker": "PageV01P048",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-046",
+          "title": "فصل في صلاة الجنازة وما يتعلق بالميت",
+          "kind": "فصل",
+          "pageMarker": "PageV01P049",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الزكاة",
+      "sections": [
+        {
+          "id": "khalil-047",
+          "title": "باب أحكام الزكاة",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-048",
+          "title": "زكاة الماشية",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P053",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-049",
+          "title": "زكاة الحرث",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P054",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-050",
+          "title": "زكاة النقود وما يتعلق بها",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P055",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-051",
+          "title": "زكاة الدين",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P056",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-052",
+          "title": "زكاة العروض",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P057",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-053",
+          "title": "زكاة المعادن",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P058",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-054",
+          "title": "فصل في مصرف الزكاة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P059",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-055",
+          "title": "فصل في زكاة الفطر",
+          "kind": "فصل",
+          "pageMarker": "PageV01P060",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الصيام",
+      "sections": [
+        {
+          "id": "khalil-056",
+          "title": "باب أحكام الصيام",
+          "kind": "باب",
+          "pageMarker": "PageV01P061",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-057",
+          "title": "فصل في حكم الاعتكاف",
+          "kind": "فصل",
+          "pageMarker": "PageV01P064",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الحج والعمرة",
+      "sections": [
+        {
+          "id": "khalil-058",
+          "title": "باب في أحكام كتاب الحج والعمرة",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-059",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P066",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-060",
+          "title": "فصل في محظورات الإحرام",
+          "kind": "فصل",
+          "pageMarker": "PageV01P072",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-061",
+          "title": "فصل في ms049 موانع الحج والعمرة بعد الإحرام",
+          "kind": "فصل",
+          "pageMarker": "PageV01P076",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الذبائح والأطعمة",
+      "sections": [
+        {
+          "id": "khalil-062",
+          "title": "باب في الذكاة",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-063",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P078",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-064",
+          "title": "فصل فيما يباح من الأطعمة والأشربة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P080",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الأضحية والعقيقة",
+      "sections": [
+        {
+          "id": "khalil-065",
+          "title": "باب في حكم الاضحية والعقيقة",
+          "kind": "باب",
+          "pageMarker": "PageV01P080",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الأيمان والنذور والكفارات",
+      "sections": [
+        {
+          "id": "khalil-066",
+          "title": "باب في اليمين",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-067",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P082",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-068",
+          "title": "فصل في النذر ms057",
+          "kind": "فصل",
+          "pageMarker": "PageV01P086",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الجهاد والسير",
+      "sections": [
+        {
+          "id": "khalil-069",
+          "title": "باب في أحكام الجهاد",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-070",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P088",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-071",
+          "title": "فصل في الجزية وأحكامها",
+          "kind": "فصل",
+          "pageMarker": "PageV01P092",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-072",
+          "title": "باب في أحكام المسابقة المعينة على الجهاد",
+          "kind": "باب",
+          "pageMarker": "PageV01P094",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الخصائص والسيرة",
+      "sections": [
+        {
+          "id": "khalil-073",
+          "title": "باب في خصائص النبي صلى الله عليه وسلم",
+          "kind": "باب",
+          "pageMarker": "PageV01P095",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الأسرة والنكاح",
+      "sections": [
+        {
+          "id": "khalil-074",
+          "title": "باب في أحكام النكاح وما يتبعه",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-075",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P096",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-076",
+          "title": "فصل في الخيار لأحد الزوجين",
+          "kind": "فصل",
+          "pageMarker": "PageV01P102",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-077",
+          "title": "فصل في خيار الأمة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P104",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-078",
+          "title": "فصل في الصداق وأحكامه",
+          "kind": "فصل",
+          "pageMarker": "PageV01P104",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-079",
+          "title": "فصل في بيان أحكام تنازع الزوجين",
+          "kind": "فصل",
+          "pageMarker": "PageV01P109",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-080",
+          "title": "فصل في الوليمة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P110",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-081",
+          "title": "فصل في بيان القسم للزوجات وما يناسبه",
+          "kind": "فصل",
+          "pageMarker": "PageV01P110",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الأسرة والطلاق",
+      "sections": [
+        {
+          "id": "khalil-082",
+          "title": "باب في الخلع وما يتعلق به",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-083",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P112",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-084",
+          "title": "فصل في أركان الطلاق",
+          "kind": "فصل",
+          "pageMarker": "PageV01P114",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-085",
+          "title": "فصل في أحكام الإستنابة على الطلاق وأنواعها",
+          "kind": "فصل",
+          "pageMarker": "PageV01P120",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-086",
+          "title": "فصل في أحكام الرجعة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P121",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-087",
+          "title": "باب في الإيلاء وما يتعلق به",
+          "kind": "باب",
+          "pageMarker": "PageV01P123",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-088",
+          "title": "باب في الظهار وأحكامه وما يتعلق به",
+          "kind": "باب",
+          "pageMarker": "PageV01P125",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الأسرة والأنساب",
+      "sections": [
+        {
+          "id": "khalil-089",
+          "title": "باب في أحكام اللعان وما يتعلق به",
+          "kind": "باب",
+          "pageMarker": "PageV01P128",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الأسرة والعدة",
+      "sections": [
+        {
+          "id": "khalil-090",
+          "title": "باب في العدة",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-091",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P130",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-092",
+          "title": "فصل في مسائل زوجة المفقود",
+          "kind": "فصل",
+          "pageMarker": "PageV01P131",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-093",
+          "title": "فصل في أحكام الاستبراء",
+          "kind": "فصل",
+          "pageMarker": "PageV01P133",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-094",
+          "title": "فصل في بيان أحكام تداخل العدة والاستبراء",
+          "kind": "فصل",
+          "pageMarker": "PageV01P134",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الأسرة والرضاع",
+      "sections": [
+        {
+          "id": "khalil-095",
+          "title": "باب في أحكام الرضاع",
+          "kind": "باب",
+          "pageMarker": "PageV01P135",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الأسرة والنفقات",
+      "sections": [
+        {
+          "id": "khalil-096",
+          "title": "باب في النفقة بالنكاح والملك والقرابة",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-097",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P136",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-098",
+          "title": "فصل في النفقة الرقيق والدابة والقريب وخادمه و",
+          "kind": "فصل",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-099",
+          "title": "الحضانة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P138",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-100",
+          "title": "الحضانة",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P139",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "المعاملات المالية",
+      "sections": [
+        {
+          "id": "khalil-101",
+          "title": "القسم الثاني: في المعاملات",
+          "kind": "قسم",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-102",
+          "title": "باب في أحكام: البيع شروط الصحة واللزوم",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-103",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P143",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-104",
+          "title": "شروط الجواز (تتعلق بالبائع)",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P143",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-105",
+          "title": "شروط المشتري",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P143",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-106",
+          "title": "شروط الجزاف",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P144",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-107",
+          "title": "ما يجوز في الجزاف",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P145",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-108",
+          "title": "موانع البيع",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P145",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-109",
+          "title": "فصل في بيان ما يحرم فيه ربا الفضل والنساء من الطعام ومتعلقاته",
+          "kind": "فصل",
+          "pageMarker": "PageV01P147",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-110",
+          "title": "فصل في بيع الآجال وأحكامه",
+          "kind": "فصل",
+          "pageMarker": "PageV01P150",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-111",
+          "title": "فصل في بيان العينة وأحكامه",
+          "kind": "فصل",
+          "pageMarker": "PageV01P151",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-112",
+          "title": "فصل في البيع بشرط الخيار",
+          "kind": "فصل",
+          "pageMarker": "PageV01P152",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-113",
+          "title": "موانع شرط الخيار",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P153",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-114",
+          "title": "شروط بيع الاختيار (التروي)",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P153",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-115",
+          "title": "خيار العيب (أي رد البيع)",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P154",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-116",
+          "title": "أحكام التدليس",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P155",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-117",
+          "title": "التنازع أسباب رد المبيع",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P156",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-118",
+          "title": "فيما اختلف فيه (أي المشهور) عدم الرد به",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P156",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-119",
+          "title": "ضمان الصحيح والفاسد من البيع",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P157",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-120",
+          "title": "ما يحترز في قيد البيع",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P158",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-121",
+          "title": "فصل في أحكام المرابحة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P158",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-122",
+          "title": "فصل في بيان ما يتناوله البيع وما لا يتناوله",
+          "kind": "فصل",
+          "pageMarker": "PageV01P159",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-123",
+          "title": "فصل في أحكام اختلاف المتبايعين",
+          "kind": "فصل",
+          "pageMarker": "PageV01P161",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-124",
+          "title": "باب في بيان أحكام السلم",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-125",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P162",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-126",
+          "title": "فصل في بيان أحكام القرض ومتعلقاته",
+          "kind": "فصل",
+          "pageMarker": "PageV01P164",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-127",
+          "title": "فصل ms119 في بيان المقاصة",
+          "kind": "فصل",
+          "pageMarker": "PageV01P165",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-128",
+          "title": "باب في أحكام الرهن",
+          "kind": "باب",
+          "pageMarker": "PageV01P166",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الديون والإفلاس",
+      "sections": [
+        {
+          "id": "khalil-129",
+          "title": "باب في بيان أحكام إحاطة الدين بمال المدين والتفليس",
+          "kind": "باب",
+          "pageMarker": "PageV01P169",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الحجر وأهلية التصرف",
+      "sections": [
+        {
+          "id": "khalil-130",
+          "title": "باب في بيان أسباب الحجر1 وأحكامه ومتعلقاته",
+          "kind": "باب",
+          "pageMarker": "PageV01P172",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "المعاملات والصلح",
+      "sections": [
+        {
+          "id": "khalil-131",
+          "title": "باب في بيان أحكام أقسام الصلح",
+          "kind": "باب",
+          "pageMarker": "PageV01P174",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "المعاملات والحوالة",
+      "sections": [
+        {
+          "id": "khalil-132",
+          "title": "باب في بيان شروط الحوالة ومتعلقاتها",
+          "kind": "باب",
+          "pageMarker": "PageV01P175",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "المعاملات والضمان",
+      "sections": [
+        {
+          "id": "khalil-133",
+          "title": "باب في بيان الضمان وأقسامه",
+          "kind": "باب",
+          "pageMarker": "PageV01P176",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الشركات والقراض",
+      "sections": [
+        {
+          "id": "khalil-134",
+          "title": "باب في بيان حقيقة الشركة وأقسامها وأحكامها",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-135",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P178",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-136",
+          "title": "فصل في بيان أحكام الشركة في الزرع",
+          "kind": "فصل",
+          "pageMarker": "PageV01P180",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-148",
+          "title": "باب في بيان أحكام القراض",
+          "kind": "باب",
+          "pageMarker": "PageV01P198",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "المعاملات والوكالة",
+      "sections": [
+        {
+          "id": "khalil-137",
+          "title": "باب في أحكام الوكالة",
+          "kind": "باب",
+          "pageMarker": "PageV01P181",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الإقرار والحقوق",
+      "sections": [
+        {
+          "id": "khalil-138",
+          "title": "باب في بيان أحكام الإقرار",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-139",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P184",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-140",
+          "title": "فصل في بيان أحكام الاستلحاق1 (الإقرار بالنسب)",
+          "kind": "فصل",
+          "pageMarker": "PageV01P185",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الأمانات",
+      "sections": [
+        {
+          "id": "khalil-141",
+          "title": "باب في بيان أحكام الوديعة ومتعلقاتها",
+          "kind": "باب",
+          "pageMarker": "PageV01P187",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-142",
+          "title": "باب في بيان أحكام العارية",
+          "kind": "باب",
+          "pageMarker": "PageV01P189",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الغصب والإتلاف",
+      "sections": [
+        {
+          "id": "khalil-143",
+          "title": "باب في بيان حقيقة الغصب وأحكامه وما يتعلق به",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-144",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P190",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-145",
+          "title": "فصل في بيان أحكام الإستحقاق",
+          "kind": "فصل",
+          "pageMarker": "PageV01P191",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الشفعة",
+      "sections": [
+        {
+          "id": "khalil-146",
+          "title": "باب في حقيقة الشفعة1 وأحكامها",
+          "kind": "باب",
+          "pageMarker": "PageV01P193",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "القسمة",
+      "sections": [
+        {
+          "id": "khalil-147",
+          "title": "باب في أحكام القسمة ومتعلقاتها",
+          "kind": "باب",
+          "pageMarker": "PageV01P196",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "المعاملات الزراعية",
+      "sections": [
+        {
+          "id": "khalil-149",
+          "title": "باب في بيان أحكام المساقاة",
+          "kind": "باب",
+          "pageMarker": "PageV01P201",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-150",
+          "title": "باب في أحكام المغارسة",
+          "kind": "باب",
+          "pageMarker": "PageV01P203",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الإجارة والكراء",
+      "sections": [
+        {
+          "id": "khalil-151",
+          "title": "باب في أحكام الإجارة والكراء",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-152",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P204",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-153",
+          "title": "فصل في أحكام كراء الدواب",
+          "kind": "فصل",
+          "pageMarker": "PageV01P206",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-154",
+          "title": "فصل في أحكام كراء الحمام والدار والأرض وما يناسبها",
+          "kind": "فصل",
+          "pageMarker": "PageV01P207",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الجعل",
+      "sections": [
+        {
+          "id": "khalil-155",
+          "title": "باب في أحكام الجعل وما يتعلق به",
+          "kind": "باب",
+          "pageMarker": "PageV01P210",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "إحياء الموات",
+      "sections": [
+        {
+          "id": "khalil-156",
+          "title": "باب في بيان إحياء الموات",
+          "kind": "باب",
+          "pageMarker": "PageV01P211",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الوقف",
+      "sections": [
+        {
+          "id": "khalil-157",
+          "title": "باب في بيان أحكام الوقف",
+          "kind": "باب",
+          "pageMarker": "PageV01P212",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الهبة",
+      "sections": [
+        {
+          "id": "khalil-158",
+          "title": "باب في أحكام الهبة ومتعلقاتها",
+          "kind": "باب",
+          "pageMarker": "PageV01P214",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "اللقطة واللقيط",
+      "sections": [
+        {
+          "id": "khalil-159",
+          "title": "باب في اللقطة والضالة والآبق واللقيط",
+          "kind": "باب",
+          "pageMarker": "PageV01P216",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "القضاء",
+      "sections": [
+        {
+          "id": "khalil-160",
+          "title": "باب في شروط القضاء وأحكامه",
+          "kind": "باب",
+          "pageMarker": "PageV01P218",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الشهادات",
+      "sections": [
+        {
+          "id": "khalil-161",
+          "title": "باب في أحكام الشهادة",
+          "kind": "باب",
+          "pageMarker": "PageV01P222",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الجنايات والقصاص",
+      "sections": [
+        {
+          "id": "khalil-162",
+          "title": "باب في أحكام الدماء والقصاص وما يتعلق بذلك",
+          "kind": "باب",
+          "pageMarker": "PageV01P229",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "البغي",
+      "sections": [
+        {
+          "id": "khalil-163",
+          "title": "باب في بيان حد الباغية وأحكامها",
+          "kind": "باب",
+          "pageMarker": "PageV01P237",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الردة",
+      "sections": [
+        {
+          "id": "khalil-164",
+          "title": "باب في بيان حقيقة الردة وأحكامها",
+          "kind": "باب",
+          "pageMarker": "PageV01P238",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الحدود",
+      "sections": [
+        {
+          "id": "khalil-165",
+          "title": "باب في حد الزنا ومتعلقاته",
+          "kind": "باب",
+          "pageMarker": "PageV01P240",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-166",
+          "title": "باب في بيان أحكام القذف",
+          "kind": "باب",
+          "pageMarker": "PageV01P242",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-167",
+          "title": "باب في أحكام السرقة وما يتعلق بها",
+          "kind": "باب",
+          "pageMarker": "PageV01P243",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-168",
+          "title": "باب في بيان حقيقة المحارب وأحكامه",
+          "kind": "باب",
+          "pageMarker": "PageV01P245",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-169",
+          "title": "باب في بيان حد شارب الخمر",
+          "kind": "باب",
+          "pageMarker": "PageV01P246",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "العتق",
+      "sections": [
+        {
+          "id": "khalil-170",
+          "title": "باب في بيان أحكام الإعتاق ومتعلقاته",
+          "kind": "باب",
+          "pageMarker": "PageV01P247",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-171",
+          "title": "باب في بيان حقيقة التدبير وأحكامه",
+          "kind": "باب",
+          "pageMarker": "PageV01P250",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-172",
+          "title": "باب في بيان أحكام الكتابة والمكاتب",
+          "kind": "باب",
+          "pageMarker": "PageV01P251",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-173",
+          "title": "باب في بيان أحكام أم الولد",
+          "kind": "باب",
+          "pageMarker": null,
+          "status": "pending"
+        },
+        {
+          "id": "khalil-174",
+          "title": "مدخل",
+          "kind": "عنوان فرعي",
+          "pageMarker": "PageV01P254",
+          "status": "pending"
+        },
+        {
+          "id": "khalil-175",
+          "title": "فصل في بيان أحكام الولاء",
+          "kind": "فصل",
+          "pageMarker": "PageV01P254",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الوصايا",
+      "sections": [
+        {
+          "id": "khalil-176",
+          "title": "باب في بيان أحكام الوصية",
+          "kind": "باب",
+          "pageMarker": "PageV01P256",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "domain": "الفرائض والمواريث",
+      "sections": [
+        {
+          "id": "khalil-177",
+          "title": "باب في بيان الفرائض",
+          "kind": "باب",
+          "pageMarker": "PageV01P260",
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "verifiedPassagesFile": "public/fiqh-library/verified-passages.json",
+  "coverageWarning": "الفهرس يبيّن نطاق موضوعات مختصر خليل، لكنه لا يعني أن جميع المسائل في هذه الموضوعات موثقة أو جاهزة للإجابة. المكتبة المعتمدة حالياً ما زالت محدودة بشواهد واجبات الغسل."
+}
