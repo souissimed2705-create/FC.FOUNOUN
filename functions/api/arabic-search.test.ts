@@ -277,3 +277,19 @@ test("retrieves verified menstruation and nifas rules from Arabic and Tunisian q
   assert.equal(arabic[0]?.passage.id, "menstruation-rules-verified");
   assert.equal(tunisian[0]?.passage.id, "menstruation-rules-verified");
 });
+
+const menstruationRules: SearchablePassage = {
+  id: "menstruation-rules-verified",
+  text: "الحيض والنفاس والاستحاضة وعلامة الطهر والجفوف والقصة البيضاء وأحكام الدم المتقطع",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "الحيض", "النفاس", "الاستحاضة"],
+  keywords: ["حيض", "نفاس", "استحاضة", "طهر", "جفوف", "قصة", "دم", "عادة"]
+};
+
+test("retrieves verified menstruation and postpartum rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما علامة الطهر من الحيض وما أحكام النفاس؟", [menstruationRules]);
+  const tunisian = retrieveArabicPassages("كيفاش نعرف اللي طهرت من الحيض وشنوة حكم النفاس؟", [menstruationRules]);
+  assert.equal(arabic[0]?.passage.id, "menstruation-rules-verified");
+  assert.equal(tunisian[0]?.passage.id, "menstruation-rules-verified");
+});
