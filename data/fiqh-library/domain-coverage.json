@@ -3120,7 +3120,18 @@
           "reviewStatus": "pending"
         }
       ],
-      "khalilSectionMapStatus": "automatic-pending-review"
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "crimes-minah-qisas-and-diyah-choice-openiti",
+          "file": "data/fiqh-library/candidates/crimes-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-16.txt",
+          "sourceLines": "6371–6377",
+          "digitalLocator": "PageV09P008–PageV09P009",
+          "reviewStatus": "pending"
+        }
+      ],
+      "minahLocatorStatus": "specific-contiguous-passage-candidate-pending-scholarly-review"
     },
     {
       "id": "manumission",
