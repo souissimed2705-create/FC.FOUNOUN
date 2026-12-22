@@ -1671,6 +1671,14 @@
           "sourceLines": "4520–4540",
           "digitalLocator": "PageV03P265–PageV03P266",
           "reviewStatus": "pending"
+        },
+        {
+          "id": "marriage-minah-father-guardianship-and-compulsion-openiti",
+          "file": "data/fiqh-library/candidates/marriage-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-05.txt",
+          "sourceLines": "4693–4722",
+          "digitalLocator": "PageV03P271–PageV03P273",
+          "reviewStatus": "pending"
         }
       ]
     },
@@ -3473,7 +3481,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/marriage-passages.json"
       ],
-      "candidateCount": 6,
+      "candidateCount": 8,
       "verifiedCount": 0,
       "status": "pending-review"
     },
