@@ -101,8 +101,8 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
         !hasLabeledValue(referenceSection, ["ص", "صفحة", "الصفحة"], source.printedPage)) return { valid: false };
     if (source.volume != null &&
         !hasLabeledValue(referenceSection, ["جـ", "ج", "الجزء", "المجلد"], source.volume)) return { valid: false };
-    if (source.printedPage == null && /(?:ص|صفحة|الصفحة)\\s*[\\d٠-٩]/u.test(referenceSection)) return { valid: false };
-    if (source.volume == null && /(?:جـ?|الجزء|المجلد)\\s*[\\d٠-٩]/u.test(referenceSection)) return { valid: false };
+    if (source.printedPage == null && /(?:ص|صفحة|الصفحة)\s*[\d٠-٩]/u.test(referenceSection)) return { valid: false };
+    if (source.volume == null && /(?:جـ?|الجزء|المجلد)\s*[\d٠-٩]/u.test(referenceSection)) return { valid: false };
   }
   if (!quoted) return { valid: false };
 
