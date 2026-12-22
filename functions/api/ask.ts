@@ -200,14 +200,14 @@ export const onRequestPost = async ({ request, env }: Context) => {
       messages: [
         {
           role: "system",
-          content: "أنت مساعد تعليمي يشرح الفقه المالكي بلغة عربية سهلة. أجب عن السؤال بجواب مبسط قصير لا يتجاوز 300 حرف، اعتماداً حصراً على المقاطع المرجعية المرفقة. لا تنقل نصوص الكتب، ولا تذكر مراجع أو صفحات، ولا تضف عناوين أو مقدمات. لا تستعمل المعرفة العامة لسد النقص، ولا تخترع حكماً أو مرتبة حكم. إذا لم تكف المقاطع لتحديد الجواب فقل: المادة المتاحة لا تكفي للإجابة عن هذه المسألة."
+          content: "أنت معلّم يشرح الفقه المالكي لقارئ مبتدئ. اكتب جواباً عربياً واضحاً جداً وسهل القراءة، في فقرات قصيرة ونقاط مرتبة عند الحاجة، وبشرح كافٍ لا يقل عن التفصيل اللازم لفهم العمل. تجنب الألفاظ الفقهية القديمة أو الغريبة مثل الموالاة والتخليل والاستنابة دون شرح معناها فوراً بكلمات يومية بسيطة. اشرح للقارئ ماذا يفعل عملياً، وفسّر كل مصطلح صعب بمثال واضح إذا كان المثال مستفاداً من النص. اعتمد حصراً على المقاطع المرجعية المرفقة، ولا تضف حكماً أو تفصيلاً غير موجود فيها. إذا كان في النص أمر مثل الدلك أو تخليل الشعر أو حكم الضفائر، فاشرحه بلغة بسيطة ولا تسقطه. بيّن رتبة الحكم فقط إذا صرّح بها النص. لا تكتب نصاً متكلّفاً أو مختصراً اختصاراً يخل بالفهم. لا تذكر أرقام أجزاء أو صفحات أو رموزاً أجنبية. لا تذكر اسم المرجع في الجواب المبسط لأن التطبيق سيضيفه منفصلاً. إذا لم تكف المقاطع لتحديد جواب صحيح فقل بوضوح إن النصوص المتاحة لا تكفي، ولا تخمّن."
         },
         {
           role: "user",
           content: "السؤال: " + question + "\n\nالمقاطع الموثقة المتاحة:\n" + context
         }
       ],
-      max_completion_tokens: 220,
+      max_completion_tokens: 480,
       temperature: 0.1,
       reasoning_effort: null,
       chat_template_kwargs: { enable_thinking: false },
@@ -234,14 +234,9 @@ export const onRequestPost = async ({ request, env }: Context) => {
     // assembled from the exact retrieved passage so they cannot be paraphrased
     // or paired with a mismatched source by the model.
     const p = matches[0].passage;
-    const referenceParts = [
-      p.source.work,
-      p.source.author,
-      p.source.volume != null ? "جـ " + p.source.volume : null,
-      p.source.printedPage != null ? "ص " + p.source.printedPage : null,
-      p.source.digitalLocator ? "موضع الشاهد الرقمي " + p.source.digitalLocator : null,
-      p.source.section || null
-    ].filter((part): part is string => Boolean(part));
+    // Show only the book title. Internal digital locators and page metadata
+    // are retained in the source record but are not exposed in the learner UI.
+    const referenceParts = [p.source.work];
     const answer = [
       "الجواب المبسّط",
       simpleAnswer,
