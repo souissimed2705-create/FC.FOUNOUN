@@ -3384,7 +3384,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/zakat-passages.json"
       ],
-      "candidateCount": 4,
+      "candidateCount": 5,
       "verifiedCount": 0,
       "status": "pending-review"
     },
@@ -3440,7 +3440,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/inheritance-passages.json"
       ],
-      "candidateCount": 5,
+      "candidateCount": 6,
       "verifiedCount": 0,
       "status": "pending-review"
     },
@@ -3487,9 +3487,10 @@
     },
     "misc": {
       "candidateFiles": [
-        "data/fiqh-library/candidates/misc-passages.json"
+        "data/fiqh-library/candidates/misc-passages.json",
+        "data/fiqh-library/candidates/jihad-passages.json"
       ],
-      "candidateCount": 2,
+      "candidateCount": 4,
       "verifiedCount": 0,
       "status": "pending-review-limited-topic"
     },
