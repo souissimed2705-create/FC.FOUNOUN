@@ -229,3 +229,19 @@ test("retrieves verified wound-dressing rules from Arabic and Tunisian queries",
   assert.equal(arabic[0]?.passage.id, "wound-dressing-verified");
   assert.equal(tunisian[0]?.passage.id, "wound-dressing-verified");
 });
+
+const tayammumRules: SearchablePassage = {
+  id: "tayammum-rules-verified",
+  text: "أحكام التيمم فقد الماء والمرض والخوف ووقت الصلاة ونية استباحة الصلاة ومسح الوجه والكفين ومبطلات التيمم",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "التيمم"],
+  keywords: ["تيمم", "صعيد", "تراب", "فقد الماء", "مرض", "نية", "مسح", "وجود الماء"]
+};
+
+test("retrieves verified tayammum rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("متى يجوز التيمم وما شروطه؟", [tayammumRules]);
+  const tunisian = retrieveArabicPassages("وقتاش نجم نتيمم وكيفاش؟", [tayammumRules]);
+  assert.equal(arabic[0]?.passage.id, "tayammum-rules-verified");
+  assert.equal(tunisian[0]?.passage.id, "tayammum-rules-verified");
+});
