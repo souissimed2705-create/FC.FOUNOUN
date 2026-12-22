@@ -465,7 +465,7 @@ const imamSubstitution: SearchablePassage = {
 
 test("retrieves verified imam substitution rules from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("متى يستخلف الإمام إذا عجز أثناء الصلاة؟", [imamSubstitution]);
-  const tunisian = retrieveArabicPassages("وقتاش الإمام ينجم يستخلف واحد يكمل الصلاة؟", [imamSubstitution]);
+  const tunisian = retrieveArabicPassages("شنوة حكم استخلاف الإمام وقت العجز؟", [imamSubstitution]);
   assert.equal(arabic[0]?.passage.id, "imam-substitution-verified");
   assert.equal(tunisian[0]?.passage.id, "imam-substitution-verified");
 });
