@@ -118,13 +118,17 @@ test("pending or not-ready corpus never invokes the model", async () => {
 test("a verified answer is returned only in the exact three-section contract", async () => {
   const { env, getAiCalls } = environment([khalil, minah]);
   const response = await onRequestPost({ request: postRequest(), env });
-  const data = await response.json() as { status: string; answer: string; sources: Array<{ digitalLocator?: string | null }> };
+  const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string; digitalLocator?: string | null }> };
   assert.equal(response.status, 200);
   assert.equal(data.status, "answered");
   assert.match(data.answer, /^الإجابة كما ورد معناها في نص من مرجع مختصر خليل/);
   assert.ok(data.answer.indexOf("الإجابة كما ورد معناها") < data.answer.indexOf("المرجع:"));
   assert.equal(data.answer.includes(khalil.text), false);
+  assert.equal(data.sources.length, 2);
+  assert.equal(data.sources[0].work, "مختصر خليل");
+  assert.equal(data.sources[1].work, "منح الجليل شرح مختصر خليل");
   assert.equal(data.sources[0].digitalLocator, "PageV01P022–PageV01P023");
+  assert.ok(data.answer.includes("منح الجليل شرح مختصر خليل"));
   assert.equal(getAiCalls(), 1);
 });
 
@@ -139,7 +143,9 @@ test("the displayed answer contains the learner explanation and reference, not t
   assert.ok(data.answer.includes("مختصر خليل"));
   assert.equal(data.answer.includes(khalil.text), false);
   assert.equal(data.answer.includes("PageV01P022–PageV01P023"), false);
+  assert.equal(data.sources.length, 2);
   assert.equal(data.sources[0].work, "مختصر خليل");
+  assert.equal(data.sources[1].work, "منح الجليل شرح مختصر خليل");
 });
 
 test("foreign origins are rejected before reading the corpus", async () => {
@@ -286,5 +292,21 @@ test("one approved book alone cannot enable readiness or answer a question", asy
   const response = await onRequestPost({ request: postRequest(), env });
   const answerData = await response.json() as { status: string };
   assert.equal(answerData.status, "insufficient_sources");
+  assert.equal(getAiCalls(), 0);
+});
+
+test("does not answer when only one approved book matches the question", async () => {
+  const unrelatedMinah: TestPassage = {
+    ...minah,
+    id: "minah-unrelated",
+    text: "باب في أحكام البيوع",
+    topics: ["البيع"],
+    keywords: ["بيع", "شراء"],
+    learnerExplanation: undefined
+  };
+  const { env, getAiCalls } = environment([khalil, unrelatedMinah]);
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string };
+  assert.equal(data.status, "insufficient_sources");
   assert.equal(getAiCalls(), 0);
 });
