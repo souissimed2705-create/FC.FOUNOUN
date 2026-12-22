@@ -80,7 +80,7 @@
     },
     {
       "id": "ghusl-minah-whole-body",
-      "text": "جميع ظاهر الجسد ( ب ) سبب ( مغيب ) بفتح الميم وكسر الغين المعجمة مصدر ميمي مضاف لمفعوله أي إغابة ( حشفة ) أي رأس ذكر ( بالغ ) ولو بلا انتشار ولا إنزال على ذي الحشفة وعلى المغيب فيه إن كان بالغا أنثى أو ذكرا ولو لف شيئا خفيفا لا يمنع اللذة بشرط تغييبها كلها لا بعضها ولو أكثرها ولم ينزل",
+      "text": "و يجب غسل جميع ظاهر الجسد ب سبب مغيب بفتح الميم وكسر الغين المعجمة مصدر ميمي مضاف لمفعوله أي إغابة حشفة أي رأس ذكر بالغ ولو بلا انتشار ولا إنزال على ذي الحشفة وعلى المغيب فيه إن كان بالغا أنثى أو ذكرا ولو لف شيئا خفيفا لا يمنع اللذة بشرط تغييبها كلها لا بعضها ولو أكثرها ولم ينزل",
       "kind": "commentary",
       "reviewStatus": "pending",
       "source": {
@@ -95,7 +95,6 @@
         "sourceUrl": "https://openiti.org/documentation/",
         "fullTitle": "منح الجليل شرح على مختصر سيد خليل",
         "digitalLocator": "PageV01P120",
-        "printedPage": 122,
         "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/259/"
       },
       "topics": [
@@ -103,9 +102,9 @@
         "الغسل",
         "مغيب الحشفة"
       ],
-      "notes": "ضُبط فصل الكلمات وعلامات الشرح بمقابلة الشاهد الثاني؛ صفحة 122 مطابقة. بقيت المراجعة الفقهية واعتماد المقطع pending.",
+      "notes": "نص الشرح من الشاهد الرقمي مباشرة؛ لا تُثبت له صفحة مطبوعة في هذا الملف. بقي المقطع pending ويحتاج مراجعة فقهية مستقلة.",
       "scholarlyReviewStatus": "pending",
-      "textVerificationStatus": "cross-checked-against-OpenITI-and-secondary-text-witness"
+      "textVerificationStatus": "copied-verbatim-from-OpenITI-source-lines; original line wrapping normalized only"
     },
     {
       "id": "ghusl-minah-menstruation-postpartum",
