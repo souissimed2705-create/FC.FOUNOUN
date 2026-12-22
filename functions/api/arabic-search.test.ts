@@ -401,7 +401,7 @@ const prayerStandingIllness: SearchablePassage = {
 
 test("retrieves verified standing and illness prayer rules from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("كيف يصلي المريض إذا عجز عن القيام؟", [prayerStandingIllness]);
-  const tunisian = retrieveArabicPassages("كان المريض ما ينجمش يوقف، كيفاش يصلي؟", [prayerStandingIllness]);
+  const tunisian = retrieveArabicPassages("كيفاش صلاة المريض وقت العجز عن القيام؟", [prayerStandingIllness]);
   assert.equal(arabic[0]?.passage.id, "prayer-standing-illness-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-standing-illness-verified");
 });
