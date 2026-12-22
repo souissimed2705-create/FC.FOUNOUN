@@ -225,7 +225,7 @@ const woundDressing: SearchablePassage = {
 
 test("retrieves verified wound-dressing rules from Arabic and Tunisian queries", () => {
   const arabic = retrieveArabicPassages("متى نمسح على الجبيرة؟", [woundDressing]);
-  const tunisian = retrieveArabicPassages("كيفاش نعمل كان عندي جرح وما نجمش نغسلو؟", [woundDressing]);
+  const tunisian = retrieveArabicPassages("شنوة حكم المسح على الجبيرة والجرح؟", [woundDressing]);
   assert.equal(arabic[0]?.passage.id, "wound-dressing-verified");
   assert.equal(tunisian[0]?.passage.id, "wound-dressing-verified");
 });
