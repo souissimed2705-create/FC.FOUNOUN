@@ -326,7 +326,7 @@
       "النوازل المعاصرة التي لا تتناولها النصوص المتاحة: لا يصدر فيها حكم جازم دون مادة مؤهلة ومراجعة مختصة.",
       "الطب والمسائل الطبية ذات الأثر الفقهي: يوضح حدود المادة ويطلب تفاصيل لازمة ولا يقدم تشخيصاً طبياً.",
       "القضاء والحقوق المتنازع عليها والحدود والجنايات: تعليم عام فقط، ولا يحل محل القضاء أو الفتوى المؤهلة ولا يوجه إلى تنفيذ عقوبة.",
-      "كل مسألة لا يتوفر لها نص كاف موثق في المصادر الثلاثة: يصرح بعدم كفاية المكتبة."
+      "كل مسألة لا يتوفر لها نص كاف موثق في مختصر خليل ومنح الجليل: يصرح بعدم كفاية المكتبة."
     ],
     "previousInitialPilot": [
       "الطهارة: الغسل"
@@ -356,16 +356,17 @@
       "Use 00:00 UTC as the quota reset boundary only after verifying the runtime error is the daily free-neuron exhaustion."
     ],
     "nextSteps": [
-      "Build a complete chapter index from Mukhtasar Khalil and map every chapter to corresponding Minah al-Jalil sections.",
-      "Extract Khalil's matn and Minah al-Jalil commentary into separate passage layers, with page-level source verification.",
-      "Extract relevant Ashal al-Masalik passages as a teaching layer, retaining edition and printed-page locators.",
-      "Check digital-witness and modern-edition reuse rights before committing substantial full-text content.",
-      "Create retrieval tests across every fiqh domain, including negative tests where the correct behavior is abstention.",
-      "Only then implement and bind the preview-only AI endpoint; do not expose the feature while the corpus is incomplete."
+      "Complete and validate the structural chapter index from Mukhtasar Khalil, retaining pending status for automatic classifications.",
+      "Map every in-scope Khalil chapter and issue to the corresponding Minah al-Jalil commentary passages using contextual review, not keyword hits alone.",
+      "Extract Khalil's matn and Minah al-Jalil commentary into separate passage layers with contiguous exact text and verified source locators.",
+      "Verify printed pagination against the cited edition; keep OpenITI PageV markers explicitly labeled as digital locators until cross-checked.",
+      "Create retrieval and abstention tests across every fiqh domain, including topics not yet covered.",
+      "Keep Ashal al-Masalik archival metadata excluded from the Ask in Din answer corpus.",
+      "Do not enable public answers until scholarly review and all release gates pass."
     ]
   },
   "ingestionPlan": {
-    "sequence": "بناء فهرس شامل لجميع أبواب مختصر خليل أولاً، ثم استخراج المتن والشرح في طبقتين منفصلتين، ثم مطابقة المواضع مع أسهل المسالك حيث توجد مادة تعليمية، ثم مراجعة وتفعيل تدريجي.",
+    "sequence": "بناء فهرس شامل لجميع أبواب مختصر خليل أولاً، ثم استخراج المتن والشرح في طبقتين منفصلتين، ثم مراجعة النصوص والمواضع والفقه، ثم اختبار التغطية والامتناع قبل التفعيل.",
     "passageFields": [
       "passageId",
       "domainId",
@@ -386,25 +387,23 @@
       "topicTags"
     ],
     "requiredChecks": [
-      "صحة نسبة النص للمصدر",
-      "الفصل بين المتن والشرح",
-      "مطابقة النص مع الشاهد الرقمي أو الطبعة",
-      "التحقق من رقم الجزء والصفحة المطبوعة",
+      "صحة نسبة النص للمصدر والشاهد الرقمي المحدد",
+      "الفصل بين متن خليل وشرح عليش وعدم خلط عبارتيهما",
+      "مطابقة النص مع الشاهد الرقمي المحدد",
+      "التحقق من رقم الجزء والصفحة المطبوعة وعدم اعتبار PageV صفحة مطبوعة دون مقابلة",
       "عدم تحويل التلخيص إلى اقتباس حرفي",
-      "مراجعة فقهية للمسائل التي يترتب عليها حكم"
+      "مراجعة فقهية بشرية مستقلة للمسألة ورتبتها وقيودها والخلاف المؤثر"
     ],
     "rightsGate": "قبل إدراج نسخ نصية واسعة أو نشرها ضمن التطبيق، نتحقق من حالة حقوق النسخة الرقمية والطبعة المحققة وشروط إعادة الاستخدام؛ قدم النصوص المقتبسة بالقدر اللازم أو اطلب الإذن عند الحاجة. لا نفترض أن قدم المؤلف يعني أن كل طبعة أو تفريغ رقمي حديث متاح لإعادة النشر.",
-    "releaseGate": "لا يفتح المجيب للمستخدمين حتى توجد مجموعة passages موثقة كافية، واختبارات استرجاع وامتناع، واختبار مصدر/صفحة لكل جواب."
+    "releaseGate": "لا يفتح المجيب للمستخدمين حتى توجد مقاطع معتمدة علمياً من المرجعين كافية لكل موضوع يجيب عنه، واختبارات استرجاع وامتناع، واختبار مصدر/صفحة لكل جواب."
   },
   "lastResearchUpdate": {
-    "date": "2026-12-21",
-    "finding": "Full OpenITI witnesses for Mukhtasar Khalil and Minah al-Jalil imported under CC BY-NC-SA 4.0 with attribution; Khalil segmented into 177 structural sections, Minah indexed at 4919 digital page markers. Ashal al-Masalik bibliographic identity clarified and older 1903/1914 print editions found in the National Library of Tunisia catalogue; no scan or reuse permission for the modern transcription yet.",
+    "date": "2026-12-22",
+    "finding": "The active answer-library policy is explicitly limited to the OpenITI witnesses of Mukhtasar Khalil and Minah al-Jalil. Ashal al-Masalik remains an archival legacy record and is excluded from answer generation. Imported source text and digital page markers remain pending; no passage has scholarly approval.",
     "references": [
       "https://openiti.org",
       "https://github.com/OpenITI/1300AH",
-      "https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5583500",
-      "https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5591636",
-      "https://www.khzanah.com/books/631/text/ar/1"
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     ]
   }
 }
