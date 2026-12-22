@@ -293,3 +293,19 @@ test("retrieves verified prayer purity and bleeding rules from Arabic and Tunisi
   assert.equal(arabic[0]?.passage.id, "prayer-purity-bleeding-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-purity-bleeding-verified");
 });
+
+const prayerAwrah: SearchablePassage = {
+  id: "prayer-awrah-verified",
+  text: "ستر العورة شرط لصحة الصلاة ويختلف حكم عورة الرجل والمرأة والحرة والأمة بحسب المصلي والناظر",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "ستر العورة", "عورة الرجل", "عورة المرأة"],
+  keywords: ["ساتر", "كشف", "رأس", "حرير", "ذهب", "محرم", "أجنبي"]
+};
+
+test("retrieves verified prayer awrah rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما حدود العورة الواجب سترها في الصلاة؟", [prayerAwrah]);
+  const tunisian = retrieveArabicPassages("شنوة يلزمني نستر في الصلاة؟", [prayerAwrah]);
+  assert.equal(arabic[0]?.passage.id, "prayer-awrah-verified");
+  assert.equal(tunisian[0]?.passage.id, "prayer-awrah-verified");
+});
