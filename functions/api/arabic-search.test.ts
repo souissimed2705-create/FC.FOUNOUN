@@ -165,3 +165,19 @@ test("retrieves verified nullifiers of ablution from Arabic and Tunisian questio
   assert.equal(arabic[0]?.passage.id, "wudu-nullifiers-verified");
   assert.equal(tunisian[0]?.passage.id, "wudu-nullifiers-verified");
 });
+
+const ghuslCauses: SearchablePassage = {
+  id: "ghusl-causes-verified",
+  text: "موجبات الغسل خروج المني بلذة معتادة ومغيب الحشفة والحيض والنفاس",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "الغسل", "موجبات الغسل"],
+  keywords: ["مني", "جنابة", "جماع", "حيض", "نفاس", "غسل"]
+};
+
+test("retrieves verified causes of ghusl from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما موجبات الغسل؟", [ghuslCauses]);
+  const tunisian = retrieveArabicPassages("وقتاش يولي الغسل واجب؟", [ghuslCauses]);
+  assert.equal(arabic[0]?.passage.id, "ghusl-causes-verified");
+  assert.equal(tunisian[0]?.passage.id, "ghusl-causes-verified");
+});
