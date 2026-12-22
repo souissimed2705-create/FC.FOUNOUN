@@ -3459,10 +3459,12 @@
       "status": "pending-review"
     },
     "misc": {
-      "candidateFiles": [],
-      "candidateCount": 0,
+      "candidateFiles": [
+        "data/fiqh-library/candidates/misc-passages.json"
+      ],
+      "candidateCount": 2,
       "verifiedCount": 0,
-      "status": "not-yet-extracted"
+      "status": "pending-review-limited-topic"
     },
     "testimony": {
       "candidateFiles": [
@@ -3481,5 +3483,5 @@
       "status": "pending-review"
     }
   },
-  "candidateCoverageNotice": "Candidate counts are computed from the listed files and indicate extraction candidates only. All candidate passages remain pending and are excluded from the operational corpus. No domain is considered complete from candidate counts alone."
+  "candidateCoverageNotice": "Candidate counts are computed from the listed files and indicate extracted candidates only. All candidate passages remain pending and are excluded from the operational corpus. A file in a domain does not mean all topics in that domain are covered."
 }
