@@ -309,3 +309,19 @@ test("retrieves verified prayer awrah rules from Arabic and Tunisian questions",
   assert.equal(arabic[0]?.passage.id, "prayer-awrah-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-awrah-verified");
 });
+
+const qiblaDirection: SearchablePassage = {
+  id: "qibla-direction-verified",
+  text: "استقبال عين الكعبة لمن بمكة وجهتها بالاجتهاد لمن بعد عنها وحكم المحراب والتقليد والدابة والسفينة",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "استقبال القبلة", "الاجتهاد في القبلة"],
+  keywords: ["الكعبة", "مكة", "جهة", "اجتهاد", "محراب", "تقليد", "مسافر"]
+};
+
+test("retrieves verified qibla rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما حكم استقبال القبلة في الصلاة؟", [qiblaDirection]);
+  const tunisian = retrieveArabicPassages("كيفاش نحدد جهة القبلة للصلاة؟", [qiblaDirection]);
+  assert.equal(arabic[0]?.passage.id, "qibla-direction-verified");
+  assert.equal(tunisian[0]?.passage.id, "qibla-direction-verified");
+});
