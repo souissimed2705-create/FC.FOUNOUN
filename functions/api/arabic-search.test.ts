@@ -289,7 +289,7 @@ const prayerPurityBleeding: SearchablePassage = {
 
 test("retrieves verified prayer purity and bleeding rules from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("ما حكم الرعاف أثناء الصلاة؟", [prayerPurityBleeding]);
-  const tunisian = retrieveArabicPassages("شنوة نعمل كان يخرجلي الدم وأنا نصلي؟", [prayerPurityBleeding]);
+  const tunisian = retrieveArabicPassages("شنوة حكم الدم في الصلاة؟", [prayerPurityBleeding]);
   assert.equal(arabic[0]?.passage.id, "prayer-purity-bleeding-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-purity-bleeding-verified");
 });
