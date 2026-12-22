@@ -1662,7 +1662,17 @@
           "offset": 1534904
         }
       ],
-      "minahLocatorStatus": "keyword-hits-only-not-verified"
+      "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "marriage-minah-pillars-and-dowry-naming-openiti",
+          "file": "data/fiqh-library/candidates/marriage-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-05.txt",
+          "sourceLines": "4520–4540",
+          "digitalLocator": "PageV03P265–PageV03P266",
+          "reviewStatus": "pending"
+        }
+      ]
     },
     {
       "id": "inheritance",
@@ -3445,7 +3455,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/marriage-passages.json"
       ],
-      "candidateCount": 5,
+      "candidateCount": 6,
       "verifiedCount": 0,
       "status": "pending-review"
     },
