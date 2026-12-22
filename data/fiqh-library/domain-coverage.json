@@ -924,7 +924,17 @@
           "offset": 800881
         }
       ],
-      "minahLocatorStatus": "keyword-hits-only-not-verified"
+      "minahLocatorStatus": "specific-contiguous-passage-candidate-pending-scholarly-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "zakat-minah-qirad-loan-capital-treatment-openiti",
+          "file": "data/fiqh-library/candidates/zakat-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-03.txt",
+          "sourceLines": "459–486",
+          "digitalLocator": "PageV02P042–PageV02P043",
+          "reviewStatus": "pending"
+        }
+      ]
     },
     {
       "id": "fasting",
