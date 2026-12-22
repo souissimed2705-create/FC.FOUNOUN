@@ -199,7 +199,8 @@ export const onRequestPost = async ({ request, env }: Context) => {
     }
   }
   if (env.PUBLIC_ASK_ENABLED !== "true" || corpus.status !== "ready" ||
-      !hasBothApprovedSources(allVerifiedPassages) || matches.length === 0) {
+      !hasBothApprovedSources(allVerifiedPassages) || matches.length === 0 ||
+      !hasBothApprovedSources(matches.map(match => match.passage))) {
     return json({
       status: "insufficient_sources",
       answer: "لم أجد في النصوص الموثقة المتاحة مادة كافية للإجابة عن هذه المسألة. المكتبة العلمية ما زالت قيد الاستكمال، ولا أريد أن أنسب إلى المذهب المالكي حكماً بلا سند.",
