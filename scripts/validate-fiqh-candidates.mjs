@@ -76,7 +76,7 @@ if (legacyAshal && (legacyAshal.answerEligibility !== "excluded" ||
 }
 if (corpus.status !== "not-ready" ||
     !Array.isArray(corpus.passages) ||
-    corpus.passages.some(passage => passage.reviewStatus !== "pending")) {
+    corpus.passages.some(passage => passage.reviewStatus !== "pending" || passage.scholarlyReviewStatus !== "pending")) {
   throw new Error("Operational corpus must stay not-ready while any passage lacks scholarly approval.");
 }
 console.log("Validated two-source policy, legacy-source exclusion, and closed scholarly-review gate.");
