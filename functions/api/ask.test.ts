@@ -30,7 +30,8 @@ const khalil: TestPassage = {
     digitalLocator: "PageV01P022–PageV01P023",
     section: "فصل في أحكام الغسل"
   },
-  topics: ["الغسل", "واجبات الغسل", "النية", "الموالاة", "تخليل الشعر", "الدلك"]
+  topics: ["الغسل", "واجبات الغسل", "فرائض الغسل", "النية", "الموالاة", "تخليل الشعر", "الدلك"],
+  keywords: ["فرائض", "فرض", "واجب", "واجبات"]
 };
 
 const minah: TestPassage = {
@@ -44,7 +45,8 @@ const minah: TestPassage = {
     digitalLocator: "PageV01P124–PageV01P125",
     section: "شرح واجبات الغسل"
   },
-  topics: ["الغسل", "واجبات الغسل", "النية", "الموالاة"]
+  topics: ["الغسل", "واجبات الغسل", "فرائض الغسل", "النية", "الموالاة"],
+  keywords: ["فرائض", "فرض", "واجب", "واجبات"]
 };
 
 function environment(
