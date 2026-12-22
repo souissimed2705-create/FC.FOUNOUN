@@ -78,7 +78,7 @@ export function AskInDin() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const clean = question.trim();
-    if (!clean || loading || !available) return;
+    if (!clean || loading) return;
     setLoading(true);
     setError('');
     setResult(null);
@@ -219,7 +219,7 @@ export function AskInDin() {
                 placeholder="اكتب المسألة كما وقعت، واذكر التفاصيل التي قد تؤثر في الحكم..."
                 className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 outline-none transition focus:border-emerald-500 focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
                 required
-                disabled={!available || loading}
+                disabled={loading}
               />
               <div className="flex items-center justify-between text-[11px] text-slate-400">
                 <span>لا تكتب معلومات شخصية لا تحتاجها المسألة.</span>
@@ -227,7 +227,7 @@ export function AskInDin() {
               </div>
               <button
                 type="submit"
-                disabled={!available || loading || !question.trim()}
+                disabled={loading || !question.trim()}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#10563a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
