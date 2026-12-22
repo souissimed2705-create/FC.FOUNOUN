@@ -277,3 +277,19 @@ test("retrieves verified adhan and iqama rules from Arabic and Tunisian question
   assert.equal(arabic[0]?.passage.id, "adhan-iqama-verified");
   assert.equal(tunisian[0]?.passage.id, "adhan-iqama-verified");
 });
+
+const prayerPurityBleeding: SearchablePassage = {
+  id: "prayer-purity-bleeding-verified",
+  text: "شروط صحة الصلاة طهارة الحدث والخبث وأحكام الرعاف والدم أثناء الصلاة وقطع الصلاة والبناء",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "شروط الصلاة", "طهارة الحدث", "طهارة الخبث", "الرعاف"],
+  keywords: ["دم", "نزيف", "أنف", "طهارة", "مسجد", "قطع", "بناء"]
+};
+
+test("retrieves verified prayer purity and bleeding rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما حكم الرعاف أثناء الصلاة؟", [prayerPurityBleeding]);
+  const tunisian = retrieveArabicPassages("شنوة نعمل كان يخرجلي الدم وأنا نصلي؟", [prayerPurityBleeding]);
+  assert.equal(arabic[0]?.passage.id, "prayer-purity-bleeding-verified");
+  assert.equal(tunisian[0]?.passage.id, "prayer-purity-bleeding-verified");
+});
