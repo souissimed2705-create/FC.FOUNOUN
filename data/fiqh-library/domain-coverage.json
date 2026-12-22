@@ -2237,7 +2237,17 @@
           "offset": 2283453
         }
       ],
-      "minahLocatorStatus": "keyword-hits-only-not-verified"
+      "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "sales-minah-prohibition-of-borrower-gift-openiti",
+          "file": "data/fiqh-library/candidates/sales-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-10.txt",
+          "sourceLines": "2246–2262",
+          "digitalLocator": "PageV05P402",
+          "reviewStatus": "pending"
+        }
+      ]
     },
     {
       "id": "finance",
@@ -3416,7 +3426,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/sales-passages.json"
       ],
-      "candidateCount": 6,
+      "candidateCount": 7,
       "verifiedCount": 0,
       "status": "pending-review"
     },
