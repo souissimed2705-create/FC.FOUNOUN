@@ -3323,9 +3323,16 @@
           "sourceLines": "1575–1577",
           "digitalLocator": "PageV03P140",
           "reviewStatus": "pending"
+        },
+        {
+          "id": "misc-minah-definition-of-mawat",
+          "file": "data/fiqh-library/candidates/misc-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-15.txt",
+          "digitalLocator": "PageV08P072",
+          "reviewStatus": "pending"
         }
       ],
-      "minahLocatorStatus": "specific-contiguous-passage-candidate-pending-scholarly-review"
+      "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review"
     }
   ],
   "statusByDomain": "Khalil-177-sections-mapped; Minah-keyword-locators-candidate-only; no approved answer passages",
