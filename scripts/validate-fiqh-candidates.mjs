@@ -14,10 +14,11 @@ const sourceCache = new Map();
 
 function normalizeWitness(value) {
   return value.normalize("NFC")
-    .replace(/PageV\\d{2}P\\d{3}/g, " ")\n    .replace(/\\bms\\d+\\b/g, " ")
-    .replace(/^#+\\s*/gm, " ")
+    .replace(/PageV\d{2}P\d{3}/g, " ")
+    .replace(/\bms\d+\b/g, " ")
+    .replace(/^#+\s*/gm, " ")
     .replace(/~~/g, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
