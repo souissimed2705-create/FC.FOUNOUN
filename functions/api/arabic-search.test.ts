@@ -277,3 +277,19 @@ test("retrieves verified prayer times from Arabic and Tunisian questions", () =>
   assert.equal(arabic[0]?.passage.id, "prayer-times-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-times-verified");
 });
+
+const adhanIqama: SearchablePassage = {
+  id: "adhan-iqama-verified",
+  text: "الأذان والإقامة إعلام بدخول وقت الصلاة وألفاظ الأذان وحكاية السامع وإقامة الجماعة",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "الأذان", "الإقامة"],
+  keywords: ["مؤذن", "الصلاة خير من النوم", "الشهادتين", "المسافر"]
+};
+
+test("retrieves verified adhan and iqama rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما حكم الأذان والإقامة؟", [adhanIqama]);
+  const tunisian = retrieveArabicPassages("شنوة شروط المؤذن وكيفاش الإقامة؟", [adhanIqama]);
+  assert.equal(arabic[0]?.passage.id, "adhan-iqama-verified");
+  assert.equal(tunisian[0]?.passage.id, "adhan-iqama-verified");
+});
