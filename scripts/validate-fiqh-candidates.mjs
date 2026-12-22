@@ -10,6 +10,30 @@ const referencedFiles = new Set(
   Object.values(coverage.candidateCoverage ?? {}).flatMap((entry) => entry.candidateFiles ?? [])
 );
 const totals = new Map();
+const sourceCache = new Map();
+
+function normalizeWitness(value) {
+  return value.normalize("NFC")
+    .replace(/PageV\\d{2}P\\d{3}/g, " ")
+    .replace(/^#+\\s*/gm, " ")
+    .replace(/~~/g, " ")
+    .replace(/\\s+/g, " ")
+    .trim();
+}
+
+function readWitness(relativePath) {
+  const absolutePath = path.resolve(root, relativePath);
+  if (!absolutePath.startsWith(root + path.sep)) {
+    throw new Error("Source path escapes repository: " + relativePath);
+  }
+  if (!sourceCache.has(absolutePath)) {
+    if (!fs.existsSync(absolutePath)) {
+      throw new Error("Missing source witness file: " + relativePath);
+    }
+    sourceCache.set(absolutePath, fs.readFileSync(absolutePath, "utf8"));
+  }
+  return sourceCache.get(absolutePath);
+}
 
 for (const relativePath of referencedFiles) {
   const name = path.basename(relativePath);
@@ -29,6 +53,15 @@ for (const relativePath of referencedFiles) {
     worksInFile.add(passage.source.work);
     if (!passage.source.author || !passage.source.edition || !passage.source.section || !passage.source.license || !passage.source.sourceFile || !passage.source.digitalLocator) {
       throw new Error(`${relativePath}: incomplete source attribution/locator for ${passage.id}`);
+    }
+    const witness = readWitness(passage.source.sourceFile);
+    const normalizedExcerpt = normalizeWitness(passage.text);
+    if (!normalizedExcerpt || !normalizeWitness(witness).includes(normalizedExcerpt)) {
+      throw new Error(`${relativePath}: excerpt ${passage.id} does not match its cited digital witness`);
+    }
+    const locatorMarkers = passage.source.digitalLocator.match(/PageV\\d{2}P\\d{3}/g) ?? [];
+    if (!locatorMarkers.length || !locatorMarkers.every(marker => witness.includes(marker))) {
+      throw new Error(`${relativePath}: digital locator for ${passage.id} is absent from its cited witness`);
     }
     if (passage.reviewStatus !== "pending" || passage.scholarlyReviewStatus !== "pending") {
       throw new Error(`${relativePath}: candidate ${passage.id} must remain pending until scholarly approval`);
@@ -54,7 +87,7 @@ for (const [domain, entry] of Object.entries(coverage.candidateCoverage ?? {})) 
     throw new Error(`${domain}: invalid verifiedCount`);
   }
 }
-console.log(`Validated ${referencedFiles.size} candidate files; all passages remain pending and coverage counts match.`);
+console.log(`Validated ${referencedFiles.size} candidate files; all excerpts match their cited digital witnesses, all passages remain pending, and coverage counts match.`);
 
 
 const catalogPath = path.join(root, "data/fiqh-library/catalog.json");
