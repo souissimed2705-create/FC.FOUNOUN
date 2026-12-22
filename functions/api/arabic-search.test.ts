@@ -172,7 +172,7 @@ const ghuslCauses: SearchablePassage = {
   reviewStatus: "verified",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
   topics: ["الطهارة", "الغسل", "موجبات الغسل"],
-  keywords: ["مني", "جنابة", "جماع", "حيض", "نفاس", "غسل"]
+  keywords: ["مني", "جنابة", "جماع", "حيض", "نفاس", "غسل", "واجب", "يجب", "يلزم"]
 };
 
 test("retrieves verified causes of ghusl from Arabic and Tunisian questions", () => {
