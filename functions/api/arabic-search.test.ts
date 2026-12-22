@@ -11,6 +11,7 @@ const verified: SearchablePassage = {
   id: "ghusl-verified",
   text: "ومن فرائض الغسل النية وتعميم الجسد بالماء والدلك",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق" },
   topics: ["الطهارة", "الغسل"],
   keywords: ["النية", "الدلك"]
@@ -19,7 +20,8 @@ const verified: SearchablePassage = {
 const pending: SearchablePassage = {
   ...verified,
   id: "ghusl-pending",
-  reviewStatus: "pending"
+  reviewStatus: "pending",
+  scholarlyReviewStatus: "approved"
 };
 
 test("normalizes Arabic hamza forms, diacritics and alif maqsura", () => {
@@ -46,6 +48,16 @@ test("retrieves a relevant verified passage despite Arabic spelling variants", (
 
 test("never retrieves pending passages", () => {
   assert.deepEqual(retrieveArabicPassages("فرائض الغسل والنية", [pending]), []);
+});
+
+
+test("never retrieves a passage awaiting scholarly approval", () => {
+  const unapproved: SearchablePassage = {
+    ...verified,
+    id: "ghusl-unapproved",
+    scholarlyReviewStatus: "pending"
+  };
+  assert.deepEqual(retrieveArabicPassages("فرائض الغسل والنية", [unapproved]), []);
 });
 
 test("does not return a passage below the minimum relevance threshold", () => {
