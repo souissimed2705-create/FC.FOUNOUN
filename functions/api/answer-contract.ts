@@ -17,7 +17,7 @@ export interface AnswerValidation {
   passage?: AnswerPassage;
 }
 
-const HEADINGS = ["الجواب المبسّط", "النص من المرجع الفقهي", "المرجع"];
+const HEADINGS = ["الجواب المبسّط", "النص من المرجع الفقهي", "المرجع"];\nconst REQUIRED_WORKS = ["مختصر خليل", "منح الجليل شرح مختصر خليل"];
 
 function compact(value: string) {
   return value.replace(/\s+/g, " ").trim();
@@ -68,7 +68,7 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
   const ordered = positions.every((position, index) =>
     position >= 0 && (index === 0 || position > positions[index - 1])
   );
-  if (!ordered || answer.slice(0, positions[0]).trim()) return { valid: false };
+  if (!ordered || answer.slice(0, positions[0]).trim() || matches.length !== 2) return { valid: false };
 
   const simpleAnswer = answer.slice(
     positions[0] + HEADINGS[0].length,
@@ -81,31 +81,30 @@ export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): Answ
   const referenceSection = answer.slice(positions[2] + HEADINGS[2].length).trim();
 
   if (!simpleAnswer || simpleAnswer.length > 500 || !referenceSection ||
-      referenceSection.length > 600 || quoteSection.length < 20) {
+      referenceSection.length > 1200 || quoteSection.length < 40) {
     return { valid: false };
   }
 
-  const quoted = matches.find(({ passage }) => {
-    if (!passage.text?.trim() || !compact(passage.text).includes(compact(quoteSection))) {
-      return false;
+  const works = new Set(matches.map(({ passage }) => passage.source.work));
+  if (REQUIRED_WORKS.some(work => !works.has(work)) || works.size !== 2) return { valid: false };
+
+  for (const { passage } of matches) {
+    if (!passage.text?.trim() || !compact(quoteSection).includes(compact(passage.text))) {
+      return { valid: false };
     }
     const source = passage.source;
     const requiredTextParts = [
-      source.work,
-      source.author,
-      source.digitalLocator || null,
-      source.section || null
+      source.work, source.author, source.digitalLocator || null, source.section || null
     ].filter((part): part is string => Boolean(part));
-    if (!requiredTextParts.every(part => referenceSection.includes(part))) return false;
+    if (!requiredTextParts.every(part => referenceSection.includes(part))) return { valid: false };
     if (source.printedPage != null &&
-        !hasLabeledValue(referenceSection, ["ص", "صفحة", "الصفحة"], source.printedPage)) return false;
+        !hasLabeledValue(referenceSection, ["ص", "صفحة", "الصفحة"], source.printedPage)) return { valid: false };
     if (source.volume != null &&
-        !hasLabeledValue(referenceSection, ["جـ", "ج", "الجزء", "المجلد"], source.volume)) return false;
-    if (source.printedPage == null && /(?:ص|صفحة|الصفحة)\s*[\d٠-٩]/u.test(referenceSection)) return false;
-    if (source.volume == null && /(?:جـ?|الجزء|المجلد)\s*[\d٠-٩]/u.test(referenceSection)) return false;
-    return true;
-  });
+        !hasLabeledValue(referenceSection, ["جـ", "ج", "الجزء", "المجلد"], source.volume)) return { valid: false };
+    if (source.printedPage == null && /(?:ص|صفحة|الصفحة)\\s*[\\d٠-٩]/u.test(referenceSection)) return { valid: false };
+    if (source.volume == null && /(?:جـ?|الجزء|المجلد)\\s*[\\d٠-٩]/u.test(referenceSection)) return { valid: false };
+  }
   if (!quoted) return { valid: false };
 
-  return { valid: true, passage: quoted.passage };
+  return { valid: true, passage: matches[0].passage };
 }
