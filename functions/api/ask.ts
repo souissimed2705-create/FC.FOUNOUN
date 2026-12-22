@@ -252,20 +252,16 @@ export const onRequestPost = async ({ request, env }: Context) => {
       }, 200, origin);
     }
 
-    // The model writes only the explanation. The quotation and citation are
-    // assembled from the exact retrieved passage so they cannot be paraphrased
-    // or paired with a mismatched source by the model.
+    // Present the learner-friendly meaning only; do not reproduce the
+    // original classical passage in the answer. Show a printed page only
+    // when the corpus contains a verified printed-page value.
     const p = matches[0].passage;
-    // Show only the book title. Internal digital locators and page metadata
-    // are retained in the source record but are not exposed in the learner UI.
     const referenceParts = [p.source.work];
+    if (p.source.printedPage) referenceParts.push("ص " + p.source.printedPage);
     const answer = [
-      "الجواب المبسّط",
+      "الإجابة كما ورد معناها في نص من مرجع مختصر خليل",
       simpleAnswer,
-      "النص من المرجع الفقهي",
-      p.text,
-      "المرجع",
-      referenceParts.join("، ")
+      "المرجع: " + referenceParts.join("، ")
     ].join("\n");
 
     const citedSources = [{
