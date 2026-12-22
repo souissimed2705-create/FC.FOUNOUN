@@ -373,3 +373,19 @@ test("retrieves verified prayer mandubats from Arabic and Tunisian questions", (
   assert.equal(arabic[0]?.passage.id, "prayer-mandubats-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-mandubats-verified");
 });
+
+const prayerDisliked: SearchablePassage = {
+  id: "prayer-disliked-verified",
+  text: "مكروهات الصلاة الدعاء في مواضع معينة والالتفات وتشبيك الأصابع وفرقعتها والإقعاء وقراءة القرآن في الركوع والسجود",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "مكروهات الصلاة"],
+  keywords: ["دعاء", "التفات", "تشبيك", "إقعاء", "ركوع", "سجود"]
+};
+
+test("retrieves verified disliked prayer acts from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما مكروهات الصلاة؟", [prayerDisliked]);
+  const tunisian = retrieveArabicPassages("شنوة الحاجات المكروهة في الصلاة؟", [prayerDisliked]);
+  assert.equal(arabic[0]?.passage.id, "prayer-disliked-verified");
+  assert.equal(tunisian[0]?.passage.id, "prayer-disliked-verified");
+});
