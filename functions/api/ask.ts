@@ -99,7 +99,10 @@ function hasBothApprovedSources(passages: FiqhPassage[]) {
 
 function getApprovedPassages(passages: FiqhPassage[]) {
   return passages.filter(p =>
-    REQUIRED_WORKS.some(work => work === p.source.work) && p.kind !== "teaching" &&
+    p.reviewStatus === "verified" &&
+    REQUIRED_WORKS.some(work => work === p.source.work) &&
+    p.kind !== "teaching" && p.text?.trim() &&
+    p.source?.work && p.source?.author &&
     (p.source.printedPage || p.source.digitalLocator || p.source.section)
   );
 }
