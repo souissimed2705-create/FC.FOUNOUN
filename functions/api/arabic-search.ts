@@ -24,7 +24,9 @@ const MORPHOLOGY: Record<string, string> = {
   اغتسل: "غسل",
   يغتسل: "غسل",
   اغتسلت: "غسل",
-  يغتسلان: "غسل"
+  يغتسلان: "غسل",
+  // Common Arabic spelling slip: "وجبات الغسل" for "واجبات الغسل".
+  وجبات: "واجبات"
 };
 
 export function normalizeArabic(value: string): string {
