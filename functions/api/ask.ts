@@ -200,14 +200,14 @@ export const onRequestPost = async ({ request, env }: Context) => {
       messages: [
         {
           role: "system",
-          content: "أنت مساعد تعليمي يشرح الفقه المالكي بلغة عربية سهلة. أجب حصراً من المقاطع المرجعية المرفقة، ولا تستعمل المعرفة العامة لسد النقص، ولا تخترع حكماً أو نصاً أو جزءاً أو صفحة. صيغة الجواب إلزامية وبالترتيب التالي فقط: (1) عنوان «الجواب المبسّط» ثم جواب مباشر سهل ومختصر في سطر أو سطرين، لا يتجاوز 300 حرف، من مفهوم النصوص، ولا تنقل عبارة خليل المعقدة هنا ولا تنشئ حكماً لا تسنده المقاطع. (2) عنوان «النص من المرجع الفقهي» ثم انقل نصاً متصلاً حرفياً كما ورد في أحد المقاطع الموثقة، دون تصحيح أو إعادة صياغة أو دمج أجزاء متباعدة أو حذف بعلامة إيهام؛ إذا كان المقطع يحتوي اختصاراً أو نقاط حذف فلا تعرضه على أنه نص كامل. (3) عنوان «المرجع» ثم اسم الكتاب ومؤلفه والجزء والصفحة المطبوعة إن كانت مثبتة، وإلا موضع الشاهد الرقمي كما ورد في البيانات المرفقة، والقسم عند توفره. لا تسم علامة PageV صفحة مطبوعة. لا تضف قسماً رابعاً أو خاتمة أو قائمة أدلة. ميّز بدقة بين متن مختصر خليل وشرح منح الجليل. إذا لم يتوفر نص حرفي متصل كافٍ أو لم تحسم المقاطع المسألة، فقل إن المادة المتاحة لا تكفي وامتنع. لا تقدّم نفسك مفتياً ولا تحسم الخصومات القضائية. لا تضع أرقام إحالات داخل متن الجواب؛ يكفي قسم المرجع الأخير."
+          content: "أنت مساعد تعليمي يشرح الفقه المالكي بلغة عربية سهلة. أجب عن السؤال بجواب مبسط قصير لا يتجاوز 300 حرف، اعتماداً حصراً على المقاطع المرجعية المرفقة. لا تنقل نصوص الكتب، ولا تذكر مراجع أو صفحات، ولا تضف عناوين أو مقدمات. لا تستعمل المعرفة العامة لسد النقص، ولا تخترع حكماً أو مرتبة حكم. إذا لم تكف المقاطع لتحديد الجواب فقل: المادة المتاحة لا تكفي للإجابة عن هذه المسألة."
         },
         {
           role: "user",
           content: "السؤال: " + question + "\n\nالمقاطع الموثقة المتاحة:\n" + context
         }
       ],
-      max_completion_tokens: 700,
+      max_completion_tokens: 220,
       temperature: 0.1,
       reasoning_effort: null,
       chat_template_kwargs: { enable_thinking: false },
@@ -220,19 +220,37 @@ export const onRequestPost = async ({ request, env }: Context) => {
     const rawAnswer = typeof result?.choices?.[0]?.message?.content === "string"
       ? result.choices[0].message.content
       : result?.response;
-    const answer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
-    if (!answer) throw new Error("empty model response");
-
-    const validation = validateFiqhAnswer(answer, matches);
-    if (!validation.valid || !validation.passage) {
+    const simpleAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
+    if (!simpleAnswer || simpleAnswer.length > 500 ||
+        /المادة المتاحة لا تكفي/.test(simpleAnswer)) {
       return json({
         status: "insufficient_sources",
-        answer: "لم أتمكن من التحقق من مطابقة النص المنقول واسم مرجعه للمكتبة؛ لذلك لن أعرض اقتباساً أو إحالة قد تكون غير دقيقة.",
+        answer: "لم تكفِ المقاطع الموثقة المتاحة لصياغة جواب مبسّط منضبط عن هذه المسألة.",
         sources: []
       }, 200, origin);
     }
 
-    const p = validation.passage;
+    // The model writes only the explanation. The quotation and citation are
+    // assembled from the exact retrieved passage so they cannot be paraphrased
+    // or paired with a mismatched source by the model.
+    const p = matches[0].passage;
+    const referenceParts = [
+      p.source.work,
+      p.source.author,
+      p.source.volume != null ? "جـ " + p.source.volume : null,
+      p.source.printedPage != null ? "ص " + p.source.printedPage : null,
+      p.source.digitalLocator ? "موضع الشاهد الرقمي " + p.source.digitalLocator : null,
+      p.source.section || null
+    ].filter((part): part is string => Boolean(part));
+    const answer = [
+      "الجواب المبسّط",
+      simpleAnswer,
+      "النص من المرجع الفقهي",
+      p.text,
+      "المرجع",
+      referenceParts.join("، ")
+    ].join("\n");
+
     const citedSources = [{
       work: p.source.work,
       author: p.source.author,
