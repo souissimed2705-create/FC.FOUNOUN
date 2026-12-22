@@ -115,7 +115,7 @@ test("allows verified printed pagination for one source when the other has only 
       }
     } }
   ];
-  const mixedReference = "مختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، موضع الشاهد الرقمي PageV01P022، فصل في أحكام الغسل\\n" +
+  const mixedReference = "مختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، موضع الشاهد الرقمي PageV01P022، فصل في أحكام الغسل\n" +
     "منح الجليل شرح مختصر خليل، محمد عليش، موضع الشاهد الرقمي PageV01P124، شرح واجبات الغسل";
   assert.equal(validateFiqhAnswer(answer(quote, mixedReference), mixed).valid, true);
 });
