@@ -31,7 +31,8 @@ function readWitness(relativePath) {
     if (!fs.existsSync(absolutePath)) {
       throw new Error("Missing source witness file: " + relativePath);
     }
-    sourceCache.set(absolutePath, fs.readFileSync(absolutePath, "utf8"));
+    const raw = fs.readFileSync(absolutePath, "utf8");
+    sourceCache.set(absolutePath, { raw, normalized: normalizeWitness(raw) });
   }
   return sourceCache.get(absolutePath);
 }
@@ -57,11 +58,11 @@ for (const relativePath of referencedFiles) {
     }
     const witness = readWitness(passage.source.sourceFile);
     const normalizedExcerpt = normalizeWitness(passage.text);
-    if (!normalizedExcerpt || !normalizeWitness(witness).includes(normalizedExcerpt)) {
+    if (!normalizedExcerpt || !witness.normalized.includes(normalizedExcerpt)) {
       throw new Error(`${relativePath}: excerpt ${passage.id} does not match its cited digital witness`);
     }
     const locatorMarkers = passage.source.digitalLocator.match(/PageV\d{2}P\d{3}/g) ?? [];
-    if (!locatorMarkers.length || !locatorMarkers.every(marker => witness.includes(marker))) {
+    if (!locatorMarkers.length || !locatorMarkers.every(marker => witness.raw.includes(marker))) {
       throw new Error(`${relativePath}: digital locator for ${passage.id} is absent from its cited witness`);
     }
     if (passage.reviewStatus !== "pending" || passage.scholarlyReviewStatus !== "pending") {
