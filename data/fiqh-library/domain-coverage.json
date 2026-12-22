@@ -1263,7 +1263,17 @@
           "offset": 335610
         }
       ],
-      "minahLocatorStatus": "keyword-hits-only-not-verified"
+      "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "hajj-minah-proxy-for-living-person-openiti",
+          "file": "data/fiqh-library/candidates/hajj-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-03.txt",
+          "sourceLines": "",
+          "digitalLocator": "PageV02P212–PageV02P213",
+          "reviewStatus": "pending"
+        }
+      ]
     },
     {
       "id": "marriage",
@@ -3473,7 +3483,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/hajj-passages.json"
       ],
-      "candidateCount": 6,
+      "candidateCount": 7,
       "verifiedCount": 0,
       "status": "pending-review"
     },
