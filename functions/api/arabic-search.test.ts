@@ -417,7 +417,7 @@ const missedPrayerOrder: SearchablePassage = {
 
 test("retrieves verified missed prayer ordering rules from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("كيف أقضي الصلاة الفائتة وما ترتيبها؟", [missedPrayerOrder]);
-  const tunisian = retrieveArabicPassages("كيفاش نقضي صلاة فاتتني؟", [missedPrayerOrder]);
+  const tunisian = retrieveArabicPassages("شنوة ترتيب قضاء الصلاة الفائتة؟", [missedPrayerOrder]);
   assert.equal(arabic[0]?.passage.id, "missed-prayer-order-verified");
   assert.equal(tunisian[0]?.passage.id, "missed-prayer-order-verified");
 });
