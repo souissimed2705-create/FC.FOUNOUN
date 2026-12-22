@@ -50,3 +50,33 @@ for (const [domain, entry] of Object.entries(coverage.candidateCoverage ?? {})) 
   }
 }
 console.log(`Validated ${referencedFiles.size} candidate files; all passages remain pending and coverage counts match.`);
+
+
+const catalogPath = path.join(root, "data/fiqh-library/catalog.json");
+const planPath = path.join(root, "data/fiqh-library/extraction-plan.json");
+const corpusPath = path.join(root, "public/fiqh-library/verified-passages.json");
+const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+const plan = JSON.parse(fs.readFileSync(planPath, "utf8"));
+const corpus = JSON.parse(fs.readFileSync(corpusPath, "utf8"));
+const requiredWorks = ["مختصر خليل", "منح الجليل شرح مختصر خليل"];
+
+if (catalog.policy.primaryText !== requiredWorks[0] ||
+    catalog.policy.primaryCommentary !== requiredWorks[1] ||
+    catalog.policy.teachingReference !== null) {
+  throw new Error("Catalog must define only Mukhtasar Khalil and Minah al-Jalil as answer sources.");
+}
+if (plan.approvedSources?.length !== 2 ||
+    !requiredWorks.every(work => plan.approvedSources.some(source => source.title === work))) {
+  throw new Error("Extraction plan must approve exactly the two agreed answer sources.");
+}
+const legacyAshal = catalog.sources?.find(source => source.id === "ashal-al-masalik-khizanah");
+if (legacyAshal && (legacyAshal.answerEligibility !== "excluded" ||
+    legacyAshal.role !== "legacy-reference-not-approved-for-ask-in-din")) {
+  throw new Error("Ashal al-Masalik must remain explicitly excluded from answer generation.");
+}
+if (corpus.status !== "not-ready" ||
+    !Array.isArray(corpus.passages) ||
+    corpus.passages.some(passage => passage.reviewStatus !== "pending")) {
+  throw new Error("Operational corpus must stay not-ready while any passage lacks scholarly approval.");
+}
+console.log("Validated two-source policy, legacy-source exclusion, and closed scholarly-review gate.");
