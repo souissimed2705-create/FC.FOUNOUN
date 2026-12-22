@@ -2432,7 +2432,24 @@
           "reviewStatus": "pending"
         }
       ],
-      "khalilSectionMapStatus": "automatic-pending-review"
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "finance-minah-loan-types-and-repayment-openiti",
+          "file": "data/fiqh-library/candidates/finance-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-10.txt",
+          "digitalLocator": "PageV05P400–PageV05P402",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "finance-minah-setoff-definition-and-conditions-openiti",
+          "file": "data/fiqh-library/candidates/finance-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-10.txt",
+          "digitalLocator": "PageV05P409–PageV05P411",
+          "reviewStatus": "pending"
+        }
+      ],
+      "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review"
     },
     {
       "id": "oaths",
