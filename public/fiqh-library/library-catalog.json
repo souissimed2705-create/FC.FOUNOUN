@@ -22,7 +22,7 @@
       "inventory": {
         "sections": 177,
         "nonEmptySections": 155,
-        "reviewedSections": 9,
+        "reviewedSections": 8,
         "partiallyReviewedSections": 2
       },
       "note": "خمسة فصول راجعت شواهدها على مستوى الفصل، وفصلان فيهما شواهد جزئية فقط؛ بقية المقاطع المفهرسة لا تستخدم حتى المراجعة."
@@ -45,7 +45,7 @@
       "sourceLicense": "CC BY-NC-SA 4.0",
       "inventory": {
         "digitalSegments": 9,
-        "reviewedPassages": 15
+        "reviewedPassages": 14
       },
       "note": "ملفات نصية رقمية للمراجعة واستخراج الشواهد. لا تُعامل أسماء الملفات على أنها أرقام مجلدات مطبوعة، ولا تُخترع أرقام صفحات."
     }
