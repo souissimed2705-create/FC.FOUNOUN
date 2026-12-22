@@ -144,7 +144,8 @@
         "بلا قيد"
       ],
       "rights": "CC BY-NC-SA 4.0 — OpenITI attribution and share-alike required; non-commercial use only",
-      "verification": "طوبق النص مع public/fiqh-library/khalil-sections.json، المقطع khalil-004، ضمن نص باب الطهارة. الموضع الرقمي PageV01P015 مثبت في المصدر."
+      "verification": "طوبق النص مع public/fiqh-library/khalil-sections.json، المقطع khalil-004، ضمن نص باب الطهارة. الموضع الرقمي PageV01P015 مثبت في المصدر.",
+      "learnerExplanation": "**الماء المطلق** هو الماء الذي يصدق عليه اسم الماء من غير إضافة وصف يقيّده، بخلاف ماء الورد وماء الزهر ونحوهما. وهذا هو المقصود بالتعريف في هذا الموضع."
     },
     {
       "id": "minah-water-definition-openiti-0767",
@@ -203,7 +204,8 @@
         "الماء الذائب"
       ],
       "rights": "CC BY-NC-SA 4.0 — OpenITI attribution and share-alike required; non-commercial use only",
-      "verification": "طوبق النص حرفياً مع المقطع khalil-004 من public/fiqh-library/khalil-sections.json بعد إزالة فواصل السطور والعلامات الرقمية المضمنة. الموضع الرقمي PageV01P015 مثبت في النص."
+      "verification": "طوبق النص حرفياً مع المقطع khalil-004 من public/fiqh-library/khalil-sections.json بعد إزالة فواصل السطور والعلامات الرقمية المضمنة. الموضع الرقمي PageV01P015 مثبت في النص.",
+      "learnerExplanation": "يدخل في اسم **الماء المطلق** ماء البحر وماء المطر وماء العيون والآبار والغدران، وكذلك الندى الذي يجتمع على أوراق الشجر أو الزرع. ويدخل فيه أيضاً الماء الذي كان متجمداً ثم ذاب، كالثلج والجليد إذا ذابا. فالعبرة هنا ببقاء اسم الماء من غير قيد. وهذا الشاهد يبيّن أمثلة الماء المطلق، ولا يفصّل وحده أحكام الماء إذا خالطته نجاسة أو مادة أخرى."
     },
     {
       "id": "minah-water-sources-openiti-0767",
