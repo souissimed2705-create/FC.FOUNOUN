@@ -2778,7 +2778,17 @@
           "offset": 1402737
         }
       ],
-      "minahLocatorStatus": "keyword-hits-only-not-verified"
+      "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "food-minah-kitabbi-slaughter-for-muslim-openiti",
+          "file": "data/fiqh-library/candidates/food-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-04.txt",
+          "sourceLines": "2906–2927",
+          "digitalLocator": "PageV02P417–PageV02P418",
+          "reviewStatus": "pending"
+        }
+      ]
     },
     {
       "id": "vows",
@@ -3484,7 +3494,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/food-passages.json"
       ],
-      "candidateCount": 2,
+      "candidateCount": 4,
       "verifiedCount": 0,
       "status": "pending-review"
     },
