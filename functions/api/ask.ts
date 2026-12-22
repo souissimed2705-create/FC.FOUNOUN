@@ -209,6 +209,8 @@ export const onRequestPost = async ({ request, env }: Context) => {
       ],
       max_completion_tokens: 700,
       temperature: 0.1,
+      reasoning_effort: null,
+      chat_template_kwargs: { enable_thinking: false },
       store: false
     }) as {
       response?: string;
