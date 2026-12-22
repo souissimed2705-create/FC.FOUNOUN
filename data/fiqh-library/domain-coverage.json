@@ -3496,7 +3496,7 @@
         "data/fiqh-library/candidates/oaths-passages.json",
         "data/fiqh-library/candidates/vows-passages.json"
       ],
-      "candidateCount": 6,
+      "candidateCount": 8,
       "verifiedCount": 0,
       "status": "pending-review"
     },
