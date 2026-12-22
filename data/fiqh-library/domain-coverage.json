@@ -1819,7 +1819,17 @@
           "offset": 6327104
         }
       ],
-      "minahLocatorStatus": "keyword-hits-only-not-verified"
+      "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "inheritance-minah-mother-third-and-uterine-siblings-openiti",
+          "file": "data/fiqh-library/candidates/inheritance-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-19.txt",
+          "sourceLines": "1398–1409",
+          "digitalLocator": "PageV09P606–PageV09P608",
+          "reviewStatus": "pending"
+        }
+      ]
     },
     {
       "id": "sales",
