@@ -517,3 +517,19 @@ test("retrieves verified Friday prayer obligation conditions from Arabic and Tun
   assert.equal(arabic[0]?.passage.id, "friday-obligation-verified");
   assert.equal(tunisian[0]?.passage.id, "friday-obligation-verified");
 });
+
+const congregationRules: SearchablePassage = {
+  id: "congregation-rules-verified",
+  text: "حكم صلاة الجماعة وفضلها وشروط الإمام والمأموم وموضع الصفوف ونية الاقتداء ومتابعة الإمام والمسبوق",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "الجماعة", "الإمامة", "الاقتداء"],
+  keywords: ["الإمام الراتب", "النافلة", "المسبوق", "الصف", "الركوع", "السجود"]
+};
+
+test("retrieves verified congregation prayer rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما حكم صلاة الجماعة وفضلها؟", [congregationRules]);
+  const tunisian = retrieveArabicPassages("شنوة حكم الجماعة والصلاة مع الإمام؟", [congregationRules]);
+  assert.equal(arabic[0]?.passage.id, "congregation-rules-verified");
+  assert.equal(tunisian[0]?.passage.id, "congregation-rules-verified");
+});
