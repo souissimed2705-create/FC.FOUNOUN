@@ -421,3 +421,19 @@ test("retrieves verified missed prayer ordering rules from Arabic and Tunisian q
   assert.equal(arabic[0]?.passage.id, "missed-prayer-order-verified");
   assert.equal(tunisian[0]?.passage.id, "missed-prayer-order-verified");
 });
+
+const prostrationRecitation: SearchablePassage = {
+  id: "prostration-recitation-verified",
+  text: "سجدة التلاوة للقارئ والمستمع القاصد للتعلم وشروطها ومواضعها وحكم قراءتها في الفرض والنفل",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "سجدة التلاوة"],
+  keywords: ["آية السجدة", "قارئ", "مستمع", "تعلم", "المسجد"]
+};
+
+test("retrieves verified prostration of recitation rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما حكم سجدة التلاوة للقارئ والمستمع؟", [prostrationRecitation]);
+  const tunisian = retrieveArabicPassages("شنوة حكم سجدة التلاوة؟", [prostrationRecitation]);
+  assert.equal(arabic[0]?.passage.id, "prostration-recitation-verified");
+  assert.equal(tunisian[0]?.passage.id, "prostration-recitation-verified");
+});
