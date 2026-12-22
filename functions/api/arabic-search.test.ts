@@ -389,3 +389,19 @@ test("retrieves verified disliked prayer acts from Arabic and Tunisian questions
   assert.equal(arabic[0]?.passage.id, "prayer-disliked-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-disliked-verified");
 });
+
+const prayerStandingIllness: SearchablePassage = {
+  id: "prayer-standing-illness-verified",
+  text: "القيام في الفرض واجب للقادر ثم الاستناد والجلوس والاضطجاع والإيماء عند العجز أو الضرر",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "القيام", "صلاة المريض", "الإيماء"],
+  keywords: ["عجز", "مرض", "مشقّة", "ركوع", "سجود"]
+};
+
+test("retrieves verified standing and illness prayer rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("كيف يصلي المريض إذا عجز عن القيام؟", [prayerStandingIllness]);
+  const tunisian = retrieveArabicPassages("كان المريض ما ينجمش يوقف، كيفاش يصلي؟", [prayerStandingIllness]);
+  assert.equal(arabic[0]?.passage.id, "prayer-standing-illness-verified");
+  assert.equal(tunisian[0]?.passage.id, "prayer-standing-illness-verified");
+});
