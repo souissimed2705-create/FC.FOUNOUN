@@ -501,3 +501,19 @@ test("retrieves verified Friday prayer validity conditions from Arabic and Tunis
   assert.equal(arabic[0]?.passage.id, "friday-validity-verified");
   assert.equal(tunisian[0]?.passage.id, "friday-validity-verified");
 });
+
+const fridayObligation: SearchablePassage = {
+  id: "friday-obligation-verified",
+  text: "تجب الجمعة على المكلف الحر الذكر بلا عذر المتوطن في بلد الجمعة وما يلحق به",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "الجمعة", "شروط وجوب الجمعة"],
+  keywords: ["مسافر", "إقامة", "النداء", "الزوال", "البلوغ"]
+};
+
+test("retrieves verified Friday prayer obligation conditions from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("على من تجب صلاة الجمعة؟", [fridayObligation]);
+  const tunisian = retrieveArabicPassages("شكون يلزمو يمشي للجمعة؟", [fridayObligation]);
+  assert.equal(arabic[0]?.passage.id, "friday-obligation-verified");
+  assert.equal(tunisian[0]?.passage.id, "friday-obligation-verified");
+});
