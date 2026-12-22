@@ -3322,7 +3322,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/hajj-passages.json"
       ],
-      "candidateCount": 4,
+      "candidateCount": 6,
       "verifiedCount": 0,
       "status": "pending-review"
     },
@@ -3330,7 +3330,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/marriage-passages.json"
       ],
-      "candidateCount": 4,
+      "candidateCount": 5,
       "verifiedCount": 0,
       "status": "pending-review"
     },
