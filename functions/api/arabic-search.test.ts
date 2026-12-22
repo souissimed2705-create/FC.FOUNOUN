@@ -197,3 +197,19 @@ test("retrieves verified wiping-over-footwear rules from Arabic and Tunisian que
   assert.equal(arabic[0]?.passage.id, "footwear-wiping-verified");
   assert.equal(tunisian[0]?.passage.id, "footwear-wiping-verified");
 });
+
+const tayammumRules: SearchablePassage = {
+  id: "tayammum-verified",
+  text: "التيمم طهارة صعيدية بالمسح على الوجه واليدين بنية عند فقد الماء أو العجز عن استعماله",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "التيمم"],
+  keywords: ["شروط", "فقد الماء", "العجز عن استعمال الماء", "يجوز"]
+};
+
+test("retrieves verified tayammum rules from Arabic and Tunisian queries", () => {
+  const arabic = retrieveArabicPassages("متى يجوز التيمم عند فقد الماء؟", [tayammumRules]);
+  const tunisian = retrieveArabicPassages("شنوة شروط التيمم ووقتاش يجوز؟", [tayammumRules]);
+  assert.equal(arabic[0]?.passage.id, "tayammum-verified");
+  assert.equal(tunisian[0]?.passage.id, "tayammum-verified");
+});
