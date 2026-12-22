@@ -325,3 +325,19 @@ test("retrieves verified qibla rules from Arabic and Tunisian questions", () => 
   assert.equal(arabic[0]?.passage.id, "qibla-direction-verified");
   assert.equal(tunisian[0]?.passage.id, "qibla-direction-verified");
 });
+
+const prayerPillars: SearchablePassage = {
+  id: "prayer-pillars-verified",
+  text: "فرائض الصلاة تكبيرة الإحرام والنية والفاتحة والقيام والركوع والسجود والطمأنينة وترتيب الأداء والسلام",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "فرائض الصلاة", "أركان الصلاة"],
+  keywords: ["تكبير", "نية", "فاتحة", "ركوع", "سجود", "سلام"]
+};
+
+test("retrieves verified prayer pillars from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما فرائض الصلاة وأركانها؟", [prayerPillars]);
+  const tunisian = retrieveArabicPassages("شنوة فرائض الصلاة؟", [prayerPillars]);
+  assert.equal(arabic[0]?.passage.id, "prayer-pillars-verified");
+  assert.equal(tunisian[0]?.passage.id, "prayer-pillars-verified");
+});
