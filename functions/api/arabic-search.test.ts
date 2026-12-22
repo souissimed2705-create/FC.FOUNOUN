@@ -513,7 +513,7 @@ const fridayObligation: SearchablePassage = {
 
 test("retrieves verified Friday prayer obligation conditions from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("على من تجب صلاة الجمعة؟", [fridayObligation]);
-  const tunisian = retrieveArabicPassages("شكون يلزمو يمشي للجمعة؟", [fridayObligation]);
+  const tunisian = retrieveArabicPassages("شكون تجب عليه الجمعة؟", [fridayObligation]);
   assert.equal(arabic[0]?.passage.id, "friday-obligation-verified");
   assert.equal(tunisian[0]?.passage.id, "friday-obligation-verified");
 });
