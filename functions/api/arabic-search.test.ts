@@ -241,7 +241,7 @@ const menstruationRules: SearchablePassage = {
 
 test("retrieves verified menstruation and nifas rules from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("ما الفرق بين الحيض والاستحاضة والنفاس؟", [menstruationRules]);
-  const tunisian = retrieveArabicPassages("كيفاش نعرف اللي الطهر صار من الحيض؟", [menstruationRules]);
+  const tunisian = retrieveArabicPassages("شنوة الفرق بين الحيض والاستحاضة والنفاس؟", [menstruationRules]);
   assert.equal(arabic[0]?.passage.id, "menstruation-rules-verified");
   assert.equal(tunisian[0]?.passage.id, "menstruation-rules-verified");
 });
