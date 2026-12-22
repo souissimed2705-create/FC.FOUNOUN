@@ -485,3 +485,19 @@ test("retrieves verified travel prayer rules from Arabic and Tunisian questions"
   assert.equal(arabic[0]?.passage.id, "travel-prayer-verified");
   assert.equal(tunisian[0]?.passage.id, "travel-prayer-verified");
 });
+
+const fridayValidity: SearchablePassage = {
+  id: "friday-validity-verified",
+  text: "شروط صحة الجمعة وقتها والخطبتان والجامع واستيطان البلد والجماعة والإمام الخطيب",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "الجمعة", "شروط صحة الجمعة"],
+  keywords: ["اثنا عشر", "الرحبة", "الطرق", "الخطبة", "المقيم"]
+};
+
+test("retrieves verified Friday prayer validity conditions from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما شروط صحة صلاة الجمعة؟", [fridayValidity]);
+  const tunisian = retrieveArabicPassages("شنوة شروط صحة الجمعة؟", [fridayValidity]);
+  assert.equal(arabic[0]?.passage.id, "friday-validity-verified");
+  assert.equal(tunisian[0]?.passage.id, "friday-validity-verified");
+});
