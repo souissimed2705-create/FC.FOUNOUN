@@ -272,3 +272,19 @@ test("missing KV rate-limit binding fails closed before model inference", async 
   assert.equal(response.status, 503);
   assert.equal(getAiCalls(), 0);
 });
+
+test("one approved book alone cannot enable readiness or answer a question", async () => {
+  const { env, getAiCalls } = environment([khalil]);
+  const readiness = await onRequestGet({
+    request: new Request("https://example.test/api/ask"),
+    env
+  });
+  const readyData = await readiness.json() as { ready: boolean; approvedSourcesCovered: number };
+  assert.equal(readyData.ready, false);
+  assert.equal(readyData.approvedSourcesCovered, 1);
+
+  const response = await onRequestPost({ request: postRequest(), env });
+  const answerData = await response.json() as { status: string };
+  assert.equal(answerData.status, "insufficient_sources");
+  assert.equal(getAiCalls(), 0);
+});
