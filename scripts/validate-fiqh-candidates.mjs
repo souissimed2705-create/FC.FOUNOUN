@@ -18,7 +18,7 @@ function normalizeWitness(value) {
     .replace(/\bms\d+\b/g, " ")
     .replace(/^#+\s*/gm, " ")
     .replace(/~~/g, " ")
-    .replace(/\s+/g, " ")
+    .replace(/\s+/g, "")
     .trim();
 }
 
