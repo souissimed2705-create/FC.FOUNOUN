@@ -17,7 +17,8 @@ export interface AnswerValidation {
   passage?: AnswerPassage;
 }
 
-const HEADINGS = ["الجواب المبسّط", "النص من المرجع الفقهي", "المرجع"];\nconst REQUIRED_WORKS = ["مختصر خليل", "منح الجليل شرح مختصر خليل"];
+const HEADINGS = ["الجواب المبسّط", "النص من المرجع الفقهي", "المرجع"];
+const REQUIRED_WORKS = ["مختصر خليل", "منح الجليل شرح مختصر خليل"];
 
 function compact(value: string) {
   return value.replace(/\s+/g, " ").trim();
