@@ -137,7 +137,7 @@ test("quotation and citation are assembled verbatim from the retrieved passage",
   assert.equal(data.status, "answered");
   assert.ok(data.answer.includes(khalil.text));
   assert.ok(data.answer.includes("مختصر خليل"));
-  assert.ok(data.answer.includes("PageV01P022–PageV01P023"));
+  assert.equal(data.answer.includes("PageV01P022–PageV01P023"), false);
   assert.equal(data.sources[0].work, "مختصر خليل");
 });
 
