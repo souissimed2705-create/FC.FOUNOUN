@@ -220,7 +220,11 @@ export const onRequestPost = async ({ request, env }: Context) => {
   ).join("\n\n");
 
   try {
-    const curatedExplanation = matches[0].passage.learnerExplanation?.trim();
+    const primaryMatch =
+      matches.find(({ passage: p }) => p.source.work === "مختصر خليل") || matches[0];
+    const curatedExplanation =
+      primaryMatch.passage.learnerExplanation?.trim() ||
+      matches.find(({ passage: p }) => p.learnerExplanation?.trim())?.passage.learnerExplanation?.trim();
     let simpleAnswer = curatedExplanation || "";
     if (!simpleAnswer) {
       const result = await env.AI.run(MODEL, {
@@ -259,26 +263,31 @@ export const onRequestPost = async ({ request, env }: Context) => {
     // Present the learner-friendly meaning only; do not reproduce the
     // original classical passage in the answer. Show a printed page only
     // when the corpus contains a verified printed-page value.
-    const p = matches[0].passage;
-    const referenceParts = [p.source.work];
-    if (p.source.printedPage) referenceParts.push("ص " + p.source.printedPage);
+    const p = primaryMatch.passage;
+    const citedSources = REQUIRED_WORKS.map(work => {
+      const match = matches.find(({ passage }) => passage.source.work === work);
+      if (!match) return null;
+      const source = match.passage;
+      return {
+        work: source.source.work,
+        author: source.source.author,
+        volume: source.source.volume ?? null,
+        printedPage: source.source.printedPage ?? null,
+        digitalLocator: source.source.digitalLocator ?? null,
+        section: source.source.section ?? null,
+        edition: source.source.edition ?? null,
+        url: source.source.url ?? null,
+        kind: source.kind
+      };
+    }).filter((source): source is NonNullable<typeof source> => source !== null);
+    const referenceParts = citedSources.map(source =>
+      source.work + (source.printedPage ? "، ص " + source.printedPage : "")
+    );
     const answer = [
       "الإجابة كما ورد معناها في نص من مرجع مختصر خليل",
       simpleAnswer,
       "المرجع: " + referenceParts.join("، ")
     ].join("\n");
-
-    const citedSources = [{
-      work: p.source.work,
-      author: p.source.author,
-      volume: p.source.volume ?? null,
-      printedPage: p.source.printedPage ?? null,
-      digitalLocator: p.source.digitalLocator ?? null,
-      section: p.source.section ?? null,
-      edition: p.source.edition ?? null,
-      url: p.source.url ?? null,
-      kind: p.kind
-    }];
     return json({
       status: "answered",
       answer,
