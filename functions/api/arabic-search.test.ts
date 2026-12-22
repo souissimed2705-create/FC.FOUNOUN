@@ -453,3 +453,19 @@ test("retrieves verified voluntary prayer rules from Arabic and Tunisian questio
   assert.equal(arabic[0]?.passage.id, "voluntary-prayer-verified");
   assert.equal(tunisian[0]?.passage.id, "voluntary-prayer-verified");
 });
+
+const imamSubstitution: SearchablePassage = {
+  id: "imam-substitution-verified",
+  text: "استخلاف الإمام عند العجز والرعاف وسبق الحدث وخوف تلف المال أو النفس واستخلاف الأقرب",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "الجماعة", "استخلاف الإمام"],
+  keywords: ["مأموم", "خليفة", "رعاف", "حدث", "عجز"]
+};
+
+test("retrieves verified imam substitution rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("متى يستخلف الإمام إذا عجز أثناء الصلاة؟", [imamSubstitution]);
+  const tunisian = retrieveArabicPassages("وقتاش الإمام ينجم يستخلف واحد يكمل الصلاة؟", [imamSubstitution]);
+  assert.equal(arabic[0]?.passage.id, "imam-substitution-verified");
+  assert.equal(tunisian[0]?.passage.id, "imam-substitution-verified");
+});
