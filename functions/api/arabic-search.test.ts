@@ -133,3 +133,19 @@ test("retrieves verified wudu sunnahs from Tunisian phrasing", () => {
   assert.equal(result.length, 1);
   assert.equal(result[0].passage.id, "wudu-sunnahs-verified");
 });
+
+const istinjaAdab: SearchablePassage = {
+  id: "istinja-adab-verified",
+  text: "آداب قضاء الحاجة والاستنجاء والاستبراء والاستجمار",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "آداب قضاء الحاجة", "الاستنجاء"],
+  keywords: ["قضاء الحاجة", "استنجاء", "استبراء", "الاستجمار"]
+};
+
+test("retrieves verified toilet etiquette from Arabic and Tunisian queries", () => {
+  const arabic = retrieveArabicPassages("ما آداب قضاء الحاجة والاستنجاء؟", [istinjaAdab]);
+  const tunisian = retrieveArabicPassages("شنوة آداب دخول بيت الراحة والاستنجاء؟", [istinjaAdab]);
+  assert.equal(arabic[0]?.passage.id, "istinja-adab-verified");
+  assert.equal(tunisian[0]?.passage.id, "istinja-adab-verified");
+});
