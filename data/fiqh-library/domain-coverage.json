@@ -3103,6 +3103,14 @@
           "sourceLines": "2235–2290",
           "digitalLocator": "PageV06P428–PageV06P429",
           "reviewStatus": "pending"
+        },
+        {
+          "id": "testimony-minah-witness-integrity",
+          "file": "data/fiqh-library/candidates/testimony-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-16.txt",
+          "sourceLines": "1174–1221",
+          "digitalLocator": "PageV08P386–PageV08P388",
+          "reviewStatus": "pending"
         }
       ]
     },
