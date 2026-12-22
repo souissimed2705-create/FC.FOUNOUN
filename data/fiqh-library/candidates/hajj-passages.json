@@ -153,6 +153,33 @@
         "أجرة الحج"
       ],
       "notes": "مقتطف متصل من شرح عليش عند PageV02P212–PageV02P213. لا يحسم الحكم منفرداً؛ يلزم ربطه بعبارة خليل المقابلة ومراجعة تفصيل الصور والأقوال قبل اعتماده."
+    },
+    {
+      "id": "hajj-khalil-proxy-for-living-person",
+      "text": "",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; verbatim excerpt",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام الحج والعمرة: النيابة في فرض الحج",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1168–1168",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P066"
+      },
+      "topics": [
+        "الحج",
+        "النيابة في الحج",
+        "الاستنابة",
+        "حج الفرض",
+        "الحج عن الحي"
+      ],
+      "notes": "مقتطف في منع استنابة الصحيح في فرض الحج؛ يقرأ مع تفصيل العجز والوصية والمرض والاستطاعة ولا يعمم على كل صور النيابة."
     }
   ],
   "reviewChecklist": [
