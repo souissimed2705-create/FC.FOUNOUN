@@ -1,4 +1,4 @@
-import { FormEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw } from 'lucide-react';
 
 type Source = {
@@ -28,6 +28,8 @@ export function AskInDin() {
   const [result, setResult] = useState<AskResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
 
   const checkAvailability = useCallback(async () => {
     setChecking(true);
@@ -47,6 +49,22 @@ export function AskInDin() {
   useEffect(() => {
     void checkAvailability();
   }, [checkAvailability]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const firstField = dialogRef.current?.querySelector<HTMLElement>(
+      'textarea:not([disabled]), button:not([disabled]), input:not([disabled])'
+    );
+    firstField?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus();
+      else triggerRef.current?.focus();
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -86,6 +104,7 @@ export function AskInDin() {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-[#176747] transition hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
@@ -105,6 +124,7 @@ export function AskInDin() {
           }}
         >
           <section
+            ref={dialogRef}
             className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-7"
             dir="rtl"
             role="dialog"
@@ -121,7 +141,10 @@ export function AskInDin() {
               if (focusable.length === 0) return;
               const first = focusable[0];
               const last = focusable[focusable.length - 1];
-              if (event.shiftKey && document.activeElement === first) {
+              if (!event.currentTarget.contains(document.activeElement)) {
+                event.preventDefault();
+                first.focus();
+              } else if (event.shiftKey && document.activeElement === first) {
                 event.preventDefault();
                 last.focus();
               } else if (!event.shiftKey && document.activeElement === last) {
@@ -183,10 +206,13 @@ export function AskInDin() {
               <textarea
                 id="ask-fiqh-question"
                 value={question}
-                onChange={event => setQuestion(event.target.value)}
+                onChange={event => {
+                  setQuestion(event.target.value);
+                  setResult(null);
+                  setError('');
+                }}
                 maxLength={1200}
                 rows={4}
-                autoFocus
                 placeholder="اكتب المسألة كما وقعت، واذكر التفاصيل التي قد تؤثر في الحكم..."
                 className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 outline-none transition focus:border-emerald-500 focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
                 required
