@@ -20,34 +20,31 @@ type TestPassage = {
 };
 
 const khalil: TestPassage = {
-  id: "khalil-ghusl-intention",
-  text: "وواجبه نية وموالاة كالوضوء",
+  id: "khalil-ghusl-obligations-openiti-0767",
+  text: "فرع في واجبات الغسل وواجبه نية وموالاة كالوضوء وإن نوت الحيض والجنابة أو أحدهما ناسية للآخر أو نوى الجنابة والجمعة أو نيابة عن الجمعة حصلا وإن نسي الجنابة أو قصد نيابة عنها انتفيا1 وتخليل شعر وضغث مضفوره لانقضه ودلك ولو بعد الماء أو بخرقة أو استنابة وإن تعذر سقط.",
   kind: "matn",
   reviewStatus: "verified",
   source: {
     work: "مختصر خليل",
     author: "خليل بن إسحاق الجندي",
-    volume: 1,
-    printedPage: 23,
-    digitalLocator: "PageV01P022",
-    section: "فصل الغسل"
+    digitalLocator: "PageV01P022–PageV01P023",
+    section: "فصل في أحكام الغسل"
   },
-  topics: ["الغسل", "فرائض الغسل"]
+  topics: ["الغسل", "واجبات الغسل", "النية", "الموالاة", "تخليل الشعر", "الدلك"]
 };
 
 const minah: TestPassage = {
-  id: "minah-ghusl-intention",
-  text: "يشرح منح الجليل وجوب النية والموالاة في الغسل",
+  id: "minah-ghusl-obligations-openiti-0767",
+  text: "ولما فرغ من موجبات الغسل شرع في واجباته فقال وواجبه أي الغسل والمفرد المضاف للضمير من صيغ العام فصح الإخبار بقوله نية وموالاة ك نية وموالاة الوضوء في كيفية النية وزمنها وسائر أحكامها بنية رفع الحدث الأكبر أو استباحة ممنوعة أو أداء فرضه وكونها عند أول مفعول وعدم ضرر إخراج بعض المستباحات أو نسيان موجب لا إخراجه",
   kind: "commentary",
   reviewStatus: "verified",
   source: {
     work: "منح الجليل شرح مختصر خليل",
-    author: "محمد بن أحمد عليش",
-    volume: 1,
-    printedPage: 120,
+    author: "محمد عليش",
+    digitalLocator: "PageV01P124–PageV01P125",
     section: "شرح واجبات الغسل"
   },
-  topics: ["الغسل", "فرائض الغسل", "النية"]
+  topics: ["الغسل", "واجبات الغسل", "النية", "الموالاة"]
 };
 
 function environment(
@@ -63,9 +60,9 @@ function environment(
         aiCalls += 1;
         modelInput = input;
         const answer = options.aiResponse ?? (
-          "الجواب المبسّط\nالنية واجبة في الغسل بحسب النص المعتمد.\n" +
-          "النص من المرجع الفقهي\nوواجبه نية وموالاة كالوضوء\n" +
-          "المرجع\nمختصر خليل، خليل بن إسحاق الجندي، ج 1، ص 23، موضع الشاهد الرقمي PageV01P022، فصل الغسل"
+          "الجواب المبسّط\nالنية والموالاة من واجبات الغسل، كما يذكر المتن المعتمد.\n" +
+          "النص من المرجع الفقهي\nفرع في واجبات الغسل وواجبه نية وموالاة كالوضوء\n" +
+          "المرجع\nمختصر خليل، خليل بن إسحاق الجندي، موضع الشاهد الرقمي PageV01P022–PageV01P023، فصل في أحكام الغسل"
         );
         return options.chatCompletion
           ? { choices: [{ message: { content: answer } }] }
@@ -127,7 +124,7 @@ test("a verified answer is returned only in the exact three-section contract", a
   assert.match(data.answer, /^الجواب المبسّط/);
   assert.ok(data.answer.indexOf("الجواب المبسّط") < data.answer.indexOf("النص من المرجع الفقهي"));
   assert.ok(data.answer.indexOf("النص من المرجع الفقهي") < data.answer.indexOf("المرجع"));
-  assert.equal(data.sources[0].digitalLocator, "PageV01P022");
+  assert.equal(data.sources[0].digitalLocator, "PageV01P022–PageV01P023");
   assert.equal(getAiCalls(), 1);
 });
 
