@@ -16,7 +16,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في أحكام البيع شروط الصحة واللزوم، انعقاد البيع",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "2500–2560",
+        "sourceLines": "2504–2505",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
         "digitalLocator": "PageV01P143"
@@ -41,7 +41,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في أحكام البيع، شروط المعقود عليه",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "2500–2560",
+        "sourceLines": "2520–2523",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
         "digitalLocator": "PageV01P143"
@@ -66,7 +66,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في أحكام البيع، موانع البيع",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "2500–2560",
+        "sourceLines": "2559–2562",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
         "digitalLocator": "PageV01P145"
@@ -91,7 +91,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "فصل في بيان أحكام القرض ومتعلقاته",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "2952–2970",
+        "sourceLines": "2954–2961",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
         "digitalLocator": "PageV01P164"
@@ -173,7 +173,7 @@
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات شاهد OpenITI",
         "section": "شرح تحريم هدية المقترض للمقرض واستثناء الهدية المعتادة أو السبب الطارئ",
         "sourceFile": "public/fiqh-library/minah-al-jalil/part-10.txt",
-        "sourceLines": "2246–2262",
+        "sourceLines": "2246–2252",
         "digitalLocator": "PageV05P402",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/1300AH",
