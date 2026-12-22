@@ -2754,7 +2754,18 @@
           "reviewStatus": "pending"
         }
       ],
-      "khalilSectionMapStatus": "automatic-pending-review"
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "sacrifice-minah-intro-scope-openiti",
+          "file": "data/fiqh-library/candidates/sacrifice-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-04.txt",
+          "sourceLines": "4032–4054",
+          "digitalLocator": "PageV02P464–PageV02P465",
+          "reviewStatus": "pending"
+        }
+      ],
+      "minahLocatorStatus": "specific-contiguous-passage-candidate-pending-scholarly-review"
     },
     {
       "id": "judiciary",
