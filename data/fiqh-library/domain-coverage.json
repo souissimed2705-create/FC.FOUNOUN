@@ -3204,7 +3204,25 @@
           "reviewStatus": "pending"
         }
       ],
-      "khalilSectionMapStatus": "automatic-pending-review"
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "manumission-minah-capacity-and-creditors",
+          "file": "data/fiqh-library/candidates/manumission-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-19.txt",
+          "digitalLocator": "PageV09P372–PageV09P373",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "manumission-minah-definition-tadbir-openiti",
+          "file": "data/fiqh-library/candidates/manumission-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-18.txt",
+          "sourceLines": "3525–3535",
+          "digitalLocator": "PageV09P420–PageV09P421",
+          "reviewStatus": "pending"
+        }
+      ],
+      "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review"
     },
     {
       "id": "misc",
