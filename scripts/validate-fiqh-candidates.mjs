@@ -60,7 +60,7 @@ for (const relativePath of referencedFiles) {
     if (!normalizedExcerpt || !normalizeWitness(witness).includes(normalizedExcerpt)) {
       throw new Error(`${relativePath}: excerpt ${passage.id} does not match its cited digital witness`);
     }
-    const locatorMarkers = passage.source.digitalLocator.match(/PageV\\d{2}P\\d{3}/g) ?? [];
+    const locatorMarkers = passage.source.digitalLocator.match(/PageV\d{2}P\d{3}/g) ?? [];
     if (!locatorMarkers.length || !locatorMarkers.every(marker => witness.includes(marker))) {
       throw new Error(`${relativePath}: digital locator for ${passage.id} is absent from its cited witness`);
     }
