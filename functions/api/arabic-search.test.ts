@@ -469,3 +469,19 @@ test("retrieves verified imam substitution rules from Arabic and Tunisian questi
   assert.equal(arabic[0]?.passage.id, "imam-substitution-verified");
   assert.equal(tunisian[0]?.passage.id, "imam-substitution-verified");
 });
+
+const travelPrayerRules: SearchablePassage = {
+  id: "travel-prayer-verified",
+  text: "أحكام صلاة السفر وقصر الصلاة أربعة برد ونية الإقامة وجمع الظهرين والمغرب والعشاء للمسافر",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصلاة", "صلاة السفر", "قصر الصلاة", "جمع الصلوات"],
+  keywords: ["مسافر", "مقيم", "أربعة برد", "السفر", "مطر", "جمع"]
+};
+
+test("retrieves verified travel prayer rules from Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("متى يقصر المسافر الصلاة ومتى يجمع؟", [travelPrayerRules]);
+  const tunisian = retrieveArabicPassages("شنوة شروط قصر الصلاة في السفر؟", [travelPrayerRules]);
+  assert.equal(arabic[0]?.passage.id, "travel-prayer-verified");
+  assert.equal(tunisian[0]?.passage.id, "travel-prayer-verified");
+});
