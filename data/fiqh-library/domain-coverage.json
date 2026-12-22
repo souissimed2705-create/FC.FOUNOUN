@@ -3314,7 +3314,18 @@
           "reviewStatus": "pending"
         }
       ],
-      "khalilSectionMapStatus": "automatic-pending-review"
+      "khalilSectionMapStatus": "automatic-pending-review",
+      "minahPassageCandidateRefs": [
+        {
+          "id": "jihad-minah-prisoner-ransom-openiti",
+          "file": "data/fiqh-library/candidates/jihad-passages.json",
+          "sourceFile": "public/fiqh-library/minah-al-jalil/part-05.txt",
+          "sourceLines": "1575–1577",
+          "digitalLocator": "PageV03P140",
+          "reviewStatus": "pending"
+        }
+      ],
+      "minahLocatorStatus": "specific-contiguous-passage-candidate-pending-scholarly-review"
     }
   ],
   "statusByDomain": "Khalil-177-sections-mapped; Minah-keyword-locators-candidate-only; no approved answer passages",
