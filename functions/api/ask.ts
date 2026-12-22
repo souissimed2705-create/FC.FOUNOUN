@@ -263,14 +263,16 @@ export const onRequestPost = async ({ request, env }: Context) => {
     const citedMatches = REQUIRED_WORKS.map(work =>
       matches.find(({ passage }) => passage.source.work === work)
     );
-    if (citedMatches.some(match => !match)) {
+    const exactMatches = citedMatches.filter(
+      (match): match is (typeof matches)[number] => Boolean(match)
+    );
+    if (exactMatches.length !== REQUIRED_WORKS.length) {
       return json({
         status: "insufficient_sources",
         answer: "لم تتوفر نصوص موثقة من المرجعين معاً لهذه المسألة؛ لذلك لن أنسب إليها حكماً.",
         sources: []
       }, 200, origin);
     }
-    const exactMatches = citedMatches as typeof matches;
     const quoteSection = exactMatches.map(({ passage }) =>
       passage.source.work + "\n" + passage.text
     ).join("\n\n");
