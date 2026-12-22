@@ -7,6 +7,7 @@ type TestPassage = {
   text: string;
   kind: "matn" | "commentary" | "teaching";
   reviewStatus: "verified" | "pending";
+  scholarlyReviewStatus: "approved" | "pending";
   source: {
     work: string;
     author: string;
@@ -24,6 +25,7 @@ const khalil: TestPassage = {
   text: "وواجبه نية وموالاة كالوضوء وإن نوت الحيض والجنابة أو أحدهما ناسية للآخر أو نوى الجنابة والجمعة أو نيابة عن الجمعة حصلا وإن نسي الجنابة أو قصد نيابة عنها انتفيا1 وتخليل شعر وضغث مضفوره لانقضه ودلك ولو بعد الماء أو بخرقة أو استنابة وإن تعذر سقط.",
   kind: "matn",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: {
     work: "مختصر خليل",
     author: "خليل بن إسحاق الجندي",
@@ -39,6 +41,7 @@ const minah: TestPassage = {
   text: "ولما فرغ من موجبات الغسل شرع في واجباته فقال وواجبه أي الغسل والمفرد المضاف للضمير من صيغ العام فصح الإخبار بقوله نية وموالاة ك نية وموالاة الوضوء في كيفية النية وزمنها وسائر أحكامها بنية رفع الحدث الأكبر أو استباحة ممنوعة أو أداء فرضه وكونها عند أول مفعول وعدم ضرر إخراج بعض المستباحات أو نسيان موجب لا إخراجه",
   kind: "commentary",
   reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
   source: {
     work: "منح الجليل شرح مختصر خليل",
     author: "محمد عليش",
@@ -247,6 +250,7 @@ test("teaching paraphrases cannot satisfy source coverage or be quoted", async (
     id: "khalil-teaching-summary",
     kind: "teaching",
     reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
     text: "تلخيص تعليمي: النية والموالاة من واجبات الغسل",
     source: {
       work: "مختصر خليل",
