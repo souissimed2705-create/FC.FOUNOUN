@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "خطة استخراج مكتبة الفقه المالكي",
-  "status": "planning-and-source-mapping; no claim of full-text ingestion",
+  "status": "two-source extraction and review plan; full scholarly review and operational corpus incomplete",
   "approvedSources": [
     {
       "id": "mukhtasar-khalil-matn",
@@ -16,61 +16,59 @@
       "author": "محمد بن أحمد عليش",
       "function": "شرح المتن وتحرير القيود والتفصيلات",
       "handling": "طبقة مستقلة للشرح، لا يدمج كلام الشارح في نص خليل."
-    },
-    {
-      "id": "ashal-al-masalik",
-      "title": "أسهل المسالك في مذهب الإمام مالك",
-      "author": "محمد البشار الرشيدي",
-      "function": "التقريب والتعليم والمقابلة",
-      "handling": "يستخدم للتعليم والاستئناس المنضبط، ولا يتجاوز تحرير خليل وشرح منح الجليل."
     }
   ],
   "domainOrder": [
+    "العقيدة",
     "الطهارة",
     "الصلاة",
     "الزكاة",
-    "الصيام",
+    "الصيام والاعتكاف",
     "الحج والعمرة",
-    "الأسرة",
-    "المعاملات المالية",
+    "النكاح والأسرة",
+    "الفرائض والوصايا",
+    "المعاملات والبيوع",
+    "الشركات والتمويل والديون",
     "الأيمان والنذور والكفارات",
-    "الأطعمة والذبائح",
+    "الأطعمة والذبائح والصيد",
+    "الأضحية والعقيقة",
     "القضاء والشهادات والحقوق",
-    "سائر أبواب الفقه"
+    "الجنايات والحدود والتعازير",
+    "العتق والتدبير والكتابة",
+    "أبواب فقهية أخرى"
   ],
   "workflow": [
-    "فحص ترخيص كل شاهد رقمي على حدة قبل إدخاله في corpus؛ لا ينتقل ترخيص متن خليل إلى منح الجليل أو أسهل المسالك.",
-    "حصر أبواب مختصر خليل وفهرستها كلها.",
-    "تحديد موضع كل باب في منح الجليل وتسجيل الجزء والصفحات المطبوعة.",
-    "استخراج المتن وحده، ثم شرح عليش وحده، وحفظ رابط الشاهد الرقمي.",
-    "مطابقة المواضع في أسهل المسالك حيث توجد مادة، وتسجيل بيانات الطبعة والصفحة.",
-    "تقسيم النص إلى وحدات قصيرة مرتبطة بمسألة واحدة، مع وسوم الباب والمسألة.",
-    "مراجعة نسبة النص والصفحات وحدود المتن والشرح، ثم مراجعة فقهية قبل الإتاحة.",
+    "فحص ترخيص كل شاهد رقمي على حدة قبل إدخاله في corpus؛ لا ينتقل ترخيص شاهد إلى شاهد آخر أو طبعة أخرى.",
+    "حصر أبواب مختصر خليل وفهرستها كلها، مع إبقاء التصنيف الآلي في حالة pending.",
+    "تحديد موضع كل باب ومسألة في منح الجليل وتسجيل الجزء والصفحة المطبوعة بعد التحقق من الطبعة.",
+    "استخراج متن خليل وحده، ثم شرح عليش وحده، وحفظ رابط الشاهد الرقمي وحدود النصين.",
+    "تقسيم النص إلى وحدات قصيرة متصلة مرتبطة بمسألة واحدة، مع وسوم الباب والمسألة.",
+    "مراجعة نسبة النص والصفحات وحدود المتن والشرح، ثم مراجعة فقهية بشرية مستقلة قبل الإتاحة.",
     "اختبار أسئلة من كل باب، وأسئلة لا يوجد لها جواب في المكتبة للتأكد من الامتناع."
   ],
   "answerContract": [
-    "كل سؤال فقهي مالكي مقبول من حيث الواجهة، ولا نحصر الأسئلة في الأبواب التي اكتمل استخراجها.",
-    "لا يجيب الموديل إلا اعتماداً على مقاطع مسترجعة من المصادر الثلاثة.",
-    "يذكر المصدر والمؤلف والجزء والصفحة أو موضع الباب متى تحقق ذلك.",
+    "تقبل الواجهة الأسئلة في جميع أبواب الفقه المالكي، لكن الإجابة تقتصر على المسائل التي اكتملت مادتها في المرجعين.",
+    "لا يجيب الموديل إلا اعتماداً على مقاطع مسترجعة ومعتمدة من مختصر خليل ومنح الجليل وحدهما.",
+    "يذكر المصدر والمؤلف والجزء والصفحة المطبوعة أو موضع الشاهد الرقمي بحسب ما تم التحقق منه، ويميز المتن من الشرح.",
     "إذا نقص النص أو تعارضت الدلالة أو كانت النازلة خارج المادة المتاحة، يصرح بعدم كفاية المراجع ولا يخترع حكماً.",
     "لا تخزين للأسئلة والأجوبة افتراضياً."
   ],
   "legalAndReuseCaution": "النص التراثي القديم قد يكون في الملك العام، لكن الطبعات المحققة والتفريغات الرقمية وقواعد البيانات قد تكون لها حقوق وشروط مستقلة. يجب فحص شروط كل شاهد رقمي والطبعة قبل نسخ نصوص واسعة إلى المستودع أو إتاحتها للجمهور.",
   "currentProgress": {
     "located": [
-      "شاهد رقمي لمنح الجليل ضمن المكتبة الشاملة",
-      "شاهد نصي قابل للتصفح لمنح الجليل على إسلام ويب",
-      "شاهد نصي لأسهل المسالك على الخزانة",
-      "بيانات طبعة أسهل المسالك وموضع باب الغسل"
+      "شاهد OpenITI لمختصر خليل، مع بيانات المصدر والترخيص",
+      "شاهد OpenITI لمنح الجليل، مع بيانات المصدر والترخيص وفهرس علامات الصفحات الرقمية"
     ],
     "extractedAndReviewed": "Full source witnesses have been imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers and provisional topic locators. Ashal al-Masalik has 86 CC BY-SA 4.0 Wikisource chapter locators; the ghusl chapter has been opened and text-checked, but the complete 86-chapter text is not yet imported. One ghusl cross-source candidate has been prepared, but is not legally or scholarly approved.",
-    "next": "Extract the remaining 81 Ashal al-Masalik chapters from the CC BY-SA Wikisource witness and compare the 86-chapter text against an older printed witness where available. Continue legal review and page verification for Khalil and Minah. Public answers remain disabled.",
+    "next": "استكمال الفهرسة الموضوعية لكل أبواب خليل، ثم تعيين مواضع منح الجليل المقابلة يدوياً من النص الكامل، واستخراج مقاطع منفصلة للمتن والشرح، والتحقق من الصفحات المطبوعة وحقوق الشواهد، ثم مراجعة فقهية بشرية واختبارات تغطية وامتناع. تبقى الإجابة العامة معطلة حتى ذلك الحين.",
     "licensedWitnesses": [
-      "مختصر خليل: شاهد OpenITI منفصل، 234 نصاً و176 باباً، ترخيص CC BY-NC-SA 4.0؛ يتطلب التزاماً بعدم الاستخدام التجاري والمشاركة بالمثل."
+      "مختصر خليل — شاهد OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil، ترخيص CC BY-NC-SA 4.0؛ يتطلب النسبة وعدم الاستخدام التجاري ومشاركة المشتقات بالمثل.",
+      "منح الجليل — شاهد OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1، ترخيص CC BY-NC-SA 4.0؛ مستقل عن أي تفريغ أو طبعة أخرى."
     ],
     "rightsBlockedOrUnconfirmed": [
-      "منح الجليل: موقع إسلام ويب يذكر حصوله على حقوق نشر كتبه، لكن لم يثبت إذن إعادة نشر النص الكامل في تطبيق مستقل.",
-      "أسهل المسالك: طبعة دار عمار المحققة والتفريغ الرقمي لا يحملان ترخيص إعادة استخدام واضحاً في البيانات المتاحة."
+      "شاهد OpenITI المستورد لمنح الجليل له سجل ترخيص CC BY-NC-SA 4.0؛ يجب الالتزام بشروط هذا الشاهد ونسبته، ولا يعني ذلك ترخيص نسخة إسلام ويب أو الشاملة أو طبعة أخرى.",
+      "شاهد إسلام ويب/الشاملة لمنح الجليل منفصل؛ لم يثبت إذن إعادة نشر نصه الكامل، فلا ينسخ بالجملة إلى التطبيق.",
+      "أسهل المسالك سجل تاريخي/مرجعي سابق غير معتمد في محرك اسأل في دينك؛ لا تُستخرج منه مادة للإجابة."
     ],
     "fullTextImported": [
       {
@@ -89,14 +87,6 @@
         "pageMarkers": 4919,
         "volumes": 9,
         "review": "all pending; page markers are digital locators"
-      },
-      {
-        "source": "أسهل المسالك — Wikisource",
-        "status": "86 chapter headings indexed; open CC BY-SA 4.0 witness located",
-        "path": "https://ar.wikisource.org/wiki/أسهل_المسالك_في_مذهب_الإمام_مالك",
-        "index": "data/fiqh-library/sources/ashal-al-masalik-wikisource-index.json",
-        "chapters": 86,
-        "review": "full text not yet imported; chapter headings pending review"
       }
     ],
     "crossSourceCandidates": [
@@ -114,8 +104,8 @@
         "status": "full OpenITI commentary imported in 19 parts; 4919 digital page markers; candidate topic locators; printed-page verification pending"
       },
       "ashal": {
-        "status": "86 TOC/page locators; 5 chapters text-imported and source-page checked under CC BY-SA 4.0; 81 chapters still need extraction; print comparison and scholarly review pending",
-        "path": "public/fiqh-library/ashal-al-masalik/selected-chapters.json"
+        "status": "legacy archival record only; excluded from the approved sources and from all answer generation",
+        "answerEligibility": "excluded"
       }
     }
   },
@@ -132,16 +122,27 @@
       "allowedForCorpus": "yes, only if the whole application/service remains non-commercial and share-alike terms are honored"
     },
     {
-      "source": "منح الجليل — Islamweb text library",
-      "status": "publication-rights-claimed-by-host; third-party republication permission not established",
-      "evidence": "Islamweb states that books in its Islamic library were published with rights obtained, but that statement does not itself grant this project permission to copy and redistribute the complete text.",
-      "allowedForCorpus": "do not mirror bulk text; use verified bibliographic locators and limited quotations where lawful, or obtain explicit permission"
+      "source": "منح الجليل — OpenITI witness",
+      "status": "conditional-permission",
+      "license": "CC BY-NC-SA 4.0",
+      "conditions": [
+        "استعمال غير تجاري فقط",
+        "إسناد واضح إلى OpenITI والمصدر والطبعة",
+        "إتاحة أي مادة مشتقة من النص بالترخيص نفسه"
+      ],
+      "allowedForCorpus": "yes, only if the whole application/service remains non-commercial and share-alike terms are honored; this permission applies only to the identified OpenITI witness"
     },
     {
-      "source": "أسهل المسالك — modern edited digital text",
-      "status": "modern edition and digital transcription rights not clarified",
-      "evidence": "The available digital record identifies Dar Ammar edition 1441/2020 and the editor, but no explicit reuse license was located.",
-      "allowedForCorpus": "do not copy the full modern edited text until permission/license is confirmed; use source references and limited quotations as permitted"
+      "source": "منح الجليل — Islamweb/Shamela witnesses",
+      "status": "separate-witness-reuse-not-established",
+      "evidence": "These are separate digital witnesses from the imported OpenITI text. A host's publication-rights statement does not grant this project permission to bulk-copy or redistribute them.",
+      "allowedForCorpus": "do not mirror bulk text unless explicit permission is obtained"
+    },
+    {
+      "source": "أسهل المسالك — legacy record",
+      "status": "excluded-from-answer-library",
+      "evidence": "The latest product decision limits the answer engine to Mukhtasar Khalil and Minah al-Jalil.",
+      "allowedForCorpus": "retain only as historical metadata; do not retrieve or cite in Ask in Din answers"
     }
   ]
 }
