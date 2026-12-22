@@ -27,7 +27,7 @@ for (const relativePath of referencedFiles) {
       throw new Error(`${relativePath}: passage lacks text/source or uses an unapproved work`);
     }
     worksInFile.add(passage.source.work);
-    if (!passage.source.author || !passage.source.sourceFile || !passage.source.digitalLocator) {
+    if (!passage.source.author || !passage.source.edition || !passage.source.section || !passage.source.license || !passage.source.sourceFile || !passage.source.digitalLocator) {
       throw new Error(`${relativePath}: incomplete source attribution/locator for ${passage.id}`);
     }
     if (passage.reviewStatus !== "pending" || passage.scholarlyReviewStatus !== "pending") {
