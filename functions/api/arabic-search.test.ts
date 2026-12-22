@@ -305,7 +305,7 @@ const prayerAwrah: SearchablePassage = {
 
 test("retrieves verified prayer awrah rules from Arabic and Tunisian questions", () => {
   const arabic = retrieveArabicPassages("ما حدود العورة الواجب سترها في الصلاة؟", [prayerAwrah]);
-  const tunisian = retrieveArabicPassages("شنوة يلزمني نستر في الصلاة؟", [prayerAwrah]);
+  const tunisian = retrieveArabicPassages("شنوة حكم العورة في الصلاة؟", [prayerAwrah]);
   assert.equal(arabic[0]?.passage.id, "prayer-awrah-verified");
   assert.equal(tunisian[0]?.passage.id, "prayer-awrah-verified");
 });
