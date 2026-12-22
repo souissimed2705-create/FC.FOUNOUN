@@ -112,3 +112,24 @@ test("retrieves examples of unrestricted water from Tunisian phrasing", () => {
   assert.equal(result.length, 1);
   assert.equal(result[0].passage.id, "water-sources-verified");
 });
+
+const wuduSunnahs: SearchablePassage = {
+  id: "wudu-sunnahs-verified",
+  text: "سنن الوضوء غسل اليدين أولا والمضمضة والاستنشاق والاستنثار ومسح وجهي الأذنين وتجديد مائهما ورد مسح الرأس وترتيب السنن",
+  reviewStatus: "verified",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الطهارة", "الوضوء", "سنن الوضوء"],
+  keywords: ["مضمضة", "استنشاق", "استنثار", "مسح الأذنين", "رد مسح الرأس"]
+};
+
+test("retrieves verified wudu sunnahs from a clear Arabic question", () => {
+  const result = retrieveArabicPassages("ما سنن الوضوء مثل المضمضة والاستنشاق؟", [wuduSunnahs]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].passage.id, "wudu-sunnahs-verified");
+});
+
+test("retrieves verified wudu sunnahs from Tunisian phrasing", () => {
+  const result = retrieveArabicPassages("شنوة سنن الوضوء والمضمضة والاستنشاق؟", [wuduSunnahs]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].passage.id, "wudu-sunnahs-verified");
+});
