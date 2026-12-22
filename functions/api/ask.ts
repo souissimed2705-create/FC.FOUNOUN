@@ -235,7 +235,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
           },
           {
             role: "user",
-            content: "السؤال: " + question + "\\n\\nالمقاطع الموثقة المتاحة:\\n" + context
+            content: "السؤال: " + question + "\n\nالمقاطع الموثقة المتاحة:\n" + context
           }
         ],
         max_completion_tokens: 900,
@@ -272,8 +272,8 @@ export const onRequestPost = async ({ request, env }: Context) => {
     }
     const exactMatches = citedMatches as typeof matches;
     const quoteSection = exactMatches.map(({ passage }) =>
-      passage.source.work + "\\n" + passage.text
-    ).join("\\n\\n");
+      passage.source.work + "\n" + passage.text
+    ).join("\n\n");
     const citedSources = exactMatches.map(({ passage }) => ({
       work: passage.source.work,
       author: passage.source.author,
@@ -293,7 +293,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       source.digitalLocator ? "موضع الشاهد الرقمي " + source.digitalLocator : null,
       source.section ? "الباب/المسألة: " + source.section : null,
       source.edition ? "الطبعة: " + source.edition : null
-    ].filter(Boolean).join("، ")).join("\\n");
+    ].filter(Boolean).join("، ")).join("\n");
     const answer = [
       "الجواب المبسّط",
       simpleAnswer,
@@ -301,7 +301,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       quoteSection,
       "المرجع",
       referenceSection
-    ].join("\\n");
+    ].join("\n");
     const validation = validateFiqhAnswer(answer, exactMatches);
     if (!validation.valid) {
       return json({
