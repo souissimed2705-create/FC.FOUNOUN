@@ -115,7 +115,7 @@ test("pending or not-ready corpus never invokes the model", async () => {
   assert.equal(getAiCalls(), 0);
 });
 
-test("a verified answer is returned only in the exact three-section contract", async () => {
+test("a verified answer includes a simple explanation, verbatim text from both books, and references", async () => {
   const { env, getAiCalls } = environment([khalil, minah]);
   const response = await onRequestPost({ request: postRequest(), env });
   const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string; digitalLocator?: string | null }> };
@@ -132,7 +132,7 @@ test("a verified answer is returned only in the exact three-section contract", a
   assert.equal(getAiCalls(), 1);
 });
 
-test("the displayed answer contains the learner explanation and reference, not the original passage", async () => {
+test("the displayed answer preserves the exact source passages after the learner explanation", async () => {
   const { env } = environment([khalil, minah], {
     aiResponse: "النية والموالاة من واجبات الغسل."
   });
