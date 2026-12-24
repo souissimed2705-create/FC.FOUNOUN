@@ -3605,7 +3605,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/finance-passages.json"
       ],
-      "candidateCount": 5,
+      "candidateCount": 6,
       "verifiedCount": 0,
       "status": "pending-review"
     },
