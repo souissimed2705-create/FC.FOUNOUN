@@ -41,7 +41,7 @@
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
         "section": "شرح نصاب زكاة الحرث",
         "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-03.txt",
-        "sourceLines": "111–120",
+        "sourceLines": "111–114",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/1300AH",
         "digitalLocator": "PageV02P026–PageV02P027"
@@ -59,7 +59,7 @@
     },
     {
       "id": "zakat-khalil-debt-and-loan-openiti",
-      "text": "وإنما يزكى دين إن كان أصله عينا بيده أو عرض تجارة وقبض عينا ولو بهبة أو إحالة كمل بنفسه ولو تلف المتم أو بفائدة جمعهما ملك وحول أو بمعدن على المنقول لسنة من أصله ولو قر بتأخيره إن كان عن كهبة أو أرش لا عن مشترى للقنية وباعه لأجل فلكل وعن إجارة أو عرض مفاد: قولان وحول المتم من التمام لا إن نقص بعد الوجوب ثم زكى المقبوض وإن قل",
+      "text": "وإنما يزكى دين إن كان أصله عينا بيده أو عرض تجارة وقبض عينا ولو بهبة أو إحالة كمل بنفسه ولو تلف المتم أو بفائدة جمعهما ملك وحول أو بمعدن على المنقول لسنة من أصله ولو قر بتأخيره إن كان عن كهبة أو أرش2 لا عن مشترى للقنية وباعه لأجل فلكل وعن إجارة أو عرض مفاد: قولان وحول المتم من التمام لا إن نقص بعد الوجوب ثم زكى المقبوض وإن قل",
       "kind": "matn",
       "reviewStatus": "pending",
       "scholarlyReviewStatus": "pending",
@@ -68,11 +68,12 @@
         "author": "خليل بن إسحاق الجندي المالكي",
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "زكاة الدين",
-        "sourceFile": "public/fiqh-library/khalil-sections.json",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
         "digitalLocator": "PageV01P056–PageV01P057",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
-        "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil"
+        "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
+        "sourceLines": "873–877"
       },
       "topics": [
         "الزكاة",
@@ -82,7 +83,8 @@
         "الدين غير المرجو",
         "قبض الدين"
       ],
-      "notes": "مقتطف من متن خليل في شروط زكاة الدين وتفاصيل أصله وقبضه. يلزم ضم شرح منح الجليل ومراجعة تمام النص والقيود قبل الاعتماد."
+      "notes": "مقتطف من متن خليل في شروط زكاة الدين وتفاصيل أصله وقبضه. يلزم ضم شرح منح الجليل ومراجعة تمام النص والقيود قبل الاعتماد.",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; footnote marker retained"
     },
     {
       "id": "zakat-minah-debt-and-loan-openiti",
@@ -95,11 +97,12 @@
         "author": "محمد بن أحمد عليش المالكي",
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات شاهد OpenITI",
         "section": "شرح زكاة الدين والقرض: الدين غير المرجو ودين القرض عند القبض",
-        "sourceFile": "public/fiqh-library/minah-al-jalil/part-03.txt",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-03.txt",
         "digitalLocator": "PageV02P060–PageV02P061",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/1300AH",
-        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1"
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
+        "sourceLines": "863–878"
       },
       "topics": [
         "الزكاة",
@@ -123,7 +126,7 @@
         "author": "محمد بن أحمد عليش المالكي",
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات شاهد OpenITI",
         "section": "شرح زكاة المال المدفوع قراضا وما يلحق به من القرض والتجر بأجر",
-        "sourceFile": "public/fiqh-library/minah-al-jalil/part-03.txt",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-03.txt",
         "sourceLines": "459–486",
         "digitalLocator": "PageV02P042–PageV02P043",
         "license": "CC BY-NC-SA 4.0",
