@@ -294,15 +294,15 @@
       "kind": "matn",
       "reviewStatus": "pending",
       "scholarlyReviewStatus": "pending",
-      "text": "المحارب: قاطع الطريق لمنع سلوك أو أخذ مال مسلم أو غيره على وجه يتعذر معه الغوث",
+      "text": "المحارب: قاطع الطريق لمنع سلوك أو أخذ مال مسلم أو غيره1: على وجه يتعذر معه الغوث",
       "source": {
         "work": "مختصر خليل",
         "author": "خليل بن إسحاق الجندي المالكي",
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في بيان حقيقة المحارب وأحكامه، تعريف الحرابة",
-        "sourceFile": "public/fiqh-library/khalil-sections.json",
-        "sourceLines": "4409–4420",
-        "digitalLocator": "PageV01P245",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "4410–4411",
+        "digitalLocator": "PageV01P244",
         "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
@@ -313,7 +313,8 @@
         "الحرابة",
         "قطع الطريق"
       ],
-      "notes": "مقتطف لتعريف المحارب؛ لا يستقل بتحديد العقوبة أو شروط الإثبات أو التوبة أو اختصاص الإمام."
+      "notes": "مقتطف لتعريف المحارب؛ لا يستقل بتحديد العقوبة أو شروط الإثبات أو التوبة أو اختصاص الإمام.",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only; footnote marker 1 retained"
     },
     {
       "id": "crimes-minah-hirabah-definition-openiti",
