@@ -6,11 +6,11 @@
   "passages": [
     {
       "id": "vows-khalil-definition",
-      "text": "النذر: التزام مسلم كلف ولو غضبان وإن قال: إلا أن يبدو لي أو أرى خيرا منه بخلاف إن شاء فلان فبمشيئته وإنما يلزم به ما ندب كلله علي أو علي ضحية وندب المطلق وكره المكرر",
+      "text": "النذر: التزام مسلم كلف ولو غضبان1 وإن قال: إلا أن يبدو لي أو أرى خيرا منه بخلاف إن شاء فلان فبمشيئته وإنما يلزم به ما ندب كلله علي أو علي ضحية وندب المطلق وكره المكرر",
       "kind": "matn",
       "reviewStatus": "pending",
       "scholarlyReviewStatus": "pending",
-      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only; footnote marker 1 retained",
       "source": {
         "work": "مختصر خليل",
         "author": "خليل بن إسحاق الجندي المالكي",
