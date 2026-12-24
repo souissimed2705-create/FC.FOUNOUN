@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "topic": "الوصايا والوقف والهبة: أحكام الإنشاء والملك والحوز وهبة الثواب",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "مقتطفات أولية من مختصر خليل وشرح منح الجليل فقط. هذه المقاطع لا تستقل بإجابة فقهية؛ يلزم استكمال السياق ومقابلة النص والموضع ومراجعة علمية بشرية قبل الاعتماد.",
+  "passages": [
+    {
+      "id": "waqf-khalil-validity-and-scope",
+      "text": "صح وقف مملوك وإن بأجرة ولو حيوانا ورقيقا: كعبد على مرضى لم يقصد ضرره وفي وقف: كطعام تردد على أهل للتملك: كمن سيولد وذمي وإن لم تظهر قربة أو يشترط تسليم غلته من ناظر ليصرفها أو ككتاب عاد إليه بعد صرفه في مصرف وبطل على مصرفه وبطل على معصية وحربي وكافر لكمسجد",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في بيان أحكام الوقف",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "3816–3823",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P211"
+      },
+      "topics": [
+        "الوقف",
+        "شروط الوقف",
+        "الموقوف"
+      ],
+      "notes": "مقتطف من صدر الباب فقط؛ لا يغطي شروط الحوز والمصرف والانقطاع والاستبدال وأحكام الناظر. pending ولا يعتمد وحده."
+    },
+    {
+      "id": "waqf-minah-definition-and-status-openiti",
+      "text": "في بيان أحكام الوقف وما يتعلق به صح وقف بفتح الواو وسكون القاف ابن عرفة الوقف مصدرا إعطاء منفعة شيء مدة وجوده لازما بقاؤه في ملك معطيها ولو تقديرا فتخرج عطية الذات والعارية والعمرى والعبد المخدم حياته يموت قبل موت ربه لعدم لزوم بقائه في ملك معطيه لجواز بيعه برضاه مع معطاه وقول ابن عبد السلام إعطاء منافع على سبيل التأبيد يبطل طرده بالمخدم حياته ولا يرد بأن جواز بيعه يمنع اندراجه تحت التأبيد لأن التأبيد إنما هو في الإعطاء وهو صادق على المخدم المذكور لا في لزوم بقائه في ملك معطيه",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات شاهد OpenITI",
+        "section": "في بيان أحكام الوقف وما يتعلق به: تعريف الوقف وحده",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-15.txt",
+        "sourceLines": "581–590",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
+        "digitalLocator": "PageV08P108–PageV08P109"
+      },
+      "topics": [
+        "الوقف",
+        "تعريف الوقف",
+        "ملك الواقف"
+      ],
+      "notes": "نقل متصل في تعريف الوقف مع تحرير حدّه؛ لم تُقابل بعد كل تفاصيله بالمتن ولا بالطبعة المطبوعة. جميعه pending."
+    },
+    {
+      "id": "hiba-khalil-definition-and-conditions",
+      "text": "الهبة: تمليك بلا عوض ولثواب الآخرة صدقة وصحت في كل مملوك ينقل ممن له تبرع بها وإن مجهولا أو كلبا ودينا وهو إبراء إن وهب لمن عليه وإلا فكالرهن ورهنا لم يقبض وأيسر راهنه أو رضي مرتهنه وإلا قضي بفكه إن كان مما يعجل وإلا بقي لبعد الأجل بصيغة أو مفهمها وإن بفعل",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام الهبة ومتعلقاتها",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "3859–3865",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P213"
+      },
+      "topics": [
+        "الهبة",
+        "تعريف الهبة",
+        "شروط الهبة"
+      ],
+      "notes": "صدر الباب فقط؛ لا يغطي الحوز والاعتصار وهبة الثواب وفوات الهبة وسائر الاستثناءات. pending."
+    },
+    {
+      "id": "hiba-minah-definition-and-distinction-openiti",
+      "text": "في بيان الهبة وأحكامها وما يتعلق بها الهبة أي حقيقتها شرعا تمليك لذات جنس يشمل الهبة والبيع ونحوه بلا عوض فصل مخرج البيع ونحوه أي لوجه المعطى بالفتح فقط أو له ولثواب الآخرة معا بقرينة ما بعده فصل مخرج الصدقة والتمليك لذات بلا عوض لثواب الله تعالى في الدار الآخرة صدقة ابن عرفة الهبة أحد أنواع العطية وهي تمليك متمول بغير عوض إنشاء فيخرج الإنكاح والحكم باستحقاق وارث إرثه ويدخل العارية والحبس والعمرى والهبة والصدقة",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات شاهد OpenITI",
+        "section": "في بيان الهبة وأحكامها وما يتعلق بها: تعريف الهبة وتمييزها من الصدقة",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-15.txt",
+        "sourceLines": "2189–2205",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
+        "digitalLocator": "PageV08P173–PageV08P174"
+      },
+      "topics": [
+        "الهبة",
+        "تعريف الهبة",
+        "الصدقة"
+      ],
+      "notes": "مقتطف متصل يحرر معنى الهبة والفرق بينها وبين الصدقة؛ يحتاج مراجعة اصطلاحات النص ومقابلته بالمتن قبل الاعتماد."
+    },
+    {
+      "id": "hiba-minah-reward-condition-openiti",
+      "text": "وجاز شرط الثواب أي العوض المالي على الموهوب له في نظير الهبة مقارنا لصيغة الهبة كوهبتك أو أعطيتك أو منحتك أو نحلتك هذا الشيء على أن تثيبني أو تعوضني أو ترد علي أو تكافئني وهو بيع في الحقيقة ابن يونس الهبة للثواب كالبيع في أكثر الحالات وإن لم يسم العوض عند الهبة أجازه العلماء على ما روي عن عمر رضي الله تعالى عنه وغيره وخالفت البيع في هذا",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات شاهد OpenITI",
+        "section": "شرح شرط الثواب في الهبة وهبة الثواب",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-15.txt",
+        "sourceLines": "3207–3213",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
+        "digitalLocator": "PageV08P213–PageV08P214"
+      },
+      "topics": [
+        "الهبة",
+        "هبة الثواب",
+        "العوض"
+      ],
+      "notes": "مقتطف يشرح شرط الثواب ويذكر تشبيه هبة الثواب بالبيع؛ لا يُستعمل لتصوير كل هبة على أنها معاوضة، ويلزم استكمال القيود والخلاف."
+    },
+    {
+      "id": "wasiyya-khalil-capacity-and-basic-validity",
+      "text": "صح إيصاء حر مميز مالك وإن سفيها أو صغيرا وهل إن لم يتناقص قوله أو أوصى بقربة؟ تأويلان وكافرا إلا بكخمر لمسلم لمن يصح تملكه كمن سيكون إن استهل ووزع لعدده بلفظ أو إشارة مفهمة وقبول المعين شرط بعد الموت فالملك له بالموت",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في بيان أحكام الوصية: أهلية الموصي والموصى له وقبول الوصية",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "4581–4585",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P256"
+      },
+      "topics": [
+        "الوصايا",
+        "أهلية الموصي",
+        "قبول الوصية"
+      ],
+      "notes": "صدر باب الوصية فقط؛ لا يغطي الثلث والوصية للوارث والرجوع وتنفيذ الوصية والوصي. pending."
+    },
+    {
+      "id": "wasiyya-minah-capacity-and-recommendation-openiti",
+      "text": "صح إيصاء حر فلا يصح إيصاء رق ولو بشائبة حرية وهذا بيان لحكمه بعد نزوله وسكت عن حكم القدوم عليه اللخمي وابن رشد حكمه الوجوب إن كان عليه دين ونحوه والندب وإن كان بقربة غير واجبة والحرمة إن كان بنحو النياحة والكراهة إن كان بمكروه أو في قليل مال والإباحة إن كان بمباح عبد الحق هو على ضربين واجب ومستحب فإن كان عليه أو له حق وجب وإلا استحب",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات شاهد OpenITI",
+        "section": "شرح أهلية الموصي وحكم الإيصاء",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-18.txt",
+        "sourceLines": "5415–5424",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
+        "digitalLocator": "PageV09P503"
+      },
+      "topics": [
+        "الوصايا",
+        "أهلية الموصي",
+        "حكم الإيصاء"
+      ],
+      "notes": "مقتطف متصل يشرح أهلية الموصي ويورد أحكام الإيصاء الخمسة في النقل المذكور؛ لا يستقل بتقرير جميع صور الوصية ولا يرفع الخلاف."
+    }
+  ],
+  "reviewChecklist": [
+    "مقابلة نصوص الوقف والهبة والوصية مع الطبعات المطبوعة وتوثيق صفحاتها؛ علامات PageV رقمية وليست أرقام صفحات مطبوعة مثبتة.",
+    "فصل متن خليل عن شرح عليش ومراجعة اتصال كل مقتطف وحدوده.",
+    "استكمال مسائل حوز الوقف وشروطه ومصارفه والنظر والاستبدال، وأحكام حوز الهبة والاعتصار وفواتها وهبة الثواب.",
+    "استكمال أحكام الوصية للوارث وزائد الثلث والرجوع وترتيب الحقوق والوصي قبل أي جواب تطبيقي.",
+    "تبقى جميع المقاطع pending حتى مراجعة علمية بشرية؛ لا تُنقل إلى corpus التشغيلي."
+  ]
+}
