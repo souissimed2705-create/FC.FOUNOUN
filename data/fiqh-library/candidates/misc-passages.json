@@ -16,8 +16,8 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في بيان إحياء الموات، تعريف الأرض الموات",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "3793–3815",
-        "digitalLocator": "PageV01P210–PageV01P211",
+        "sourceLines": "3794",
+        "digitalLocator": "PageV01P210",
         "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
@@ -27,7 +27,7 @@
         "الأرض الموات",
         "تعريف الموات"
       ],
-      "notes": "نُقل النص كما في التفريغ الرقمي، وفيه رسم OCR ظاهر لكلمة الاختصاص؛ لا يصح تصحيح الرسم أو اعتماد النص قبل المقابلة على شاهد مطبوع."
+      "notes": "صُحح موضع تعريف الأرض الموات إلى العبارة المحددة في متن خليل، دون توسيعها إلى بقية أحكام الإحياء؛ بقي pending."
     },
     {
       "id": "misc-minah-definition-of-mawat",
@@ -44,7 +44,8 @@
         "digitalLocator": "PageV08P072",
         "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
         "license": "CC BY-NC-SA 4.0",
-        "sourceUrl": "https://github.com/OpenITI/1300AH"
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "sourceLines": "6237–6259"
       },
       "topics": [
         "إحياء الموات",
@@ -53,7 +54,7 @@
         "الاختصاص",
         "إذن الإمام"
       ],
-      "notes": "ينقل عليش اختلافاً في تعريف الموات بين رواية ابن غانم وتعريف الأرض المنفكة عن الاختصاص، ثم يحرر ما يراه موافقاً لاصطلاح أهل المذهب. لا تختزل الخلاف إلى تعريف واحد قبل مراجعة الباب كاملاً."
+      "notes": "استُكمل شرح تعريف الموات ونقول ابن عرفة وابن رشد وابن الحاجب وابن شاس، ثم اعتراض أهل المذهب وتعقيب البناني في حريم العمارة والحمى والإقطاع؛ بقي pending."
     }
   ],
   "reviewChecklist": [
