@@ -3573,7 +3573,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/fasting-passages.json"
       ],
-      "candidateCount": 10,
+      "candidateCount": 12,
       "verifiedCount": 0,
       "status": "pending-review"
     },
@@ -3693,5 +3693,5 @@
       "status": "pending-review"
     }
   },
-  "candidateCoverageNotice": "Candidate counts are computed from the listed files and indicate extracted candidates only. All candidate passages remain pending and are excluded from the operational corpus. A file in a domain does not mean all topics in that domain are covered."
+  "candidateCoverageNotice": "Candidate counts are computed from the listed files and indicate extracted candidates only. All candidate passages remain pending and are excluded from the operational corpus. A file in a domain does not mean all topics in that domain are covered. Fasting candidates were expanded with two Minah al-Jalil contextual passages on intention and invalidators; this improves source pairing but does not complete the chapter."
 }
