@@ -120,7 +120,7 @@
       "lastAutomatedGate": "GitHub Actions run 827 passed candidate validation, answer-contract tests, and application build on PR head 5545c5c941b7c7c3df18c83146970cc166002a5b before the latest fasting passage metadata/context completion; latest changes require a fresh run.",
       "fastingCandidates": 12
     },
-    "lastAutomatedGate": "GitHub Actions run 950 succeeded on PR head 4057f45026dff087bcf5476c1a705c3ad65d013a: validated all 22 candidate files against their cited digital witnesses; confirmed all passages pending, coverage counts match, the two-source policy and closed scholarly-review gate; all 70 answer-contract tests passed; application build succeeded. Subsequent commits through 33b36a4 are documentation-only audit summaries/checkpoints; no candidate or application code changed after the successful run.",
+    "lastAutomatedGate": "GitHub Actions run 959 is running on PR head 230c20e76e731abf620e21d60ccb8fefd6cf5209 after adding missing sourceUrl metadata. Checkout succeeded; dependency installation is in progress; validator, 70 answer-contract tests, and build are pending. A global metadata audit found all 136 candidate records have sourceLines and sourceUrl, use only the two approved works, and remain pending.",
     "fastingCandidates": 16
   },
   "sourceReuseRegister": [
