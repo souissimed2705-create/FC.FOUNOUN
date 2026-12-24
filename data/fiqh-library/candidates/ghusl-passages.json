@@ -90,7 +90,7 @@
         "volume": 1,
         "section": "شرح موجبات الغسل، الشاهد الرقمي PageV01P120",
         "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
-        "sourceLines": "2443–2447",
+        "sourceLines": "2444–2447",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://openiti.org/documentation/",
         "fullTitle": "منح الجليل شرح على مختصر سيد خليل",
@@ -102,7 +102,7 @@
         "الغسل",
         "مغيب الحشفة"
       ],
-      "notes": "نص الشرح من الشاهد الرقمي مباشرة؛ لا تُثبت له صفحة مطبوعة في هذا الملف. بقي المقطع pending ويحتاج مراجعة فقهية مستقلة.",
+      "notes": "مقطع شرح خاص بوجوب غسل ظاهر الجسد بسبب مغيب الحشفة، مع قيود البلوغ وتغييب الحشفة كاملة وعدم اشتراط الإنزال. لا يمثل وحده جميع موجبات الغسل؛ بقي pending.",
       "scholarlyReviewStatus": "pending",
       "textVerificationStatus": "copied-verbatim-from-OpenITI-source-lines; original line wrapping normalized only"
     },
