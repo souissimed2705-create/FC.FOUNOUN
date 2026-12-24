@@ -6,7 +6,7 @@
   "passages": [
     {
       "id": "zakat-khalil-harvest-nisab",
-      "text": "وفي خمسة أوسق فأكثر وإن بأرض خراجية",
+      "text": "وفي خمسة أوسق2 فأكثر وإن بأرض خراجية",
       "kind": "matn",
       "reviewStatus": "pending",
       "source": {
@@ -26,9 +26,9 @@
         "نصاب الزروع والثمار",
         "خمسة أوسق"
       ],
-      "notes": "مقتطف من متن خليل في نصاب زكاة الحرث؛ لا يوضح وحده تفاصيل حساب الوسق ولا الأصناف ولا شروط الوجوب.",
+      "notes": "تم الاحتفاظ بعلامة الحاشية 2 بعد «أوسق» كما في شاهد OpenITI؛ يبقى المقطع pending للمراجعة العلمية.",
       "scholarlyReviewStatus": "pending",
-      "textVerificationStatus": "matched-to-OpenITI-source-lines; exact short matn segment"
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; footnote marker retained"
     },
     {
       "id": "zakat-minah-harvest-nisab",
