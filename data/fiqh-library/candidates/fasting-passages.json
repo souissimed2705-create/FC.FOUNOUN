@@ -297,10 +297,14 @@
         "sourceLines": "2403–2447",
         "license": "CC BY-NC-SA 4.0",
         "digitalLocator": "PageV02P126–PageV02P128",
-        "secondaryWitnessUrl": null
+        "secondaryWitnessUrl": null,
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "fullTitle": "منح الجليل شرح على مختصر سيد خليل"
       },
       "reviewStatus": "pending",
-      "scholarlyReviewStatus": "pending"
+      "scholarlyReviewStatus": "pending",
+      "kind": "commentary",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; line wrapping and whitespace normalized only; contextual audit pending"
     },
     {
       "id": "fasting-minah-invalidators-detail",
@@ -322,10 +326,14 @@
         "sourceLines": "2484–2531",
         "license": "CC BY-NC-SA 4.0",
         "digitalLocator": "PageV02P129–PageV02P131",
-        "secondaryWitnessUrl": null
+        "secondaryWitnessUrl": null,
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "fullTitle": "منح الجليل شرح على مختصر سيد خليل"
       },
       "reviewStatus": "pending",
-      "scholarlyReviewStatus": "pending"
+      "scholarlyReviewStatus": "pending",
+      "kind": "commentary",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; line wrapping and whitespace normalized only; contextual audit pending"
     }
   ],
   "reviewChecklist": [
