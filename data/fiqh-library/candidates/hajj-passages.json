@@ -6,7 +6,7 @@
   "passages": [
     {
       "id": "hajj-khalil-obligation",
-      "text": "فرض الحج وسنت العمرة مرة",
+      "text": "فرض الحج وسنت العمرة مرة1",
       "kind": "matn",
       "reviewStatus": "pending",
       "scholarlyReviewStatus": "pending",
@@ -16,7 +16,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في أحكام كتاب الحج والعمرة",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "1045–1286",
+        "sourceLines": "1049",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
         "digitalLocator": "PageV01P066"
@@ -40,7 +40,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في أحكام كتاب الحج والعمرة",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "1045–1286",
+        "sourceLines": "1054–1055",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
         "digitalLocator": "PageV01P066"
@@ -64,7 +64,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في أحكام كتاب الحج والعمرة، الوقوف بعرفة",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "1045–1286",
+        "sourceLines": "1116",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
         "digitalLocator": "PageV01P068"
@@ -112,11 +112,12 @@
         "author": "محمد بن أحمد عليش المالكي",
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، 9 مجلدات وفق بيانات شاهد OpenITI",
         "section": "شرح قول خليل في ركن الحج والوقوف بعرفة ووقت الوقوف",
-        "sourceFile": "public/fiqh-library/minah-al-jalil/part-03.txt",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-03.txt",
         "digitalLocator": "PageV02P253",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/1300AH",
-        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1"
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
+        "sourceLines": "5361–5374"
       },
       "topics": [
         "الحج",
@@ -130,7 +131,7 @@
     },
     {
       "id": "hajj-minah-proxy-for-living-person-openiti",
-      "text": "ومنَع بضم فكسر استنابة شخص صحيح أو مرجو الصحة مستطيع من إضافة المصدر لفاعله أي توكيله غيره في فعل حج فرض كحجة إسلام ولو على تراخيها لخوف الفوات أو حجة منذورة مكتفيا بفعل وكيله وإن استأجره فسدت وفسخت وإن أتم فله أجر مثله لا المسمى وإلا بأن استناب صحيح في نفل أو عاجز غير مرجو أو في عمرة سواء كان المستنيب صحيحا أو عاجزا اعتمر أم لا كره بضم فكسر أي التوكيل وإن استأجره صحت\n# سند اتفق أرباب المذاهب على أن الصحيح لا تجوز استنابته في فرض الحج والمذهب كراهتها في التطوع وإن وقعت صحت الإجارة ا ه\n# وتبعه ابن فرحون والتلمساني والقرافي والتادلي وغيرهم وأطلق غير سند منع النيابة في الحج ونحوه قول التوضيح فائدة من العبادات ما لا يقبل النيابة بإجماع كالإيمان بالله تعالى ومنها ما يقبلها إجماعا كالدعاء والصدقة ورد الديون والودائع واختلف في الصوم والحج والمذهب أنهما لا يقبلان النيابة\n# وفي الجلاب يكره استئجار المريض من يحج عنه فإن فعل مضى فاعتمد المصنف في منع استنابة الصحيح في الفرض وكراهتها في النفل قول سند وكراهتها عن المريض كلام الجلاب والمعتمد منع النيابة عن الحي مطلقا قاله الرماصي ولا فرق في النيابة بين كونها بأجرة أو تطوعا قاله الرماصي",
+      "text": "ومنع بضم فكسر استنابة شخص صحيح أو مرجو الصحة مستطيع من إضافة المصدر لفاعله أي توكيله غيره في فعل حج فرض كحجة إسلام ولو على تراخيها لخوف الفوات أو حجة منذورة مكتفيا بفعل وكيله وإن استأجره فسدت وفسخت وإن أتم فله أجر مثله لا المسمى وإلا بأن استناب صحيح في نفل أو عاجز غير مرجو أو في عمرة سواء كان المستنيب صحيحا أو عاجزا اعتمر أم لا كره بضم فكسر أي التوكيل وإن استأجره صحت\n# سند اتفق أرباب المذاهب على أن الصحيح لا تجوز استنابته في فرض الحج والمذهب كراهتها في التطوع وإن وقعت صحت الإجارة ا ه\n# وتبعه ابن فرحون والتلمساني والقرافي والتادلي وغيرهم وأطلق غير سند منع النيابة في الحج ونحوه قول التوضيح فائدة من العبادات ما لا يقبل النيابة بإجماع كالإيمان بالله تعالى ومنها ما يقبلها إجماعا كالدعاء والصدقة ورد الديون والودائع واختلف في الصوم والحج والمذهب أنهما لا يقبلان النيابة\n# وفي الجلاب يكره استئجار المريض من يحج عنه فإن فعل مضى فاعتمد المصنف في منع استنابة الصحيح في الفرض وكراهتها في النفل قول سند وكراهتها عن المريض كلام الجلاب والمعتمد منع النيابة عن الحي مطلقا قاله الرماصي ولا فرق في النيابة بين كونها بأجرة أو تطوعا قاله الرماصي",
       "kind": "commentary",
       "reviewStatus": "pending",
       "scholarlyReviewStatus": "pending",
@@ -139,11 +140,12 @@
         "author": "محمد بن أحمد عليش المالكي",
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، 9 مجلدات وفق بيانات شاهد OpenITI",
         "section": "شرح أحكام النيابة في فرض الحج عن الحي",
-        "sourceFile": "public/fiqh-library/minah-al-jalil/part-03.txt",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-03.txt",
         "digitalLocator": "PageV02P212–PageV02P213",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/1300AH",
-        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1"
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
+        "sourceLines": "4384–4403"
       },
       "topics": [
         "الحج",
