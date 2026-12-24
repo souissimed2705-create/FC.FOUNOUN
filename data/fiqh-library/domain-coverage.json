@@ -1699,7 +1699,10 @@
         "أصحاب الفروض والعصبات",
         "الحجب والعول والرد",
         "الوصايا والوقف",
-        "التركات والديون"
+        "التركات والديون",
+        "الوقف",
+        "الهبة",
+        "الوصايا"
       ],
       "khalilSectionRefs": [
         {
@@ -1871,8 +1874,41 @@
           "sourceLines": "1398–1409",
           "digitalLocator": "PageV09P606–PageV09P608",
           "reviewStatus": "pending"
+        },
+        {
+          "id": "waqf-minah-definition-and-status-openiti",
+          "file": "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-15.txt",
+          "sourceLines": "581–590",
+          "digitalLocator": "PageV08P108–PageV08P109",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "hiba-minah-definition-and-distinction-openiti",
+          "file": "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-15.txt",
+          "sourceLines": "2189–2205",
+          "digitalLocator": "PageV08P173–PageV08P174",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "hiba-minah-reward-condition-openiti",
+          "file": "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-15.txt",
+          "sourceLines": "3207–3213",
+          "digitalLocator": "PageV08P213–PageV08P214",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "wasiyya-minah-capacity-and-recommendation-openiti",
+          "file": "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-18.txt",
+          "sourceLines": "5415–5424",
+          "digitalLocator": "PageV09P503",
+          "reviewStatus": "pending"
         }
-      ]
+      ],
+      "candidateCoverageTopics": []
     },
     {
       "id": "sales",
@@ -3465,7 +3501,7 @@
   "citationRule": "لا يُذكر جزء أو صفحة إلا إذا تحققا من شاهد الطبعة/النص. يحفظ نص المتن منفصلاً عن الشرح وعن المادة التعليمية.",
   "privacy": "لا تخزين للأسئلة والأجوبة افتراضياً.",
   "cost": "Workers AI free quota only; no paid fallback; stop on quota exhaustion.",
-  "coverageMapGeneratedAt": "2026-12-21",
+  "coverageMapGeneratedAt": "2026-12-24",
   "coverageMapNotice": "روابط وحدات خليل وتصنيفات المجال آلية أولية لتوجيه المراجعة. نتائج منح الجليل مواضع بحث لفظية فقط، وليست أبواباً أو إحالات علمية معتمدة. تم تحديث أعداد المرشحات آلياً من ملفات JSON الفعلية؛ تبقى جميعها pending ولا يعني العدد مراجعة أو اعتماداً. وأضيف مقطع مرشح من منح الجليل في شرح ربا الفضل وربا النساء عند PageV04P492، وبقي pending. أضيفت مرشحات في السرقة من متن خليل وشرح منح الجليل، وبقيت جميعها pending.",
   "candidateCoverage": {
     "tahara": {
@@ -3543,9 +3579,10 @@
     },
     "inheritance": {
       "candidateFiles": [
-        "data/fiqh-library/candidates/inheritance-passages.json"
+        "data/fiqh-library/candidates/inheritance-passages.json",
+        "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json"
       ],
-      "candidateCount": 6,
+      "candidateCount": 13,
       "verifiedCount": 0,
       "status": "pending-review"
     },
