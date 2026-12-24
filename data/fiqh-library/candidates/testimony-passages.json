@@ -6,11 +6,11 @@
   "passages": [
     {
       "id": "testimony-khalil-witness-integrity",
-      "text": "العدل: حر مسلم عاقل بالغ بلا فسق وحجر وبدعة وإن تأول: كخارجي وقدري لم يباشر كبيرة أو كثير كذب أو صغيرة خسة وسفاهة ولعب نرد ذو مروءة",
+      "text": "العدل: حر مسلم عاقل بالغ بلا فسق وحجر وبدعة وإن تأول: كخارجي وقدري لم يباشر كبيرة أو كثير كذب1 أو صغيرة خسة وسفاهة ولعب نرد ذو مروءة",
       "kind": "matn",
       "reviewStatus": "pending",
       "scholarlyReviewStatus": "pending",
-      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only; footnote marker 1 retained in excerpt; adjacent footnote marker 2 lies after the excerpt boundary",
       "source": {
         "work": "مختصر خليل",
         "author": "خليل بن إسحاق الجندي المالكي",
