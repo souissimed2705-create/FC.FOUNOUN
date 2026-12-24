@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "خطة استخراج مكتبة الفقه المالكي",
-  "status": "two approved source witnesses imported; 130 candidate passages across 22 files and 18 coverage groups; automated validation and answer-contract tests and application build passed; scholarly review and operational corpus remain incomplete",
+  "status": "two approved source witnesses imported; 132 candidate passages across 22 files and 18 coverage groups; automated validation and answer-contract tests and application build passed; scholarly review and operational corpus remain incomplete",
   "approvedSources": [
     {
       "id": "mukhtasar-khalil-matn",
@@ -58,7 +58,7 @@
       "شاهد OpenITI لمختصر خليل، مع بيانات المصدر والترخيص",
       "شاهد OpenITI لمنح الجليل، مع بيانات المصدر والترخيص وفهرس علامات الصفحات الرقمية"
     ],
-    "extractedAndReviewed": "Full source witnesses are imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers. The candidate inventory currently contains 130 passages in 22 JSON files across 18 coverage groups. All candidates remain pending; the separate operational corpus contains 67 pending passages, zero scholarly approvals, and status not-ready. The 130 candidates are extracted records, not completed topic coverage or approved rulings.",
+    "extractedAndReviewed": "Full source witnesses are imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers. The candidate inventory currently contains 132 passages in 22 JSON files across 18 coverage groups. All candidates remain pending; the separate operational corpus contains 67 pending passages, zero scholarly approvals, and status not-ready. The 130 candidates are extracted records, not completed topic coverage or approved rulings.",
     "next": "تدقيق المقابلة العلمية لكل مقطع مرشح مع سياقه الكامل في المصدرين، وإكمال النظائر حيث تنقص، ثم التحقق من صفحات الطبعة المطبوعة وحقوق الشواهد، ومراجعة القيود ورتبة الحكم. يبدأ العمل بأبواب العبادات ذات الأسئلة المتكررة ثم المعاملات والأسرة والحقوق. لا يُنقل أي مقطع إلى corpus التشغيلي قبل اعتماد مستقل موثق، وتظل الإجابة العامة معطلة.",
     "licensedWitnesses": [
       "مختصر خليل — شاهد OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil، ترخيص CC BY-NC-SA 4.0؛ يتطلب النسبة وعدم الاستخدام التجاري ومشاركة المشتقات بالمثل.",
@@ -110,14 +110,15 @@
     "candidateInventory": {
       "candidateFiles": 22,
       "coverageGroups": 18,
-      "candidatePassages": 130,
+      "candidatePassages": 132,
       "scholarlyApproved": 0,
       "operationalCorpus": {
         "passages": 67,
         "status": "not-ready",
         "pending": 67
       },
-      "lastAutomatedGate": "GitHub Actions run 803 passed candidate validation, answer-contract tests, and application build on commit c22f082596f91644abdd107670f075e32f731d0c; later documentation-only commits have not yet had a new CI run."
+      "lastAutomatedGate": "GitHub Actions run 803 passed candidate validation, answer-contract tests, and application build on commit c22f082596f91644abdd107670f075e32f731d0c; later documentation-only commits have not yet had a new CI run.",
+      "fastingCandidates": 12
     }
   },
   "sourceReuseRegister": [
