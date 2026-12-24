@@ -9,15 +9,15 @@
       "kind": "matn",
       "reviewStatus": "pending",
       "scholarlyReviewStatus": "pending",
-      "text": "إنما يصح إعتاق مكلف بلا حجر وإحاطة دين ولغريمه رده أو بعضه إلا أن يعلم أو يطول أو يفيد مالا",
+      "text": "إنما يصح إعتاق مكلف بلا حجر وإحاطة دين ولغريمه رده أو بعضه إلا أن يعلم1 أو يطول أو يفيد مالا2",
       "source": {
         "work": "مختصر خليل",
         "author": "خليل بن إسحاق الجندي المالكي",
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في بيان أحكام الإعتاق ومتعلقاته، أهلية المعتق وحقوق الغرماء",
-        "sourceFile": "public/fiqh-library/khalil-sections.json",
-        "sourceLines": "4437–4483",
-        "digitalLocator": "PageV01P247",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "4438–4439",
+        "digitalLocator": "PageV01P246",
         "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
@@ -29,7 +29,8 @@
         "الدين",
         "حقوق الغرماء"
       ],
-      "notes": "مقتطف من صدر الباب؛ لا يستقل ببيان جميع صور الحجر أو شروط إعتاق الرقيق."
+      "notes": "مقتطف من صدر الباب؛ لا يستقل ببيان جميع صور الحجر أو شروط إعتاق الرقيق.",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only; footnote markers 1 and 2 retained"
     },
     {
       "id": "manumission-minah-capacity-and-creditors",
