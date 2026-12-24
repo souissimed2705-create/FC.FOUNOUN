@@ -103,6 +103,52 @@
       "date": "2026-12-21",
       "action": "Added exact Minah candidate locators for the ghusl sunnahs and intention commentary",
       "result": "Digital source lines inspected; sunnah excerpt cross-checked to printed p.128; intention excerpt remains digital-locator-only."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "Contextual review of the ghusl source passages and correction of a clipped Minah excerpt",
+      "result": "Compared Khalil lines 201–223 with Minah part-01 lines 2402–2600. Confirmed that the candidate on postpartum bleeding had stopped before Aliish's immediately following qualification: the preferred report for washing after childbirth without blood, the two reports, the explicit exclusion of istihada as an obligation, and the recommendation to wash at its cessation. Extended ghusl-minah-menstruation-postpartum to source lines 2478–2485, preserving the source wording. The passage remains pending; the discussion includes transmitted disagreement and is not a standalone fatwa."
     }
-  ]
+  ],
+  "reviewFindings": {
+    "status": "contextual-source-audit-only; no scholarly approval",
+    "date": "2026-12-24",
+    "findings": [
+      {
+        "candidateId": "ghusl-minah-menstruation-postpartum",
+        "sourceLines": "2478–2485",
+        "finding": "Extended the excerpt to include the commentary's connected qualifications on postpartum bleeding without blood, the two reports, istihada, and the recommendation at cessation. This prevents presenting only the opening sentence as the full commentary.",
+        "status": "pending"
+      },
+      {
+        "candidateId": "ghusl-minah-mani-emergence",
+        "sourceLines": "2410–2414",
+        "finding": "The excerpt explicitly begins with 'وقال البناني'; attribution to al-Bannani must remain explicit. It is not safe to display it as an unqualified standalone statement of Khalil or Aliish. The surrounding lines discuss the disagreement and require contextual review.",
+        "status": "pending"
+      },
+      {
+        "candidateId": "ghusl-minah-whole-body",
+        "sourceLines": "2443–2447",
+        "finding": "This is a specific commentary on the obligation associated with penetration, not a complete explanation of every cause of ritual bathing listed in Khalil's section.",
+        "status": "pending"
+      },
+      {
+        "candidateId": "ghusl-minah-sunnas-detail",
+        "sourceLines": "2587–2595",
+        "finding": "The passage explains washing the hands, the ear openings, rinsing the mouth and nose, and starting by removing impurity. Distinguish the sunnah wording from the commentary's separate statement about washing the rest of the ears.",
+        "status": "pending"
+      },
+      {
+        "candidateId": "ghusl-minah-intention-continuity-detail",
+        "sourceLines": "2532–2540",
+        "finding": "The passage explains intention and continuity by reference to the corresponding wudu rules; do not reduce it to a bare claim that all details are identical without retaining Aliish's qualifications.",
+        "status": "pending"
+      }
+    ],
+    "limitations": [
+      "PageV markers remain digital witness locators; printed pagination is recorded only where independently cross-checked.",
+      "The source comparison is a contextual editorial audit, not a formal scholarly ruling or approval.",
+      "All related passages remain pending and excluded from operational retrieval."
+    ]
+  }
 }
