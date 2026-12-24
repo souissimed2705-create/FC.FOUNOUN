@@ -71,8 +71,8 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "فصل في أحكام الرجعة، شروط الرجعة وصيغتها",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "2153–2176",
-        "digitalLocator": "PageV01P121–PageV01P122",
+        "sourceLines": "2154–2157",
+        "digitalLocator": "PageV01P121",
         "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
@@ -84,7 +84,7 @@
         "عدة الطلاق",
         "صيغة الرجعة"
       ],
-      "notes": "مقتطف في شروط الرجعة وصيغتها؛ لا يبين وحده أحكام النفقة والعدة وتنازع الزوجين وجميع الاستثناءات."
+      "notes": "ضُبط نطاق متن خليل في صيغة الرجعة إلى الأسطر التي تشمل القول مع النية، والنية المجردة على الأظهر، والقول ولو هزلاً، وعدم كفاية القول المحتمل أو الفعل وحده؛ بقي pending."
     },
     {
       "id": "divorce-minah-rujua-revocable-divorce-openiti",
@@ -98,10 +98,11 @@
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
         "section": "شرح أحكام رجعة المطلقة طلاقاً رجعياً: أهلية المرتجع والمعتدة وصيغة الرجعة",
         "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-07.txt",
-        "digitalLocator": "PageV04P178–PageV04P179",
+        "digitalLocator": "PageV04P178–PageV04P180",
         "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
         "license": "CC BY-NC-SA 4.0",
-        "sourceUrl": "https://github.com/OpenITI/1300AH"
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "sourceLines": "2932–2977"
       },
       "topics": [
         "الطلاق",
@@ -110,7 +111,7 @@
         "عدة الطلاق",
         "صيغة الرجعة"
       ],
-      "notes": "شرح عليش يحرر تعريف الرجعة وشروطها، ويفرق بين الرجعة في الظاهر والباطن عند الاكتفاء بالنية، ويعرض خلافاً؛ لا تختزل المسألة ولا تعتمد قبل مراجعة بقية الشرح."
+      "notes": "حدد نطاق شرح الرجعة من تعريفها والخلاف في حرمة التمتع بالرجعية إلى شروط المرتجع والمعتدة وصيغ الرجعة والنية، مع نقول ابن عرفة والحط وابن بشير واللخمي؛ بقي pending."
     },
     {
       "id": "divorce-khalil-iddah-counts-and-conditions",
@@ -124,8 +125,8 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في العدة: موجبات العدة وعدد الأقراء للحرة والأمة",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "2292–2325",
-        "digitalLocator": "PageV01P130–PageV01P131",
+        "sourceLines": "2295–2298",
+        "digitalLocator": "PageV01P129",
         "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH"
@@ -137,7 +138,7 @@
         "عدة الحرة والأمة",
         "الخلوة"
       ],
-      "notes": "مقتطف من باب العدة؛ لا يستقل بتفصيل عدة الوفاة والحمل والمفقود والآيسة والمستحاضة وجميع صور الخلوة."
+      "notes": "ضُبط موضع متن خليل في الخلوة الموجبة للعدة، وثلاثة أقراء الحرة وقرءي الأمة، وبيان الاستبراء؛ بقي pending."
     },
     {
       "id": "divorce-minah-iddah-counts-and-conditions-openiti",
@@ -154,7 +155,8 @@
         "digitalLocator": "PageV04P294–PageV04P296",
         "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
         "license": "CC BY-NC-SA 4.0",
-        "sourceUrl": "https://github.com/OpenITI/1300AH"
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "sourceLines": "5724–5782"
       },
       "topics": [
         "الطلاق",
@@ -164,7 +166,7 @@
         "الخلوة",
         "القرء"
       ],
-      "notes": "شرح متصل يتضمن تحرير الخلوة وشروطها، وأقوالاً في معنى القرء وهل هو الطهر أو الحيض، وتفاصيل في المعتادة؛ يجب إبقاء الخلاف والقيود وعدم اختزاله إلى قاعدة واحدة."
+      "notes": "حدد نطاق شرح العدة من الخلوة الموجبة لها إلى الأقراء والاستبراء واختلاف عادة الحيض وتأخره، مع النقول عن اللخمي وابن الحاجب وشراحه؛ بقي pending."
     }
   ],
   "reviewChecklist": [
