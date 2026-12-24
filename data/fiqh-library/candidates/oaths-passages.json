@@ -33,18 +33,18 @@
     },
     {
       "id": "oaths-minah-istithna",
-      "text": "وأفاد الاستثناء بكإلا وخلا وعدا وحاشا وليس ولا يكون وما في معناه من شرط وصفة كما لابن رشد وغاية وبدل بعض نحو والله لا أكلم زيدا إلا يوم كذا أو إن ضربني أو ابن عمرو أو إلى وقت كذا في الجميع أي جميع الأيمان بالله أو بعتق أو طلاق",
+      "text": "وأفاد الاستثناء بكإلا وخلا وعدا وحاشا وليس ولا يكون وما في معناه من شرط وصفة كما لابن رشد وغاية وبدل بعض نحو والله لا أكلم زيدا إلا يوم كذا أو إن ضربني أو ابن عمرو أو إلى وقت كذا أو لا أكلم الرجل ابن عمرو في الجميع أي جميع الأيمان بالله أو بعتق أو طلاق",
       "kind": "commentary",
       "reviewStatus": "pending",
       "scholarlyReviewStatus": "pending",
-      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; omitted intervening example restored",
       "source": {
         "work": "منح الجليل شرح مختصر خليل",
         "author": "محمد بن أحمد عليش المالكي",
         "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
         "section": "شرح باب اليمين: أنواع الاستثناء وشروطه",
-        "sourceFile": "public/fiqh-library/minah-al-jalil/part-04.txt",
-        "sourceLines": "4944–4974",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-04.txt",
+        "sourceLines": "4963–4966",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/1300AH",
         "digitalLocator": "PageV03P014–PageV03P015"
@@ -57,7 +57,7 @@
         "اليمين بالله",
         "اليمين بالطلاق"
       ],
-      "notes": "المقتطف يشرح صيغ الاستثناء وبعض متعلقاته، ويذكر امتداده إلى الأيمان بالله والعتق والطلاق. يجب استكمال شروط الاتصال والقصد والنطق وما بعد هذا الموضع."
+      "notes": "أعيد المثال الواقع في الشاهد بين «إلى وقت كذا» و«في الجميع»، وصُحح مسار الشاهد إلى ملف الجزء 4 الفعلي؛ يبقى pending للمراجعة العلمية."
     },
     {
       "id": "oaths-khalil-oath-expiation",
