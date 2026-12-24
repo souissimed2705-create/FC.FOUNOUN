@@ -1906,6 +1906,30 @@
           "sourceLines": "5415–5424",
           "digitalLocator": "PageV09P503",
           "reviewStatus": "pending"
+        },
+        {
+          "id": "wasiyya-minah-heir-prohibition-and-ijaza",
+          "file": "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-18.txt",
+          "sourceLines": "5660–5663",
+          "digitalLocator": "PageV09P512",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "wasiyya-minah-third-limit-and-execution-date",
+          "file": "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-18.txt",
+          "sourceLines": "5666–5669",
+          "digitalLocator": "PageV09P512–PageV09P513",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "wasiyya-minah-revocation-and-its-disputed-details",
+          "file": "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-18.txt",
+          "sourceLines": "5714–5743",
+          "digitalLocator": "PageV09P514–PageV09P516",
+          "reviewStatus": "pending"
         }
       ],
       "candidateCoverageTopics": []
@@ -3582,7 +3606,7 @@
         "data/fiqh-library/candidates/inheritance-passages.json",
         "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json"
       ],
-      "candidateCount": 13,
+      "candidateCount": 18,
       "verifiedCount": 0,
       "status": "pending-review"
     },
