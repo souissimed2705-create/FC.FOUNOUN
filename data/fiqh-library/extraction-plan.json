@@ -120,7 +120,7 @@
       "lastAutomatedGate": "GitHub Actions run 827 passed candidate validation, answer-contract tests, and application build on PR head 5545c5c941b7c7c3df18c83146970cc166002a5b before the latest fasting passage metadata/context completion; latest changes require a fresh run.",
       "fastingCandidates": 12
     },
-    "lastAutomatedGate": "GitHub Actions run 833 passed candidate validation, all 70 answer-contract tests, and application build on merge commit d70c84e2f380845523bd41d0a4e1badb3f06d73e (PR head 5545c5c941b7c7c3df18c83146970cc166002a5b). Later candidate additions and source corrections have been manually checked for the fasting file (16/16 excerpts and locators), but no current-head full CI run is yet confirmed.",
+    "lastAutomatedGate": "GitHub Actions run 861 on PR head 06908c870f5de8359872e46c6ab43ce77f7c9581 passed the full 22-file candidate validator, all 70 answer-contract tests, and application build. This run includes the 16 fasting candidates and the 136-candidate coverage inventory. Later ghusl excerpt extensions/corrections were manually rechecked against the same validator normalization (8/8), but were committed after run 861 and still need a fresh full CI run.",
     "fastingCandidates": 16
   },
   "sourceReuseRegister": [
