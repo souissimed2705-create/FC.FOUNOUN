@@ -70,8 +70,8 @@
         "author": "خليل بن إسحاق الجندي المالكي",
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في اليمين، اليمين المنعقدة وكفارتها",
-        "sourceFile": "public/fiqh-library/khalil-sections.json",
-        "sourceLines": "1364–1452",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1379–1383",
         "digitalLocator": "PageV01P082–PageV01P083",
         "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
         "license": "CC BY-NC-SA 4.0",
@@ -84,7 +84,7 @@
         "كفارة اليمين",
         "إطعام عشرة مساكين"
       ],
-      "notes": "مقتطف من سياق طويل في اليمين؛ لا يبين وحده شروط الحنث أو بقية خيارات الكفارة أو موانعها."
+      "notes": "مقتطف من سياق طويل في اليمين؛ لا يبين وحده شروط الحنث أو بقية خيارات الكفارة أو موانعها. صُحح مسار الشاهد من نسخة public القديمة إلى ملف OpenITI الفعلي داخل data/fiqh-library/sources؛ المقتطف بقي pending."
     },
     {
       "id": "oaths-minah-oath-expiation-openiti",
