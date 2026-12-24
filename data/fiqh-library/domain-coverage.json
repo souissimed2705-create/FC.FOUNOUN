@@ -3542,7 +3542,7 @@
   "privacy": "لا تخزين للأسئلة والأجوبة افتراضياً.",
   "cost": "Workers AI free quota only; no paid fallback; stop on quota exhaustion.",
   "coverageMapGeneratedAt": "2026-12-24",
-  "coverageMapNotice": "روابط وحدات خليل وتصنيفات المجال آلية أولية لتوجيه المراجعة. نتائج منح الجليل مواضع بحث لفظية فقط، وليست أبواباً أو إحالات علمية معتمدة. تم تحديث أعداد المرشحات آلياً من ملفات JSON الفعلية؛ تبقى جميعها pending ولا يعني العدد مراجعة أو اعتماداً. وأضيف مقطع مرشح من منح الجليل في شرح ربا الفضل وربا النساء عند PageV04P492، وبقي pending. أضيفت مرشحات في السرقة من متن خليل وشرح منح الجليل، وبقيت جميعها pending. أضيف مرشح مستقل من منح الجليل في رخصة الحامل والمرضع وأحكام الاستئجار، وبقي pending. أضيف شرح منح الجليل لثبوت رمضان برؤية الهلال أو إكمال شعبان وشروط الشهادة، وبقي pending. أضيف شرح منح الجليل في رؤية المنفرد ونقل الشهادة ورفعها للحاكم، وبقي pending.",
+  "coverageMapNotice": "روابط وحدات خليل وتصنيفات المجال آلية أولية لتوجيه المراجعة. نتائج منح الجليل مواضع بحث لفظية فقط، وليست أبواباً أو إحالات علمية معتمدة. تم تحديث أعداد المرشحات آلياً من ملفات JSON الفعلية؛ تبقى جميعها pending ولا يعني العدد مراجعة أو اعتماداً. وأضيف مقطع مرشح من منح الجليل في شرح ربا الفضل وربا النساء عند PageV04P492، وبقي pending. أضيفت مرشحات في السرقة من متن خليل وشرح منح الجليل، وبقيت جميعها pending. أضيف مرشح مستقل من منح الجليل في رخصة الحامل والمرضع وأحكام الاستئجار، وبقي pending. أضيف شرح منح الجليل لثبوت رمضان برؤية الهلال أو إكمال شعبان وشروط الشهادة، وبقي pending. أضيف شرح منح الجليل في رؤية المنفرد ونقل الشهادة ورفعها للحاكم، وبقي pending. أضيف شرح منح الجليل في يوم الشك وصوره والإمساك المؤقت للتحقق، وبقي pending.",
   "candidateCoverage": {
     "tahara": {
       "candidateFiles": [
@@ -3573,7 +3573,7 @@
       "candidateFiles": [
         "data/fiqh-library/candidates/fasting-passages.json"
       ],
-      "candidateCount": 15,
+      "candidateCount": 16,
       "verifiedCount": 0,
       "status": "pending-review"
     },
@@ -3693,5 +3693,5 @@
       "status": "pending-review"
     }
   },
-  "candidateCoverageNotice": "Candidate counts are computed from the listed files and indicate extracted candidates only. All candidate passages remain pending and are excluded from the operational corpus. A file in a domain does not mean all topics in that domain are covered. Fasting candidates were expanded with two Minah al-Jalil contextual passages on intention and invalidators; this improves source pairing but does not complete the chapter. Fasting candidates now include a Minah passage on pregnancy and breastfeeding; all remain pending. Added the Minah al-Jalil passage on establishing Ramadan and testimony conditions; all fasting candidates remain pending. Added Minah passage on single-witness sighting and transmission to authorities; all remain pending."
+  "candidateCoverageNotice": "Candidate counts are computed from the listed files and indicate extracted candidates only. All candidate passages remain pending and are excluded from the operational corpus. A file in a domain does not mean all topics in that domain are covered. Fasting candidates were expanded with two Minah al-Jalil contextual passages on intention and invalidators; this improves source pairing but does not complete the chapter. Fasting candidates now include a Minah passage on pregnancy and breastfeeding; all remain pending. Added the Minah al-Jalil passage on establishing Ramadan and testimony conditions; all fasting candidates remain pending. Added Minah passage on single-witness sighting and transmission to authorities; all remain pending. Added Minah commentary on day of doubt and conditional holding; all fasting candidates remain pending."
 }
