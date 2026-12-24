@@ -1938,6 +1938,14 @@
           "sourceLines": "1471–1481",
           "digitalLocator": "PageV09P612–PageV09P613",
           "reviewStatus": "pending"
+        },
+        {
+          "id": "wasiyya-minah-forms-of-revocation",
+          "file": "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-18.txt",
+          "sourceLines": "5741–5743",
+          "digitalLocator": "PageV09P515–PageV09P516",
+          "reviewStatus": "pending"
         }
       ],
       "candidateCoverageTopics": []
@@ -3614,7 +3622,7 @@
         "data/fiqh-library/candidates/inheritance-passages.json",
         "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json"
       ],
-      "candidateCount": 20,
+      "candidateCount": 21,
       "verifiedCount": 0,
       "status": "pending-review"
     },
