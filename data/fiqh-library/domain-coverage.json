@@ -1930,6 +1930,14 @@
           "sourceLines": "5714–5743",
           "digitalLocator": "PageV09P514–PageV09P516",
           "reviewStatus": "pending"
+        },
+        {
+          "id": "inheritance-minah-grandfather-with-siblings-detail",
+          "file": "data/fiqh-library/candidates/inheritance-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-19.txt",
+          "sourceLines": "1471–1481",
+          "digitalLocator": "PageV09P612–PageV09P613",
+          "reviewStatus": "pending"
         }
       ],
       "candidateCoverageTopics": []
@@ -3606,7 +3614,7 @@
         "data/fiqh-library/candidates/inheritance-passages.json",
         "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json"
       ],
-      "candidateCount": 18,
+      "candidateCount": 20,
       "verifiedCount": 0,
       "status": "pending-review"
     },
