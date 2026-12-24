@@ -1849,9 +1849,25 @@
       "minahLocatorStatus": "specific-contiguous-passage-candidates-pending-scholarly-review",
       "minahPassageCandidateRefs": [
         {
+          "id": "inheritance-minah-estate-rights-priority-openiti",
+          "file": "data/fiqh-library/candidates/inheritance-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-19.txt",
+          "sourceLines": "1164–1185",
+          "digitalLocator": "PageV09P596–PageV09P597",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "inheritance-minah-spouses-quarter-eighth-openiti",
+          "file": "data/fiqh-library/candidates/inheritance-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-19.txt",
+          "sourceLines": "1373–1386",
+          "digitalLocator": "PageV09P605–PageV09P606",
+          "reviewStatus": "pending"
+        },
+        {
           "id": "inheritance-minah-mother-third-and-uterine-siblings-openiti",
           "file": "data/fiqh-library/candidates/inheritance-passages.json",
-          "sourceFile": "public/fiqh-library/minah-al-jalil/part-19.txt",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-19.txt",
           "sourceLines": "1398–1409",
           "digitalLocator": "PageV09P606–PageV09P608",
           "reviewStatus": "pending"
