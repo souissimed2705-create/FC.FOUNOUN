@@ -6,7 +6,7 @@
   "passages": [
     {
       "id": "prayer-khalil-adhan-sunnah",
-      "text": "[سن الأذان لجماعة طلبت غيرها] في فرض وقتي ولو جمعة وهو مثنى ولو الصلاة خير من النوم مرجع الشهادتين بأرفع من صوته أولا مجزوم بلا فصل ولو بإشارة لكسلام وبنى إن لم يطل غير مقدم على الوقت إلا الصبح فبسدس الليل الأخير",
+      "text": "[سن الأذان لجماعة طلبت غيرها] في فرض وقتي ولو جمعة وهو مثنى ولو: الصلاة خير من النوم مرجع الشهادتين بأرفع من صوته أولا مجزوم بلا فصل ولو بإشارة لكسلام وبنى إن لم يطل غير مقدم على الوقت إلا الصبح فبسدس الليل الأخير",
       "kind": "matn",
       "reviewStatus": "pending",
       "source": {
@@ -28,7 +28,7 @@
       ],
       "notes": "تم الاحتفاظ بعلامتي القوسين المربعين اللتين تميزان العبارة المفسرة في شاهد OpenITI؛ يبقى المقطع pending للمراجعة العلمية.",
       "scholarlyReviewStatus": "pending",
-      "textVerificationStatus": "matched-to-OpenITI-source-lines; editorial square brackets retained"
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; editorial brackets and punctuation retained"
     },
     {
       "id": "prayer-minah-adhan-status",
