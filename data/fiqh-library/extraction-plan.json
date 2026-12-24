@@ -59,7 +59,7 @@
       "شاهد OpenITI لمنح الجليل، مع بيانات المصدر والترخيص وفهرس علامات الصفحات الرقمية"
     ],
     "extractedAndReviewed": "Full source witnesses are imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers. The candidate inventory currently contains 132 passages in 22 JSON files across 18 coverage groups. All candidates remain pending; the separate operational corpus contains 67 pending passages, zero scholarly approvals, and status not-ready. The 130 candidates are extracted records, not completed topic coverage or approved rulings.",
-    "next": "استكمال المراجعة السياقية لباب الصيام، بما يشمل بقية أحكام الهلال ويوم الشك ونقل الشهادة، ثم التحقق من كل مقتطف ومقابلته بمتن خليل وشرح منح الجليل. تبقى جميع المقاطع pending.",
+    "next": "استكمال تدقيق يوم الشك وأحكام الإمساك بعد ثبوت الشهر نهاراً، ثم مقابلة جميع مقاطع الصيام مع الشاهدين وتوثيق ما بقي من الفجوات. تبقى جميع المرشحات pending.",
     "licensedWitnesses": [
       "مختصر خليل — شاهد OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil، ترخيص CC BY-NC-SA 4.0؛ يتطلب النسبة وعدم الاستخدام التجاري ومشاركة المشتقات بالمثل.",
       "منح الجليل — شاهد OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1، ترخيص CC BY-NC-SA 4.0؛ مستقل عن أي تفريغ أو طبعة أخرى."
@@ -110,7 +110,7 @@
     "candidateInventory": {
       "candidateFiles": 22,
       "coverageGroups": 18,
-      "candidatePassages": 134,
+      "candidatePassages": 135,
       "scholarlyApproved": 0,
       "operationalCorpus": {
         "passages": 67,
@@ -120,7 +120,7 @@
       "lastAutomatedGate": "GitHub Actions run 827 passed candidate validation, answer-contract tests, and application build on PR head 5545c5c941b7c7c3df18c83146970cc166002a5b before the latest fasting passage metadata/context completion; latest changes require a fresh run.",
       "fastingCandidates": 12
     },
-    "lastAutomatedGate": "GitHub Actions run 827 passed candidate validation, answer-contract tests, and application build on PR head 5545c5c941b7c7c3df18c83146970cc166002a5b before the latest fasting source additions; current changes require a fresh run."
+    "lastAutomatedGate": "GitHub Actions run 833 passed candidate validation, all 70 answer-contract tests, and application build on merge commit d70c84e2f380845523bd41d0a4e1badb3f06d73e (PR head 5545c5c941b7c7c3df18c83146970cc166002a5b). Later fasting candidate additions and documentation updates have not yet been included in a verified run."
   },
   "sourceReuseRegister": [
     {
