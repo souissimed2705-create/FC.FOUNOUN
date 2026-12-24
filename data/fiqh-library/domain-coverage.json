@@ -2464,14 +2464,21 @@
         {
           "id": "finance-minah-loan-types-and-repayment-openiti",
           "file": "data/fiqh-library/candidates/finance-passages.json",
-          "sourceFile": "public/fiqh-library/minah-al-jalil/part-10.txt",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-10.txt",
           "digitalLocator": "PageV05P400–PageV05P402",
+          "reviewStatus": "pending"
+        },
+        {
+          "id": "finance-minah-loan-gifts-and-benefits-openiti",
+          "file": "data/fiqh-library/candidates/finance-passages.json",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-10.txt",
+          "digitalLocator": "PageV05P402–PageV05P406",
           "reviewStatus": "pending"
         },
         {
           "id": "finance-minah-setoff-definition-and-conditions-openiti",
           "file": "data/fiqh-library/candidates/finance-passages.json",
-          "sourceFile": "public/fiqh-library/minah-al-jalil/part-10.txt",
+          "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-10.txt",
           "digitalLocator": "PageV05P409–PageV05P411",
           "reviewStatus": "pending"
         }
