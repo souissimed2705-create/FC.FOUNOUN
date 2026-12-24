@@ -78,7 +78,7 @@
     },
     {
       "id": "hajj-khalil-prevention",
-      "text": "فإن منعه عدو أو فتنة أو حبس: لا بحق: بحج أو عمرة فله التحلل",
+      "text": "وإن منعه عدو أو فتنة أو حبس: لا بحق: بحج أو عمرة فله التحلل",
       "kind": "matn",
       "reviewStatus": "pending",
       "scholarlyReviewStatus": "pending",
@@ -88,7 +88,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "فصل في موانع الحج والعمرة بعد الإحرام",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "1045–1286",
+        "sourceLines": "1268",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
         "digitalLocator": "PageV01P076"
@@ -98,7 +98,8 @@
         "الإحصار",
         "موانع الحج"
       ],
-      "notes": "مقتطف قصير للتوجيه إلى موضع المراجعة، لا يغني عن قراءة السياق المتصل وشرح منح الجليل."
+      "notes": "تم تصحيح أول حرف من «فإن» إلى «وإن» وفق شاهد مختصر خليل، وتضييق موضع النقل إلى السطر الذي ورد فيه النص؛ يبقى pending للمراجعة العلمية.",
+      "textVerificationStatus": "matched-to-OpenITI-source-line; initial conjunction corrected"
     },
     {
       "id": "hajj-minah-arafah-presence-time-openiti",
