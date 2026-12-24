@@ -25,7 +25,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في أحكام الدماء والقصاص وما يتعلق بذلك",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "4144–4146",
+        "sourceLines": "4145–4147",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
         "digitalLocator": "PageV01P229"
@@ -78,7 +78,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في أحكام السرقة وما يتعلق بها؛ شروط السرقة الموجبة للحد وموانعها",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "4376–4408",
+        "sourceLines": "4377–4408",
         "digitalLocator": "PageV01P243–PageV01P244",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/0775AH",
@@ -111,7 +111,8 @@
         "digitalLocator": "PageV09P291",
         "license": "CC BY-NC-SA 4.0",
         "sourceUrl": "https://github.com/OpenITI/1300AH",
-        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1"
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
+        "sourceLines": "331–349"
       },
       "topics": [
         "الجنايات",
@@ -139,7 +140,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في حد الزنا ومتعلقاته، تعريف الزنا وشروطه",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "4334–4359",
+        "sourceLines": "4335",
         "digitalLocator": "PageV01P240",
         "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
         "license": "CC BY-NC-SA 4.0",
@@ -169,7 +170,8 @@
         "digitalLocator": "PageV09P244–PageV09P245",
         "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
         "license": "CC BY-NC-SA 4.0",
-        "sourceUrl": "https://github.com/OpenITI/1300AH"
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "sourceLines": "5584–5617"
       },
       "topics": [
         "الجنايات",
@@ -193,7 +195,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في أحكام السرقة وما يتعلق بها، قطع يد السارق وحسمها",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "4376–4408",
+        "sourceLines": "4377–4378",
         "digitalLocator": "PageV01P243",
         "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
         "license": "CC BY-NC-SA 4.0",
@@ -223,7 +225,8 @@
         "digitalLocator": "PageV09P291–PageV09P292",
         "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
         "license": "CC BY-NC-SA 4.0",
-        "sourceUrl": "https://github.com/OpenITI/1300AH"
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "sourceLines": "330–365"
       },
       "topics": [
         "الجنايات",
@@ -248,7 +251,7 @@
         "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م، وفق شاهد OpenITI",
         "section": "باب في بيان أحكام القذف، شروط القاذف والمقذوف",
         "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "sourceLines": "4360–4375",
+        "sourceLines": "4361–4362",
         "digitalLocator": "PageV01P242",
         "witness": "OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil",
         "license": "CC BY-NC-SA 4.0",
@@ -278,7 +281,8 @@
         "digitalLocator": "PageV09P268–PageV09P269",
         "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
         "license": "CC BY-NC-SA 4.0",
-        "sourceUrl": "https://github.com/OpenITI/1300AH"
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "sourceLines": "6152–6181"
       },
       "topics": [
         "الجنايات",
@@ -331,7 +335,8 @@
         "digitalLocator": "PageV09P334–PageV09P335",
         "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1",
         "license": "CC BY-NC-SA 4.0",
-        "sourceUrl": "https://github.com/OpenITI/1300AH"
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "sourceLines": "1396–1413"
       },
       "topics": [
         "الجنايات",
