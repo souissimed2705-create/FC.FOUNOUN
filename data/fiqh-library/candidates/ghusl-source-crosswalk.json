@@ -108,6 +108,11 @@
       "date": "2026-12-24",
       "action": "Contextual review of the ghusl source passages and correction of a clipped Minah excerpt",
       "result": "Compared Khalil lines 201–223 with Minah part-01 lines 2402–2600. Confirmed that the candidate on postpartum bleeding had stopped before Aliish's immediately following qualification: the preferred report for washing after childbirth without blood, the two reports, the explicit exclusion of istihada as an obligation, and the recommendation to wash at its cessation. Extended ghusl-minah-menstruation-postpartum to source lines 2478–2485, preserving the source wording. The passage remains pending; the discussion includes transmitted disagreement and is not a standalone fatwa."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "Extended clipped ghusl commentary candidates and rechecked all passages against source witnesses",
+      "result": "Extended ghusl-minah-sunnas-detail from lines 2587–2595 to 2587–2607 to include the connected rulings on removing impurity before washing, intention, wudu order, and delaying the feet; extended ghusl-minah-intention-continuity-detail from 2532–2540 to 2532–2553 to include combined intentions for janabah with menstruation/nifas or Friday/Eid/ihram; extended ghusl-minah-mani-emergence from 2410–2414 to 2410–2435 to preserve the connected disagreement and attributions; corrected ghusl-minah-whole-body to source lines 2444–2447. Applied the repository validator's witness normalization to the full ghusl candidate file: all 8/8 excerpts and digital locators match. All passages remain pending."
     }
   ],
   "reviewFindings": {
@@ -122,26 +127,26 @@
       },
       {
         "candidateId": "ghusl-minah-mani-emergence",
-        "sourceLines": "2410–2414",
-        "finding": "The excerpt explicitly begins with 'وقال البناني'; attribution to al-Bannani must remain explicit. It is not safe to display it as an unqualified standalone statement of Khalil or Aliish. The surrounding lines discuss the disagreement and require contextual review.",
+        "sourceLines": "2410–2435",
+        "finding": "The passage begins with an explicit attribution to al-Bannani and now preserves the connected discussion of the views attributed to سند, ابن مرزوق, and the later qualification attributed back to al-Bannani. Keep each attribution distinct; it is not an unqualified statement of Khalil or a single settled ruling.",
         "status": "pending"
       },
       {
         "candidateId": "ghusl-minah-whole-body",
-        "sourceLines": "2443–2447",
-        "finding": "This is a specific commentary on the obligation associated with penetration, not a complete explanation of every cause of ritual bathing listed in Khalil's section.",
+        "sourceLines": "2444–2447",
+        "finding": "This excerpt is specifically about the obligation to wash the body's exterior due to penetration, with conditions of maturity and complete glans insertion; it is not a complete explanation of every cause of ritual bathing listed in Khalil's section.",
         "status": "pending"
       },
       {
         "candidateId": "ghusl-minah-sunnas-detail",
-        "sourceLines": "2587–2595",
-        "finding": "The passage explains washing the hands, the ear openings, rinsing the mouth and nose, and starting by removing impurity. Distinguish the sunnah wording from the commentary's separate statement about washing the rest of the ears.",
+        "sourceLines": "2587–2607",
+        "finding": "Extended to include the connected discussion of removing impurity before washing, intention at washing the private part, consequences for wudu, and the order of washing the wudu limbs and feet. Distinguish the Sunnah wording from the separate obligatory washing of the remaining ear surfaces, and retain the cited disagreement about delaying the feet.",
         "status": "pending"
       },
       {
         "candidateId": "ghusl-minah-intention-continuity-detail",
-        "sourceLines": "2532–2540",
-        "finding": "The passage explains intention and continuity by reference to the corresponding wudu rules; do not reduce it to a bare claim that all details are identical without retaining Aliish's qualifications.",
+        "sourceLines": "2532–2553",
+        "finding": "Extended to include combined intentions for janabah with menstruation or nifas, and with Friday, Eid, or ihram washing; also includes the cases where janabah is forgotten or another washing is intended by substitution. Do not summarize all cases as identical to wudu.",
         "status": "pending"
       }
     ],
