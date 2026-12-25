@@ -59,7 +59,7 @@
       "شاهد OpenITI لمنح الجليل، مع بيانات المصدر والترخيص وفهرس علامات الصفحات الرقمية"
     ],
     "extractedAndReviewed": "Full source witnesses are imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers. The candidate inventory contains 146 passages in 22 JSON files across 18 coverage groups. The build generates a 10,075-passage search-only index (471 Khalil and 9,604 Minah). All 146 candidate and 105 operational passages remain pending; scholarly approvals are zero and the operational corpus status is not-ready. Automated exact digital-witness validation, 101 tests, and application build succeeded; this does not constitute scholarly approval.",
-    "next": "مواصلة المراجعة السياقية والعلمية للأبواب ذات الأولوية، ثم التحقق الحي من واجهة البحث في Preview، مع عدم تفعيل الإجابة قبل اعتماد الشواهد علمياً.",
+    "next": "التحقق من طلبات البحث الفعلية في Preview ومعالجة أي خلل في مسارات POST، ثم مواصلة تدقيق الأبواب الفقهية ذات الأولوية. لا تُفعّل الإجابة قبل اعتماد الشواهد علمياً.",
     "licensedWitnesses": [
       "مختصر خليل — شاهد OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil، ترخيص CC BY-NC-SA 4.0؛ يتطلب النسبة وعدم الاستخدام التجاري ومشاركة المشتقات بالمثل.",
       "منح الجليل — شاهد OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1، ترخيص CC BY-NC-SA 4.0؛ مستقل عن أي تفريغ أو طبعة أخرى."
@@ -112,10 +112,10 @@
         "status": "not-ready",
         "pending": 105
       },
-      "lastAutomatedGate": "GitHub Actions on commit d05f49ecb319249ff3f16d1ac2aa228681215955 succeeded: 22 candidate files and 146 unique passages validated against their cited digital witnesses (70 from Mukhtasar Khalil, 76 from Minah al-Jalil); coverage counts and two-source policy passed; 101 tests passed, 0 failed; application build succeeded; build generated 10,075 search-only passages (471 Khalil, 9,604 Minah). All 146 candidates and all 105 operational corpus passages remain pending; scholarly approvals remain zero and corpus status not-ready.",
+      "lastAutomatedGate": "GitHub Actions on commit 531c8bebf6f982e12b124187aa6d9db25931acdb succeeded: 22 candidate files and 146 unique passages validated against their cited digital witnesses (70 from Mukhtasar Khalil, 76 from Minah al-Jalil); coverage counts and two-source policy passed; 102 tests passed, 0 failed; application build succeeded; build generated 10,075 search-only passages (471 Khalil, 9,604 Minah). All 146 candidates and all 105 operational corpus passages remain pending; scholarly approvals remain zero and corpus status not-ready.",
       "fastingCandidates": 16
     },
-    "lastAutomatedGate": "GitHub Actions on commit d05f49ecb319249ff3f16d1ac2aa228681215955 succeeded: 22 candidate files and 146 unique passages validated against their cited digital witnesses (70 from Mukhtasar Khalil, 76 from Minah al-Jalil); coverage counts and two-source policy passed; 101 tests passed, 0 failed; application build succeeded; build generated 10,075 search-only passages (471 Khalil, 9,604 Minah). All 146 candidates and all 105 operational corpus passages remain pending; scholarly approvals remain zero and corpus status not-ready.",
+    "lastAutomatedGate": "GitHub Actions on commit 531c8bebf6f982e12b124187aa6d9db25931acdb succeeded: 22 candidate files and 146 unique passages validated against their cited digital witnesses (70 from Mukhtasar Khalil, 76 from Minah al-Jalil); coverage counts and two-source policy passed; 102 tests passed, 0 failed; application build succeeded; build generated 10,075 search-only passages (471 Khalil, 9,604 Minah). All 146 candidates and all 105 operational corpus passages remain pending; scholarly approvals remain zero and corpus status not-ready.",
     "fastingCandidates": 16
   },
   "sourceReuseRegister": [
