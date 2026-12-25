@@ -101,7 +101,7 @@ function loadSearchIndex(): Promise<SearchIndex> {
 }
 
 function formatLearnerAnswer(value: string): string {
-  return value.replace(/\\r?\\n+/g, ' ').replace(/\\s+/g, ' ').trim();
+  return value.replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 type AskResult = {
