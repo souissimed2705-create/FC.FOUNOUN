@@ -12,7 +12,6 @@ const verified: SearchablePassage = {
   text: "ومن فرائض الغسل النية وتعميم الجسد بالماء والدلك",
   reviewStatus: "verified",
   scholarlyReviewStatus: "approved",
-  scholarlyReviewStatus: "approved",
   source: { work: "مختصر خليل", author: "خليل بن إسحاق" },
   topics: ["الطهارة", "الغسل"],
   keywords: ["النية", "الدلك"]
@@ -604,4 +603,23 @@ test("understands Tunisian ability phrasing as a permissibility query", () => {
 
 test("keeps the search tolerant of unvocalized and lightly misspelled Arabic", () => {
   assert.equal(normalizeArabic("الصَّلَاة"), normalizeArabic("الصلاه"));
+});
+
+test("tolerates a common spelling slip for واجبات الغسل", () => {
+  const tokens = arabicSearchTokens("وجبات الغسل");
+  assert.ok(tokens.includes("واجبات"));
+  assert.ok(tokens.includes("غسل"));
+});
+
+test("normalizes alternate Tunisian spelling of نتوضى", () => {
+  for (const phrasing of ["نتوضى", "نتوضي", "نتوضا"]) {
+    assert.ok(arabicSearchTokens(phrasing).includes("وضوء"), phrasing);
+  }
+});
+
+test("maps Tunisian make-up phrasing to missed-prayer search terms", () => {
+  const tokens = arabicSearchTokens("كيفاش نقضي صلاة فاتتني");
+  assert.ok(tokens.includes("قضاء"));
+  assert.ok(tokens.includes("فائتة"));
+  assert.ok(tokens.includes("صلاة"));
 });
