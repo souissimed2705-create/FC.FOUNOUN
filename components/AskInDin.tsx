@@ -32,6 +32,57 @@ type SearchIndex = {
   counts: { khalil: number; minah: number; total: number };
   passages: SearchPassage[];
 };
+function validateSearchIndex(value: unknown): SearchIndex {
+  if (!value || typeof value !== 'object') {
+    throw new Error('بيانات فهرس البحث غير صالحة.');
+  }
+  const index = value as Partial<SearchIndex>;
+  if (
+    index.status !== 'search-only' ||
+    !Array.isArray(index.passages) ||
+    !index.counts ||
+    !Number.isInteger(index.counts.khalil) ||
+    !Number.isInteger(index.counts.minah) ||
+    !Number.isInteger(index.counts.total)
+  ) {
+    throw new Error('فهرس البحث غير مكتمل أو تالف.');
+  }
+
+  let khalil = 0;
+  let minah = 0;
+  for (const passage of index.passages) {
+    if (
+      !passage ||
+      typeof passage.id !== 'string' ||
+      !passage.id ||
+      typeof passage.text !== 'string' ||
+      passage.text.trim().length < 1 ||
+      passage.reviewStatus !== 'pending' ||
+      passage.scholarlyReviewStatus !== 'pending' ||
+      !passage.source ||
+      typeof passage.source.author !== 'string' ||
+      typeof passage.source.digitalLocator !== 'string'
+    ) {
+      throw new Error('يحتوي فهرس البحث على مقطع ناقص أو غير موسوم للمراجعة.');
+    }
+    if (passage.source.work === 'مختصر خليل') khalil += 1;
+    else if (passage.source.work === 'منح الجليل شرح مختصر خليل') minah += 1;
+    else throw new Error('يحتوي فهرس البحث على مصدر غير معتمد.');
+  }
+
+  if (
+    khalil === 0 ||
+    minah === 0 ||
+    index.counts.khalil !== khalil ||
+    index.counts.minah !== minah ||
+    index.counts.total !== index.passages.length ||
+    index.counts.total !== khalil + minah
+  ) {
+    throw new Error('أعداد المقاطع لا تطابق محتوى المرجعين في الفهرس.');
+  }
+  return index as SearchIndex;
+}
+
 let searchIndexPromise: Promise<SearchIndex> | null = null;
 function loadSearchIndex(): Promise<SearchIndex> {
   if (!searchIndexPromise) {
@@ -40,12 +91,7 @@ function loadSearchIndex(): Promise<SearchIndex> {
         if (!response.ok) throw new Error('تعذر تحميل فهرس المرجعين.');
         return response.json() as Promise<SearchIndex>;
       })
-      .then(index => {
-        if (index.status !== 'search-only' || !Array.isArray(index.passages)) {
-          throw new Error('فهرس البحث غير مكتمل.');
-        }
-        return index;
-      })
+      .then(validateSearchIndex)
       .catch(error => {
         searchIndexPromise = null;
         throw error;
