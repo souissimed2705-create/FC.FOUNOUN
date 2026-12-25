@@ -1,4 +1,4 @@
-import { normalizeArabic, retrieveArabicPassages } from "./arabic-search";
+import { arabicSearchTokens, normalizeArabic, retrieveArabicPassages } from "./arabic-search";
 
 interface SearchPassage {
   id: string;
@@ -154,7 +154,20 @@ export const onRequestPost = async ({ request, env }: Context) => {
 
   // Temporary in-memory approval flags are used only to reuse the Arabic ranker.
   // The returned records remain explicitly pending and are never sent to an AI model.
-  const ranked = index.passages.map(p => ({
+  // First narrow the 10k search-only corpus with a cheap normalized token scan.
+  // The full positional/fuzzy ranker then runs only on plausible candidates,
+  // avoiding quadratic typo scans across every passage on Cloudflare Workers.
+  const queryForms = [...new Set(arabicSearchTokens(question))];
+  const shortlisted = index.passages.filter(p => {
+    const searchable = normalizeArabic([p.text, ...(p.topics || []), ...(p.keywords || [])].join(" "));
+    let hits = 0;
+    for (const term of queryForms) {
+      if (searchable.includes(term)) hits += 1;
+      if (hits >= 2) return true;
+    }
+    return false;
+  });
+  const ranked = shortlisted.map(p => ({
     ...p,
     reviewStatus: "verified" as const,
     scholarlyReviewStatus: "approved" as const
