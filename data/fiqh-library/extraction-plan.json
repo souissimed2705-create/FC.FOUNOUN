@@ -58,8 +58,8 @@
       "شاهد OpenITI لمختصر خليل، مع بيانات المصدر والترخيص",
       "شاهد OpenITI لمنح الجليل، مع بيانات المصدر والترخيص وفهرس علامات الصفحات الرقمية"
     ],
-    "extractedAndReviewed": "Full source witnesses are imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers. The candidate inventory contains 144 passages in 22 JSON files across 18 coverage groups. All candidates remain pending; the separate operational corpus contains 105 pending passages, zero scholarly approvals, and status not-ready. Candidate records are extraction and indexing work, not completed scholarly review or approved rulings.",
-    "next": "مواصلة تدقيق مرشحات الصيام في أحكام الإمساك بعد ثبوت رمضان نهاراً، وزوال العذر، وصوم السفر، ثم جرد الأبواب الناقصة في بقية المجالات. جميع المقاطع pending ولا اعتماد علمياً قبل مراجعة السياق.",
+    "extractedAndReviewed": "Full source witnesses are imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers. The candidate inventory contains 144 passages in 22 JSON files across 18 coverage groups. The build generates a 10,075-passage search-only index (471 Khalil and 9,604 Minah). All candidate and operational passages remain pending; the separate operational corpus contains 105 pending passages, zero scholarly approvals, and status not-ready. Technical indexing and exact digital-witness matching do not constitute scholarly approval.",
+    "next": "مواصلة المراجعة السياقية والعلمية للأبواب ذات الأولوية، ثم اختبار الأسئلة الحقيقية في Preview. لا تُفعّل الإجابات حتى توجد شواهد approved؛ كل المقاطع الحالية pending.",
     "licensedWitnesses": [
       "مختصر خليل — شاهد OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil، ترخيص CC BY-NC-SA 4.0؛ يتطلب النسبة وعدم الاستخدام التجاري ومشاركة المشتقات بالمثل.",
       "منح الجليل — شاهد OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1، ترخيص CC BY-NC-SA 4.0؛ مستقل عن أي تفريغ أو طبعة أخرى."
@@ -112,10 +112,10 @@
         "status": "not-ready",
         "pending": 105
       },
-      "lastAutomatedGate": "Rerun in progress after exact-excerpt corrections; do not mark passed until the latest PR-head run completes.",
+      "lastAutomatedGate": "GitHub Actions on commit f137c2a4b3747d1e3d638f5942312b37b47e3360 succeeded: 22 candidate files and 144 unique passages validated against their cited digital witnesses; source distribution 69 Mukhtasar Khalil and 75 Minah al-Jalil; coverage counts and two-source policy passed; 101 tests passed, 0 failed; application build succeeded; build generated 10,075 search-only passages (471 Khalil, 9,604 Minah). All candidates and all 105 operational corpus passages remain pending; scholarly approvals remain zero and corpus status not-ready.",
       "fastingCandidates": 16
     },
-    "lastAutomatedGate": "Rerun in progress after exact-excerpt corrections; latest result not yet confirmed.",
+    "lastAutomatedGate": "GitHub Actions on commit f137c2a4b3747d1e3d638f5942312b37b47e3360 succeeded: 22 candidate files and 144 unique passages validated against their cited digital witnesses; source distribution 69 Mukhtasar Khalil and 75 Minah al-Jalil; coverage counts and two-source policy passed; 101 tests passed, 0 failed; application build succeeded; build generated 10,075 search-only passages (471 Khalil, 9,604 Minah). All candidates and all 105 operational corpus passages remain pending; scholarly approvals remain zero and corpus status not-ready.",
     "fastingCandidates": 16
   },
   "sourceReuseRegister": [
