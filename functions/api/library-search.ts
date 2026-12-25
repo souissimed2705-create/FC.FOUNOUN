@@ -182,13 +182,26 @@ export const onRequestPost = async ({ request, env }: Context) => {
     // Count distinct original query words, not overlapping aliases such as "الغسل" and "غسل".
     const ignored = new Set(["ما", "ماذا", "هل", "كيف", "كيفاش", "شنوا", "شنوة", "شنو", "شنوه", "علاش", "وقتاش", "قداش", "وين", "هو", "هي", "في", "من", "عن", "على", "بعد", "نعمل"]);
     const concepts = normalizedQuestion.split(" ").filter(word => word.length > 1 && !ignored.has(word));
-    // Expand indexed words through the same Arabic morphology aliases as
-    // the query (for example "وواجباته" -> "واجبات").
-    const corpusTokens = new Set(searchable.split(" ").flatMap(token =>
-      arabicSearchTokens(token).map(normalizeArabic)
-    ));
+    // Keep the corpus scan cheap on Workers: expand only the few query
+    // forms to account for common Arabic prefixes and attached pronouns.
+    // This matches "وضوء" with "الوضوء" and "واجبات" with "وواجباته"
+    // without running morphology over every token in the 10k-passage index.
+    const corpusTokens = new Set(searchable.split(" "));
+    const expandQueryForms = (forms: string[]) => {
+      const expanded = new Set(forms);
+      const prefixes = ["ال", "و", "ف", "ب", "ك", "ل", "وال", "فال", "بال"];
+      const suffixes = ["ه", "ها", "هم", "هن", "ك", "كم", "كن", "نا", "ي"];
+      for (const form of forms) {
+        for (const prefix of prefixes) expanded.add(prefix + form);
+        for (const suffix of suffixes) expanded.add(form + suffix);
+        for (const prefix of prefixes) {
+          for (const suffix of suffixes) expanded.add(prefix + form + suffix);
+        }
+      }
+      return [...expanded];
+    };
     const matchedConcepts = concepts.filter(word => {
-      const forms = arabicSearchTokens(word).map(normalizeArabic);
+      const forms = expandQueryForms(arabicSearchTokens(word).map(normalizeArabic));
       return forms.some(form => corpusTokens.has(form));
     });
     const matchedCount = new Set(matchedConcepts).size;
