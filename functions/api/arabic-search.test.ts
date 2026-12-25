@@ -621,5 +621,5 @@ test("maps Tunisian make-up phrasing to missed-prayer search terms", () => {
   const tokens = arabicSearchTokens("كيفاش نقضي صلاة فاتتني");
   assert.ok(tokens.includes("قضاء"));
   assert.ok(tokens.includes("فائتة"));
-  assert.ok(tokens.includes("صلاة"));
+  assert.ok(tokens.includes("صلاه"));
 });
