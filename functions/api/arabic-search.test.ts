@@ -77,14 +77,18 @@ test("does not return a passage below the minimum relevance threshold", () => {
   assert.deepEqual(retrieveArabicPassages("حكم البيع", [verified]), []);
 });
 
+test("a one-word query cannot bypass the configured two-term threshold", () => {
+  assert.deepEqual(retrieveArabicPassages("الاغتسال", [verified], 2), []);
+});
+
 test("one inflected query word contributes at most one relevance point", () => {
-  const result = retrieveArabicPassages("الاغتسال", [verified], 2);
+  const result = retrieveArabicPassages("الاغتسال", [verified], 1);
   assert.equal(result.length, 1);
   assert.equal(result[0].score, 1);
 });
 
 test("supports common Tunisian question fillers without scoring them", () => {
-  const result = retrieveArabicPassages("شنوة حكم الغسل؟", [verified]);
+  const result = retrieveArabicPassages("شنوة حكم الغسل؟", [verified], 1);
   assert.equal(result.length, 1);
   assert.equal(result[0].score, 1);
 });
