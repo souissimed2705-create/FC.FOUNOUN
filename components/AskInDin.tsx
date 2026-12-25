@@ -347,13 +347,29 @@ export function AskInDin() {
 
                 {result.status === 'insufficient_sources' && (
                   <p className="text-[11px] leading-6 text-slate-500">
-                    لم أعرض نصوصاً خاماً بديلاً عن الجواب. نحتاج إلى شواهد أوضح من مختصر خليل ومنح الجليل.
+                    لم أعرض نصوصاً خاماً بديلاً عن الجواب. نحتاج إلى شواهد أوضح من المصادر المالكية المفهرسة حالياً.
                   </p>
                 )}
                 {result.sources && result.sources.length > 0 && (
-                  <p className="text-xs font-bold leading-6 text-slate-600">
-                    المرجع: {result.sources.map(source => source.work).filter((work, index, all) => all.indexOf(work) === index).join('، ')}
-                  </p>
+                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs leading-6 text-slate-600">
+                    <div className="mb-1 font-black text-slate-700">المراجع التي استُخدمت في الإجابة</div>
+                    <ul className="space-y-1">
+                      {result.sources.map((source, index) => (
+                        <li key={`${source.work}-${source.digitalLocator || source.printedPage || index}`}>
+                          <span className="font-bold">{source.work}</span>
+                          {source.author ? ` — ${source.author}` : ''}
+                          {source.volume ? `, الجزء ${source.volume}` : ''}
+                          {source.printedPage ? `, الصفحة المطبوعة ${source.printedPage}` : ''}
+                          {source.digitalLocator ? `, الموضع الرقمي ${source.digitalLocator}` : ''}
+                          {source.section ? `، ${source.section}` : ''}
+                          {source.edition ? `، ${source.edition}` : ''}
+                        </li>
+                      ))}
+                    </ul>
+                    {result.sources.some(source => source.digitalLocator && !source.printedPage) && (
+                      <p className="mt-2 text-[10px] text-slate-500">الموضع الرقمي ليس بالضرورة رقم الصفحة في الطبعة المطبوعة.</p>
+                    )}
+                  </div>
                 )}
               </div>
             )}
