@@ -53,7 +53,7 @@ function hasSevereRepetition(value: string): boolean {
 
   // Reject a generated answer that repeats the same full sentence.
   const sentences = value
-    .split(/[.!؟؛\\n]+/)
+    .split(/[.!؟؛\n]+/)
     .map(sentence => normalizeArabic(sentence).trim())
     .filter(sentence => sentence.split(" ").length >= 5);
   const sentenceCounts = new Map<string, number>();
