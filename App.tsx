@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Heart, ChevronLeft, GraduationCap, ShieldCheck, WifiOff } from 'lucide-react';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { PWAInstallBadge } from './components/PWAInstallBadge';
-import { AskInDin } from './components/AskInDin';
+const AskInDin = lazy(() => import('./components/AskInDin').then(module => ({ default: module.AskInDin })));
 
 const worshipLessons = [
   { id: 'ghusl', title: 'الغُسل', subtitle: 'تعلّم الطهارة خطوة بخطوة', icon: Droplets, color: 'from-cyan-500 to-teal-500', status: 'البداية' },
@@ -748,7 +748,11 @@ export default function App() {
           </div>
         </section>
 
-        <div className="mt-5"><AskInDin /></div>
+        <div className="mt-5">
+          <Suspense fallback={<div className="rounded-2xl border border-emerald-100 bg-white p-4 text-center text-sm text-slate-500" dir="rtl">جارٍ تحميل نافذة السؤال...</div>}>
+            <AskInDin />
+          </Suspense>
+        </div>
 
         <section className="mt-6 rounded-3xl border border-[#DCECE1] bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-center gap-2">
