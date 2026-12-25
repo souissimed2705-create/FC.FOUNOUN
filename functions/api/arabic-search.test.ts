@@ -644,3 +644,27 @@ test("maps Tunisian make-up phrasing to missed-prayer search terms", () => {
   assert.ok(tokens.includes("فائتة"));
   assert.ok(tokens.includes("صلاه"));
 });
+
+
+test("ignores common Tunisian conversational fillers around the actual fiqh question", () => {
+  const plain = arabicSearchTokens("حكم الغسل والنية");
+  const conversational = arabicSearchTokens("نحب نعرف شنوة حكم الغسل والنية عندي سؤال");
+  assert.ok(conversational.includes("غسل"));
+  assert.ok(conversational.includes("نيه"));
+  assert.ok(!conversational.includes("نحب"));
+  assert.ok(!conversational.includes("نعرف"));
+  assert.deepEqual(conversational.filter(token => token === "غسل" || token === "نيه"), plain.filter(token => token === "غسل" || token === "نيه"));
+});
+
+test("recognizes additional Tunisian spoken and misspelled forms without requiring formal grammar", () => {
+  for (const phrasing of ["وضو", "الوضو", "نتوضي", "توضيت"]) {
+    assert.ok(arabicSearchTokens(phrasing).includes("وضوء"), phrasing);
+  }
+  for (const phrasing of ["نغسلش", "غسلتش", "يغسل", "تغسل"]) {
+    assert.ok(arabicSearchTokens(phrasing).includes("غسل"), phrasing);
+  }
+  for (const phrasing of ["نصليش", "صليتش"]) {
+    assert.ok(arabicSearchTokens(phrasing).includes("صلاة"), phrasing);
+  }
+  assert.ok(arabicSearchTokens("يلزمني الغسل").includes("وجوب"));
+});
