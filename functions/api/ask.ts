@@ -34,6 +34,7 @@ interface Env {
 interface Context { request: Request; env: Env }
 
 const MODEL = "@cf/zai-org/glm-4.7-flash";
+const ALLOWED_WORKS = new Set(["مختصر خليل", "منح الجليل شرح مختصر خليل"]);
 const MAX_QUESTION_CHARS = 1200;
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 8;
@@ -96,7 +97,7 @@ function getApprovedPassages(passages: FiqhPassage[]) {
   return passages.filter(p =>
     p.reviewStatus === "verified" &&
     p.scholarlyReviewStatus === "approved" &&
-    REQUIRED_WORKS.some(work => work === p.source.work) &&
+    ALLOWED_WORKS.has(p.source.work) &&
     p.kind !== "teaching" && p.text?.trim() &&
     p.source?.work && p.source?.author &&
     (p.source.printedPage || p.source.digitalLocator || p.source.section)
