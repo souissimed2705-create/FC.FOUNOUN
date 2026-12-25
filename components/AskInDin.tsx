@@ -225,7 +225,7 @@ export function AskInDin() {
                   <MessageCircleQuestion className="h-5 w-5" /> اسأل في دينك
                 </div>
                 <p id="ask-in-din-description" className="mt-1 text-xs leading-6 text-slate-500">
-                  مجيب تعليمي في الفقه المالكي، يستند إلى مختصر خليل ومنح الجليل، ويصرّح عند نقص الدليل.
+                  بحث نصي في مختصر خليل ومنح الجليل على المذهب المالكي. النتائج الأولية ليست فتاوى معتمدة حتى تتم مراجعتها علمياً.
                 </p>
               </div>
               <button
