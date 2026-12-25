@@ -1,3 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { onRequestGet, onRequestPost } from "./library-search";
+
+const index = {
+  status: "search-only",
+  reviewStatus: "pending",
+  scholarlyReviewStatus: "pending",
+  counts: { khalil: 1, minah: 1, total: 2 },
+  passages: [
+    {
+      id: "khalil-1",
+      text: "واجبات الغسل والنية والموالاة",
+      kind: "matn",
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending",
+      source: { work: "مختصر خليل", author: "خليل بن إسحاق", digitalLocator: "PageV01P022" }
+    },
+    {
+      id: "minah-1",
+      text: "شرح واجبات الغسل والنية والموالاة",
+      kind: "commentary",
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending",
+      source: { work: "منح الجليل شرح مختصر خليل", author: "عليش", volume: 1, digitalLocator: "PageV01P124" }
+    }
+  ]
+};
+
+function context() {
+  const env = {
+    ASSETS: {
+      fetch: async () => new Response(JSON.stringify(index), {
+        headers: { "content-type": "application/json" }
+      })
+    },
+    ASK_RATE_LIMIT: { get: async () => null, put: async () => undefined }
+  };
+  const request = new Request("https://example.test/api/library-search", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "Origin": "https://example.test",
+      "CF-Connecting-IP": "192.0.2.15"
+    },
+    body: JSON.stringify({ question: "ما واجبات الغسل؟" })
+  });
+  return { env, request };
+}
+
 test("retries search-index loading after a transient asset failure", async () => {
   let calls = 0;
   const env = {
@@ -27,183 +77,64 @@ test("retries search-index loading after a transient asset failure", async () =>
   assert.equal(secondData.searchAvailable, true);
   assert.equal(calls, 2);
 });
-import { normalizeArabic, retrieveArabicPassages } from "./arabic-search";
 
-interface SearchPassage {
-  id: string;
-  text: string;
-  kind: "matn" | "commentary";
-  reviewStatus: "pending";
-  scholarlyReviewStatus: "pending";
-  source: {
-    work: string;
-    author: string;
-    volume?: number;
-    digitalLocator?: string | null;
-    edition?: string;
-    section?: string | null;
-  };
-}
-interface SearchIndex {
-  status: "search-only";
-  reviewStatus: "pending";
-  scholarlyReviewStatus: "pending";
-  counts: { khalil: number; minah: number; total: number };
-  passages: SearchPassage[];
-}
-interface Env {
-  ASSETS: { fetch(request: Request): Promise<Response> };
-  ALLOWED_ORIGINS?: string;
-  ASK_RATE_LIMIT?: {
-    get(key: string): Promise<string | null>;
-    put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
-  };
-}
-interface Context { request: Request; env: Env }
-
-let cachedIndex: Promise<SearchIndex | null> | null = null;
-
-function isOutsideFiqhScope(question: string): boolean {
-  const q = normalizeArabic(question);
-  return [
-    /(?:عقيده|عقائد|توحيد|اسماء الله|صفات الله|ايمان بالله|القضاء والقدر)/,
-    /(?:تفسير|فسر|معني الايه|اسباب النزول|علوم القران|تجويد)/,
-    /(?:علم|صحه|صحيح|ضعيف|تخريج|شرح|متن|سند|رواه|نص) (?:ال)?حديث|حديث (?:نبوي|صحيح|ضعيف|شريف)|رواه البخاري|رواه مسلم/,
-    /(?:حنفي|حنفية|شافعي|شافعية|حنبلي|حنبلية|ظاهري|ظاهرية|المذاهب الاربعه|الفقه المقارن)/
-  ].some(pattern => pattern.test(q));
-}
-
-function json(data: unknown, status: number, origin: string | null) {
-  const headers = new Headers({
-    "content-type": "application/json; charset=utf-8",
-    "cache-control": "no-store",
-    "vary": "Origin",
-    "x-content-type-options": "nosniff"
+test("search readiness reports both books without claiming scholarly approval", async () => {
+  const { env } = context();
+  const response = await onRequestGet({
+    request: new Request("https://example.test/api/library-search"),
+    env
   });
-  if (origin) {
-    headers.set("access-control-allow-origin", origin);
-    headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
-    headers.set("access-control-allow-headers", "Content-Type");
-  }
-  return new Response(JSON.stringify(data), { status, headers });
-}
-function allowedOrigin(request: Request, env: Env) {
-  const origin = request.headers.get("Origin");
-  if (!origin) return new URL(request.url).origin;
-  const own = new URL(request.url).origin;
-  const allowed = new Set([own, ...(env.ALLOWED_ORIGINS || "").split(",").map(x => x.trim()).filter(Boolean)]);
-  return allowed.has(origin) ? origin : null;
-}
-async function loadIndex(request: Request, env: Env): Promise<SearchIndex | null> {
-  if (cachedIndex) return cachedIndex;
-  cachedIndex = (async () => {
-  try {
-    const url = new URL("/fiqh-library/search-index.json", request.url);
-    const response = await env.ASSETS.fetch(new Request(url));
-    if (!response.ok) return null;
-    const index = await response.json() as SearchIndex;
-    if (index.status !== "search-only" || !Array.isArray(index.passages)) return null;
-    return index;
-  } catch { return null; }
-  })();
-  return cachedIndex;
-}
-async function limitRequest(request: Request, env: Env) {
-  if (!env.ASK_RATE_LIMIT) return false;
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
-  const hash = Array.from(new Uint8Array(digest)).map(x => x.toString(16).padStart(2, "0")).join("");
-  const key = "ask-search:" + hash + ":" + Math.floor(Date.now() / 60000);
-  const count = Number(await env.ASK_RATE_LIMIT.get(key) || "0");
-  if (count >= 8) return false;
-  await env.ASK_RATE_LIMIT.put(key, String(count + 1), { expirationTtl: 120 });
-  return true;
-}
-export const onRequestOptions = ({ request, env }: Context) => {
-  const origin = allowedOrigin(request, env);
-  if (!origin) return new Response(null, { status: 403 });
-  return new Response(null, { status: 204, headers: {
-    "access-control-allow-origin": origin,
-    "access-control-allow-methods": "GET, POST, OPTIONS",
-    "access-control-allow-headers": "Content-Type",
-    "vary": "Origin"
-  }});
-};
-export const onRequestGet = async ({ request, env }: Context) => {
-  const origin = allowedOrigin(request, env);
-  if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
-  const index = await loadIndex(request, env);
-  return json({
-    searchAvailable: Boolean(index),
-    counts: index?.counts ?? null,
-    scholarlyAnsweringAvailable: false,
-    message: index
-      ? "البحث النصي متاح في المرجعين، لكن المقاطع لم تعتمد علمياً بعد."
-      : "فهرس البحث الكامل لم يُبنَ بعد."
-  }, 200, origin);
-};
-export const onRequestPost = async ({ request, env }: Context) => {
-  const origin = allowedOrigin(request, env);
-  if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
-  if (!request.headers.get("content-type")?.includes("application/json"))
-    return json({ error: "JSON_REQUIRED" }, 415, origin);
-  let body: { question?: unknown };
-  try { body = await request.json() as { question?: unknown }; }
-  catch { return json({ error: "INVALID_JSON" }, 400, origin); }
-  if (typeof body.question !== "string" || !body.question.trim())
-    return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin);
-  const question = body.question.trim();
-  if (isOutsideFiqhScope(question)) {
-    return json({
-      status: "out_of_scope",
-      answer: "هذه الأيقونة مخصّصة لفقه العبادات والمعاملات على المذهب المالكي، بالرجوع إلى مختصر خليل ومنح الجليل شرح مختصر خليل. لا تجيب عن العقيدة أو التفسير أو الحديث أو المذاهب الأخرى.",
-      matches: [],
-      scholarlyAnsweringAvailable: false
-    }, 200, origin);
-  }
-  if (question.length > 1200)
-    return json({ error: "QUESTION_TOO_LONG", message: "الحد الأقصى للسؤال 1200 حرف." }, 413, origin);
-  try {
-    if (!await limitRequest(request, env))
-      return json({ error: "RATE_LIMITED", message: "تجاوزت عدد محاولات البحث. حاول بعد قليل." }, 429, origin);
-  } catch {
-    return json({ error: "RATE_LIMIT_UNAVAILABLE", message: "حماية البحث غير متاحة مؤقتاً." }, 503, origin);
-  }
-  const index = await loadIndex(request, env);
-  if (!index)
-    return json({ error: "SEARCH_INDEX_UNAVAILABLE", message: "فهرس البحث الكامل لم يُبنَ أو لم يصل إلى بيئة النشر بعد." }, 503, origin);
+  const data = await response.json() as {
+    searchAvailable: boolean;
+    scholarlyAnsweringAvailable: boolean;
+    counts: { khalil: number; minah: number };
+  };
+  assert.equal(data.searchAvailable, true);
+  assert.equal(data.scholarlyAnsweringAvailable, false);
+  assert.equal(data.counts.khalil, 1);
+  assert.equal(data.counts.minah, 1);
+});
 
-  // Temporary in-memory approval flags are used only to reuse the Arabic ranker.
-  // The returned records remain explicitly pending and are never sent to an AI model.
-  const ranked = index.passages.map(p => ({
-    ...p,
-    reviewStatus: "verified" as const,
-    scholarlyReviewStatus: "approved" as const
-  }));
-  const matches = [
-    ...retrieveArabicPassages(question, ranked.filter(p => p.source.work === "مختصر خليل"), 1, 4),
-    ...retrieveArabicPassages(question, ranked.filter(p => p.source.work === "منح الجليل شرح مختصر خليل"), 1, 4)
-  ].sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id));
-  const answer = matches.length
-    ? "هذه نتائج بحث نصي أولي في المرجعين. المقاطع أدناه غير مراجعة علمياً، فلا تُعامل كفتوى أو حكم معتمد. اقرأ النص في سياقه، وسنمتنع عن الجزم حتى تتم مراجعته."
-    : "لم يعثر البحث النصي على مقاطع مطابقة كافية في المرجعين. هذا لا يثبت عدم وجود المسألة فيهما؛ جرّب ألفاظاً أخرى أو صياغة أقرب إلى مصطلحات الفقه.";
-  return json({
-    status: "search_only",
-    answer,
-    counts: index.counts,
-    matches: matches.map(({ passage, score, matchedTerms }) => ({
-      id: passage.id,
-      work: passage.source.work,
-      author: passage.source.author,
-      volume: passage.source.volume ?? null,
-      digitalLocator: passage.source.digitalLocator ?? null,
-      edition: passage.source.edition ?? null,
-      kind: passage.kind,
-      excerpt: passage.text,
-      score,
-      matchedTerms,
-      reviewStatus: "pending",
-      scholarlyReviewStatus: "pending"
-    }))
-  }, 200, origin);
-};
+test("search returns passages from both books while keeping their review status pending", async () => {
+  const { env, request } = context();
+  const response = await onRequestPost({ request, env });
+  const data = await response.json() as {
+    status: string;
+    matches: Array<{ work: string; reviewStatus: string; scholarlyReviewStatus: string }>;
+  };
+  assert.equal(data.status, "search_only");
+  assert.deepEqual(new Set(data.matches.map(match => match.work)), new Set([
+    "مختصر خليل",
+    "منح الجليل شرح مختصر خليل"
+  ]));
+  assert.ok(data.matches.every(match =>
+    match.reviewStatus === "pending" && match.scholarlyReviewStatus === "pending"
+  ));
+});
+
+test("preliminary search refuses creed, tafsir and hadith questions without returning excerpts", async () => {
+  for (const question of ["ما عقيدة الإمام مالك؟", "فسر لي آية الكرسي", "هل هذا الحديث صحيح؟"]) {
+    const { env, request } = context();
+    const scopedRequest = new Request(request.url, {
+      method: "POST",
+      headers: request.headers,
+      body: JSON.stringify({ question })
+    });
+    const response = await onRequestPost({ request: scopedRequest, env });
+    const data = await response.json() as { status: string; matches: unknown[] };
+    assert.equal(data.status, "out_of_scope");
+    assert.deepEqual(data.matches, []);
+  }
+});
+
+test("a contemporary fiqh question is not mistaken for hadith studies", async () => {
+  const { env, request } = context();
+  const modernFiqhRequest = new Request(request.url, {
+    method: "POST",
+    headers: request.headers,
+    body: JSON.stringify({ question: "ما حكم البيع الحديث؟" })
+  });
+  const response = await onRequestPost({ request: modernFiqhRequest, env });
+  const data = await response.json() as { status: string };
+  assert.equal(data.status, "search_only");
+});
