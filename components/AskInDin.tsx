@@ -267,7 +267,7 @@ export function AskInDin() {
 
             <form onSubmit={submit} className="space-y-3">
               <label htmlFor="ask-fiqh-question" className="block text-sm font-bold text-slate-700">
-                اكتب سؤالك الفقهي
+                اكتب سؤالك كما تتكلم عادةً
               </label>
               <textarea
                 id="ask-fiqh-question"
@@ -279,7 +279,7 @@ export function AskInDin() {
                 }}
                 maxLength={1200}
                 rows={4}
-                placeholder="اكتب المسألة كما وقعت، واذكر التفاصيل التي قد تؤثر في الحكم..."
+                placeholder="اكتب بالفصحى أو بالدارجة التونسية، ولا يشترط ضبط النحو أو الإملاء. اذكر تفاصيل المسألة..."
                 className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 outline-none transition focus:border-emerald-500 focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
                 required
                 disabled={loading}
