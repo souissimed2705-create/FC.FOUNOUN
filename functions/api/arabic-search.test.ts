@@ -679,3 +679,56 @@ test("recovers a one-letter Arabic spelling mistake in longer query words", () =
 test("does not use fuzzy matching to turn a one-word question into a result", () => {
   assert.deepEqual(retrieveArabicPassages("النييه", [verified], 2), []);
 });
+
+
+// Test-only fixtures mirror extracted candidate excerpts; they do not approve the real library passages.
+const fastingRamadan: SearchablePassage = {
+  id: "test-fasting-ramadan",
+  text: "يثبت رمضان بكمال شعبان أو برؤية عدلين",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصيام", "ثبوت رمضان", "رؤية الهلال", "كمال شعبان"],
+  keywords: ["رمضان", "هلال", "شعبان", "رؤية"]
+};
+
+test("retrieves Ramadan establishment rules from formal Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("كيف يثبت دخول رمضان برؤية الهلال أو كمال شعبان؟", [fastingRamadan]);
+  const tunisian = retrieveArabicPassages("وقتاش يثبت رمضان برؤية الهلال ولا كمال شعبان؟", [fastingRamadan]);
+  assert.equal(arabic[0]?.passage.id, "test-fasting-ramadan");
+  assert.equal(tunisian[0]?.passage.id, "test-fasting-ramadan");
+});
+
+const saleConsent: SearchablePassage = {
+  id: "test-sale-consent",
+  text: "ينعقد البيع بما يدل على الرضا وإن بمعاطاة",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["البيع", "انعقاد البيع", "المعاطاة", "الرضا"],
+  keywords: ["بيع", "رضا", "معاطاة", "إيجاب", "قبول"]
+};
+
+test("retrieves sale contract formation from formal Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("كيف ينعقد البيع بالرضا والمعاطاة؟", [saleConsent]);
+  const tunisian = retrieveArabicPassages("كيفاش ينعقد البيع بالرضا والمعاطاة؟", [saleConsent]);
+  assert.equal(arabic[0]?.passage.id, "test-sale-consent");
+  assert.equal(tunisian[0]?.passage.id, "test-sale-consent");
+});
+
+const inheritanceEstate: SearchablePassage = {
+  id: "test-inheritance-estate",
+  text: "يخرج من تركة الميت حق تعلق بعين ثم مؤن تجهيزه ثم تقضى ديونه ثم وصاياه من ثلث الباقي",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الميراث", "التركة", "الديون", "الوصية", "تجهيز الميت"],
+  keywords: ["تركة", "ميراث", "دين", "وصية", "تجهيز"]
+};
+
+test("retrieves inheritance estate-priority rules from formal Arabic and Tunisian questions", () => {
+  const arabic = retrieveArabicPassages("ما ترتيب الحقوق في تركة الميت والديون والوصايا؟", [inheritanceEstate]);
+  const tunisian = retrieveArabicPassages("كيفاش تتقسم تركة الميت بعد الديون والوصية؟", [inheritanceEstate]);
+  assert.equal(arabic[0]?.passage.id, "test-inheritance-estate");
+  assert.equal(tunisian[0]?.passage.id, "test-inheritance-estate");
+});
