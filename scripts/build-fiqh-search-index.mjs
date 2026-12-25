@@ -1,0 +1,96 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const output = path.join(root, "public/fiqh-library/search-index.json");
+const sources = [
+  {
+    work: "مختصر خليل",
+    author: "خليل بن إسحاق الجندي",
+    file: path.join(root, "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt"),
+    kind: "matn",
+    edition: "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م",
+  },
+  ...Array.from({ length: 19 }, (_, i) => ({
+    work: "منح الجليل شرح مختصر خليل",
+    author: "محمد بن أحمد عليش",
+    file: path.join(root, "public/fiqh-library/minah-al-jalil", `part-${String(i + 1).padStart(2, "0")}.txt`),
+    kind: "commentary",
+    edition: "دار الفكر، بيروت، 1409هـ/1989م؛ الشاهد الرقمي OpenITI",
+  })),
+];
+
+function makeChunks(source) {
+  const raw = fs.readFileSync(source.file, "utf8").replace(/^#META#.*$/gm, "");
+  const lines = raw.split(/\r?\n/);
+  const chunks = [];
+  let buffer = [];
+  let locator = null;
+  let volume = null;
+  let page = null;
+  let sequence = 0;
+
+  const flush = () => {
+    const text = buffer.join(" ").replace(/\s+/g, " ").trim();
+    if (text.length >= 80) {
+      chunks.push({
+        id: `${source.kind}-${chunks.length + 1}`,
+        text,
+        kind: source.kind,
+        reviewStatus: "pending",
+        scholarlyReviewStatus: "pending",
+        source: {
+          work: source.work,
+          author: source.author,
+          volume,
+          digitalLocator: locator,
+          edition: source.edition,
+          section: null,
+        },
+      });
+    }
+    buffer = [];
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.replace(/^~~/, "").trim();
+    if (!line) continue;
+    const marker = line.match(/PageV(\d{2})P(\d{3})/);
+    if (marker) {
+      volume = Number(marker[1]);
+      page = Number(marker[2]);
+      locator = `PageV${marker[1]}P${marker[2]}`;
+    }
+    const clean = line.replace(/PageV\d{2}P\d{3}/g, "").trim();
+    if (!clean) continue;
+    if (buffer.join(" ").length + clean.length > 1050) flush();
+    buffer.push(clean);
+    sequence++;
+  }
+  flush();
+  return chunks;
+}
+
+const passages = sources.flatMap(makeChunks);
+if (!passages.some(p => p.source.work === "مختصر خليل") ||
+    !passages.some(p => p.source.work === "منح الجليل شرح مختصر خليل")) {
+  throw new Error("Both approved source texts must contribute searchable passages.");
+}
+const payload = {
+  schemaVersion: 1,
+  status: "search-only",
+  reviewStatus: "pending",
+  scholarlyReviewStatus: "pending",
+  notice: "فهرس بحث نصي شامل للاستكشاف فقط؛ جميع المقاطع غير معتمدة للإفتاء حتى المراجعة العلمية المستقلة.",
+  sourceWorks: ["مختصر خليل", "منح الجليل شرح مختصر خليل"],
+  generatedAt: new Date().toISOString(),
+  counts: {
+    khalil: passages.filter(p => p.source.work === "مختصر خليل").length,
+    minah: passages.filter(p => p.source.work === "منح الجليل شرح مختصر خليل").length,
+    total: passages.length,
+  },
+  passages,
+};
+fs.mkdirSync(path.dirname(output), { recursive: true });
+fs.writeFileSync(output, JSON.stringify(payload));
+console.log(`Generated ${passages.length} search-only passages (${payload.counts.khalil} Khalil, ${payload.counts.minah} Minah).`);
