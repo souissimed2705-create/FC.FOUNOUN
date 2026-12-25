@@ -123,6 +123,7 @@ const MORPHOLOGY: Record<string, string> = {
   راجلي: "زوج",
   // Common Tunisian forms for divorce and separation.
   طلقني: "طلاق",
+  طلقتني: "طلاق",
   نطلق: "طلاق",
   طلقت: "طلاق",
   // Everyday inheritance and estate wording.
@@ -130,6 +131,7 @@ const MORPHOLOGY: Record<string, string> = {
   ورثت: "ميراث",
   نصيبي: "ميراث",
   التركة: "تركة",
+  التركه: "تركة",
   // Common purchase and sale verbs.
   نشري: "بيع",
   شريت: "بيع",
