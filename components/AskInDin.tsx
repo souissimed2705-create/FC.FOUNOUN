@@ -249,7 +249,7 @@ export function AskInDin() {
                 <div className={result.status !== 'answered'
                   ? 'rounded-2xl border border-amber-200 bg-amber-50 p-4'
                   : 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'}>
-                  {result.status === 'insufficient_sources' && (
+                  {result.status !== 'answered' && (
                     <div className="mb-2 text-xs font-black text-slate-600">{result.status === 'search_only' ? 'نتائج بحث أولية غير معتمدة' : 'لم تكفِ المراجع المتاحة'}</div>
                   )}
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer}</p>
