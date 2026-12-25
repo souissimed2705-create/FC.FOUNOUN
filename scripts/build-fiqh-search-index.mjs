@@ -22,6 +22,21 @@ const sources = [
   })),
 ];
 
+function normalizeArabic(value) {
+  return value
+    .toLocaleLowerCase("ar")
+    .normalize("NFKC")
+    .replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06EDـ]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[^\\p{L}\\p{N}\\s]/gu, " ")
+    .replace(/\\s+/g, " ")
+    .trim();
+}
+
 function makeChunks(source) {
   const raw = fs.readFileSync(source.file, "utf8").replace(/^#META#.*$/gm, "");
   const lines = raw.split(/\r?\n/);
@@ -36,6 +51,7 @@ function makeChunks(source) {
       chunks.push({
         id: `${source.key}-${chunks.length + 1}`,
         text,
+        searchTokens: [...new Set(normalizeArabic(text).split(" ").filter(token => token.length > 1))],
         kind: source.kind,
         reviewStatus: "pending",
         scholarlyReviewStatus: "pending",
