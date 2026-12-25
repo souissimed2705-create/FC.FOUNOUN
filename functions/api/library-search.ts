@@ -195,8 +195,39 @@ export const onRequestPost = async ({ request, env }: Context) => {
   const normalizedQuestion = normalizeArabic(question);
   const isBroadGhuslQuestion = normalizedQuestion.includes("غسل") &&
     !/(?:واجب|فرض|سنه|مندوب|موجب|كيف|متي|متى|ينقض|يبطل|طريقه)/.test(normalizedQuestion);
+
+  // First AI pass: turn the learner's wording into focused search formulations.
+  // It may guide retrieval only; it cannot supply rulings or evidence.
+  const searchQueries = [question];
+  try {
+    const plan = await env.AI?.run("@cf/zai-org/glm-4.7-flash", {
+      messages: [
+        { role: "system", content: "أنت مخطط بحث داخل فهرس فقهي مالكي مغلق. لا تجب عن السؤال ولا تستنتج حكماً ولا تخترع مصادر. أعد JSON فقط بالشكل {\"queries\":[\"...\",\"...\"]}. اقترح صياغتين عربيتين قصيرتين كحد أقصى للبحث عن نفس المسألة، باستعمال ألفاظ فقهية مالكية محتملة وألفاظ مرادفة لما قاله السائل. لا توسع الموضوع إلى مسائل مجاورة." },
+        { role: "user", content: "حوّل هذا السؤال إلى عبارتي بحث فقط: " + question }
+      ],
+      max_completion_tokens: 180,
+      temperature: 0,
+      chat_template_kwargs: { enable_thinking: false },
+      store: false
+    }) as { response?: string; choices?: Array<{ message?: { content?: string | null } }> };
+    const rawPlan = typeof plan?.choices?.[0]?.message?.content === "string" ? plan.choices[0].message.content : plan?.response;
+    if (typeof rawPlan === "string") {
+      const jsonText = rawPlan.replace(/^`{3}(?:json)?/i, "").replace(/`{3}$/i, "").trim();
+      const parsed = JSON.parse(jsonText) as { queries?: unknown };
+      if (Array.isArray(parsed.queries)) {
+        for (const candidate of parsed.queries.slice(0, 2)) {
+          if (typeof candidate === "string" && candidate.trim().length >= 4 && candidate.length <= 100 &&
+              !searchQueries.includes(candidate.trim())) searchQueries.push(candidate.trim());
+        }
+      }
+    }
+  } catch {
+    // Deterministic search remains available if query planning is unavailable.
+  }
   const ignored = new Set(["ما", "ماذا", "هل", "كيف", "كيفاش", "شنوا", "شنوة", "شنو", "شنوه", "علاش", "وقتاش", "قداش", "وين", "هو", "هي", "في", "من", "عن", "على", "بعد", "نعمل"]);
-  const concepts = normalizedQuestion.split(" ").filter(word => word.length > 1 && !ignored.has(word));
+  const concepts = [...new Set(searchQueries.flatMap(query =>
+    normalizeArabic(query).split(" ").filter(word => word.length > 1 && !ignored.has(word))
+  ))];
   const expandQueryForms = (forms: string[]) => {
     const expanded = new Set<string>();
     const prefixes = ["ال", "و", "ف", "ب", "ك", "ل", "وال", "فال", "بال"];
@@ -253,10 +284,12 @@ export const onRequestPost = async ({ request, env }: Context) => {
   });
   const ranked = shortlisted;
   const rankingQuestion = isBroadGhuslQuestion ? "واجبات الغسل" : question;
-  const matches = [
-    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "مختصر خليل"), 1, 4, true),
-    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "منح الجليل شرح مختصر خليل"), 1, 4, true)
-  ].sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id));
+  const matches = [...new Map(searchQueries.flatMap(query => [
+    ...retrieveArabicPassages(query, ranked.filter(p => p.source.work === "مختصر خليل"), 1, 4, true),
+    ...retrieveArabicPassages(query, ranked.filter(p => p.source.work === "منح الجليل شرح مختصر خليل"), 1, 4, true)
+  ]).map(match => [match.passage.id, match])).values()]
+    .sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id))
+    .slice(0, 8);
   if (!matches.length) {
     return json({
       status: "insufficient_sources",
