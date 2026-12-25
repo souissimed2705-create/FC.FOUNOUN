@@ -138,3 +138,16 @@ test("a contemporary fiqh question is not mistaken for hadith studies", async ()
   const data = await response.json() as { status: string };
   assert.equal(data.status, "search_only");
 });
+
+test("shortlists full-text passages for Tunisian Arabic queries", async () => {
+  const { env, request } = context();
+  const dialectRequest = new Request(request.url, {
+    method: "POST",
+    headers: request.headers,
+    body: JSON.stringify({ question: "شنوة واجبات الغسل؟" })
+  });
+  const response = await onRequestPost({ request: dialectRequest, env });
+  const data = await response.json() as { status: string; matches: Array<{ id: string }> };
+  assert.equal(data.status, "search_only");
+  assert.ok(data.matches.some(match => match.id === "khalil-1"));
+});
