@@ -152,9 +152,9 @@ export const onRequestPost = async ({ request, env }: Context) => {
   if (!index)
     return json({ error: "SEARCH_INDEX_UNAVAILABLE", message: "فهرس البحث الكامل لم يُبنَ أو لم يصل إلى بيئة النشر بعد." }, 503, origin);
 
-  // Temporary in-memory approval flags are used only to reuse the Arabic ranker.
-  // The returned records remain explicitly pending and are never sent to an AI model.
   // First narrow the 10k search-only corpus with a cheap normalized token scan.
+  // Pending review flags are preserved throughout; the ranker is explicitly
+  // invoked with includePending=true below because this endpoint is search-only.
   // The full positional/fuzzy ranker then runs only on plausible candidates,
   // avoiding quadratic typo scans across every passage on Cloudflare Workers.
   const queryForms = [...new Set(arabicSearchTokens(question).map(normalizeArabic))];
@@ -200,11 +200,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       arabicSearchTokens(concepts[0]).map(normalizeArabic).some(term => singleTopicTerms.has(term));
     return isSingleCoreTopic ? matchedCount >= 1 : matchedCount >= 2;
   });
-  const ranked = shortlisted.map(p => ({
-    ...p,
-    reviewStatus: "verified" as const,
-    scholarlyReviewStatus: "approved" as const
-  }));
+  const ranked = shortlisted;
   const rankingQuestion = isBroadGhuslQuestion ? "واجبات الغسل" : question;
   const matches = [
     ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "مختصر خليل"), 1, 4, true),
