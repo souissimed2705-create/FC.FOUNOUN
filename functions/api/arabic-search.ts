@@ -23,6 +23,7 @@ const STOP_WORDS = new Set([
 const MORPHOLOGY: Record<string, string> = {
   // Common Tunisian spoken forms mapped to the corresponding searchable fiqh terms.
   نتوضى: "وضوء",
+  نتوضي: "وضوء",
   نتوضا: "وضوء",
   نتوضىء: "وضوء",
   توضيت: "وضوء",
