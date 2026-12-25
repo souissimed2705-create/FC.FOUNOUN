@@ -159,7 +159,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
   // avoiding quadratic typo scans across every passage on Cloudflare Workers.
   const queryForms = [...new Set(arabicSearchTokens(question).map(normalizeArabic))];
   const normalizedQuestion = normalizeArabic(question);
-  const isBroadGhuslQuestion = /(?:^|\\s)(?:(?:شنوا|شنوة|شنو|ماهو|ما هي|ما هو)\\s*)?(?:ال)?غسل(?:\\s|$)/.test(normalizedQuestion) &&
+  const isBroadGhuslQuestion = normalizedQuestion.includes("غسل") &&
     !/(?:واجب|فرض|سنه|مندوب|موجب|كيف|متي|متى|متي|ينقض|يبطل|طريقه)/.test(normalizedQuestion);
   const ghuslContext = ["فصل في احكام الغسل", "واجبات الغسل", "موجبات الغسل", "سنن الغسل", "مندوبات الغسل", "فرائض الغسل"];
   const shortlisted = index.passages.filter(p => {
@@ -182,10 +182,10 @@ export const onRequestPost = async ({ request, env }: Context) => {
     reviewStatus: "verified" as const,
     scholarlyReviewStatus: "approved" as const
   }));
-  const rankingQuestion = isBroadGhuslQuestion ? "الغسل واجبات" : question;
+  const rankingQuestion = isBroadGhuslQuestion ? "واجبات الغسل" : question;
   const matches = [
-    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "مختصر خليل"), 2, 4),
-    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "منح الجليل شرح مختصر خليل"), 2, 4)
+    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "مختصر خليل"), 1, 4),
+    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "منح الجليل شرح مختصر خليل"), 1, 4)
   ].sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id));
   const answer = matches.length
     ? "هذه نتائج بحث نصي أولي في المرجعين. المقاطع أدناه غير مراجعة علمياً، فلا تُعامل كفتوى أو حكم معتمد. اقرأ النص في سياقه، وسنمتنع عن الجزم حتى تتم مراجعته."
