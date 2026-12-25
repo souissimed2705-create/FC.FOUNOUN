@@ -339,7 +339,7 @@ export function AskInDin() {
                   ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
                   : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
                   <div className="mb-2 text-xs font-black text-slate-700">
-                    {result.status === 'answered' ? 'الشرح' : 'لم تكتمل شروط الإجابة الموثقة'}
+                    {result.status === 'answered' ? 'الشرح' : 'لم أعثر على شواهد معتمدة كافية لهذا السؤال'}
                   </div>
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer || result.message}</p>
                 </div>
@@ -355,7 +355,7 @@ export function AskInDin() {
                 )}
                 {result.status !== 'answered' && (
                   <p className="text-[11px] leading-6 text-slate-500">
-                    نعتمد حصراً على مختصر خليل ومنح الجليل شرح مختصر خليل. لا نعرض حكماً حتى تكتمل مراجعته العلمية.
+                    نبحث في مختصر خليل ومنح الجليل شرح مختصر خليل. قد تكون الشواهد المتعلقة بهذا السؤال غير متاحة أو ما زالت قيد المراجعة العلمية؛ لذلك لا نخمن حكماً.
                   </p>
                 )}
               </div>
