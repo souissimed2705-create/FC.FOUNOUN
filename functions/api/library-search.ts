@@ -39,37 +39,46 @@ function stripHtml(value: string) {
 }
 function extractSearchResults(html: string): WebHit[] {
   const results: WebHit[] = [];
-  const blocks = html.split(/class="result\b/).slice(1);
-  for (const block of blocks) {
-    const anchor = block.match(/<a[^>]*class="[^"]*result__a[^"]*"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
-    if (!anchor) continue;
-    let url = decodeHtml(anchor[1]);
+  // DuckDuckGo HTML and Lite pages use different markup and may reorder attributes.
+  const anchorPattern = /<a\\b([^>]*class\\s*=\\s*["'][^"']*(?:result__a|result-link)[^"']*["'][^>]*)>([\\s\\S]*?)<\\/a>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = anchorPattern.exec(html)) && results.length < 8) {
+    const attrs = match[1];
+    const href = attrs.match(/href\\s*=\\s*["']([^"']+)["']/i)?.[1];
+    if (!href) continue;
+    let url = decodeHtml(href);
     try {
-      const parsed = new URL(url, "https://html.duckduckgo.com");
+      const parsed = new URL(url, "https://lite.duckduckgo.com");
       const redirect = parsed.searchParams.get("uddg");
       url = redirect ? decodeURIComponent(redirect) : parsed.href;
       const safe = new URL(url);
-      if (safe.protocol !== "https:" && safe.protocol !== "http:") continue;
-      if (/duckduckgo\.com$/i.test(safe.hostname)) continue;
+      if ((safe.protocol !== "https:" && safe.protocol !== "http:") || /(^|\\.)duckduckgo\\.com$/i.test(safe.hostname)) continue;
     } catch { continue; }
-    const snippetMatch = block.match(/class="[^"]*result__snippet[^"]*"[^>]*>([\s\S]*?)<\/[^>]+>/i);
-    results.push({
-      title: stripHtml(anchor[2]).slice(0, 240),
-      url,
-      snippet: snippetMatch ? stripHtml(snippetMatch[1]).slice(0, 700) : ""
-    });
-    if (results.length >= 8) break;
+    const window = html.slice(Math.max(0, match.index - 500), Math.min(html.length, anchorPattern.lastIndex + 1800));
+    const snippetMatch = window.match(/class\\s*=\\s*["'][^"']*(?:result__snippet|result-snippet)[^"']*["'][^>]*>([\\s\\S]*?)<\\/[^>]+>/i);
+    const title = stripHtml(match[2]);
+    if (!title) continue;
+    results.push({ title: title.slice(0, 240), url, snippet: snippetMatch ? stripHtml(snippetMatch[1]).slice(0, 700) : "" });
   }
   return results;
 }
 async function searchWeb(query: string): Promise<WebHit[]> {
-  const url = "https://html.duckduckgo.com/html/?kl=wt-wt&q=" + encodeURIComponent(query);
-  const response = await fetch(url, {
-    headers: { "user-agent": "Mozilla/5.0 (compatible; DaleelAlBidaya/1.0)", "accept": "text/html" },
-    signal: AbortSignal.timeout(10000)
-  });
-  if (!response.ok) throw new Error("محرك البحث أعاد HTTP " + response.status);
-  return extractSearchResults((await response.text()).slice(0, 900000));
+  const headers = { "user-agent": "Mozilla/5.0 (compatible; DaleelAlBidaya/1.0)", "accept": "text/html,application/xhtml+xml" };
+  const endpoints = [
+    "https://lite.duckduckgo.com/lite/?kl=wt-wt&q=" + encodeURIComponent(query),
+    "https://html.duckduckgo.com/html/?kl=wt-wt&q=" + encodeURIComponent(query)
+  ];
+  let lastError: unknown;
+  for (const url of endpoints) {
+    try {
+      const response = await fetch(url, { headers, signal: AbortSignal.timeout(10000), redirect: "follow" });
+      if (!response.ok) throw new Error("محرك البحث أعاد HTTP " + response.status);
+      const hits = extractSearchResults((await response.text()).slice(0, 900000));
+      if (hits.length) return hits;
+      lastError = new Error("وصل رد من محرك البحث لكن لم تُستخرج منه نتائج؛ قد تكون صفحة حظر أو تغيّر تنسيقها.");
+    } catch (error) { lastError = error; }
+  }
+  throw lastError instanceof Error ? lastError : new Error("تعذر الوصول إلى محرك البحث.");
 }
 async function readPage(hit: WebHit): Promise<WebHit> {
   try {
