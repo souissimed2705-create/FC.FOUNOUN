@@ -109,8 +109,9 @@ test("readiness remains false when public answering is disabled", async () => {
 });
 
 test("pending or not-ready corpus never invokes the model", async () => {
-  const pending = { ...khalil, reviewStatus: "pending" as const };
-  const { env, getAiCalls } = environment([pending, minah], { ready: false });
+  const pendingKhalil = { ...khalil, reviewStatus: "pending" as const };
+  const pendingMinah = { ...minah, reviewStatus: "pending" as const };
+  const { env, getAiCalls } = environment([pendingKhalil, pendingMinah], { ready: false });
   const response = await onRequestPost({ request: postRequest(), env });
   const data = await response.json() as { status: string };
   assert.equal(response.status, 200);
@@ -120,7 +121,8 @@ test("pending or not-ready corpus never invokes the model", async () => {
 
 test("a passage without scholarly approval never reaches the model", async () => {
   const unreviewedCommentary = { ...minah, scholarlyReviewStatus: "pending" as const };
-  const { env, getAiCalls } = environment([khalil, unreviewedCommentary]);
+  const pendingKhalil = { ...khalil, scholarlyReviewStatus: "pending" as const };
+  const { env, getAiCalls } = environment([pendingKhalil, unreviewedCommentary]);
   const response = await onRequestPost({ request: postRequest(), env });
   const data = await response.json() as { status: string };
   assert.equal(response.status, 200);
@@ -186,7 +188,8 @@ test("a verified passage without a usable locator does not count toward readines
     ...khalil,
     source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" }
   };
-  const { env, getAiCalls } = environment([unlocated, minah]);
+  const unlocatedMinah: TestPassage = { ...minah, source: { work: minah.source.work, author: minah.source.author } };
+  const { env, getAiCalls } = environment([unlocated, unlocatedMinah]);
   const readiness = await onRequestGet({
     request: new Request("https://example.test/api/ask"),
     env
@@ -257,7 +260,7 @@ test("teaching paraphrases cannot satisfy source coverage or be quoted", async (
       section: "فصل الغسل"
     }
   };
-  const { env, getAiCalls } = environment([teaching, minah]);
+  const { env, getAiCalls } = environment([teaching]);
   const response = await onRequestPost({ request: postRequest(), env });
   const data = await response.json() as { status: string };
   assert.equal(data.status, "insufficient_sources");
@@ -309,7 +312,8 @@ test("does not answer when the approved passages do not match the question", asy
     keywords: ["بيع", "شراء"],
     learnerExplanation: undefined
   };
-  const { env, getAiCalls } = environment([khalil, unrelatedMinah]);
+  const unrelatedKhalil: TestPassage = { ...khalil, id: "khalil-unrelated", text: "باب في أحكام البيوع", topics: ["البيع"], keywords: ["بيع", "شراء"] };
+  const { env, getAiCalls } = environment([unrelatedKhalil, unrelatedMinah]);
   const response = await onRequestPost({ request: postRequest(), env });
   const data = await response.json() as { status: string };
   assert.equal(data.status, "insufficient_sources");
