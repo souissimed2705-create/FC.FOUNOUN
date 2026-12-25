@@ -159,7 +159,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
   // avoiding quadratic typo scans across every passage on Cloudflare Workers.
   const queryForms = [...new Set(arabicSearchTokens(question).map(normalizeArabic))];
   const normalizedQuestion = normalizeArabic(question);
-  const isBroadGhuslQuestion = /(?:شنوا|شنوة|شنو|ماهو|ما هي|ما هو)?\\s*(?:ال)?غسل\\b/.test(normalizedQuestion) &&
+  const isBroadGhuslQuestion = /(?:^|\\s)(?:(?:شنوا|شنوة|شنو|ماهو|ما هي|ما هو)\\s*)?(?:ال)?غسل(?:\\s|$)/.test(normalizedQuestion) &&
     !/(?:واجب|فرض|سنه|مندوب|موجب|كيف|متي|متى|متي|ينقض|يبطل|طريقه)/.test(normalizedQuestion);
   const ghuslContext = ["فصل في احكام الغسل", "واجبات الغسل", "موجبات الغسل", "سنن الغسل", "مندوبات الغسل", "فرائض الغسل"];
   const shortlisted = index.passages.filter(p => {
