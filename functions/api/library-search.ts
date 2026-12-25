@@ -21,7 +21,7 @@ interface SearchIndex {
   reviewStatus: "pending";
   scholarlyReviewStatus: "pending";
   counts: { khalil: number; minah: number; total: number };
-  passages: SearchPassage[];
+  chunks: string[];
 }
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -75,12 +75,19 @@ async function loadIndex(request: Request, env: Env): Promise<SearchIndex | null
   }
   const pending = (async () => {
     try {
-      const url = new URL("/fiqh-library/search-index.json", request.url);
-      const response = await env.ASSETS.fetch(new Request(url));
-      if (!response.ok) return null;
-      const index = await response.json() as SearchIndex;
-      if (index.status !== "search-only" || !Array.isArray(index.passages)) return null;
-      return index;
+      const manifestUrl = new URL("/fiqh-library/search-index.json", request.url);
+      const manifestResponse = await env.ASSETS.fetch(new Request(manifestUrl));
+      if (!manifestResponse.ok) return null;
+      const manifest = await manifestResponse.json() as SearchIndex;
+      if (manifest.status !== "search-only" || !Array.isArray(manifest.chunks) || !manifest.chunks.length) return null;
+      const chunkResponses = await Promise.all(manifest.chunks.map(filename =>
+        env.ASSETS.fetch(new Request(new URL("/fiqh-library/" + filename, request.url)))
+      ));
+      if (chunkResponses.some(response => !response.ok)) return null;
+      const chunkPayloads = await Promise.all(chunkResponses.map(response => response.json() as Promise<{ passages?: SearchPassage[] }>));
+      const passages = chunkPayloads.flatMap(chunk => Array.isArray(chunk.passages) ? chunk.passages : []);
+      if (passages.length !== manifest.counts.total) return null;
+      return { ...manifest, passages } as SearchIndex;
     } catch { return null; }
   })();
   cachedIndex = pending;
