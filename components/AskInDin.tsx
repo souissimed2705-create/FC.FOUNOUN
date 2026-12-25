@@ -100,6 +100,10 @@ function loadSearchIndex(): Promise<SearchIndex> {
   return searchIndexPromise;
 }
 
+function formatLearnerAnswer(value: string): string {
+  return value.replace(/\\r?\\n+/g, ' ').replace(/\\s+/g, ' ').trim();
+}
+
 function formatLearnerExcerpt(value: string): string {
   return value
     .replace(/العصبات/g, 'أصحاب الباقي')
@@ -185,28 +189,16 @@ export function AskInDin() {
     setError('');
     setResult(null);
     try {
-      const response = await fetch('/api/ask', {
+      // Use the full-library retrieval and explanation route directly.
+      // Avoid a slow first request to the approved-only route followed by a second fallback request.
+      const response = await fetch('/api/library-search', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ question: clean })
       });
       const data = await response.json() as AskResult;
       if (!response.ok) throw new Error(data.message || 'تعذر إتمام الإجابة حالياً.');
-      if (data.status === 'insufficient_sources') {
-        const searchResponse = await fetch('/api/library-search', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ question: clean })
-        });
-        if (searchResponse.ok) {
-          const searchData = await searchResponse.json() as AskResult;
-          setResult(searchData.status === 'answered_unreviewed' || searchData.status === 'out_of_scope' || searchData.status === 'insufficient_sources' ? searchData : data);
-        } else {
-          setResult(data);
-        }
-      } else {
-        setResult(data);
-      }
+      setResult(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.');
     } finally {
@@ -359,28 +351,18 @@ export function AskInDin() {
                   <div className="mb-2 text-xs font-black text-slate-700">
                     {result.status === 'answered' || result.status === 'answered_unreviewed' ? 'الشرح الفقهي' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'لم أعثر على شواهد كافية لهذا السؤال'}
                   </div>
-                  <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer || result.message}</p>
+                  <p className="text-sm leading-8 text-slate-800">{result.answer ? formatLearnerAnswer(result.answer) : result.message}</p>
                 </div>
 
-                {result.status === 'answered_unreviewed' && (
-                  <p className="text-[11px] leading-6 text-amber-800">
-                    هذا شرح آلي مستخرج من نصوص المرجعين، وحالة الشواهد ما زالت قيد المراجعة العلمية البشرية؛ فهو شرح تعليمي لا فتوى شخصية.
-                  </p>
-                )}
                 {result.status === 'insufficient_sources' && (
                   <p className="text-[11px] leading-6 text-slate-500">
                     لم أعرض نصوصاً خاماً بديلاً عن الجواب. نحتاج إلى شواهد أوضح من مختصر خليل ومنح الجليل.
                   </p>
                 )}
                 {result.sources && result.sources.length > 0 && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                    <div className="mb-2 text-xs font-black text-slate-700">المراجع التي استُخرجت منها الشواهد</div>
-                    <ul className="space-y-1 text-xs leading-6 text-slate-600">
-                      {result.sources.map((source, index) => (
-                        <li key={source.work + index}>{source.work}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="text-xs font-bold leading-6 text-slate-600">
+                    المرجع: {result.sources.map(source => source.work).filter((work, index, all) => all.indexOf(work) === index).join('، ')}
+                  </p>
                 )}
                 {result.status === 'search_only' && result.matches && result.matches.length > 0 && (
                   <div className="space-y-3">
