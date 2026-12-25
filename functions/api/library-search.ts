@@ -193,7 +193,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     });
     const matchedCount = new Set(matchedConcepts).size;
     const singleTopicTerms = new Set([
-      "غسل", "وضوو", "تيمم", "حيض", "نفاس", "صلاه", "صوم", "زكاه",
+      "غسل", "وضوء", "تيمم", "حيض", "نفاس", "صلاه", "صوم", "زكاه",
       "حج", "بيع", "قرض", "نكاح", "طلاق", "ميراث", "اجاره", "كراء"
     ]);
     const isSingleCoreTopic = concepts.length === 1 &&
