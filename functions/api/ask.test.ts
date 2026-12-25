@@ -195,7 +195,7 @@ test("a verified passage without a usable locator does not count toward readines
     env
   });
   const readyData = await readiness.json() as { ready: boolean };
-  assert.equal(readyData.ready, true);
+  assert.equal(readyData.ready, false);
 
   const response = await onRequestPost({ request: postRequest(), env });
   const answerData = await response.json() as { status: string };
@@ -221,7 +221,8 @@ test("unlocated passages cannot be quoted even when both books are otherwise cov
     topics: ["البيع"],
     keywords: ["بيع", "شراء"]
   };
-  const { env } = environment([unlocatedRelevant, locatedButUnrelated, minah]);
+  const unlocatedMinah: TestPassage = { ...minah, source: { work: minah.source.work, author: minah.source.author } };
+  const { env } = environment([unlocatedRelevant, locatedButUnrelated, unlocatedMinah]);
   const response = await onRequestPost({ request: postRequest(), env });
   const data = await response.json() as { status: string };
   assert.equal(data.status, "insufficient_sources");
