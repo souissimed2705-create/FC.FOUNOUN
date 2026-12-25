@@ -81,3 +81,30 @@ test("search returns passages from both books while keeping their review status 
     match.reviewStatus === "pending" && match.scholarlyReviewStatus === "pending"
   ));
 });
+
+test("preliminary search refuses creed, tafsir and hadith questions without returning excerpts", async () => {
+  for (const question of ["ما عقيدة الإمام مالك؟", "فسر لي آية الكرسي", "هل هذا الحديث صحيح؟"]) {
+    const { env, request } = context();
+    const scopedRequest = new Request(request.url, {
+      method: "POST",
+      headers: request.headers,
+      body: JSON.stringify({ question })
+    });
+    const response = await onRequestPost({ request: scopedRequest, env });
+    const data = await response.json() as { status: string; matches: unknown[] };
+    assert.equal(data.status, "out_of_scope");
+    assert.deepEqual(data.matches, []);
+  }
+});
+
+test("a contemporary fiqh question is not mistaken for hadith studies", async () => {
+  const { env, request } = context();
+  const modernFiqhRequest = new Request(request.url, {
+    method: "POST",
+    headers: request.headers,
+    body: JSON.stringify({ question: "ما حكم البيع الحديث؟" })
+  });
+  const response = await onRequestPost({ request: modernFiqhRequest, env });
+  const data = await response.json() as { status: string };
+  assert.equal(data.status, "search_only");
+});
