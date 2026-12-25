@@ -40,11 +40,11 @@ function stripHtml(value: string) {
 function extractSearchResults(html: string): WebHit[] {
   const results: WebHit[] = [];
   // DuckDuckGo HTML and Lite pages use different markup and may reorder attributes.
-  const anchorPattern = /<a\\b([^>]*class\\s*=\\s*["'][^"']*(?:result__a|result-link)[^"']*["'][^>]*)>([\\s\\S]*?)<\\/a>/gi;
+  const anchorPattern = /<a\b([^>]*class\s*=\s*["'][^"']*(?:result__a|result-link)[^"']*["'][^>]*)>([\s\S]*?)<\/a>/gi;
   let match: RegExpExecArray | null;
   while ((match = anchorPattern.exec(html)) && results.length < 8) {
     const attrs = match[1];
-    const href = attrs.match(/href\\s*=\\s*["']([^"']+)["']/i)?.[1];
+    const href = attrs.match(/href\s*=\s*["']([^"']+)["']/i)?.[1];
     if (!href) continue;
     let url = decodeHtml(href);
     try {
@@ -52,10 +52,10 @@ function extractSearchResults(html: string): WebHit[] {
       const redirect = parsed.searchParams.get("uddg");
       url = redirect ? decodeURIComponent(redirect) : parsed.href;
       const safe = new URL(url);
-      if ((safe.protocol !== "https:" && safe.protocol !== "http:") || /(^|\\.)duckduckgo\\.com$/i.test(safe.hostname)) continue;
+      if ((safe.protocol !== "https:" && safe.protocol !== "http:") || /(^|\.)duckduckgo\.com$/i.test(safe.hostname)) continue;
     } catch { continue; }
     const window = html.slice(Math.max(0, match.index - 500), Math.min(html.length, anchorPattern.lastIndex + 1800));
-    const snippetMatch = window.match(/class\\s*=\\s*["'][^"']*(?:result__snippet|result-snippet)[^"']*["'][^>]*>([\\s\\S]*?)<\\/[^>]+>/i);
+    const snippetMatch = window.match(/class\s*=\s*["'][^"']*(?:result__snippet|result-snippet)[^"']*["'][^>]*>([\s\S]*?)<\/[^>]+>/i);
     const title = stripHtml(match[2]);
     if (!title) continue;
     results.push({ title: title.slice(0, 240), url, snippet: snippetMatch ? stripHtml(snippetMatch[1]).slice(0, 700) : "" });
