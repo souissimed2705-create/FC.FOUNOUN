@@ -69,7 +69,7 @@ jobs:
           node-version: 24.12.0
           cache: npm
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm install --legacy-peer-deps
       - name: Validate fiqh candidate library
         run: node scripts/validate-fiqh-candidates.mjs
       - name: Test answer contract
