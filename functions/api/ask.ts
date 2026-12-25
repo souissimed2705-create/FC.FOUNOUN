@@ -241,17 +241,21 @@ export const onRequestPost = async ({ request, env }: Context) => {
     }
 
     const exactMatches = matches;
-    const citedSources = exactMatches.map(({ passage }) => ({
-      work: passage.source.work,
-      author: passage.source.author,
-      volume: passage.source.volume ?? null,
-      printedPage: passage.source.printedPage ?? null,
-      digitalLocator: passage.source.digitalLocator ?? null,
-      section: passage.source.section ?? null,
-      edition: passage.source.edition ?? null,
-      url: passage.source.url ?? null,
-      kind: passage.kind
-    }));
+    const citedSources = exactMatches
+      .filter(({ passage }, index, all) =>
+        all.findIndex(({ passage: candidate }) => candidate.source.work === passage.source.work) === index
+      )
+      .map(({ passage }) => ({
+        work: passage.source.work,
+        author: passage.source.author,
+        volume: passage.source.volume ?? null,
+        printedPage: passage.source.printedPage ?? null,
+        digitalLocator: passage.source.digitalLocator ?? null,
+        section: passage.source.section ?? null,
+        edition: passage.source.edition ?? null,
+        url: passage.source.url ?? null,
+        kind: passage.kind
+      }));
     const validation = validateFiqhAnswer(simpleAnswer, exactMatches);
     if (!validation.valid) {
       return json({ status: "insufficient_sources", answer: "تعذر التحقق من أن الشرح مستند إلى الشواهد المعتمدة؛ لم أعرض جواباً غير موثق.", sources: [] }, 200, origin);
