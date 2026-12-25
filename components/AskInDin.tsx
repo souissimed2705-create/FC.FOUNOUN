@@ -184,7 +184,21 @@ export function AskInDin() {
       });
       const data = await response.json() as AskResult;
       if (!response.ok) throw new Error(data.message || 'تعذر إتمام الإجابة حالياً.');
-      setResult(data);
+      if (data.status === 'insufficient_sources') {
+        const searchResponse = await fetch('/api/library-search', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ question: clean })
+        });
+        if (searchResponse.ok) {
+          const searchData = await searchResponse.json() as AskResult;
+          setResult(searchData.status === 'search_only' || searchData.status === 'out_of_scope' ? searchData : data);
+        } else {
+          setResult(data);
+        }
+      } else {
+        setResult(data);
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.');
     } finally {
@@ -339,12 +353,17 @@ export function AskInDin() {
                   ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
                   : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
                   <div className="mb-2 text-xs font-black text-slate-700">
-                    {result.status === 'answered' ? 'الشرح' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'لم أعثر على شواهد معتمدة كافية لهذا السؤال'}
+                    {result.status === 'answered' ? 'الشرح الفقهي' : result.status === 'search_only' ? 'نتائج بحث أولي غير معتمدة' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'لم أعثر على شواهد معتمدة كافية لهذا السؤال'}
                   </div>
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer || result.message}</p>
                 </div>
 
-                {result.status !== 'answered' && result.status !== 'out_of_scope' && (
+                {result.status === 'search_only' && (
+                  <p className="text-[11px] leading-6 text-amber-800">
+                    هذه مقتطفات للبحث والمراجعة فقط، وليست أقوالاً معتمدة ولا يجوز بناء حكم فقهي عليها قبل مراجعتها في سياق المرجع.
+                  </p>
+                )}
+                {result.status !== 'answered' && result.status !== 'out_of_scope' && result.status !== 'search_only' && (
                   <p className="text-[11px] leading-6 text-slate-500">
                     نبحث في مختصر خليل ومنح الجليل شرح مختصر خليل. قد تكون الشواهد المتعلقة بهذا السؤال غير متاحة أو ما زالت قيد المراجعة العلمية؛ لذلك لا نخمن حكماً.
                   </p>
@@ -362,6 +381,23 @@ export function AskInDin() {
                         <li key={source.work + index}>{source.work}</li>
                       ))}
                     </ul>
+                  </div>
+                )}
+                {result.status === 'search_only' && result.matches && result.matches.length > 0 && (
+                  <div className="space-y-3">
+                    {result.matches.map((match, index) => (
+                      <article key={match.id} className="rounded-2xl border border-amber-200 bg-white p-4">
+                        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-black text-slate-800">{match.work}</span>
+                          <span className="rounded-full bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-900">قيد المراجعة</span>
+                        </div>
+                        <p className="whitespace-pre-wrap text-sm leading-8 text-slate-700">{match.excerpt}</p>
+                        <div className="mt-2 text-[10px] leading-5 text-slate-500">
+                          {match.digitalLocator ? `الموضع الرقمي: ${match.digitalLocator}` : 'موضع النص غير محدد'}
+                          {' · '}{match.kind === 'matn' ? 'متن مختصر خليل' : 'شرح منح الجليل'}
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 )}
               </div>
