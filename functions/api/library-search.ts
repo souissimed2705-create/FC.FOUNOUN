@@ -24,6 +24,7 @@ interface SearchIndex {
   chunks: string[];
 }
 interface Env {
+  AI?: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
   ASSETS: { fetch(request: Request): Promise<Response> };
   ALLOWED_ORIGINS?: string;
   ASK_RATE_LIMIT?: {
@@ -228,43 +229,86 @@ export const onRequestPost = async ({ request, env }: Context) => {
     ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "مختصر خليل"), 1, 4, true),
     ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "منح الجليل شرح مختصر خليل"), 1, 4, true)
   ].sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id));
-  const answer = matches.length
-    ? "هذه نتائج بحث نصي أولي في المرجعين. المقاطع أدناه غير مراجعة علمياً، فلا تُعامل كفتوى أو حكم معتمد. اقرأ النص في سياقه، وسنمتنع عن الجزم حتى تتم مراجعته."
-    : "لم يعثر البحث النصي على مقاطع مطابقة كافية في المرجعين. هذا لا يثبت عدم وجود المسألة فيهما؛ جرّب ألفاظاً أخرى أو صياغة أقرب إلى مصطلحات الفقه.";
-  return json({
-    status: "search_only",
-    answer,
-    counts: index.counts,
-    matches: matches.map(({ passage, score, matchedTerms }) => {
-      let excerpt = passage.text;
-      if (isBroadGhuslQuestion) {
-        // Some commentary chunks begin with the end of the previous chapter
-        // and only then introduce the ghusl section. Show the learner the
-        // relevant section, not the unrelated preceding discussion.
-        const anchors = [
-          "فصل في موجبات الغسل",
-          "فصل في أحكام الغسل",
-          "فصل في احكام الغسل",
-          "واجباته: وسننه:",
-          "واجباته"
-        ];
-        const positions = anchors.map(anchor => excerpt.indexOf(anchor)).filter(position => position >= 0);
-        if (positions.length) excerpt = excerpt.slice(Math.min(...positions)).trim();
-      }
-      return {
-        id: passage.id,
-        work: passage.source.work,
-        author: passage.source.author,
-        volume: passage.source.volume ?? null,
-        digitalLocator: passage.source.digitalLocator ?? null,
-        edition: passage.source.edition ?? null,
-        kind: passage.kind,
-        excerpt,
-        score,
-        matchedTerms,
-        reviewStatus: "pending",
-        scholarlyReviewStatus: "pending"
-      };
-    })
-  }, 200, origin);
+  if (!matches.length) {
+    return json({
+      status: "insufficient_sources",
+      answer: "لم أعثر على مقاطع كافية تتناول السؤال مباشرة في المرجعين. جرّب صياغة أخرى، ولن أخمّن حكماً.",
+      counts: index.counts,
+      sources: []
+    }, 200, origin);
+  }
+
+  // The model researches only within retrieved passages from the two local books.
+  // These passages are not scholarly-approved, so the result is explicitly provisional.
+  if (!env.AI) {
+    return json({
+      status: "insufficient_sources",
+      answer: "خدمة صياغة الشرح غير متاحة حالياً؛ لم أعرض نصوصاً خاماً بديلاً عن الجواب.",
+      counts: index.counts,
+      sources: []
+    }, 200, origin);
+  }
+
+  const context = matches.map(({ passage: p }, i) =>
+    "[" + (i + 1) + "] " + p.source.work + " — " + p.source.author +
+    (p.source.volume ? "، جـ " + p.source.volume : "") +
+    (p.source.digitalLocator ? "، الموضع الرقمي: " + p.source.digitalLocator : "") +
+    (p.source.section ? "، " + p.source.section : "") +
+    "\\nنوع النص: " + p.kind + "\\nالنص الأصلي: " + p.text
+  ).join("\\n\\n");
+
+  try {
+    const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
+      messages: [
+        {
+          role: "system",
+          content: "أنت مساعد بحث وشرح فقهي مالكي. أجب عن السؤال المحدد اعتماداً حصراً على الشواهد المرفقة من مختصر خليل ومنح الجليل شرح مختصر خليل. اقرأ الشواهد معاً، واستخرج الحكم أو التفصيل الذي يجيب عن السؤال، ثم اشرح بلغة عربية سهلة ومفصلة ومنظمة، مع توضيح المصطلحات والخطوات العملية عند الحاجة. لا تنقل النصوص حرفياً ولا تضف حكماً أو استثناء لا يسنده النص. إذا لم تجب الشواهد عن السؤال بوضوح فقل إن المادة غير كافية ولا تخمّن. هذه المقاطع لم تجتز بعد المراجعة العلمية البشرية؛ لذلك لا تصف النتيجة بأنها حكم معتمد أو فتوى، ولا تستعمل معرفة خارج النصوص. لا تذكر رموز المواضع داخل الجواب."
+        },
+        {
+          role: "user",
+          content: "سؤال المتعلم: " + question + "\\n\\nالشواهد المستخرجة من المرجعين:\\n" + context
+        }
+      ],
+      max_completion_tokens: 1600,
+      temperature: 0.1,
+      reasoning_effort: null,
+      chat_template_kwargs: { enable_thinking: false },
+      store: false
+    }) as { response?: string; choices?: Array<{ message?: { content?: string | null } }> };
+    const raw = typeof result?.choices?.[0]?.message?.content === "string"
+      ? result.choices[0].message.content : result?.response;
+    const answer = typeof raw === "string" ? raw.trim() : "";
+    if (!answer || answer.length > 5000 || matches.some(({ passage }) => passage.text.length >= 100 && answer.includes(passage.text))) {
+      return json({
+        status: "insufficient_sources",
+        answer: "لم أتمكن من صياغة شرح واضح ومقيد بالشواهد المستخرجة؛ لذلك لم أعرض نصوصاً خاماً أو حكماً غير متحقق.",
+        counts: index.counts,
+        sources: []
+      }, 200, origin);
+    }
+    const sources = [...new Map(matches.map(({ passage }) => [passage.source.work, {
+      work: passage.source.work,
+      author: passage.source.author,
+      volume: passage.source.volume ?? null,
+      digitalLocator: passage.source.digitalLocator ?? null,
+      section: passage.source.section ?? null,
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending"
+    }])).values()];
+    return json({
+      status: "answered_unreviewed",
+      answer,
+      counts: index.counts,
+      sources,
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending"
+    }, 200, origin);
+  } catch {
+    return json({
+      status: "insufficient_sources",
+      answer: "تعذرت صياغة الشرح حالياً؛ لم أعرض مقتطفات المرجعين على أنها جواب.",
+      counts: index.counts,
+      sources: []
+    }, 200, origin);
+  }
 };
