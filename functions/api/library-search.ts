@@ -254,7 +254,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     (p.source.volume ? "، جـ " + p.source.volume : "") +
     (p.source.digitalLocator ? "، الموضع الرقمي: " + p.source.digitalLocator : "") +
     (p.source.section ? "، " + p.source.section : "") +
-    "\nنوع النص: " + p.kind + "\\nالنص الأصلي: " + p.text
+    "\nنوع النص: " + p.kind + "\nالنص الأصلي: " + p.text
   ).join("\n\n");
 
   try {
@@ -266,7 +266,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
         },
         {
           role: "user",
-          content: "سؤال المتعلم: " + question + "\\n\\nالشواهد المستخرجة من المرجعين:\\n" + context
+          content: "سؤال المتعلم: " + question + "\n\nالشواهد المستخرجة من المرجعين:\n" + context
         }
       ],
       max_completion_tokens: 1600,
