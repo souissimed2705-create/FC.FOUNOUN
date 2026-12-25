@@ -99,7 +99,7 @@ test("search readiness reports both books without claiming scholarly approval", 
   };
   assert.equal(data.searchAvailable, true);
   assert.equal(data.scholarlyAnsweringAvailable, false);
-  assert.equal(data.counts.khalil, 1);
+  assert.equal(data.counts.khalil, 2);
   assert.equal(data.counts.minah, 1);
 });
 
