@@ -25,6 +25,22 @@ const index = {
       source: { work: "مختصر خليل", author: "خليل بن إسحاق", digitalLocator: "PageV01P113" }
     },
     {
+      id: "minah-incidental-tayammum",
+      text: "التيمم لا يرفع الحدث الأكبر ولا الأصغر وتلزم نية الأكبر عند التيمم المتكرر",
+      kind: "commentary",
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending",
+      source: { work: "منح الجليل شرح مختصر خليل", author: "عليش", volume: 1, digitalLocator: "PageV01P149" }
+    },
+    {
+      id: "minah-incidental-mention",
+      text: "من موجبات الغسل كذا وكذا ضمن مسألة أخرى ولا يشرح هذا الموضع أحكام الغسل",
+      kind: "commentary",
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending",
+      source: { work: "منح الجليل شرح مختصر خليل", author: "عليش", volume: 1, digitalLocator: "PageV01P127" }
+    },
+    {
       id: "minah-1",
       text: "شرح واجبات الغسل والنية والموالاة",
       kind: "commentary",
@@ -172,5 +188,9 @@ test("broad Tunisian question about ghusl excludes incidental mentions", async (
   const data = await response.json() as { status: string; matches: Array<{ id: string; excerpt: string }> };
   assert.equal(data.status, "search_only");
   assert.ok(data.matches.some(match => match.id === "khalil-1"));
-  assert.ok(data.matches.every(match => match.id !== "khalil-incidental-1"));
+  assert.ok(data.matches.every(match => ![
+    "khalil-incidental-1",
+    "minah-incidental-tayammum",
+    "minah-incidental-mention"
+  ].includes(match.id)));
 });
