@@ -177,34 +177,35 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
       // Require the matching query terms to occur near one another, not merely
       // somewhere in the same long passage.
       const counts = new Map<number, number>();
-      let distinctGroups = 0;
       let left = 0;
       let bestSpan = Number.POSITIVE_INFINITY;
       let bestGroups = new Set<number>();
       for (let right = 0; right < occurrences.length; right += 1) {
         const groupIndex = occurrences[right].groupIndex;
-        const count = counts.get(groupIndex) || 0;
-        counts.set(groupIndex, count + 1);
-        if (count === 0) distinctGroups += 1;
+        counts.set(groupIndex, (counts.get(groupIndex) || 0) + 1);
 
-        while (distinctGroups >= threshold && left <= right) {
-          const span = occurrences[right].position - occurrences[left].position;
-          if (
-            distinctGroups > bestGroups.size ||
-            (distinctGroups === bestGroups.size && span < bestSpan)
-          ) {
-            bestSpan = span;
-            bestGroups = new Set(counts.keys());
-          }
+        // Keep a bounded positional window and maximize the number of
+        // distinct query terms it contains. Shrinking as soon as the minimum
+        // threshold is reached would discard earlier terms before later ones
+        // can join the same window, artificially capping the score.
+        while (
+          left <= right &&
+          occurrences[right].position - occurrences[left].position > 36
+        ) {
           const leftGroup = occurrences[left].groupIndex;
           const leftCount = counts.get(leftGroup) || 0;
-          if (leftCount <= 1) {
-            counts.delete(leftGroup);
-            distinctGroups -= 1;
-          } else {
-            counts.set(leftGroup, leftCount - 1);
-          }
+          if (leftCount <= 1) counts.delete(leftGroup);
+          else counts.set(leftGroup, leftCount - 1);
           left += 1;
+        }
+
+        const span = occurrences[right].position - occurrences[left].position;
+        if (
+          counts.size > bestGroups.size ||
+          (counts.size === bestGroups.size && span < bestSpan)
+        ) {
+          bestSpan = span;
+          bestGroups = new Set(counts.keys());
         }
       }
 
