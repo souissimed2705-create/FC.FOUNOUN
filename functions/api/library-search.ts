@@ -161,11 +161,23 @@ export const onRequestPost = async ({ request, env }: Context) => {
   const normalizedQuestion = normalizeArabic(question);
   const isBroadGhuslQuestion = normalizedQuestion.includes("غسل") &&
     !/(?:واجب|فرض|سنه|مندوب|موجب|كيف|متي|متى|متي|ينقض|يبطل|طريقه)/.test(normalizedQuestion);
-  const ghuslContext = ["فصل في احكام الغسل", "واجبات الغسل", "موجبات الغسل", "سنن الغسل", "مندوبات الغسل", "فرائض الغسل"];
   const shortlisted = index.passages.filter(p => {
     const searchable = normalizeArabic([p.text, ...(p.topics || []), ...(p.keywords || [])].join(" "));
     if (isBroadGhuslQuestion) {
-      return searchable.includes("غسل") && ghuslContext.some(term => searchable.includes(normalizeArabic(term)));
+      // A broad "what is ghusl?" query should retrieve the actual ghusl
+      // section and its core obligations, not any long passage that happens
+      // to mention ritual bathing while discussing tayammum, prayer, or
+      // another chapter.
+      const coreGhuslPhrases = [
+        "فصل في موجبات الغسل",
+        "فصل في احكام الغسل",
+        "واجبات الغسل",
+        "سنن الغسل",
+        "مندوبات الغسل",
+        "وواجبه اي الغسل",
+        "يجب غسل جميع ظاهر الجسد"
+      ];
+      return coreGhuslPhrases.some(term => searchable.includes(normalizeArabic(term)));
     }
     // Count distinct original query words, not overlapping aliases such as "الغسل" and "غسل".
     const ignored = new Set(["ما", "ماذا", "هل", "كيف", "شنوا", "شنوة", "شنو", "شنوه", "علاش", "وقتاش", "قداش", "وين", "هو", "هي", "في", "من", "عن", "على"]);
@@ -184,8 +196,8 @@ export const onRequestPost = async ({ request, env }: Context) => {
   }));
   const rankingQuestion = isBroadGhuslQuestion ? "واجبات الغسل" : question;
   const matches = [
-    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "مختصر خليل"), 1, 4),
-    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "منح الجليل شرح مختصر خليل"), 1, 4)
+    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "مختصر خليل"), 1, 4, true),
+    ...retrieveArabicPassages(rankingQuestion, ranked.filter(p => p.source.work === "منح الجليل شرح مختصر خليل"), 1, 4, true)
   ].sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id));
   const answer = matches.length
     ? "هذه نتائج بحث نصي أولي في المرجعين. المقاطع أدناه غير مراجعة علمياً، فلا تُعامل كفتوى أو حكم معتمد. اقرأ النص في سياقه، وسنمتنع عن الجزم حتى تتم مراجعته."
