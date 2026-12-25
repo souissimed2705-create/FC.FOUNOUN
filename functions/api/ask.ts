@@ -275,9 +275,6 @@ export const onRequestPost = async ({ request, env }: Context) => {
         sources: []
       }, 200, origin);
     }
-    const quoteSection = exactMatches.map(({ passage }) =>
-      passage.source.work + "\n" + passage.text
-    ).join("\n\n");
     const citedSources = exactMatches.map(({ passage }) => ({
       work: passage.source.work,
       author: passage.source.author,
@@ -289,15 +286,6 @@ export const onRequestPost = async ({ request, env }: Context) => {
       url: passage.source.url ?? null,
       kind: passage.kind
     }));
-    const referenceSection = citedSources.map(source => [
-      source.work,
-      source.author,
-      source.volume != null ? "جـ " + source.volume : null,
-      source.printedPage != null ? "ص " + source.printedPage : null,
-      source.digitalLocator ? "موضع الشاهد الرقمي " + source.digitalLocator : null,
-      source.section ? "الباب/المسألة: " + source.section : null,
-      source.edition ? "الطبعة: " + source.edition : null
-    ].filter(Boolean).join("، ")).join("\n");
     const validation = validateFiqhAnswer(simpleAnswer, exactMatches);
     if (!validation.valid) {
       return json({ status: "insufficient_sources", answer: "تعذر التحقق من أن الشرح مستند إلى الشواهد المعتمدة؛ لم أعرض جواباً غير موثق.", sources: [] }, 200, origin);
