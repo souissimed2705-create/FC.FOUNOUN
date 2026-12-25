@@ -51,11 +51,17 @@ test("never retrieves pending passages", () => {
   assert.deepEqual(retrieveArabicPassages("فرائض الغسل والنية", [pending]), []);
 });
 
-test("search-only mode can find pending passages without changing their review status", () => {
-  const result = retrieveArabicPassages("فرائض الغسل والنية", [pending], 1, 5, true);
+test("search-only mode can find scholarly-pending passages without changing their status", () => {
+  const scholarlyPending: SearchablePassage = {
+    ...verified,
+    id: "ghusl-scholarly-pending",
+    reviewStatus: "pending",
+    scholarlyReviewStatus: "pending"
+  };
+  const result = retrieveArabicPassages("فرائض الغسل والنية", [scholarlyPending], 1, 5, true);
   assert.equal(result.length, 1);
   assert.equal(result[0].passage.reviewStatus, "pending");
-  assert.equal(result[0].passage.scholarlyReviewStatus, "approved");
+  assert.equal(result[0].passage.scholarlyReviewStatus, "pending");
 });
 
 
