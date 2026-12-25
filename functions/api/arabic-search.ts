@@ -165,7 +165,38 @@ const MORPHOLOGY: Record<string, string> = {
   نذبح: "هدي",
   ذبحت: "هدي",
   نفدي: "فدية",
-  فديت: "فدية"
+  فديت: "فدية",
+  // Additional Tunisian family-law wording.
+  نصرف: "نفقة",
+  نصرفش: "نفقة",
+  يصرف: "نفقة",
+  تصرف: "نفقة",
+  يصرفلي: "نفقة",
+  يخلصلي: "نفقة",
+  نخلص: "اداء",
+  خلصت: "اداء",
+  مهر: "صداق",
+  مهري: "صداق",
+  صداقي: "صداق",
+  نرضع: "رضاع",
+  رضعت: "رضاع",
+  يرضع: "رضاع",
+  // Common oath and vow wording.
+  حلفت: "يمين",
+  نحلف: "يمين",
+  حلف: "يمين",
+  نذرت: "نذر",
+  ننذر: "نذر",
+  // Common rental and security-deposit wording.
+  نكري: "كراء",
+  كريت: "كراء",
+  يكري: "كراء",
+  كراء: "اجارة",
+  نرهن: "رهن",
+  رهنت: "رهن",
+  // Everyday wording around food slaughter and vows.
+  نذبح: "ذبح",
+  ذبحت: "ذبح"
 };
 
 export function normalizeArabic(value: string): string {
