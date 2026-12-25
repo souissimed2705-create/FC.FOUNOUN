@@ -113,7 +113,37 @@ const MORPHOLOGY: Record<string, string> = {
   غله: "حرث",
   الغلال: "حرث",
   زرع: "حرث",
-  الزرع: "حرث"
+  الزرع: "حرث",
+  // Tunisian wording for marriage and family-law questions.
+  نعرس: "نكاح",
+  عرست: "نكاح",
+  نتزوج: "نكاح",
+  تزوجت: "نكاح",
+  مرتي: "زوج",
+  راجلي: "زوج",
+  // Common Tunisian forms for divorce and separation.
+  طلقني: "طلاق",
+  نطلق: "طلاق",
+  طلقت: "طلاق",
+  // Everyday inheritance and estate wording.
+  نرث: "ميراث",
+  ورثت: "ميراث",
+  نصيبي: "ميراث",
+  التركة: "تركة",
+  // Common purchase and sale verbs.
+  نشري: "بيع",
+  شريت: "بيع",
+  نبيع: "بيع",
+  بعت: "بيع",
+  // Tunisian fasting expressions.
+  نصوم: "صوم",
+  صمت: "صوم",
+  نفطر: "فطر",
+  فطرت: "فطر",
+  // Hajj and umrah expressions.
+  نحج: "حج",
+  حجيت: "حج",
+  نعتمر: "عمرة"
 };
 
 export function normalizeArabic(value: string): string {
