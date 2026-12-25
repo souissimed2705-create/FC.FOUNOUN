@@ -254,8 +254,8 @@ export const onRequestPost = async ({ request, env }: Context) => {
     (p.source.volume ? "، جـ " + p.source.volume : "") +
     (p.source.digitalLocator ? "، الموضع الرقمي: " + p.source.digitalLocator : "") +
     (p.source.section ? "، " + p.source.section : "") +
-    "\\nنوع النص: " + p.kind + "\\nالنص الأصلي: " + p.text
-  ).join("\\n\\n");
+    "\nنوع النص: " + p.kind + "\\nالنص الأصلي: " + p.text
+  ).join("\n\n");
 
   try {
     const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
