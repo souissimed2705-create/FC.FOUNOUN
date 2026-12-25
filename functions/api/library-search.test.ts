@@ -13,13 +13,13 @@ const passages = [
   { id:"minah-zakat", text:"الوسق ستون صاعا والخمسة أوسق ثلاثمائة صاع", searchTokens:["الوسق","ستون","صاعا","الخمسة","أوسق","ثلاثمائة","صاع"], kind:"commentary", reviewStatus:"pending", scholarlyReviewStatus:"pending", source:{work:"منح الجليل شرح مختصر خليل",author:"عليش",volume:2,digitalLocator:"PageV02P026"} }
 ];
 
-function makeContext(question="شنوة واجبات الغسل؟", withAI=true) {
+function makeContext(question="شنوة واجبات الغسل؟", withAI=true, generatedAnswer="يبين النص المستخرج من المرجعين حكم المسألة وتفصيلها، ويجب فهمه في سياقه دون إضافة حكم من خارج الكتابين.") {
   const index={status:"search-only",reviewStatus:"pending",scholarlyReviewStatus:"pending",counts:{khalil:5,minah:3,total:8},chunks:["chunk-1.json"]};
   const env:any={
     ASSETS:{fetch:async(req:Request)=>new Response(JSON.stringify(new URL(req.url).pathname.endsWith("search-index.json")?index:{passages}),{headers:{"content-type":"application/json"}})},
     ASK_RATE_LIMIT:{get:async()=>null,put:async()=>undefined}
   };
-  if(withAI) env.AI={run:async()=>({response:"يبين النص المستخرج من المرجعين حكم المسألة وتفصيلها، ويجب فهمه في سياقه دون إضافة حكم من خارج الكتابين."})};
+  if(withAI) env.AI={run:async()=>({response:generatedAnswer})};
   const request=new Request("https://example.test/api/library-search",{method:"POST",headers:{"content-type":"application/json","Origin":"https://example.test","CF-Connecting-IP":"192.0.2.15"},body:JSON.stringify({question})});
   return {env,request};
 }
@@ -33,6 +33,15 @@ test("AI produces a learner explanation and cites the retrieved book locations",
   assert.ok(data.sources.length>0);
   assert.ok(data.sources.every((s:any)=>s.digitalLocator));
   assert.equal(data.scholarlyReviewStatus,"pending");
+});
+
+test("rejects generated answers with repeated sentences or clauses",async()=>{
+  const repeated="يجب أن يصل الماء إلى جميع أجزاء الجسد ولا يكفي غسل بعضه فقط، ";
+  const {env,request}=makeContext("شنوا الغسل؟",true,repeated.repeat(12));
+  const data=await (await onRequestPost({request,env})).json() as any;
+  assert.equal(data.status,"insufficient_sources");
+  assert.match(data.answer,/شرح واضح ومقيد بالشواهد/);
+  assert.deepEqual(data.sources,[]);
 });
 
 test("does not expose raw excerpts when AI is unavailable",async()=>{
