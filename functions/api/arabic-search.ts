@@ -123,6 +123,20 @@ export function arabicSearchTokens(value: string): string[] {
   return [...new Set(tokenGroups(value).flatMap(group => group.forms))];
 }
 
+const passageTokenCache = new WeakMap<SearchablePassage, Set<string>>();
+
+function searchableTokensForPassage(passage: SearchablePassage): Set<string> {
+  const cached = passageTokenCache.get(passage);
+  if (cached) return cached;
+  const tokens = new Set(arabicSearchTokens([
+    passage.text,
+    ...(passage.topics || []),
+    ...(passage.keywords || [])
+  ].join(" ")));
+  passageTokenCache.set(passage, tokens);
+  return tokens;
+}
+
 export function retrieveArabicPassages<T extends SearchablePassage>(
   question: string,
   passages: T[],
@@ -137,11 +151,7 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   return passages
     .filter(p => (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) && p.text?.trim() && p.source?.work && p.source?.author)
     .map(p => {
-      const haystack = new Set(arabicSearchTokens([
-        p.text,
-        ...(p.topics || []),
-        ...(p.keywords || [])
-      ].join(" ")));
+      const haystack = searchableTokensForPassage(p);
       const matchedTerms = questionGroups
         .filter(group => group.forms.some(token => haystack.has(token)))
         .map(group => group.original);
