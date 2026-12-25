@@ -66,8 +66,7 @@
     ],
     "rightsBlockedOrUnconfirmed": [
       "شاهد OpenITI المستورد لمنح الجليل له سجل ترخيص CC BY-NC-SA 4.0؛ يجب الالتزام بشروط هذا الشاهد ونسبته، ولا يعني ذلك ترخيص نسخة إسلام ويب أو الشاملة أو طبعة أخرى.",
-      "شاهد إسلام ويب/الشاملة لمنح الجليل منفصل؛ لم يثبت إذن إعادة نشر نصه الكامل، فلا ينسخ بالجملة إلى التطبيق.",
-      "أسهل المسالك سجل تاريخي/مرجعي سابق غير معتمد في محرك اسأل في دينك؛ لا تُستخرج منه مادة للإجابة."
+      "شاهد إسلام ويب/الشاملة لمنح الجليل منفصل؛ لم يثبت إذن إعادة نشر نصه الكامل، فلا ينسخ بالجملة إلى التطبيق."
     ],
     "fullTextImported": [
       {
@@ -101,10 +100,6 @@
       },
       "minah": {
         "status": "full OpenITI commentary imported in 19 parts; 4919 digital page markers; candidate topic locators; printed-page verification pending"
-      },
-      "ashal": {
-        "status": "legacy archival record only; excluded from the approved sources and from all answer generation",
-        "answerEligibility": "excluded"
       }
     },
     "candidateInventory": {
@@ -151,12 +146,6 @@
       "status": "separate-witness-reuse-not-established",
       "evidence": "These are separate digital witnesses from the imported OpenITI text. A host's publication-rights statement does not grant this project permission to bulk-copy or redistribute them.",
       "allowedForCorpus": "do not mirror bulk text unless explicit permission is obtained"
-    },
-    {
-      "source": "أسهل المسالك — legacy record",
-      "status": "excluded-from-answer-library",
-      "evidence": "The latest product decision limits the answer engine to Mukhtasar Khalil and Minah al-Jalil.",
-      "allowedForCorpus": "retain only as historical metadata; do not retrieve or cite in Ask in Din answers"
     }
   ]
 }

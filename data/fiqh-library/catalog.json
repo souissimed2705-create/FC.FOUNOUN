@@ -52,71 +52,6 @@
       }
     },
     {
-      "id": "ashal-al-masalik-khizanah",
-      "work": "أسهل المسالك في مذهب الإمام مالك",
-      "author": "محمد بن حسن بن علي بن سالم البشار الرشيدي المصري (كان حياً سنة 1161هـ)",
-      "role": "legacy-reference-not-approved-for-ask-in-din",
-      "digitalWitness": "الخزانة، النص الرقمي ضمن مجموع الرفعة",
-      "url": "https://khzanah.com/books/631/text/ar/1",
-      "sectionUrl": "https://khzanah.com/books/631?pageIndex=19",
-      "verifiedMetadata": {
-        "editor": "د. توفيق بن إبراهيم ضمرة",
-        "publisher": "دار عمار للنشر والتوزيع",
-        "edition": "الأولى، 1441هـ/2020م",
-        "bookPages": 72,
-        "ghuslSection": "باب موجبات الغسل وفرائضه وسننه وفضائله",
-        "printedPages": "335-336",
-        "verses": "147-154",
-        "authorDeath": "بعد 1161هـ",
-        "originalWork": "نظم لمتن ترغيب المريد السالك إلى مذهب الإمام مالك لإبراهيم السهائي الأزهري (ت 1080هـ)",
-        "modernEditionEditor": "د. توفيق بن إبراهيم ضمرة",
-        "pages": 72
-      },
-      "ingestionStatus": "86 chapter titles indexed; 5 chapter texts imported from CC BY-SA Wikisource and source-page checked; 81 chapter texts remain; legal and scholarly review pending",
-      "notes": "هذا سجل مصدر سابق محفوظ للفهرسة التاريخية فقط. لا يدخل في مكتبة الإجابة ولا يستعمل في أي جواب لأيقونة اسأل في دينك.",
-      "additionalWitnesses": [
-        {
-          "edition": "مطبعة حجازي، القاهرة، 1903",
-          "pages": 22,
-          "record": "https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5583500",
-          "shelfmarks": [
-            "A-8-42608",
-            "A-8-53359",
-            "A-8-53360",
-            "A-8-53361"
-          ],
-          "status": "bibliographic record verified; scan/text not retrieved"
-        },
-        {
-          "edition": "المطبعة الجمالية، القاهرة، 1914",
-          "pages": 87,
-          "record": "https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5591636",
-          "shelfmark": "A-KA-2450",
-          "status": "bibliographic record verified; scan/text not retrieved"
-        },
-        {
-          "type": "manuscript",
-          "record": "https://amgadcenter.com/faharas/103215/اسهل-المسالك-في-مذهب-الامام-مالك",
-          "library": "المكتبة الأزهرية ومكتبة جامعة الإمام محمد بن سعود الإسلامية",
-          "shelfmarks": [
-            "1210",
-            "19054",
-            "265,292"
-          ],
-          "status": "catalogue locator only"
-        }
-      ],
-      "rightsStatus": "modern digital transcription and 2020 edited edition reuse permission not established; do not bulk ingest",
-      "publicDomainPath": "Older print witnesses are catalogued by the National Library of Tunisia (1903, 1914), but no digitized scan was retrieved. The underlying 12th-century composition is public domain; modern editorial additions and transcription rights remain separate.",
-      "wikisourceWitness": "https://ar.wikisource.org/wiki/أسهل_المسالك_في_مذهب_الإمام_مالك",
-      "wikisourceLicense": "CC BY-SA 4.0",
-      "wikisourceIndexPath": "data/fiqh-library/sources/ashal-al-masalik-wikisource-index.json",
-      "publicIndexPath": "public/fiqh-library/ashal-al-masalik/index.json",
-      "wikisourceRevision": "https://ar.wikisource.org/w/index.php?title=أسهل_المسالك_في_مذهب_الإمام_مالك&oldid=493203",
-      "selectedChaptersPath": "public/fiqh-library/ashal-al-masalik/selected-chapters.json",
-      "answerEligibility": "excluded"
-    },
-    {
       "id": "mukhtasar-khalil-openiti-0767",
       "work": "مختصر خليل",
       "author": "خليل بن إسحاق الجندي",
@@ -399,7 +334,7 @@
   },
   "lastResearchUpdate": {
     "date": "2026-12-22",
-    "finding": "The active answer-library policy is explicitly limited to the OpenITI witnesses of Mukhtasar Khalil and Minah al-Jalil. Ashal al-Masalik remains an archival legacy record and is excluded from answer generation. Imported source text and digital page markers remain pending; no passage has scholarly approval.",
+    "finding": "The active answer-library policy is limited to the OpenITI witnesses of Mukhtasar Khalil and Minah al-Jalil. Imported source text and digital page markers remain pending; no passage has scholarly approval.",
     "references": [
       "https://openiti.org",
       "https://github.com/OpenITI/1300AH",

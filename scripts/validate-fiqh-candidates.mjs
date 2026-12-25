@@ -109,14 +109,9 @@ if (plan.approvedSources?.length !== 2 ||
     !requiredWorks.every(work => plan.approvedSources.some(source => source.title === work))) {
   throw new Error("Extraction plan must approve exactly the two agreed answer sources.");
 }
-const legacyAshal = catalog.sources?.find(source => source.id === "ashal-al-masalik-khizanah");
-if (legacyAshal && (legacyAshal.answerEligibility !== "excluded" ||
-    legacyAshal.role !== "legacy-reference-not-approved-for-ask-in-din")) {
-  throw new Error("Ashal al-Masalik must remain explicitly excluded from answer generation.");
-}
 if (corpus.status !== "not-ready" ||
     !Array.isArray(corpus.passages) ||
     corpus.passages.some(passage => passage.reviewStatus !== "pending" || passage.scholarlyReviewStatus !== "pending")) {
   throw new Error("Operational corpus must stay not-ready while any passage lacks scholarly approval.");
 }
-console.log("Validated two-source policy, legacy-source exclusion, and closed scholarly-review gate.");
+console.log("Validated the two-source policy and closed scholarly-review gate.");
