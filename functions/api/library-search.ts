@@ -1,4 +1,4 @@
-import { retrieveArabicPassages } from "./arabic-search";
+import { normalizeArabic, retrieveArabicPassages } from "./arabic-search";
 
 interface SearchPassage {
   id: string;
@@ -33,6 +33,16 @@ interface Env {
 interface Context { request: Request; env: Env }
 
 let cachedIndex: Promise<SearchIndex | null> | null = null;
+
+function isOutsideFiqhScope(question: string): boolean {
+  const q = normalizeArabic(question);
+  return [
+    /(?:عقيده|عقائد|توحيد|اسماء الله|صفات الله|ايمان بالله|القضاء والقدر)/,
+    /(?:تفسير|فسر|معني الايه|اسباب النزول|علوم القران|تجويد)/,
+    /حديث|رواه البخاري|رواه مسلم/,
+    /(?:حنفي|حنفية|شافعي|شافعية|حنبلي|حنبلية|ظاهري|ظاهرية|المذاهب الاربعه|الفقه المقارن)/
+  ].some(pattern => pattern.test(q));
+}
 
 function json(data: unknown, status: number, origin: string | null) {
   const headers = new Headers({
@@ -114,6 +124,14 @@ export const onRequestPost = async ({ request, env }: Context) => {
   if (typeof body.question !== "string" || !body.question.trim())
     return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin);
   const question = body.question.trim();
+  if (isOutsideFiqhScope(question)) {
+    return json({
+      status: "out_of_scope",
+      answer: "هذه الأيقونة مخصّصة لفقه العبادات والمعاملات على المذهب المالكي، بالرجوع إلى مختصر خليل ومنح الجليل شرح مختصر خليل. لا تجيب عن العقيدة أو التفسير أو الحديث أو المذاهب الأخرى.",
+      matches: [],
+      scholarlyAnsweringAvailable: false
+    }, 200, origin);
+  }
   if (question.length > 1200)
     return json({ error: "QUESTION_TOO_LONG", message: "الحد الأقصى للسؤال 1200 حرف." }, 413, origin);
   try {
