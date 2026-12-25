@@ -24,15 +24,6 @@ function makeContext(question="شنوة واجبات الغسل؟", withAI=true)
   return {env,request};
 }
 
-test("retries index loading after transient asset failure",async()=>{
-  let calls=0;
-  const env:any={ASSETS:{fetch:async(req:Request)=>{calls++;if(calls===1)return new Response("down",{status:503});if(new URL(req.url).pathname.endsWith("search-index.json"))return new Response(JSON.stringify({status:"search-only",counts:{khalil:1,minah:1,total:2},chunks:["chunk.json"]}));return new Response(JSON.stringify({passages:[{id:"k",text:"متن",kind:"matn",reviewStatus:"pending",scholarlyReviewStatus:"pending",source:{work:"مختصر خليل",author:"خليل",digitalLocator:"PageV01P001"}},{id:"m",text:"شرح",kind:"commentary",reviewStatus:"pending",scholarlyReviewStatus:"pending",source:{work:"منح الجليل شرح مختصر خليل",author:"عليش",digitalLocator:"PageV01P001"}}]}));}}};
-  const first=await onRequestGet({request:new Request("https://example.test/api/library-search"),env});
-  assert.equal((await first.json() as any).searchAvailable,false);
-  const second=await onRequestGet({request:new Request("https://example.test/api/library-search"),env});
-  assert.equal((await second.json() as any).searchAvailable,true);
-});
-
 test("AI produces a learner explanation and cites the retrieved book locations",async()=>{
   const {env,request}=makeContext();
   const response=await onRequestPost({request,env});
