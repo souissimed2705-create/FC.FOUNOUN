@@ -127,7 +127,10 @@ export const onRequestPost = async ({ request, env }: Context) => {
     reviewStatus: "verified" as const,
     scholarlyReviewStatus: "approved" as const
   }));
-  const matches = retrieveArabicPassages(question, ranked, 1, 8);
+  const matches = [
+    ...retrieveArabicPassages(question, ranked.filter(p => p.source.work === "مختصر خليل"), 1, 4),
+    ...retrieveArabicPassages(question, ranked.filter(p => p.source.work === "منح الجليل شرح مختصر خليل"), 1, 4)
+  ].sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id));
   const answer = matches.length
     ? "هذه نتائج بحث نصي أولي في المرجعين. المقاطع أدناه غير مراجعة علمياً، فلا تُعامل كفتوى أو حكم معتمد. اقرأ النص في سياقه، وسنمتنع عن الجزم حتى تتم مراجعته."
     : "لم يعثر البحث النصي على مقاطع مطابقة كافية في المرجعين. هذا لا يثبت عدم وجود المسألة فيهما؛ جرّب ألفاظاً أخرى أو صياغة أقرب إلى مصطلحات الفقه.";
