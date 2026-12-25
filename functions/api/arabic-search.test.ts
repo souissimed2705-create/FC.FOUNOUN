@@ -81,6 +81,21 @@ test("a one-word query cannot bypass the configured two-term threshold", () => {
   assert.deepEqual(retrieveArabicPassages("الاغتسال", [verified], 2), []);
 });
 
+test("does not match query terms scattered far apart in a long passage", () => {
+  const distant: SearchablePassage = {
+    ...verified,
+    id: "ghusl-distant-terms",
+    text: `الغسل ${Array.from({ length: 80 }, () => "تفصيل").join(" ")} والنية`
+  };
+  assert.deepEqual(retrieveArabicPassages("الغسل والنية", [distant], 2), []);
+});
+
+test("prefers query terms that occur close together in a passage", () => {
+  const result = retrieveArabicPassages("فرائض الغسل والنية", [verified], 2);
+  assert.equal(result.length, 1);
+  assert.ok((result[0].proximity ?? Infinity) <= 36);
+});
+
 test("one inflected query word contributes at most one relevance point", () => {
   const result = retrieveArabicPassages("الاغتسال", [verified], 1);
   assert.equal(result.length, 1);
