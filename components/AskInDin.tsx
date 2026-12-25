@@ -100,6 +100,14 @@ function loadSearchIndex(): Promise<SearchIndex> {
   return searchIndexPromise;
 }
 
+function formatLearnerExcerpt(value: string): string {
+  return value
+    .replace(/العصبات/g, 'أصحاب الباقي')
+    .replace(/العصبة/g, 'أصحاب الباقي')
+    .replace(/عاصب/g, 'وارث مستحق للباقي')
+    .replace(/تعصيب/g, 'استحقاق الباقي');
+}
+
 type AskResult = {
   status?: 'answered' | 'insufficient_sources' | 'search_only' | 'out_of_scope';
   counts?: { khalil: number; minah: number; total: number };
@@ -387,7 +395,7 @@ export function AskInDin() {
                           <span className="text-xs font-black text-slate-800">{match.work}</span>
                           <span className="rounded-full bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-900">قيد المراجعة</span>
                         </div>
-                        <p className="whitespace-pre-wrap text-sm leading-8 text-slate-700">{match.excerpt}</p>
+                        <p className="whitespace-pre-wrap text-sm leading-8 text-slate-700">{formatLearnerExcerpt(match.excerpt)}</p>
                         <div className="mt-2 text-[10px] leading-5 text-slate-500">
                           {match.digitalLocator ? `الموضع الرقمي: ${match.digitalLocator}` : 'موضع النص غير محدد'}
                           {' · '}{match.kind === 'matn' ? 'متن مختصر خليل' : 'شرح منح الجليل'}
