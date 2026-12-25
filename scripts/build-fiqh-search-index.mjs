@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const output = path.join(root, "public/fiqh-library/search-index.json");
+const outputDir = path.join(root, "public/fiqh-library");
 const sources = [
   {
     work: "مختصر خليل",
@@ -106,6 +106,25 @@ const payload = {
   },
   passages,
 };
-fs.mkdirSync(path.dirname(output), { recursive: true });
-fs.writeFileSync(output, JSON.stringify(payload));
-console.log(`Generated ${passages.length} search-only passages (${payload.counts.khalil} Khalil, ${payload.counts.minah} Minah).`);
+fs.mkdirSync(outputDir, { recursive: true });
+// Keep every static asset below Cloudflare Pages' 25 MiB per-file limit.
+// Two balanced chunks preserve the full searchable corpus without truncation.
+const midpoint = Math.ceil(passages.length / 2);
+const chunks = [passages.slice(0, midpoint), passages.slice(midpoint)];
+const chunkFiles = chunks.map((items, index) => {
+  const filename = `search-index-${String(index + 1).padStart(2, "0")}.json`;
+  fs.writeFileSync(path.join(outputDir, filename), JSON.stringify({ passages: items }));
+  return filename;
+});
+fs.writeFileSync(path.join(outputDir, "search-index.json"), JSON.stringify({
+  schemaVersion: payload.schemaVersion,
+  status: payload.status,
+  reviewStatus: payload.reviewStatus,
+  scholarlyReviewStatus: payload.scholarlyReviewStatus,
+  notice: payload.notice,
+  sourceWorks: payload.sourceWorks,
+  generatedAt: payload.generatedAt,
+  counts: payload.counts,
+  chunks: chunkFiles,
+}));
+console.log(`Generated ${passages.length} search-only passages in ${chunkFiles.length} assets (${payload.counts.khalil} Khalil, ${payload.counts.minah} Minah).`);
