@@ -153,67 +153,67 @@ export const onRequestPost = async ({ request, env }: Context) => {
   if (!index)
     return json({ error: "SEARCH_INDEX_UNAVAILABLE", message: "فهرس البحث الكامل لم يُبنَ أو لم يصل إلى بيئة النشر بعد." }, 503, origin);
 
-  // First narrow the 10k search-only corpus with a cheap normalized token scan.
-  // Pending review flags are preserved throughout; the ranker is explicitly
-  // invoked with includePending=true below because this endpoint is search-only.
-  // The full positional/fuzzy ranker then runs only on plausible candidates,
-  // avoiding quadratic typo scans across every passage on Cloudflare Workers.
-  const queryForms = [...new Set(arabicSearchTokens(question).map(normalizeArabic))];
+  // Narrow the 10k corpus in one linear pass. Query morphology is expanded
+  // once, not once per passage; each corpus token is checked against a small
+  // query lookup map. This avoids repeated array scans and allocations on Workers.
   const normalizedQuestion = normalizeArabic(question);
   const isBroadGhuslQuestion = normalizedQuestion.includes("غسل") &&
-    !/(?:واجب|فرض|سنه|مندوب|موجب|كيف|متي|متى|متي|ينقض|يبطل|طريقه)/.test(normalizedQuestion);
+    !/(?:واجب|فرض|سنه|مندوب|موجب|كيف|متي|متى|ينقض|يبطل|طريقه)/.test(normalizedQuestion);
+  const ignored = new Set(["ما", "ماذا", "هل", "كيف", "كيفاش", "شنوا", "شنوة", "شنو", "شنوه", "علاش", "وقتاش", "قداش", "وين", "هو", "هي", "في", "من", "عن", "على", "بعد", "نعمل"]);
+  const concepts = normalizedQuestion.split(" ").filter(word => word.length > 1 && !ignored.has(word));
+  const expandQueryForms = (forms: string[]) => {
+    const expanded = new Set<string>();
+    const prefixes = ["ال", "و", "ف", "ب", "ك", "ل", "وال", "فال", "بال"];
+    const suffixes = ["ه", "ها", "هم", "هن", "ك", "كم", "كن", "نا", "ي"];
+    for (const form of forms) {
+      expanded.add(form);
+      for (const prefix of prefixes) expanded.add(normalizeArabic(prefix + form));
+      for (const suffix of suffixes) expanded.add(normalizeArabic(form + suffix));
+      for (const prefix of prefixes) {
+        for (const suffix of suffixes) expanded.add(normalizeArabic(prefix + form + suffix));
+      }
+    }
+    return [...expanded];
+  };
+  const formToConcepts = new Map<string, number[]>();
+  concepts.forEach((word, index) => {
+    const forms = expandQueryForms(arabicSearchTokens(word).map(normalizeArabic));
+    for (const form of forms) {
+      const owners = formToConcepts.get(form) || [];
+      owners.push(index);
+      formToConcepts.set(form, owners);
+    }
+  });
+  const singleTopicTerms = new Set([
+    "غسل", "وضوء", "تيمم", "حيض", "نفاس", "صلاه", "صوم", "زكاه",
+    "حج", "بيع", "قرض", "نكاح", "طلاق", "ميراث", "اجاره", "كراء"
+  ]);
+  const isSingleCoreTopic = concepts.length === 1 &&
+    arabicSearchTokens(concepts[0]).map(normalizeArabic).some(term => singleTopicTerms.has(term));
+  const ghuslAnchors = [
+    ["فصل", "موجبات", "الغسل"],
+    ["فصل", "احكام", "الغسل"],
+    ["واجبات", "الغسل"],
+    ["سنن", "الغسل"],
+    ["مندوبات", "الغسل"],
+    ["وواجبه", "الغسل"],
+    ["يجب", "غسل", "جميع", "ظاهر", "الجسد"]
+  ];
   const shortlisted = index.passages.filter(p => {
     const corpusTokens = p.searchTokens || normalizeArabic([p.text, ...(p.topics || []), ...(p.keywords || [])].join(" ")).split(" ");
-    const hasToken = (form: string) => corpusTokens.includes(form);
     if (isBroadGhuslQuestion) {
-      const searchable = normalizeArabic(p.text);
-      // A broad "what is ghusl?" query should retrieve the actual ghusl
-      // section and its core obligations, not any long passage that happens
-      // to mention ritual bathing while discussing tayammum, prayer, or
-      // another chapter.
-      const coreGhuslPhrases = [
-        "فصل في موجبات الغسل",
-        "فصل في احكام الغسل",
-        "واجبات الغسل",
-        "سنن الغسل",
-        "مندوبات الغسل",
-        "وواجبه اي الغسل",
-        "يجب غسل جميع ظاهر الجسد"
-      ];
-      return coreGhuslPhrases.some(term => searchable.includes(normalizeArabic(term)));
+      return ghuslAnchors.some(anchor => anchor.every(token => corpusTokens.includes(normalizeArabic(token))));
     }
-    // Count distinct original query words, not overlapping aliases such as "الغسل" and "غسل".
-    const ignored = new Set(["ما", "ماذا", "هل", "كيف", "كيفاش", "شنوا", "شنوة", "شنو", "شنوه", "علاش", "وقتاش", "قداش", "وين", "هو", "هي", "في", "من", "عن", "على", "بعد", "نعمل"]);
-    const concepts = normalizedQuestion.split(" ").filter(word => word.length > 1 && !ignored.has(word));
-    // Keep the corpus scan cheap on Workers: expand only the few query
-    // forms to account for common Arabic prefixes and attached pronouns.
-    // This matches "وضوء" with "الوضوء" and "واجبات" with "وواجباته"
-    // without running morphology over every token in the 10k-passage index.
-    const expandQueryForms = (forms: string[]) => {
-      const expanded = new Set(forms);
-      const prefixes = ["ال", "و", "ف", "ب", "ك", "ل", "وال", "فال", "بال"];
-      const suffixes = ["ه", "ها", "هم", "هن", "ك", "كم", "كن", "نا", "ي"];
-      for (const form of forms) {
-        for (const prefix of prefixes) expanded.add(prefix + form);
-        for (const suffix of suffixes) expanded.add(form + suffix);
-        for (const prefix of prefixes) {
-          for (const suffix of suffixes) expanded.add(prefix + form + suffix);
-        }
+    if (formToConcepts.size === 0) return false;
+    const matched = new Set<number>();
+    for (const token of corpusTokens) {
+      const owners = formToConcepts.get(token);
+      if (owners) {
+        for (const owner of owners) matched.add(owner);
+        if (matched.size === concepts.length) break;
       }
-      return [...expanded];
-    };
-    const matchedConcepts = concepts.filter(word => {
-      const forms = expandQueryForms(arabicSearchTokens(word).map(normalizeArabic));
-      return forms.some(hasToken);
-    });
-    const matchedCount = new Set(matchedConcepts).size;
-    const singleTopicTerms = new Set([
-      "غسل", "وضوء", "تيمم", "حيض", "نفاس", "صلاه", "صوم", "زكاه",
-      "حج", "بيع", "قرض", "نكاح", "طلاق", "ميراث", "اجاره", "كراء"
-    ]);
-    const isSingleCoreTopic = concepts.length === 1 &&
-      arabicSearchTokens(concepts[0]).map(normalizeArabic).some(term => singleTopicTerms.has(term));
-    return isSingleCoreTopic ? matchedCount >= 1 : matchedCount >= 2;
+    }
+    return isSingleCoreTopic ? matched.size >= 1 : matched.size >= 2;
   });
   const ranked = shortlisted;
   const rankingQuestion = isBroadGhuslQuestion ? "واجبات الغسل" : question;
