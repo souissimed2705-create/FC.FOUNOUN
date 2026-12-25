@@ -68,6 +68,7 @@ export function AskInDin() {
   const [available, setAvailable] = useState(false);
   const [availabilityChecked, setAvailabilityChecked] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [availabilityError, setAvailabilityError] = useState('');
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState('');
   const [result, setResult] = useState<AskResult | null>(null);
@@ -80,9 +81,15 @@ export function AskInDin() {
     setChecking(true);
     setAvailabilityChecked(false);
     try {
+      const index = await loadSearchIndex();
+      if (index.status !== 'search-only' || index.passages.length === 0) {
+        throw new Error('فهرس البحث لا يحتوي على مقاطع قابلة للبحث.');
+      }
+      setAvailabilityError('');
       setAvailable(true);
-    } catch {
+    } catch (error) {
       setAvailable(false);
+      setAvailabilityError(error instanceof Error ? error.message : 'تعذر التحقق من فهرس البحث.');
     } finally {
       setAvailabilityChecked(true);
       setChecking(false);
@@ -238,13 +245,13 @@ export function AskInDin() {
               <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900" role="status" aria-live="polite">
                 <div className="font-extrabold">
                   {checking || !availabilityChecked
-                    ? 'جارٍ التحقق من جاهزية المراجع...'
-                    : 'البحث النصي متاح، أما اعتماد الأحكام فما زال قيد المراجعة'}
+                    ? 'جارٍ التحقق من فهرس البحث...'
+                    : 'تعذر تحميل فهرس البحث'}
                 </div>
                 <p className="mt-1 text-xs leading-6">
                   {availabilityChecked
-                    ? 'يمكنك الآن البحث في نصوص مختصر خليل ومنح الجليل. النتائج النصية الأولية لا تُعد فتاوى، ولا تُنسب إليها أحكام قبل المراجعة العلمية.'
-                    : 'نتحقق من فهرس البحث النصي في المرجعين.'}
+                    ? `${availabilityError || 'فهرس البحث غير متاح حالياً.'} تأكد من اتصالك ثم أعد الفحص. لا تُعرض أي نتيجة على أنها فتوى معتمدة.`
+                    : 'نتحقق من تحميل فهرس مختصر خليل ومنح الجليل.'}
                 </p>
                 {availabilityChecked && (
                   <button
