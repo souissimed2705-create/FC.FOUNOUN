@@ -3,8 +3,12 @@ import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw } from 'lucide-
 import { retrieveArabicPassages } from '../functions/api/arabic-search';
 
 type Source = {
-  work: string;
-  author: string;
+  number?: number;
+  title?: string;
+  url?: string;
+  snippet?: string;
+  work?: string;
+  author?: string;
   volume?: string | number | null;
   printedPage?: string | number | null;
   digitalLocator?: string | null;
@@ -105,7 +109,7 @@ function formatLearnerAnswer(value: string): string {
 }
 
 type AskResult = {
-  status?: 'answered' | 'answered_unreviewed' | 'insufficient_sources' | 'out_of_scope';
+  status?: 'answered' | 'answered_unreviewed' | 'insufficient_sources' | 'out_of_scope' | 'search_unavailable' | 'answer_failed' | 'rate_limited' | 'unavailable';
   counts?: { khalil: number; minah: number; total: number };
   answer?: string;
   sources?: Source[];
@@ -323,7 +327,7 @@ export function AskInDin() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#10563a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
-                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في المراجع...</>
+                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث على الإنترنت...</>
                   : <><Send className="h-4 w-4" /> إرسال السؤال</>}
               </button>
             </form>
@@ -340,35 +344,31 @@ export function AskInDin() {
                   ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
                   : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
                   <div className="mb-2 text-xs font-black text-slate-700">
-                    {result.status === 'answered' || result.status === 'answered_unreviewed' ? 'الشرح الفقهي' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'لم أعثر على شواهد كافية لهذا السؤال'}
+                    {result.status === 'answered' || result.status === 'answered_unreviewed' ? 'إجابة البحث' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'تعذر إكمال البحث'}
                   </div>
                   <p className="text-sm leading-8 text-slate-800">{result.answer ? formatLearnerAnswer(result.answer) : result.message}</p>
                 </div>
 
-                {result.status === 'insufficient_sources' && (
-                  <p className="text-[11px] leading-6 text-slate-500">
-                    لم أعرض نصوصاً خاماً بديلاً عن الجواب. نحتاج إلى شواهد أوضح من المصادر المالكية المفهرسة حالياً.
-                  </p>
-                )}
+                
                 {result.sources && result.sources.length > 0 && (
                   <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs leading-6 text-slate-600">
-                    <div className="mb-1 font-black text-slate-700">المراجع التي استُخدمت في الإجابة</div>
-                    <ul className="space-y-1">
+                    <div className="mb-1 font-black text-slate-700">مصادر البحث وروابطها</div>
+                    <ul className="space-y-2">
                       {result.sources.map((source, index) => (
-                        <li key={`${source.work}-${source.digitalLocator || source.printedPage || index}`}>
-                          <span className="font-bold">{source.work}</span>
+                        <li key={source.url || source.title || index}>
+                          {source.url ? (
+                            <a href={source.url} target="_blank" rel="noreferrer" className="font-bold text-emerald-800 underline">
+                              [{source.number || index + 1}] {source.title || source.url}
+                            </a>
+                          ) : (
+                            <span className="font-bold">{source.work || source.title || 'مصدر'}</span>
+                          )}
                           {source.author ? ` — ${source.author}` : ''}
-                          {source.volume ? `, الجزء ${source.volume}` : ''}
-                          {source.printedPage ? `, الصفحة المطبوعة ${source.printedPage}` : ''}
-                          {source.digitalLocator ? `, الموضع الرقمي ${source.digitalLocator}` : ''}
-                          {source.section ? `، ${source.section}` : ''}
-                          {source.edition ? `، ${source.edition}` : ''}
+                          {source.snippet ? <p className="mt-1 text-slate-500">{source.snippet}</p> : ''}
                         </li>
                       ))}
                     </ul>
-                    {result.sources.some(source => source.digitalLocator && !source.printedPage) && (
-                      <p className="mt-2 text-[10px] text-slate-500">الموضع الرقمي ليس بالضرورة رقم الصفحة في الطبعة المطبوعة.</p>
-                    )}
+                    <p className="mt-2 text-[10px] text-slate-500">الإجابة آلية وتجريبية؛ افتح المصادر الأصلية للتحقق من دقة النقل والاستدلال.</p>
                   </div>
                 )}
               </div>
