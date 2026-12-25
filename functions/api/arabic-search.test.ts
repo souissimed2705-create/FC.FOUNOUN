@@ -802,3 +802,34 @@ test("maps Tunisian hajj and umrah wording to fiqh search terms", () => {
   assert.ok(tokens.includes("حج"));
   assert.ok(tokens.includes("عمرة"));
 });
+
+
+const hajjGamePenalty: SearchablePassage = {
+  id: "hajj-game-penalty-verified",
+  text: "جزاء الصيد إذا قتل المحرم صيدا في الإحرام يخرج المثل من النعم أو الإطعام أو الصيام",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الحج", "صيد البر", "جزاء الصيد", "الإحرام"],
+  keywords: ["قتل", "صيد", "جزاء", "محرم", "إطعام", "صيام"]
+};
+
+test("retrieves hunting compensation from Tunisian wording with inflected verbs", () => {
+  const result = retrieveArabicPassages("شنوة جزاء قتلت صيد وانا محرم؟", [hajjGamePenalty]);
+  assert.equal(result[0]?.passage.id, "hajj-game-penalty-verified");
+});
+
+const hajjHady: SearchablePassage = {
+  id: "hajj-hady-verified",
+  text: "هدي التمتع والقران وترك واجب الحج والعمرة ويكون الدم ثم الصيام عند العجز",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "منح الجليل شرح مختصر خليل", author: "محمد بن أحمد عليش" },
+  topics: ["الحج", "الهدي", "التمتع", "القران", "العمرة"],
+  keywords: ["هدي", "دم", "صيام", "عجز"]
+};
+
+test("retrieves hady rules from Tunisian wording about tamattu", () => {
+  const result = retrieveArabicPassages("شنوة يلزمني هدي كان نتمتع بالحج؟", [hajjHady]);
+  assert.equal(result[0]?.passage.id, "hajj-hady-verified");
+});
