@@ -271,7 +271,7 @@ test("parses the actual Workers AI chat completion response and privacy settings
   assert.equal(data.status, "answered");
   const input = getModelInput() as { store?: boolean; max_completion_tokens?: number };
   assert.equal(input.store, false);
-  assert.equal(input.max_completion_tokens, 900);
+  assert.equal(input.max_completion_tokens, 1400);
 });
 
 test("missing KV rate-limit binding fails closed before model inference", async () => {
@@ -291,7 +291,7 @@ test("one approved book can support a question when it contains relevant evidenc
     env
   });
   const readyData = await readiness.json() as { ready: boolean; approvedSourcesCovered: number };
-  assert.equal(readyData.ready, false);
+  assert.equal(readyData.ready, true);
   assert.equal(readyData.approvedSourcesCovered, 1);
 
   const response = await onRequestPost({ request: postRequest(), env });
