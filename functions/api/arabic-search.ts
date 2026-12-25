@@ -148,6 +148,31 @@ export function arabicSearchTokens(value: string): string[] {
   return [...new Set(tokenGroups(value).flatMap(group => group.forms))];
 }
 
+function isOneArabicEditAway(left: string, right: string): boolean {
+  if (left === right) return true;
+  if (Math.abs(left.length - right.length) > 1 || Math.min(left.length, right.length) < 4) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < left.length && j < right.length) {
+    if (left[i] === right[j]) {
+      i += 1;
+      j += 1;
+      continue;
+    }
+    edits += 1;
+    if (edits > 1) return false;
+    if (left.length > right.length) i += 1;
+    else if (right.length > left.length) j += 1;
+    else {
+      i += 1;
+      j += 1;
+    }
+  }
+  if (i < left.length || j < right.length) edits += 1;
+  return edits <= 1;
+}
+
 const passageTokenCache = new WeakMap<SearchablePassage, Map<string, number[]>>();
 
 function searchableTokenPositionsForPassage(passage: SearchablePassage): Map<string, number[]> {
@@ -193,6 +218,16 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
         const found = new Set<number>();
         for (const form of group.forms) {
           for (const position of positions.get(form) || []) found.add(position);
+        }
+        // If the exact and dialect-normalized forms fail, allow one small
+        // Arabic spelling slip for longer words. The query still needs at
+        // least two distinct nearby terms, limiting accidental broad matches.
+        if (found.size === 0 && group.original.length >= 5) {
+          for (const [candidate, candidatePositions] of positions) {
+            if (group.forms.some(form => isOneArabicEditAway(form, candidate))) {
+              for (const position of candidatePositions) found.add(position);
+            }
+          }
         }
         for (const position of found) occurrences.push({ position, groupIndex });
       });

@@ -668,3 +668,14 @@ test("recognizes additional Tunisian spoken and misspelled forms without requiri
   }
   assert.ok(arabicSearchTokens("يلزمني الغسل").includes("وجوب"));
 });
+
+
+test("recovers a one-letter Arabic spelling mistake in longer query words", () => {
+  const result = retrieveArabicPassages("فرائض الغسلو والنييه", [verified], 2);
+  assert.equal(result[0]?.passage.id, "ghusl-verified");
+  assert.equal(result[0]?.score, 3);
+});
+
+test("does not use fuzzy matching to turn a one-word question into a result", () => {
+  assert.deepEqual(retrieveArabicPassages("النييه", [verified], 2), []);
+});
