@@ -12,6 +12,7 @@ export interface PassageMatch<T extends SearchablePassage = SearchablePassage> {
   passage: T;
   score: number;
   matchedTerms: string[];
+  proximity?: number;
 }
 
 const DIACRITICS = /[\u064B-\u065F\u0670\u06D6-\u06EDـ]/g;
@@ -123,18 +124,26 @@ export function arabicSearchTokens(value: string): string[] {
   return [...new Set(tokenGroups(value).flatMap(group => group.forms))];
 }
 
-const passageTokenCache = new WeakMap<SearchablePassage, Set<string>>();
+const passageTokenCache = new WeakMap<SearchablePassage, Map<string, number[]>>();
 
-function searchableTokensForPassage(passage: SearchablePassage): Set<string> {
+function searchableTokenPositionsForPassage(passage: SearchablePassage): Map<string, number[]> {
   const cached = passageTokenCache.get(passage);
   if (cached) return cached;
-  const tokens = new Set(arabicSearchTokens([
+  const positions = new Map<string, number[]>();
+  const tokens = normalizeArabic([
     passage.text,
     ...(passage.topics || []),
     ...(passage.keywords || [])
-  ].join(" ")));
-  passageTokenCache.set(passage, tokens);
-  return tokens;
+  ].join(" ")).split(" ");
+  tokens.forEach((token, position) => {
+    for (const form of tokenForms(token)) {
+      const entries = positions.get(form) || [];
+      entries.push(position);
+      positions.set(form, entries);
+    }
+  });
+  passageTokenCache.set(passage, positions);
+  return positions;
 }
 
 export function retrieveArabicPassages<T extends SearchablePassage>(
@@ -154,13 +163,59 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   return passages
     .filter(p => (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) && p.text?.trim() && p.source?.work && p.source?.author)
     .map(p => {
-      const haystack = searchableTokensForPassage(p);
+      const positions = searchableTokenPositionsForPassage(p);
+      const occurrences: Array<{ position: number; groupIndex: number }> = [];
+      questionGroups.forEach((group, groupIndex) => {
+        const found = new Set<number>();
+        for (const form of group.forms) {
+          for (const position of positions.get(form) || []) found.add(position);
+        }
+        for (const position of found) occurrences.push({ position, groupIndex });
+      });
+      occurrences.sort((a, b) => a.position - b.position);
+
+      // Require the matching query terms to occur near one another, not merely
+      // somewhere in the same long passage.
+      const counts = new Map<number, number>();
+      let distinctGroups = 0;
+      let left = 0;
+      let bestSpan = Number.POSITIVE_INFINITY;
+      let bestGroups = new Set<number>();
+      for (let right = 0; right < occurrences.length; right += 1) {
+        const groupIndex = occurrences[right].groupIndex;
+        const count = counts.get(groupIndex) || 0;
+        counts.set(groupIndex, count + 1);
+        if (count === 0) distinctGroups += 1;
+
+        while (distinctGroups >= threshold && left <= right) {
+          const span = occurrences[right].position - occurrences[left].position;
+          if (span < bestSpan) {
+            bestSpan = span;
+            bestGroups = new Set(counts.keys());
+          }
+          const leftGroup = occurrences[left].groupIndex;
+          const leftCount = counts.get(leftGroup) || 0;
+          if (leftCount <= 1) {
+            counts.delete(leftGroup);
+            distinctGroups -= 1;
+          } else {
+            counts.set(leftGroup, leftCount - 1);
+          }
+          left += 1;
+        }
+      }
+
       const matchedTerms = questionGroups
-        .filter(group => group.forms.some(token => haystack.has(token)))
+        .filter((_, index) => bestGroups.has(index))
         .map(group => group.original);
-      return { passage: p, score: matchedTerms.length, matchedTerms };
+      return {
+        passage: p,
+        score: matchedTerms.length,
+        matchedTerms,
+        proximity: Number.isFinite(bestSpan) ? bestSpan : undefined
+      };
     })
-    .filter(match => match.score >= threshold)
-    .sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id))
+    .filter(match => match.score >= threshold && (match.proximity ?? Number.POSITIVE_INFINITY) <= 36)
+    .sort((a, b) => b.score - a.score || (a.proximity ?? 0) - (b.proximity ?? 0) || a.passage.id.localeCompare(b.passage.id))
     .slice(0, limit);
 }
