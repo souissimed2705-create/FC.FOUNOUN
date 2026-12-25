@@ -343,16 +343,7 @@ export function AskInDin() {
                   </div>
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer || result.message}</p>
                 </div>
-                {result.sources && result.sources.length > 0 && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                    <div className="mb-2 text-xs font-black text-slate-700">المراجع المعتمدة في هذا الشرح</div>
-                    <ul className="space-y-1 text-xs leading-6 text-slate-600">
-                      {result.sources.map((source, index) => (
-                        <li key={source.work + index}>{source.work}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+
                 {result.status !== 'answered' && result.status !== 'out_of_scope' && (
                   <p className="text-[11px] leading-6 text-slate-500">
                     نبحث في مختصر خليل ومنح الجليل شرح مختصر خليل. قد تكون الشواهد المتعلقة بهذا السؤال غير متاحة أو ما زالت قيد المراجعة العلمية؛ لذلك لا نخمن حكماً.
@@ -362,6 +353,16 @@ export function AskInDin() {
                   <p className="text-[11px] leading-6 text-slate-500">
                     هذا شرح تعليمي فقهي، وليس فتوى شخصية في واقعة خاصة.
                   </p>
+                )}
+                {result.sources && result.sources.length > 0 && (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                    <div className="mb-2 text-xs font-black text-slate-700">المراجع المعتمدة في هذا الشرح</div>
+                    <ul className="space-y-1 text-xs leading-6 text-slate-600">
+                      {result.sources.map((source, index) => (
+                        <li key={source.work + index}>{source.work}</li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
               </div>
             )}
