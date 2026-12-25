@@ -3,6 +3,7 @@ import { arabicSearchTokens, normalizeArabic, retrieveArabicPassages } from "./a
 interface SearchPassage {
   id: string;
   text: string;
+  searchTokens?: string[];
   kind: "matn" | "commentary";
   reviewStatus: "pending";
   scholarlyReviewStatus: "pending";
@@ -162,8 +163,10 @@ export const onRequestPost = async ({ request, env }: Context) => {
   const isBroadGhuslQuestion = normalizedQuestion.includes("غسل") &&
     !/(?:واجب|فرض|سنه|مندوب|موجب|كيف|متي|متى|متي|ينقض|يبطل|طريقه)/.test(normalizedQuestion);
   const shortlisted = index.passages.filter(p => {
-    const searchable = normalizeArabic([p.text, ...(p.topics || []), ...(p.keywords || [])].join(" "));
+    const corpusTokens = p.searchTokens || normalizeArabic([p.text, ...(p.topics || []), ...(p.keywords || [])].join(" ")).split(" ");
+    const hasToken = (form: string) => corpusTokens.includes(form);
     if (isBroadGhuslQuestion) {
+      const searchable = normalizeArabic(p.text);
       // A broad "what is ghusl?" query should retrieve the actual ghusl
       // section and its core obligations, not any long passage that happens
       // to mention ritual bathing while discussing tayammum, prayer, or
@@ -186,7 +189,6 @@ export const onRequestPost = async ({ request, env }: Context) => {
     // forms to account for common Arabic prefixes and attached pronouns.
     // This matches "وضوء" with "الوضوء" and "واجبات" with "وواجباته"
     // without running morphology over every token in the 10k-passage index.
-    const corpusTokens = new Set(searchable.split(" "));
     const expandQueryForms = (forms: string[]) => {
       const expanded = new Set(forms);
       const prefixes = ["ال", "و", "ف", "ب", "ك", "ل", "وال", "فال", "بال"];
@@ -202,7 +204,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     };
     const matchedConcepts = concepts.filter(word => {
       const forms = expandQueryForms(arabicSearchTokens(word).map(normalizeArabic));
-      return forms.some(form => corpusTokens.has(form));
+      return forms.some(hasToken);
     });
     const matchedCount = new Set(matchedConcepts).size;
     const singleTopicTerms = new Set([
