@@ -108,6 +108,18 @@ test("readiness remains false when public answering is disabled", async () => {
   assert.equal(data.ready, false);
 });
 
+test("explicit creed, tafsir and hadith questions are outside this fiqh icon", async () => {
+  for (const question of ["ما عقيدة الإمام مالك؟", "فسّر لي آية الكرسي", "هل هذا الحديث صحيح؟"]) {
+    const { env, getAiCalls } = environment([khalil, minah]);
+    const response = await onRequestPost({ request: postRequest(question), env });
+    const data = await response.json() as { status: string; answer: string };
+    assert.equal(response.status, 200);
+    assert.equal(data.status, "out_of_scope");
+    assert.match(data.answer, /فقه العبادات والمعاملات/);
+    assert.equal(getAiCalls(), 0);
+  }
+});
+
 test("pending or not-ready corpus never invokes the model", async () => {
   const pendingKhalil = { ...khalil, reviewStatus: "pending" as const };
   const pendingMinah = { ...minah, reviewStatus: "pending" as const };
