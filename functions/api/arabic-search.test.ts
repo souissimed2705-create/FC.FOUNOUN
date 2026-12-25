@@ -833,3 +833,18 @@ test("retrieves hady rules from Tunisian wording about tamattu", () => {
   const result = retrieveArabicPassages("شنوة يلزمني هدي كان نتمتع بالحج؟", [hajjHady]);
   assert.equal(result[0]?.passage.id, "hajj-hady-verified");
 });
+
+
+test("maps Tunisian maintenance, dowry and breastfeeding questions to family-law terms", () => {
+  const tokens = arabicSearchTokens("هو ما يصرفليش ونرضع صغيري وما خلصليش مهري");
+  assert.ok(tokens.includes("نفقة"));
+  assert.ok(tokens.includes("رضاع"));
+  assert.ok(tokens.includes("صداق"));
+});
+
+test("maps Tunisian oath, vow and rental wording to fiqh terms", () => {
+  const tokens = arabicSearchTokens("حلفت ونذرت وكريت الدار");
+  assert.ok(tokens.includes("يمين"));
+  assert.ok(tokens.includes("نذر"));
+  assert.ok(tokens.includes("كراء") || tokens.includes("اجاره"));
+});
