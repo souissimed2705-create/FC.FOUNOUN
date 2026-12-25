@@ -113,7 +113,7 @@ function getApprovedPassages(passages: FiqhPassage[]) {
   return passages.filter(p =>
     p.reviewStatus === "verified" &&
     p.scholarlyReviewStatus === "approved" &&
-    ALLOWED_WORKS.has(p.source.work) &&
+    ALLOWED_WORKS.has(p.source?.work) &&
     p.kind !== "teaching" && p.text?.trim() &&
     p.source?.work && p.source?.author &&
     (p.source.printedPage || p.source.digitalLocator || p.source.section)
