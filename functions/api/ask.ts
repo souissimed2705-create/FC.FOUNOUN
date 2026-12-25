@@ -100,7 +100,12 @@ async function loadCorpus(request: Request, env: Env): Promise<Corpus | null> {
 
 function getVerifiedPassages(corpus: Corpus | null) {
   return corpus?.passages?.filter(p =>
-    p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved" && p.kind !== "teaching" && p.text?.trim() && p.source?.work && p.source?.author &&
+    p.reviewStatus === "verified" &&
+    p.scholarlyReviewStatus === "approved" &&
+    ALLOWED_WORKS.has(p.source?.work) &&
+    p.kind !== "teaching" &&
+    p.text?.trim() &&
+    p.source?.author &&
     (p.source.printedPage || p.source.digitalLocator || p.source.section)
   ) || [];
 }
