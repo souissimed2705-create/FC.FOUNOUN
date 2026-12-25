@@ -127,14 +127,15 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   question: string,
   passages: T[],
   minimumScore = 2,
-  limit = 5
+  limit = 5,
+  includePending = false
 ): PassageMatch<T>[] {
   const questionGroups = tokenGroups(question);
   if (questionGroups.length === 0) return [];
   const threshold = Math.min(minimumScore, questionGroups.length);
 
   return passages
-    .filter(p => p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved" && p.text?.trim() && p.source?.work && p.source?.author)
+    .filter(p => (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) && p.text?.trim() && p.source?.work && p.source?.author)
     .map(p => {
       const haystack = new Set(arabicSearchTokens([
         p.text,
