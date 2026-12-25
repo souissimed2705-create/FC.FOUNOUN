@@ -109,7 +109,7 @@ test("readiness remains false when public answering is disabled", async () => {
 });
 
 test("explicit creed, tafsir and hadith questions are outside this fiqh icon", async () => {
-  for (const question of ["ما عقيدة الإمام مالك؟", "فسّر لي آية الكرسي", "هل هذا الحديث صحيح؟"]) {
+  for (const question of ["ما عقيدة الإمام مالك؟", "فسّر لي آية الكرسي", "هل هذا الحديث صحيح؟", "ما حكم هذه المسألة عند المذهب الحنفي؟"]) {
     const { env, getAiCalls } = environment([khalil, minah]);
     const response = await onRequestPost({ request: postRequest(question), env });
     const data = await response.json() as { status: string; answer: string };
