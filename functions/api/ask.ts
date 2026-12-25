@@ -131,7 +131,7 @@ export const onRequestGet = async ({ request, env }: Context) => {
     message: ready ? "الإجابة متاحة في الموضوعات التي اجتازت شواهدها المراجعة العلمية؛ بقية الموضوعات قيد الاستكمال." : "لا توجد بعد شواهد اجتازت المراجعة العلمية، أو أن التهيئة التقنية لم تكتمل.",
     verifiedPassages: verified.length,
     approvedSourcesCovered: coveredSources.length,
-    approvedSourcesRequired: 2,
+    approvedSourcesRequired: 1,
     answeringMode: "topic-based"
   }, 200, origin);
 };
@@ -171,9 +171,8 @@ export const onRequestPost = async ({ request, env }: Context) => {
   if (!corpus)
     return json({ error: "LIBRARY_UNAVAILABLE", message: "تعذر الوصول إلى مكتبة المراجع حالياً." }, 503, origin);
 
-  const allVerifiedPassages = getVerifiedPassages(corpus);
   const approvedPassages = getApprovedPassages(Array.isArray(corpus.passages) ? corpus.passages : []);
-  let matches = retrieveArabicPassages(question, approvedPassages);
+  const matches = retrieveArabicPassages(question, approvedPassages);
   if (env.PUBLIC_ASK_ENABLED !== "true" || matches.length === 0) {
     return json({
       status: "insufficient_sources",
