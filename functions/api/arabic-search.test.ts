@@ -51,6 +51,13 @@ test("never retrieves pending passages", () => {
   assert.deepEqual(retrieveArabicPassages("فرائض الغسل والنية", [pending]), []);
 });
 
+test("search-only mode can find pending passages without changing their review status", () => {
+  const result = retrieveArabicPassages("فرائض الغسل والنية", [pending], 1, 5, true);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].passage.reviewStatus, "pending");
+  assert.equal(result[0].passage.scholarlyReviewStatus, "approved");
+});
+
 
 test("never retrieves a passage awaiting scholarly approval", () => {
   const unapproved: SearchablePassage = {
