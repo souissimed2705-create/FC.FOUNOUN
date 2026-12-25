@@ -167,8 +167,14 @@ export const onRequestPost = async ({ request, env }: Context) => {
     if (isBroadGhuslQuestion) {
       return searchable.includes("غسل") && ghuslContext.some(term => searchable.includes(normalizeArabic(term)));
     }
-    // Count distinct query concepts, not overlapping spellings such as "الغسل" and "غسل".
-    const matchedConcepts = queryForms.filter(term => term.length > 1 && searchable.split(" ").includes(term));
+    // Count distinct original query words, not overlapping aliases such as "الغسل" and "غسل".
+    const ignored = new Set(["ما", "ماذا", "هل", "كيف", "شنوا", "شنوة", "شنو", "شنوه", "علاش", "وقتاش", "قداش", "وين", "هو", "هي", "في", "من", "عن", "على"]);
+    const concepts = normalizedQuestion.split(" ").filter(word => word.length > 1 && !ignored.has(word));
+    const corpusTokens = new Set(searchable.split(" "));
+    const matchedConcepts = concepts.filter(word => {
+      const forms = arabicSearchTokens(word).map(normalizeArabic);
+      return forms.some(form => corpusTokens.has(form));
+    });
     return new Set(matchedConcepts).size >= 2;
   });
   const ranked = shortlisted.map(p => ({
