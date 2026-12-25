@@ -238,7 +238,6 @@ export function AskInDin() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="ask-in-din-title"
-            aria-describedby="ask-in-din-description"
             onKeyDown={event => {
               if (event.key !== 'Tab') return;
               const focusable = Array.from(
@@ -266,9 +265,6 @@ export function AskInDin() {
                 <div id="ask-in-din-title" className="flex items-center gap-2 text-lg font-black text-[#176747]">
                   <MessageCircleQuestion className="h-5 w-5" /> اسأل في الفقه المالكي
                 </div>
-                <p id="ask-in-din-description" className="mt-1 text-xs leading-6 text-slate-500">
-                  فقه العبادات والمعاملات على المذهب المالكي. بالرجوع إلى مختصر خليل ومنح الجليل، ولا تُعرض النتائج الأولية على أنها فتاوى معتمدة قبل المراجعة العلمية.
-                </p>
               </div>
               <button
                 type="button"
