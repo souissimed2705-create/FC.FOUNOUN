@@ -848,3 +848,19 @@ test("maps Tunisian oath, vow and rental wording to fiqh terms", () => {
   assert.ok(tokens.includes("نذر"));
   assert.ok(tokens.includes("كراء") || tokens.includes("اجاره"));
 });
+
+
+const fastingDaytimeEstablishment: SearchablePassage = {
+  id: "test-fasting-daytime-establishment",
+  text: "إذا ثبت رمضان نهارا وجب الإمساك عن المفطرات بقية اليوم والقضاء",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الصيام", "ثبوت رمضان نهارا", "الإمساك بقية اليوم", "القضاء"],
+  keywords: ["رمضان", "إمساك", "صوم", "قضاء", "وجوب"]
+};
+
+test("retrieves daytime Ramadan establishment from Tunisian wording", () => {
+  const result = retrieveArabicPassages("ثبت رمضان نهارا يلزمني نصوم؟", [fastingDaytimeEstablishment]);
+  assert.equal(result[0]?.passage.id, "test-fasting-daytime-establishment");
+});
