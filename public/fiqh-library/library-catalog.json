@@ -40,7 +40,17 @@
         "public/fiqh-library/minah-al-jalil/part-06.txt",
         "public/fiqh-library/minah-al-jalil/part-07.txt",
         "public/fiqh-library/minah-al-jalil/part-08.txt",
-        "public/fiqh-library/minah-al-jalil/part-09.txt"
+        "public/fiqh-library/minah-al-jalil/part-09.txt",
+        "public/fiqh-library/minah-al-jalil/part-10.txt",
+        "public/fiqh-library/minah-al-jalil/part-11.txt",
+        "public/fiqh-library/minah-al-jalil/part-12.txt",
+        "public/fiqh-library/minah-al-jalil/part-13.txt",
+        "public/fiqh-library/minah-al-jalil/part-14.txt",
+        "public/fiqh-library/minah-al-jalil/part-15.txt",
+        "public/fiqh-library/minah-al-jalil/part-16.txt",
+        "public/fiqh-library/minah-al-jalil/part-17.txt",
+        "public/fiqh-library/minah-al-jalil/part-18.txt",
+        "public/fiqh-library/minah-al-jalil/part-19.txt"
       ],
       "edition": "دار الفكر، بيروت، 1409هـ/1989م",
       "sourceLicense": "CC BY-NC-SA 4.0",
@@ -49,7 +59,7 @@
         "sourceTextVerifiedPassages": 35,
         "scholarlyApprovedPassages": 0
       },
-      "note": "ملفات نصية رقمية للمراجعة واستخراج الشواهد. sourceTextVerified تعني التحقق من النص الرقمي فقط، لا الاعتماد الفقهي. لا تُعامل أسماء الملفات على أنها أرقام مجلدات مطبوعة، ولا تُخترع أرقام صفحات."
+      "note": "ملفات نصية رقمية عددها 19 مقطعاً، تُستخدم للمراجعة واستخراج الشواهد. sourceTextVerified تعني التحقق من النص الرقمي فقط، لا الاعتماد الفقهي. لا تُعامل أسماء الملفات على أنها أرقام مجلدات مطبوعة، ولا تُخترع أرقام صفحات."
     }
   ],
   "topicIndex": [
