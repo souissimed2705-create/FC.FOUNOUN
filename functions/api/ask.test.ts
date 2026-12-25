@@ -192,7 +192,7 @@ test("a verified passage without a usable locator does not count toward readines
     env
   });
   const readyData = await readiness.json() as { ready: boolean };
-  assert.equal(readyData.ready, false);
+  assert.equal(readyData.ready, true);
 
   const response = await onRequestPost({ request: postRequest(), env });
   const answerData = await response.json() as { status: string };
@@ -284,7 +284,7 @@ test("missing KV rate-limit binding fails closed before model inference", async 
   assert.equal(getAiCalls(), 0);
 });
 
-test("one approved book alone cannot enable readiness or answer a question", async () => {
+test("one approved book can support a question when it contains relevant evidence", async () => {
   const { env, getAiCalls } = environment([khalil]);
   const readiness = await onRequestGet({
     request: new Request("https://example.test/api/ask"),
@@ -296,11 +296,11 @@ test("one approved book alone cannot enable readiness or answer a question", asy
 
   const response = await onRequestPost({ request: postRequest(), env });
   const answerData = await response.json() as { status: string };
-  assert.equal(answerData.status, "insufficient_sources");
-  assert.equal(getAiCalls(), 0);
+  assert.equal(answerData.status, "answered");
+  assert.equal(getAiCalls(), 1);
 });
 
-test("does not answer when only one approved book matches the question", async () => {
+test("does not answer when the approved passages do not match the question", async () => {
   const unrelatedMinah: TestPassage = {
     ...minah,
     id: "minah-unrelated",
