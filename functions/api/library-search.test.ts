@@ -6,7 +6,7 @@ const index = {
   status: "search-only",
   reviewStatus: "pending",
   scholarlyReviewStatus: "pending",
-  counts: { khalil: 1, minah: 1, total: 2 },
+  counts: { khalil: 2, minah: 1, total: 3 },
   passages: [
     {
       id: "khalil-1",
@@ -15,6 +15,14 @@ const index = {
       reviewStatus: "pending",
       scholarlyReviewStatus: "pending",
       source: { work: "مختصر خليل", author: "خليل بن إسحاق", digitalLocator: "PageV01P022" }
+    },
+    {
+      id: "khalil-incidental-1",
+      text: "طلاق السنة قبل الغسل أو التيمم الجائز، ولا يتعلق هذا الموضع بأحكام الغسل",
+      kind: "matn",
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending",
+      source: { work: "مختصر خليل", author: "خليل بن إسحاق", digitalLocator: "PageV01P113" }
     },
     {
       id: "minah-1",
@@ -150,4 +158,19 @@ test("shortlists full-text passages for Tunisian Arabic queries", async () => {
   const data = await response.json() as { status: string; matches: Array<{ id: string }> };
   assert.equal(data.status, "search_only");
   assert.ok(data.matches.some(match => match.id === "khalil-1"));
+});
+
+
+test("broad Tunisian question about ghusl excludes incidental mentions", async () => {
+  const { env, request } = context();
+  const broadRequest = new Request(request.url, {
+    method: "POST",
+    headers: request.headers,
+    body: JSON.stringify({ question: "شنوا الغسل؟" })
+  });
+  const response = await onRequestPost({ request: broadRequest, env });
+  const data = await response.json() as { status: string; matches: Array<{ id: string; excerpt: string }> };
+  assert.equal(data.status, "search_only");
+  assert.ok(data.matches.some(match => match.id === "khalil-1"));
+  assert.ok(data.matches.every(match => match.id !== "khalil-incidental-1"));
 });
