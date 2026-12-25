@@ -732,3 +732,14 @@ test("retrieves inheritance estate-priority rules from formal Arabic and Tunisia
   assert.equal(arabic[0]?.passage.id, "test-inheritance-estate");
   assert.equal(tunisian[0]?.passage.id, "test-inheritance-estate");
 });
+
+test("normalizes common Tunisian words for water", () => {
+  const tokens = arabicSearchTokens("الما وماي والمياه");
+  assert.ok(tokens.includes("ماء"));
+});
+
+test("retrieves unrestricted-water passages from Tunisian colloquial spelling", () => {
+  const result = retrieveArabicPassages("شنوة حكم الما المطلق؟", [waterDefinition]);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].passage.id, "water-definition-verified");
+});
