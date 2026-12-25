@@ -182,7 +182,11 @@ export const onRequestPost = async ({ request, env }: Context) => {
     // Count distinct original query words, not overlapping aliases such as "الغسل" and "غسل".
     const ignored = new Set(["ما", "ماذا", "هل", "كيف", "شنوا", "شنوة", "شنو", "شنوه", "علاش", "وقتاش", "قداش", "وين", "هو", "هي", "في", "من", "عن", "على"]);
     const concepts = normalizedQuestion.split(" ").filter(word => word.length > 1 && !ignored.has(word));
-    const corpusTokens = new Set(searchable.split(" "));
+    // Expand indexed words through the same Arabic morphology aliases as
+    // the query (for example "وواجباته" -> "واجبات").
+    const corpusTokens = new Set(searchable.split(" ").flatMap(token =>
+      arabicSearchTokens(token).map(normalizeArabic)
+    ));
     const matchedConcepts = concepts.filter(word => {
       const forms = arabicSearchTokens(word).map(normalizeArabic);
       return forms.some(form => corpusTokens.has(form));
