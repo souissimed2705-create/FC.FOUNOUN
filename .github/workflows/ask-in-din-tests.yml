@@ -49,6 +49,7 @@ on:
       - "functions/api/arabic-search.ts"
       - "functions/api/arabic-search.test.ts"
       - "functions/api/library-search.ts"
+      - "functions/api/library-search.test.ts"
       - "scripts/build-fiqh-search-index.mjs"
       - "package.json"
       - "package-lock.json"
