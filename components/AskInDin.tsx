@@ -108,6 +108,7 @@ type AskResult = {
   sources?: Source[];
   error?: string;
   message?: string;
+  sources?: Source[];
 };
 
 export function AskInDin() {
@@ -177,38 +178,16 @@ export function AskInDin() {
     setError('');
     setResult(null);
     try {
-      const index = await loadSearchIndex();
-      const matches = [
-        ...retrieveArabicPassages(clean, index.passages.filter(p => p.source.work === 'مختصر خليل'), 2, 4, true),
-        ...retrieveArabicPassages(clean, index.passages.filter(p => p.source.work === 'منح الجليل شرح مختصر خليل'), 2, 4, true)
-      ].sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id));
-      setResult({
-        status: 'search_only',
-        counts: index.counts,
-        answer: matches.length
-          ? 'هذه نتائج بحث نصي أولي في المرجعين. المقاطع أدناه غير مراجعة علمياً، فلا تُعامل كفتوى أو حكم معتمد. اقرأ النص في سياقه، وسنمتنع عن الجزم حتى تتم مراجعته.'
-          : 'لم يعثر البحث النصي على مقاطع مطابقة كافية في المرجعين. هذا لا يثبت عدم وجود المسألة فيهما؛ جرّب ألفاظاً أخرى أو صياغة أقرب إلى مصطلحات الفقه.',
-        matches: matches.map(({ passage, score, matchedTerms }) => ({
-          id: passage.id,
-          work: passage.source.work,
-          author: passage.source.author,
-          volume: passage.source.volume ?? null,
-          digitalLocator: passage.source.digitalLocator ?? null,
-          edition: passage.source.edition ?? null,
-          kind: passage.kind,
-          excerpt: passage.text,
-          score,
-          matchedTerms,
-          reviewStatus: 'pending' as const,
-          scholarlyReviewStatus: 'pending' as const
-        }))
+      const response = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question: clean })
       });
+      const data = await response.json() as AskResult;
+      if (!response.ok) throw new Error(data.message || 'تعذر إتمام الإجابة حالياً.');
+      setResult(data);
     } catch (e) {
-      const message = e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.';
-      setAvailable(false);
-      setAvailabilityChecked(true);
-      setAvailabilityError(message);
-      setError(message);
+      setError(e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.');
     } finally {
       setLoading(false);
     }
@@ -356,25 +335,30 @@ export function AskInDin() {
             )}
 
             {result && (
-              <div className="mt-5 space-y-4" aria-live="polite">
-                <div className={result.status !== 'answered'
-                  ? 'rounded-2xl border border-amber-200 bg-amber-50 p-4'
-                  : 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'}>
-                  {result.status !== 'answered' && (
-                    <div className="mb-2 text-xs font-black text-slate-600">{result.status === 'search_only' ? 'نتائج بحث أولية غير معتمدة' : 'لم تكفِ المراجع المتاحة'}</div>
-                  )}
-                  <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer}</p>
-                  {result.counts && <p className="mt-2 text-[11px] text-slate-600">يشمل الفهرس {result.counts.khalil.toLocaleString("ar")} مقطعاً من مختصر خليل و{result.counts.minah.toLocaleString("ar")} مقطعاً من منح الجليل.</p>}
+              <div className="mt-5 space-y-3" aria-live="polite">
+                <div className={result.status === 'answered'
+                  ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
+                  : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
+                  <div className="mb-2 text-xs font-black text-slate-700">
+                    {result.status === 'answered' ? 'الشرح' : 'لم تكتمل شروط الإجابة الموثقة'}
+                  </div>
+                  <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer || result.message}</p>
                 </div>
-                {result.matches?.map(match => (
-                  <article key={match.id} className="rounded-2xl border border-slate-200 bg-white p-4">
-                    <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-extrabold text-[#176747]">
-                      <span>{match.work}</span><span className="rounded-full bg-amber-100 px-2 py-1 text-amber-800">غير معتمد علمياً</span>
-                    </div>
-                    <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{match.excerpt}</p>
-                    <p className="mt-3 text-[11px] leading-6 text-slate-500">{match.author}{match.volume ? '، الجزء الرقمي ' + match.volume : ''}{match.digitalLocator ? '، الموضع الرقمي ' + match.digitalLocator : ''}</p>
-                  </article>
-                ))}
+                {result.sources && result.sources.length > 0 && (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                    <div className="mb-2 text-xs font-black text-slate-700">المراجع المعتمدة في هذا الشرح</div>
+                    <ul className="space-y-1 text-xs leading-6 text-slate-600">
+                      {result.sources.map((source, index) => (
+                        <li key={source.work + index}>{source.work}{source.author ? ' — ' + source.author : ''}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {result.status !== 'answered' && (
+                  <p className="text-[11px] leading-6 text-slate-500">
+                    نعتمد حصراً على مختصر خليل ومنح الجليل شرح مختصر خليل. لا نعرض حكماً حتى تكتمل مراجعته العلمية.
+                  </p>
+                )}
               </div>
             )}
 

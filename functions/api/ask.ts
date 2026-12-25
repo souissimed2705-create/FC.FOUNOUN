@@ -254,7 +254,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
         : result?.response;
       simpleAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
     }
-    if (!simpleAnswer || simpleAnswer.length > 500) {
+    if (!simpleAnswer || simpleAnswer.length > 5000) {
       return json({
         status: "insufficient_sources",
         answer: "لم تكفِ المقاطع الموثقة المتاحة لصياغة جواب مبسّط منضبط عن هذه المسألة.",
@@ -298,27 +298,11 @@ export const onRequestPost = async ({ request, env }: Context) => {
       source.section ? "الباب/المسألة: " + source.section : null,
       source.edition ? "الطبعة: " + source.edition : null
     ].filter(Boolean).join("، ")).join("\n");
-    const answer = [
-      "الجواب المبسّط",
-      simpleAnswer,
-      "النص من المرجع الفقهي",
-      quoteSection,
-      "المرجع",
-      referenceSection
-    ].join("\n");
-    const validation = validateFiqhAnswer(answer, exactMatches);
+    const validation = validateFiqhAnswer(simpleAnswer, exactMatches);
     if (!validation.valid) {
-      return json({
-        status: "insufficient_sources",
-        answer: "تعذر التحقق من مطابقة النصوص والإحالات للمرجعين؛ لم أعرض جواباً غير موثق.",
-        sources: []
-      }, 200, origin);
+      return json({ status: "insufficient_sources", answer: "تعذر التحقق من أن الشرح مستند إلى الشواهد المعتمدة؛ لم أعرض جواباً غير موثق.", sources: [] }, 200, origin);
     }
-    return json({
-      status: "answered",
-      answer,
-      sources: citedSources
-    }, 200, origin);
+    return json({ status: "answered", answer: simpleAnswer, sources: citedSources });
   } catch {
     return json({ error: "AI_TEMPORARILY_UNAVAILABLE", message: "تعذر توليد الجواب حالياً. لم يتم تحويل السؤال إلى خدمة مدفوعة." }, 503, origin);
   }

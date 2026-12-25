@@ -128,42 +128,30 @@ test("a passage without scholarly approval never reaches the model", async () =>
   assert.equal(getAiCalls(), 0);
 });
 
-test("a verified answer includes a simple explanation, verbatim text from both books, and references", async () => {
+test("a verified answer returns a learner-friendly paraphrase and short source list only", async () => {
   const { env, getAiCalls } = environment([khalil, minah]);
   const response = await onRequestPost({ request: postRequest(), env });
-  const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string; digitalLocator?: string | null }> };
+  const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string }> };
   assert.equal(response.status, 200);
   assert.equal(data.status, "answered");
-  assert.ok(data.answer.startsWith("الجواب المبسّط"));
-  assert.ok(data.answer.indexOf("الجواب المبسّط") < data.answer.indexOf("النص من المرجع الفقهي"));
-  assert.ok(data.answer.indexOf("النص من المرجع الفقهي") < data.answer.indexOf("المرجع"));
-  assert.ok(data.answer.includes(khalil.text));
-  assert.ok(data.answer.includes(minah.text));
+  assert.ok(data.answer.includes("النية والموالاة"));
+  assert.equal(data.answer.includes(khalil.text), false);
+  assert.equal(data.answer.includes(minah.text), false);
   assert.equal(data.sources.length, 2);
   assert.equal(data.sources[0].work, "مختصر خليل");
   assert.equal(data.sources[1].work, "منح الجليل شرح مختصر خليل");
-  assert.equal(data.sources[0].digitalLocator, "PageV01P022–PageV01P023");
-  assert.ok(data.answer.includes("منح الجليل شرح مختصر خليل"));
   assert.equal(getAiCalls(), 1);
 });
-
-test("the displayed answer preserves the exact source passages after the learner explanation", async () => {
-  const { env } = environment([khalil, minah], {
-    aiResponse: "النية والموالاة من واجبات الغسل."
-  });
+test("answer payload contains explanation and references, not digital source excerpts", async () => {
+  const { env } = environment([khalil, minah], { aiResponse: "النية هي قصد رفع الحدث الأكبر بالقلب عند بداية الغسل. والموالاة هي متابعة غسل البدن دون فصل طويل." });
   const response = await onRequestPost({ request: postRequest(), env });
-  const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string; digitalLocator?: string | null }> };
+  const data = await response.json() as { status: string; answer: string; sources: Array<{ work: string }> };
   assert.equal(data.status, "answered");
-  assert.ok(data.answer.includes("النية والموالاة من واجبات الغسل"));
-  assert.ok(data.answer.includes(khalil.text));
-  assert.ok(data.answer.includes(minah.text));
-  assert.ok(data.answer.includes("مختصر خليل"));
-  assert.ok(data.answer.includes("PageV01P022–PageV01P023"));
+  assert.ok(data.answer.length < 500);
+  assert.equal(data.answer.includes("PageV"), false);
+  assert.equal(data.answer.includes(khalil.text), false);
   assert.equal(data.sources.length, 2);
-  assert.equal(data.sources[0].work, "مختصر خليل");
-  assert.equal(data.sources[1].work, "منح الجليل شرح مختصر خليل");
 });
-
 test("foreign origins are rejected before reading the corpus", async () => {
   const { env } = environment([khalil, minah]);
   const response = await onRequestPost({
