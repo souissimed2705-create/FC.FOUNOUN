@@ -32,7 +32,7 @@ function makeChunks(source) {
 
   const flush = () => {
     const text = buffer.join(" ").replace(/\s+/g, " ").trim();
-    if (text.length >= 80) {
+    if (text.length >= 80 && locator) {
       chunks.push({
         id: `${source.key}-${chunks.length + 1}`,
         text,
