@@ -37,7 +37,6 @@ const MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_QUESTION_CHARS = 1200;
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 8;
-const REQUIRED_WORKS = ["مختصر خليل", "منح الجليل شرح مختصر خليل"] as const;
 
 function json(data: unknown, status: number, origin: string | null) {
   const headers = new Headers({
@@ -93,11 +92,6 @@ function getVerifiedPassages(corpus: Corpus | null) {
     (p.source.printedPage || p.source.digitalLocator || p.source.section)
   ) || [];
 }
-function hasBothApprovedSources(passages: FiqhPassage[]) {
-  const verifiedWorks = new Set(passages.map(p => p.source.work));
-  return REQUIRED_WORKS.every(work => verifiedWorks.has(work));
-}
-
 function getApprovedPassages(passages: FiqhPassage[]) {
   return passages.filter(p =>
     p.reviewStatus === "verified" &&
@@ -128,19 +122,17 @@ export const onRequestGet = async ({ request, env }: Context) => {
   if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
   const corpus = await loadCorpus(request, env);
   const verified = getVerifiedPassages(corpus);
-  const coveredSources = REQUIRED_WORKS.filter(work =>
-    verified.some(p => p.source.work === work)
-  );
-  const ready = env.PUBLIC_ASK_ENABLED === "true" &&
-    corpus?.status === "ready" && verified.length > 0 && hasBothApprovedSources(verified) &&
+  const coveredSources = [...new Set(verified.map(p => p.source.work))];
+  const ready = env.PUBLIC_ASK_ENABLED === "true" && verified.length > 0 &&
     Boolean(env.AI) && Boolean(env.ASK_RATE_LIMIT);
   return json({
     ready,
-    status: ready ? "ready" : "preparing",
-    message: ready ? "الخدمة متاحة" : "يجري استكمال المكتبة العلمية والتهيئة التقنية قبل إتاحة الإجابة.",
+    status: ready ? (verified.length > 0 ? "partially_ready" : "preparing") : "preparing",
+    message: ready ? "الإجابة متاحة في الموضوعات التي اجتازت شواهدها المراجعة العلمية؛ بقية الموضوعات قيد الاستكمال." : "لا توجد بعد شواهد اجتازت المراجعة العلمية، أو أن التهيئة التقنية لم تكتمل.",
     verifiedPassages: verified.length,
     approvedSourcesCovered: coveredSources.length,
-    approvedSourcesRequired: REQUIRED_WORKS.length
+    approvedSourcesRequired: 2,
+    answeringMode: "topic-based"
   }, 200, origin);
 };
 
@@ -182,30 +174,10 @@ export const onRequestPost = async ({ request, env }: Context) => {
   const allVerifiedPassages = getVerifiedPassages(corpus);
   const approvedPassages = getApprovedPassages(Array.isArray(corpus.passages) ? corpus.passages : []);
   let matches = retrieveArabicPassages(question, approvedPassages);
-  // Reliable topic fallback: natural Arabic question phrasing may not share
-  // enough surface tokens with a verified classical heading. When the user
-  // explicitly asks about ghusl obligations, retrieve only reviewed passages
-  // tagged for that exact subject rather than returning a false "no sources".
-  if (matches.length === 0) {
-    const normalizedQuestion = question.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
-    const asksGhuslObligations =
-      /غسل/.test(normalizedQuestion) &&
-      /(واجب|فرض|فرائض|موجبات)/.test(normalizedQuestion);
-    if (asksGhuslObligations) {
-      matches = approvedPassages
-        .filter(p => p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved" &&
-          (p.topics || []).some(topic => /واجبات الغسل|فرائض الغسل|الغسل/.test(topic)) &&
-          /غسل/.test(p.text))
-        .map(p => ({ passage: p, score: 1, matchedTerms: ["موضوع واجبات الغسل"] }))
-        .slice(0, 5);
-    }
-  }
-  if (env.PUBLIC_ASK_ENABLED !== "true" || corpus.status !== "ready" ||
-      !hasBothApprovedSources(allVerifiedPassages) || matches.length === 0 ||
-      !hasBothApprovedSources(matches.map(match => match.passage))) {
+  if (env.PUBLIC_ASK_ENABLED !== "true" || matches.length === 0) {
     return json({
       status: "insufficient_sources",
-      answer: "لم أجد في النصوص الموثقة المتاحة مادة كافية للإجابة عن هذه المسألة. المكتبة العلمية ما زالت قيد الاستكمال، ولا أريد أن أنسب إلى المذهب المالكي حكماً بلا سند.",
+      answer: "لم أعثر على شواهد اجتازت المراجعة العلمية وتتناول سؤالك مباشرة في المرجعين المتاحين. قد تكون المسألة خارج نطاقهما أو أن مقاطعها ما زالت قيد المراجعة؛ لذلك لا أقدّم حكماً بلا سند.",
       sources: []
     }, 200, origin);
   }
@@ -222,38 +194,26 @@ export const onRequestPost = async ({ request, env }: Context) => {
   ).join("\n\n");
 
   try {
-    const primaryMatch =
-      matches.find(({ passage: p }) => p.source.work === "مختصر خليل") || matches[0];
-    const curatedExplanation =
-      primaryMatch.passage.learnerExplanation?.trim() ||
-      matches.find(({ passage: p }) => p.learnerExplanation?.trim())?.passage.learnerExplanation?.trim();
-    let simpleAnswer = curatedExplanation || "";
-    if (!simpleAnswer) {
-      const result = await env.AI.run(MODEL, {
-        messages: [
-          {
-            role: "system",
-            content: "أنت معلّم يشرح الفقه المالكي لقارئ مبتدئ. اكتب جواباً عربياً واضحاً جداً وسهل القراءة، في فقرات قصيرة ونقاط مرتبة عند الحاجة، وبشرح كافٍ لا يقل عن التفصيل اللازم لفهم العمل. تجنب الألفاظ الفقهية القديمة أو الغريبة مثل الموالاة والتخليل والاستنابة دون شرح معناها فوراً بكلمات يومية بسيطة. اشرح للقارئ ماذا يفعل عملياً، وفسّر كل مصطلح صعب بمثال واضح إذا كان المثال مستفاداً من النص. اعتمد حصراً على المقاطع المرجعية المرفقة، ولا تضف حكماً أو تفصيلاً غير موجود فيها. إذا كان في النص أمر مثل الدلك أو تخليل الشعر أو حكم الضفائر، فاشرحه بلغة بسيطة ولا تسقطه. بيّن رتبة الحكم فقط إذا صرّح بها النص. لا تكتب نصاً متكلّفاً أو مختصراً اختصاراً يخل بالفهم. لا تذكر أرقام أجزاء أو صفحات أو رموزاً أجنبية. لا تذكر اسم المرجع في الجواب المبسط لأن التطبيق سيضيفه منفصلاً. إذا لم تكف المقاطع لتحديد جواب صحيح فقل بوضوح إن النصوص المتاحة لا تكفي، ولا تخمّن."
-          },
-          {
-            role: "user",
-            content: "السؤال: " + question + "\n\nالمقاطع الموثقة المتاحة:\n" + context
-          }
-        ],
-        max_completion_tokens: 900,
-        temperature: 0.1,
-        reasoning_effort: null,
-        chat_template_kwargs: { enable_thinking: false },
-        store: false
-      }) as {
-        response?: string;
-        choices?: Array<{ message?: { content?: string | null } }>;
-      };
-      const rawAnswer = typeof result?.choices?.[0]?.message?.content === "string"
-        ? result.choices[0].message.content
-        : result?.response;
-      simpleAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
-    }
+    const result = await env.AI.run(MODEL, {
+      messages: [
+        {
+          role: "system",
+          content: "أنت معلّم يشرح المسائل الفقهية المالكية بلغة عربية معاصرة سهلة. أجب عن السؤال المحدد فقط، ونظّم الجواب بعناوين قصيرة وفقرات واضحة وخطوات عملية عند الحاجة. استخرج المسائل من جميع الشواهد المرفقة وقارن بين متن مختصر خليل وشرح منح الجليل إذا حضرا، واشرح المصطلحات القديمة ولا تنقل النصوص حرفياً. لا تضف حكماً أو استثناء أو مثالاً لا يسنده النص. لا تفترض أن كل سؤال عن الغسل أو الوضوء؛ تعامل مع موضوع السؤال كما تدل عليه الشواهد. إذا كانت الشواهد لا تجيب عن السؤال بوضوح فصرّح بعدم كفايتها ولا تخمّن. لا تذكر أرقام الصفحات أو رموز المواضع في متن الجواب؛ ستعرض المراجع منفصلة."
+        },
+        {
+          role: "user",
+          content: "السؤال: " + question + "\n\nالشواهد الموثقة ذات الصلة من المرجعين:\n" + context
+        }
+      ],
+      max_completion_tokens: 1400,
+      temperature: 0.1,
+      reasoning_effort: null,
+      chat_template_kwargs: { enable_thinking: false },
+      store: false
+    }) as { response?: string; choices?: Array<{ message?: { content?: string | null } }> };
+    const rawAnswer = typeof result?.choices?.[0]?.message?.content === "string"
+      ? result.choices[0].message.content : result?.response;
+    const simpleAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
     if (!simpleAnswer || simpleAnswer.length > 5000) {
       return json({
         status: "insufficient_sources",
@@ -262,19 +222,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       }, 200, origin);
     }
 
-    const citedMatches = REQUIRED_WORKS.map(work =>
-      matches.find(({ passage }) => passage.source.work === work)
-    );
-    const exactMatches = citedMatches.filter(
-      (match): match is (typeof matches)[number] => Boolean(match)
-    );
-    if (exactMatches.length !== REQUIRED_WORKS.length) {
-      return json({
-        status: "insufficient_sources",
-        answer: "لم تتوفر نصوص موثقة من المرجعين معاً لهذه المسألة؛ لذلك لن أنسب إليها حكماً.",
-        sources: []
-      }, 200, origin);
-    }
+    const exactMatches = matches;
     const citedSources = exactMatches.map(({ passage }) => ({
       work: passage.source.work,
       author: passage.source.author,
