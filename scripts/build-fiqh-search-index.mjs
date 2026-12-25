@@ -26,14 +26,14 @@ function normalizeArabic(value) {
   return value
     .toLocaleLowerCase("ar")
     .normalize("NFKC")
-    .replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06EDـ]/g, "")
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06EDـ]/g, "")
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ى/g, "ي")
     .replace(/ؤ/g, "و")
     .replace(/ئ/g, "ي")
     .replace(/ة/g, "ه")
-    .replace(/[^\\p{L}\\p{N}\\s]/gu, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
