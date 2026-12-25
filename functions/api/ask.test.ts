@@ -344,3 +344,24 @@ test("does not answer when the approved passages do not match the question", asy
   assert.equal(data.status, "insufficient_sources");
   assert.equal(getAiCalls(), 0);
 });
+
+test("readiness ignores approved passages from books outside the two allowed references", async () => {
+  const thirdParty: TestPassage = {
+    ...khalil,
+    id: "third-party-approved",
+    source: {
+      work: "أسهل المسالك في مذهب الإمام مالك",
+      author: "مصدر مستبعد",
+      digitalLocator: "PageV01P001"
+    }
+  };
+  const { env } = environment([thirdParty]);
+  const response = await onRequestGet({
+    request: new Request("https://example.test/api/ask"),
+    env
+  });
+  const data = await response.json() as { ready: boolean; verifiedPassages: number; approvedSourcesCovered: number };
+  assert.equal(data.ready, false);
+  assert.equal(data.verifiedPassages, 0);
+  assert.equal(data.approvedSourcesCovered, 0);
+});
