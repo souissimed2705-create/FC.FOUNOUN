@@ -127,14 +127,9 @@ export function AskInDin() {
     setResult(null);
     try {
       const index = await loadSearchIndex();
-      const ranked = index.passages.map(passage => ({
-        ...passage,
-        reviewStatus: 'verified' as const,
-        scholarlyReviewStatus: 'approved' as const
-      }));
       const matches = [
-        ...retrieveArabicPassages(clean, ranked.filter(p => p.source.work === 'مختصر خليل'), 1, 4),
-        ...retrieveArabicPassages(clean, ranked.filter(p => p.source.work === 'منح الجليل شرح مختصر خليل'), 1, 4)
+        ...retrieveArabicPassages(clean, index.passages.filter(p => p.source.work === 'مختصر خليل'), 1, 4, true),
+        ...retrieveArabicPassages(clean, index.passages.filter(p => p.source.work === 'منح الجليل شرح مختصر خليل'), 1, 4, true)
       ].sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id));
       setResult({
         status: 'search_only',
