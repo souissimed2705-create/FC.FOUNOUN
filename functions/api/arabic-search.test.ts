@@ -743,3 +743,41 @@ test("retrieves unrestricted-water passages from Tunisian colloquial spelling", 
   assert.equal(result.length, 1);
   assert.equal(result[0].passage.id, "water-definition-verified");
 });
+
+// These fixtures exercise Tunisian wording only; they do not approve source passages.
+const loanGiftDialect: SearchablePassage = {
+  id: "test-loan-gift-dialect",
+  text: "تحريم هدية المقترض للمقرض بسبب القرض وجر المنفعة",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["القرض", "هدية المقترض", "جر المنفعة"],
+  keywords: ["قرض", "هدية", "مقرض", "مقترض", "منفعة"]
+};
+
+test("retrieves loan-gift passages from colloquial Tunisian wording", () => {
+  const tokens = arabicSearchTokens("هل نجم نهدي للي سلفني؟");
+  assert.ok(tokens.includes("يجوز"));
+  assert.ok(tokens.includes("هدية"));
+  assert.ok(tokens.includes("قرض"));
+  const result = retrieveArabicPassages("هل نجم نهدي للي سلفني؟", [loanGiftDialect]);
+  assert.equal(result[0]?.passage.id, "test-loan-gift-dialect");
+});
+
+const harvestZakatDialect: SearchablePassage = {
+  id: "test-harvest-zakat-dialect",
+  text: "نصاب زكاة الحرث خمسة أوسق من الحبوب والثمار",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  topics: ["الزكاة", "زكاة الحرث", "نصاب الزروع والثمار"],
+  keywords: ["نصاب", "خمسة أوسق", "حب", "ثمر", "حرث"]
+};
+
+test("retrieves harvest-zakat passages from colloquial Tunisian wording", () => {
+  const tokens = arabicSearchTokens("شنوة نصاب زكاة الغلة؟");
+  assert.ok(tokens.includes("حرث"));
+  const result = retrieveArabicPassages("شنوة نصاب زكاة الغلة؟", [harvestZakatDialect]);
+  assert.equal(result[0]?.passage.id, "test-harvest-zakat-dialect");
+});
+
