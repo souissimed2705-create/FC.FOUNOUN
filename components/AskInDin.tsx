@@ -109,7 +109,7 @@ function formatLearnerExcerpt(value: string): string {
 }
 
 type AskResult = {
-  status?: 'answered' | 'insufficient_sources' | 'search_only' | 'out_of_scope';
+  status?: 'answered' | 'answered_unreviewed' | 'insufficient_sources' | 'out_of_scope';
   counts?: { khalil: number; minah: number; total: number };
   matches?: Array<{ id: string; work: string; author: string; volume?: number | null; digitalLocator?: string | null; edition?: string | null; kind: 'matn' | 'commentary'; excerpt: string; score: number; matchedTerms: string[]; reviewStatus: 'pending'; scholarlyReviewStatus: 'pending' }>;
   answer?: string;
@@ -200,7 +200,7 @@ export function AskInDin() {
         });
         if (searchResponse.ok) {
           const searchData = await searchResponse.json() as AskResult;
-          setResult(searchData.status === 'search_only' || searchData.status === 'out_of_scope' ? searchData : data);
+          setResult(searchData.status === 'answered_unreviewed' || searchData.status === 'out_of_scope' || searchData.status === 'insufficient_sources' ? searchData : data);
         } else {
           setResult(data);
         }
@@ -357,29 +357,24 @@ export function AskInDin() {
                   ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
                   : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
                   <div className="mb-2 text-xs font-black text-slate-700">
-                    {result.status === 'answered' ? 'الشرح الفقهي' : result.status === 'search_only' ? 'نتائج بحث أولي غير معتمدة' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'لم أعثر على شواهد معتمدة كافية لهذا السؤال'}
+                    {result.status === 'answered' || result.status === 'answered_unreviewed' ? 'الشرح الفقهي' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'لم أعثر على شواهد كافية لهذا السؤال'}
                   </div>
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer || result.message}</p>
                 </div>
 
-                {result.status === 'search_only' && (
+                {result.status === 'answered_unreviewed' && (
                   <p className="text-[11px] leading-6 text-amber-800">
-                    هذه مقتطفات للبحث والمراجعة فقط، وليست أقوالاً معتمدة ولا يجوز بناء حكم فقهي عليها قبل مراجعتها في سياق المرجع.
+                    هذا شرح آلي مستخرج من نصوص المرجعين، وحالة الشواهد ما زالت قيد المراجعة العلمية البشرية؛ فهو شرح تعليمي لا فتوى شخصية.
                   </p>
                 )}
-                {result.status !== 'answered' && result.status !== 'out_of_scope' && result.status !== 'search_only' && (
+                {result.status === 'insufficient_sources' && (
                   <p className="text-[11px] leading-6 text-slate-500">
-                    نبحث في مختصر خليل ومنح الجليل شرح مختصر خليل. قد تكون الشواهد المتعلقة بهذا السؤال غير متاحة أو ما زالت قيد المراجعة العلمية؛ لذلك لا نخمن حكماً.
-                  </p>
-                )}
-                {result.status === 'answered' && (
-                  <p className="text-[11px] leading-6 text-slate-500">
-                    هذا شرح تعليمي فقهي، وليس فتوى شخصية في واقعة خاصة.
+                    لم أعرض نصوصاً خاماً بديلاً عن الجواب. نحتاج إلى شواهد أوضح من مختصر خليل ومنح الجليل.
                   </p>
                 )}
                 {result.sources && result.sources.length > 0 && (
                   <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                    <div className="mb-2 text-xs font-black text-slate-700">المراجع المعتمدة في هذا الشرح</div>
+                    <div className="mb-2 text-xs font-black text-slate-700">المراجع التي استُخرجت منها الشواهد</div>
                     <ul className="space-y-1 text-xs leading-6 text-slate-600">
                       {result.sources.map((source, index) => (
                         <li key={source.work + index}>{source.work}</li>
