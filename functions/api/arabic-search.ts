@@ -189,7 +189,10 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
 
         while (distinctGroups >= threshold && left <= right) {
           const span = occurrences[right].position - occurrences[left].position;
-          if (span < bestSpan) {
+          if (
+            distinctGroups > bestGroups.size ||
+            (distinctGroups === bestGroups.size && span < bestSpan)
+          ) {
             bestSpan = span;
             bestGroups = new Set(counts.keys());
           }
