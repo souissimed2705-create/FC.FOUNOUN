@@ -136,7 +136,11 @@ function tokenForms(token: string): string[] {
   let stem = token;
 
   const addMorphology = (value: string) => {
-    if (MORPHOLOGY[value]) forms.push(MORPHOLOGY[value]);
+    if (MORPHOLOGY[value]) {
+      // Query aliases must be compared in the same normalized form as corpus tokens.
+      // Keep the readable alias too for callers that inspect arabicSearchTokens().
+      forms.push(MORPHOLOGY[value], normalizeArabic(MORPHOLOGY[value]));
+    }
   };
   addMorphology(stem);
 
