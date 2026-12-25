@@ -8,6 +8,7 @@ const sources = [
     work: "مختصر خليل",
     author: "خليل بن إسحاق الجندي",
     file: path.join(root, "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt"),
+    key: "khalil",
     kind: "matn",
     edition: "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م",
   },
@@ -15,6 +16,7 @@ const sources = [
     work: "منح الجليل شرح مختصر خليل",
     author: "محمد بن أحمد عليش",
     file: path.join(root, "public/fiqh-library/minah-al-jalil", `part-${String(i + 1).padStart(2, "0")}.txt`),
+    key: `minah-part-${String(i + 1).padStart(2, "0")}`,
     kind: "commentary",
     edition: "دار الفكر، بيروت، 1409هـ/1989م؛ الشاهد الرقمي OpenITI",
   })),
@@ -27,14 +29,12 @@ function makeChunks(source) {
   let buffer = [];
   let locator = null;
   let volume = null;
-  let page = null;
-  let sequence = 0;
 
   const flush = () => {
     const text = buffer.join(" ").replace(/\s+/g, " ").trim();
     if (text.length >= 80) {
       chunks.push({
-        id: `${source.kind}-${chunks.length + 1}`,
+        id: `${source.key}-${chunks.length + 1}`,
         text,
         kind: source.kind,
         reviewStatus: "pending",
@@ -58,14 +58,12 @@ function makeChunks(source) {
     const marker = line.match(/PageV(\d{2})P(\d{3})/);
     if (marker) {
       volume = Number(marker[1]);
-      page = Number(marker[2]);
       locator = `PageV${marker[1]}P${marker[2]}`;
     }
     const clean = line.replace(/PageV\d{2}P\d{3}/g, "").trim();
     if (!clean) continue;
     if (buffer.join(" ").length + clean.length > 1050) flush();
     buffer.push(clean);
-    sequence++;
   }
   flush();
   return chunks;
