@@ -1,5 +1,5 @@
 import { validateFiqhAnswer } from "./answer-contract";
-import { retrieveArabicPassages } from "./arabic-search";
+import { normalizeArabic, retrieveArabicPassages } from "./arabic-search";
 interface FiqhPassage {
   id: string;
   text: string;
@@ -38,6 +38,16 @@ const ALLOWED_WORKS = new Set(["مختصر خليل", "منح الجليل شر�
 const MAX_QUESTION_CHARS = 1200;
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 8;
+
+function isOutsideFiqhScope(question: string): boolean {
+  const q = normalizeArabic(question);
+  const outsidePatterns = [
+    /(?:عقيده|عقائد|توحيد|اسماء الله|صفات الله|ايمان بالله|القضاء والقدر)/,
+    /(?:تفسير|فسر|معني الايه|اسباب النزول|علوم القران|تجويد)/,
+    /(?:حديث نبوي|صحه الحديث|ضعف الحديث|تخريج الحديث|شرح الحديث|علوم الحديث|رواه البخاري|رواه مسلم)/
+  ];
+  return outsidePatterns.some(pattern => pattern.test(q));
+}
 
 function json(data: unknown, status: number, origin: string | null) {
   const headers = new Headers({
@@ -165,6 +175,13 @@ export const onRequestPost = async ({ request, env }: Context) => {
     return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin);
 
   const question = body.question.trim();
+  if (isOutsideFiqhScope(question)) {
+    return json({
+      status: "out_of_scope",
+      answer: "هذه الأيقونة مخصّصة لفقه العبادات والمعاملات على المذهب المالكي، بالرجوع إلى مختصر خليل ومنح الجليل شرح مختصر خليل. لا تجيب عن العقيدة أو التفسير أو الحديث.",
+      sources: []
+    }, 200, origin);
+  }
   if (question.length > MAX_QUESTION_CHARS)
     return json({ error: "QUESTION_TOO_LONG", message: "الحد الأقصى للسؤال 1200 حرف." }, 413, origin);
 
@@ -198,7 +215,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       messages: [
         {
           role: "system",
-          content: "أنت معلّم يشرح المسائل الفقهية المالكية بلغة عربية معاصرة سهلة. أجب عن السؤال المحدد فقط، ونظّم الجواب بعناوين قصيرة وفقرات واضحة وخطوات عملية عند الحاجة. استخرج المسائل من جميع الشواهد المرفقة وقارن بين متن مختصر خليل وشرح منح الجليل إذا حضرا، واشرح المصطلحات القديمة ولا تنقل النصوص حرفياً. لا تضف حكماً أو استثناء أو مثالاً لا يسنده النص. لا تفترض أن كل سؤال عن الغسل أو الوضوء؛ تعامل مع موضوع السؤال كما تدل عليه الشواهد. إذا كانت الشواهد لا تجيب عن السؤال بوضوح فصرّح بعدم كفايتها ولا تخمّن. لا تذكر أرقام الصفحات أو رموز المواضع في متن الجواب؛ ستعرض المراجع منفصلة."
+          content: "أنت معلّم يشرح فقه العبادات والمعاملات على المذهب المالكي بلغة عربية معاصرة سهلة. لا تجب إلا عن المسائل الفقهية الداخلة في هذين البابين، ولا تجب عن العقيدة أو التفسير أو الحديث أو أي مذهب آخر. أجب عن السؤال المحدد فقط، ونظّم الجواب بعناوين قصيرة وفقرات واضحة وخطوات عملية عند الحاجة. استخرج المسائل من جميع الشواهد المرفقة وقارن بين متن مختصر خليل وشرح منح الجليل إذا حضرا، واشرح المصطلحات القديمة ولا تنقل النصوص حرفياً. لا تضف حكماً أو استثناء أو مثالاً لا يسنده النص. لا تفترض أن كل سؤال عن الغسل أو الوضوء؛ تعامل مع موضوع السؤال كما تدل عليه الشواهد. إذا كانت الشواهد لا تجيب عن السؤال بوضوح فصرّح بعدم كفايتها ولا تخمّن. لا تذكر أرقام الصفحات أو رموز المواضع في متن الجواب؛ ستعرض المراجع منفصلة."
         },
         {
           role: "user",
