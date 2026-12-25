@@ -781,3 +781,24 @@ test("retrieves harvest-zakat passages from colloquial Tunisian wording", () => 
   assert.equal(result[0]?.passage.id, "test-harvest-zakat-dialect");
 });
 
+
+
+test("maps Tunisian marriage and divorce wording to fiqh search terms", () => {
+  const tokens = arabicSearchTokens("نعرس وطلقتني");
+  assert.ok(tokens.includes("نكاح"));
+  assert.ok(tokens.includes("طلاق"));
+});
+
+test("maps Tunisian inheritance, sale and fasting wording to fiqh search terms", () => {
+  const tokens = arabicSearchTokens("نصيبي في التركة وشريت ونصوم");
+  assert.ok(tokens.includes("ميراث"));
+  assert.ok(tokens.includes("تركة"));
+  assert.ok(tokens.includes("بيع"));
+  assert.ok(tokens.includes("صوم"));
+});
+
+test("maps Tunisian hajj and umrah wording to fiqh search terms", () => {
+  const tokens = arabicSearchTokens("نحج ونعتمر");
+  assert.ok(tokens.includes("حج"));
+  assert.ok(tokens.includes("عمرة"));
+});
