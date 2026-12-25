@@ -104,18 +104,9 @@ function formatLearnerAnswer(value: string): string {
   return value.replace(/\\r?\\n+/g, ' ').replace(/\\s+/g, ' ').trim();
 }
 
-function formatLearnerExcerpt(value: string): string {
-  return value
-    .replace(/العصبات/g, 'أصحاب الباقي')
-    .replace(/العصبة/g, 'أصحاب الباقي')
-    .replace(/عاصب/g, 'وارث مستحق للباقي')
-    .replace(/تعصيب/g, 'استحقاق الباقي');
-}
-
 type AskResult = {
   status?: 'answered' | 'answered_unreviewed' | 'insufficient_sources' | 'out_of_scope';
   counts?: { khalil: number; minah: number; total: number };
-  matches?: Array<{ id: string; work: string; author: string; volume?: number | null; digitalLocator?: string | null; edition?: string | null; kind: 'matn' | 'commentary'; excerpt: string; score: number; matchedTerms: string[]; reviewStatus: 'pending'; scholarlyReviewStatus: 'pending' }>;
   answer?: string;
   sources?: Source[];
   error?: string;
@@ -364,23 +355,7 @@ export function AskInDin() {
                     المرجع: {result.sources.map(source => source.work).filter((work, index, all) => all.indexOf(work) === index).join('، ')}
                   </p>
                 )}
-                {result.status === 'search_only' && result.matches && result.matches.length > 0 && (
-                  <div className="space-y-3">
-                    {result.matches.map((match, index) => (
-                      <article key={match.id} className="rounded-2xl border border-amber-200 bg-white p-4">
-                        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-black text-slate-800">{match.work}</span>
-                          <span className="rounded-full bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-900">قيد المراجعة</span>
-                        </div>
-                        <p className="whitespace-pre-wrap text-sm leading-8 text-slate-700">{formatLearnerExcerpt(match.excerpt)}</p>
-                        <div className="mt-2 text-[10px] leading-5 text-slate-500">
-                          {match.digitalLocator ? `الموضع الرقمي: ${match.digitalLocator}` : 'موضع النص غير محدد'}
-                          {' · '}{match.kind === 'matn' ? 'متن مختصر خليل' : 'شرح منح الجليل'}
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
+}
               </div>
             )}
 
