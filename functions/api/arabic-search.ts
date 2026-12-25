@@ -197,8 +197,7 @@ const MORPHOLOGY: Record<string, string> = {
   كراء: "اجارة",
   نرهن: "رهن",
   رهنت: "رهن",
-  // Everyday wording around food slaughter and vows.
-  نذبح: "ذبح",
+  // Everyday wording around food slaughter.
   ذبحت: "ذبح"
 };
 
