@@ -46,6 +46,34 @@ function isOutsideFiqhScope(question: string): boolean {
   ].some(pattern => pattern.test(q));
 }
 
+function hasSevereRepetition(value: string): boolean {
+  const normalized = normalizeArabic(value);
+  const words = normalized.split(" ").filter(Boolean);
+  if (words.length < 12) return false;
+
+  // Reject a generated answer that repeats the same full sentence.
+  const sentences = value
+    .split(/[.!؟؛\\n]+/)
+    .map(sentence => normalizeArabic(sentence).trim())
+    .filter(sentence => sentence.split(" ").length >= 5);
+  const sentenceCounts = new Map<string, number>();
+  for (const sentence of sentences) {
+    const count = (sentenceCounts.get(sentence) || 0) + 1;
+    if (count >= 2) return true;
+    sentenceCounts.set(sentence, count);
+  }
+
+  // Also catch repeated clauses when the model changes punctuation or spacing.
+  const phraseCounts = new Map<string, number>();
+  for (let i = 0; i <= words.length - 7; i += 1) {
+    const phrase = words.slice(i, i + 7).join(" ");
+    const count = (phraseCounts.get(phrase) || 0) + 1;
+    if (count >= 3) return true;
+    phraseCounts.set(phrase, count);
+  }
+  return false;
+}
+
 function json(data: unknown, status: number, origin: string | null) {
   const headers = new Headers({
     "content-type": "application/json; charset=utf-8",
@@ -278,7 +306,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
     const raw = typeof result?.choices?.[0]?.message?.content === "string"
       ? result.choices[0].message.content : result?.response;
     const answer = typeof raw === "string" ? raw.trim() : "";
-    if (!answer || answer.length > 5000 || matches.some(({ passage }) => passage.text.length >= 100 && answer.includes(passage.text))) {
+    if (!answer || answer.length > 2400 || hasSevereRepetition(answer) || matches.some(({ passage }) => passage.text.length >= 100 && answer.includes(passage.text))) {
       return json({
         status: "insufficient_sources",
         answer: "لم أتمكن من صياغة شرح واضح ومقيد بالشواهد المستخرجة؛ لذلك لم أعرض نصوصاً خاماً أو حكماً غير متحقق.",
