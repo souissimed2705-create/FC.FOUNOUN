@@ -66,18 +66,26 @@ function allowedOrigin(request: Request, env: Env) {
   return allowed.has(origin) ? origin : null;
 }
 async function loadIndex(request: Request, env: Env): Promise<SearchIndex | null> {
-  if (cachedIndex) return cachedIndex;
-  cachedIndex = (async () => {
-  try {
-    const url = new URL("/fiqh-library/search-index.json", request.url);
-    const response = await env.ASSETS.fetch(new Request(url));
-    if (!response.ok) return null;
-    const index = await response.json() as SearchIndex;
-    if (index.status !== "search-only" || !Array.isArray(index.passages)) return null;
-    return index;
-  } catch { return null; }
+  if (cachedIndex) {
+    const existing = await cachedIndex;
+    if (existing) return existing;
+    // Do not permanently cache a transient asset-fetch failure.
+    cachedIndex = null;
+  }
+  const pending = (async () => {
+    try {
+      const url = new URL("/fiqh-library/search-index.json", request.url);
+      const response = await env.ASSETS.fetch(new Request(url));
+      if (!response.ok) return null;
+      const index = await response.json() as SearchIndex;
+      if (index.status !== "search-only" || !Array.isArray(index.passages)) return null;
+      return index;
+    } catch { return null; }
   })();
-  return cachedIndex;
+  cachedIndex = pending;
+  const result = await pending;
+  if (!result && cachedIndex === pending) cachedIndex = null;
+  return result;
 }
 async function limitRequest(request: Request, env: Env) {
   if (!env.ASK_RATE_LIMIT) return false;
