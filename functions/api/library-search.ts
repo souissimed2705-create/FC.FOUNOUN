@@ -314,15 +314,20 @@ export const onRequestPost = async ({ request, env }: Context) => {
         sources: []
       }, 200, origin);
     }
-    const sources = [...new Map(matches.map(({ passage }) => [passage.source.work, {
-      work: passage.source.work,
-      author: passage.source.author,
-      volume: passage.source.volume ?? null,
-      digitalLocator: passage.source.digitalLocator ?? null,
-      section: passage.source.section ?? null,
-      reviewStatus: "pending",
-      scholarlyReviewStatus: "pending"
-    }])).values()];
+    const sources = [...new Map(matches.map(({ passage }) => {
+      const source = passage.source;
+      const citationKey = [source.work, source.volume ?? "", source.digitalLocator ?? "", source.section ?? ""].join("|");
+      return [citationKey, {
+        work: source.work,
+        author: source.author,
+        volume: source.volume ?? null,
+        digitalLocator: source.digitalLocator ?? null,
+        section: source.section ?? null,
+        edition: source.edition ?? null,
+        reviewStatus: "pending",
+        scholarlyReviewStatus: "pending"
+      }];
+    })).values()];
     return json({
       status: "answered_unreviewed",
       answer,
