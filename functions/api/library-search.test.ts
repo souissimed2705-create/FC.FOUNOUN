@@ -42,7 +42,7 @@ const index = {
     },
     {
       id: "minah-1",
-      text: "شرح واجبات الغسل والنية والموالاة",
+      text: "أحكام الوضوء ومسائل المصحف. ولما فرغ من أحكام الوضوء شرع في أحكام الغسل فقال فصل في موجبات الغسل وواجباته وسننه ومندوباته وما يناسبها يجب غسل جميع ظاهر الجسد ومنه طيات البطن والسرة.",
       kind: "commentary",
       reviewStatus: "pending",
       scholarlyReviewStatus: "pending",
@@ -176,6 +176,21 @@ test("shortlists full-text passages for Tunisian Arabic queries", async () => {
   assert.ok(data.matches.some(match => match.id === "khalil-1"));
 });
 
+
+test("broad ghusl result excerpt starts at the actual ghusl chapter heading", async () => {
+  const { env, request } = context();
+  const broadRequest = new Request(request.url, {
+    method: "POST",
+    headers: request.headers,
+    body: JSON.stringify({ question: "شنوا الغسل؟" })
+  });
+  const response = await onRequestPost({ request: broadRequest, env });
+  const data = await response.json() as { matches: Array<{ id: string; excerpt: string }> };
+  const commentary = data.matches.find(match => match.id === "minah-1");
+  assert.ok(commentary);
+  assert.ok(commentary.excerpt.startsWith("فصل في موجبات الغسل"));
+  assert.ok(!commentary.excerpt.startsWith("أحكام الوضوء"));
+});
 
 test("broad Tunisian question about ghusl excludes incidental mentions", async () => {
   const { env, request } = context();
