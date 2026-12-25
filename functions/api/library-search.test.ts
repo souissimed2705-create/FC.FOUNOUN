@@ -31,7 +31,7 @@ test("AI produces a learner explanation and cites the retrieved book locations",
   assert.equal(data.status,"answered_unreviewed");
   assert.match(data.answer,/يبين النص/);
   assert.ok(data.sources.length>0);
-  assert.ok(data.sources.every((s:any)=>s.digitalLocator));
+  assert.ok(data.sources.every((s:any)=>s.digitalLocator && s.author));
   assert.equal(data.scholarlyReviewStatus,"pending");
 });
 
