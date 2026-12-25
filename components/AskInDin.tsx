@@ -12,7 +12,9 @@ type Source = {
   url?: string | null;
 };
 type AskResult = {
-  status?: 'answered' | 'insufficient_sources';
+  status?: 'answered' | 'insufficient_sources' | 'search_only';
+  counts?: { khalil: number; minah: number; total: number };
+  matches?: Array<{ id: string; work: string; author: string; volume?: number | null; digitalLocator?: string | null; edition?: string | null; kind: 'matn' | 'commentary'; excerpt: string; score: number; matchedTerms: string[]; reviewStatus: 'pending'; scholarlyReviewStatus: 'pending' }>;
   answer?: string;
   sources?: Source[];
   error?: string;
@@ -35,9 +37,9 @@ export function AskInDin() {
     setChecking(true);
     setAvailabilityChecked(false);
     try {
-      const response = await fetch('/api/ask', { method: 'GET', cache: 'no-store' });
-      const data = response.ok ? await response.json() as { ready?: boolean } : null;
-      setAvailable(data?.ready === true);
+      const response = await fetch('/api/library-search', { method: 'GET', cache: 'no-store' });
+      const data = response.ok ? await response.json() as { searchAvailable?: boolean } : null;
+      setAvailable(data?.searchAvailable === true);
     } catch {
       setAvailable(false);
     } finally {
@@ -83,14 +85,14 @@ export function AskInDin() {
     setError('');
     setResult(null);
     try {
-      const response = await fetch('/api/ask', {
+      const response = await fetch('/api/library-search', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ question: clean })
       });
       const data = await response.json() as AskResult;
       if (!response.ok) throw new Error(data.message || 'تعذر إرسال السؤال حالياً.');
-      if (data.status !== 'answered' && data.status !== 'insufficient_sources') {
+      if (data.status !== 'answered' && data.status !== 'insufficient_sources' && data.status !== 'search_only') {
         throw new Error(data.message || 'وصل رد غير مكتمل من خدمة الأسئلة.');
       }
       setResult(data);
@@ -181,12 +183,12 @@ export function AskInDin() {
                 <div className="font-extrabold">
                   {checking || !availabilityChecked
                     ? 'جارٍ التحقق من جاهزية المراجع...'
-                    : 'الأيقونة جاهزة، والمجيب العلمي قيد الاستكمال'}
+                    : 'البحث النصي متاح، أما اعتماد الأحكام فما زال قيد المراجعة'}
                 </div>
                 <p className="mt-1 text-xs leading-6">
                   {availabilityChecked
-                    ? 'لن نقبل الأسئلة أو نولّد أجوبة قبل اعتماد النصوص الفقهية والتحقق من مواضعها في مختصر خليل ومنح الجليل؛ حتى لا يظهر جواب غير موثّق.'
-                    : 'نتحقق من اتصال خدمة المراجع قبل إتاحة إرسال السؤال.'}
+                    ? 'يمكنك الآن البحث في نصوص مختصر خليل ومنح الجليل. النتائج النصية الأولية لا تُعد فتاوى، ولا تُنسب إليها أحكام قبل المراجعة العلمية.'
+                    : 'نتحقق من فهرس البحث النصي في المرجعين.'}
                 </p>
                 {availabilityChecked && (
                   <button
@@ -244,14 +246,24 @@ export function AskInDin() {
 
             {result && (
               <div className="mt-5 space-y-4" aria-live="polite">
-                <div className={result.status === 'insufficient_sources'
+                <div className={result.status !== 'answered'
                   ? 'rounded-2xl border border-amber-200 bg-amber-50 p-4'
                   : 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'}>
                   {result.status === 'insufficient_sources' && (
-                    <div className="mb-2 text-xs font-black text-slate-600">لم تكفِ المراجع المتاحة</div>
+                    <div className="mb-2 text-xs font-black text-slate-600">{result.status === 'search_only' ? 'نتائج بحث أولية غير معتمدة' : 'لم تكفِ المراجع المتاحة'}</div>
                   )}
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer}</p>
+                  {result.counts && <p className="mt-2 text-[11px] text-slate-600">يشمل الفهرس {result.counts.khalil.toLocaleString("ar")} مقطعاً من مختصر خليل و{result.counts.minah.toLocaleString("ar")} مقطعاً من منح الجليل.</p>}
                 </div>
+                {result.matches?.map(match => (
+                  <article key={match.id} className="rounded-2xl border border-slate-200 bg-white p-4">
+                    <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-extrabold text-[#176747]">
+                      <span>{match.work}</span><span className="rounded-full bg-amber-100 px-2 py-1 text-amber-800">غير معتمد علمياً</span>
+                    </div>
+                    <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{match.excerpt}</p>
+                    <p className="mt-3 text-[11px] leading-6 text-slate-500">{match.author}{match.volume ? '، الجزء الرقمي ' + match.volume : ''}{match.digitalLocator ? '، الموضع الرقمي ' + match.digitalLocator : ''}</p>
+                  </article>
+                ))}
               </div>
             )}
 
