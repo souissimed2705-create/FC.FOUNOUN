@@ -32,6 +32,8 @@ interface Env {
 }
 interface Context { request: Request; env: Env }
 
+let cachedIndex: Promise<SearchIndex | null> | null = null;
+
 function json(data: unknown, status: number, origin: string | null) {
   const headers = new Headers({
     "content-type": "application/json; charset=utf-8",
@@ -54,6 +56,8 @@ function allowedOrigin(request: Request, env: Env) {
   return allowed.has(origin) ? origin : null;
 }
 async function loadIndex(request: Request, env: Env): Promise<SearchIndex | null> {
+  if (cachedIndex) return cachedIndex;
+  cachedIndex = (async () => {
   try {
     const url = new URL("/fiqh-library/search-index.json", request.url);
     const response = await env.ASSETS.fetch(new Request(url));
@@ -62,6 +66,8 @@ async function loadIndex(request: Request, env: Env): Promise<SearchIndex | null
     if (index.status !== "search-only" || !Array.isArray(index.passages)) return null;
     return index;
   } catch { return null; }
+  })();
+  return cachedIndex;
 }
 async function limitRequest(request: Request, env: Env) {
   if (!env.ASK_RATE_LIMIT) return false;
