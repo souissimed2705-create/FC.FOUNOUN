@@ -101,7 +101,7 @@ function loadSearchIndex(): Promise<SearchIndex> {
 }
 
 type AskResult = {
-  status?: 'answered' | 'insufficient_sources' | 'search_only';
+  status?: 'answered' | 'insufficient_sources' | 'search_only' | 'out_of_scope';
   counts?: { khalil: number; minah: number; total: number };
   matches?: Array<{ id: string; work: string; author: string; volume?: number | null; digitalLocator?: string | null; edition?: string | null; kind: 'matn' | 'commentary'; excerpt: string; score: number; matchedTerms: string[]; reviewStatus: 'pending'; scholarlyReviewStatus: 'pending' }>;
   answer?: string;
@@ -339,7 +339,7 @@ export function AskInDin() {
                   ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
                   : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
                   <div className="mb-2 text-xs font-black text-slate-700">
-                    {result.status === 'answered' ? 'الشرح' : 'لم أعثر على شواهد معتمدة كافية لهذا السؤال'}
+                    {result.status === 'answered' ? 'الشرح' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'لم أعثر على شواهد معتمدة كافية لهذا السؤال'}
                   </div>
                   <p className="whitespace-pre-wrap text-sm leading-8 text-slate-800">{result.answer || result.message}</p>
                 </div>
@@ -348,12 +348,12 @@ export function AskInDin() {
                     <div className="mb-2 text-xs font-black text-slate-700">المراجع المعتمدة في هذا الشرح</div>
                     <ul className="space-y-1 text-xs leading-6 text-slate-600">
                       {result.sources.map((source, index) => (
-                        <li key={source.work + index}>{source.work}{source.author ? ' — ' + source.author : ''}</li>
+                        <li key={source.work + index}>{source.work}</li>
                       ))}
                     </ul>
                   </div>
                 )}
-                {result.status !== 'answered' && (
+                {result.status !== 'answered' && result.status !== 'out_of_scope' && (
                   <p className="text-[11px] leading-6 text-slate-500">
                     نبحث في مختصر خليل ومنح الجليل شرح مختصر خليل. قد تكون الشواهد المتعلقة بهذا السؤال غير متاحة أو ما زالت قيد المراجعة العلمية؛ لذلك لا نخمن حكماً.
                   </p>
