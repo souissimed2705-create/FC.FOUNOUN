@@ -111,8 +111,10 @@ type AskResult = {
 };
 
 export function AskInDin() {
-  const [available, setAvailable] = useState(false);
-  const [availabilityChecked, setAvailabilityChecked] = useState(false);
+  // Do not parse the full 10k-passage index during ordinary app startup.
+  // Load it only when the learner submits the first question.
+  const [available, setAvailable] = useState(true);
+  const [availabilityChecked, setAvailabilityChecked] = useState(true);
   const [checking, setChecking] = useState(false);
   const [availabilityError, setAvailabilityError] = useState('');
   const [open, setOpen] = useState(false);
@@ -141,10 +143,6 @@ export function AskInDin() {
       setChecking(false);
     }
   }, []);
-
-  useEffect(() => {
-    void checkAvailability();
-  }, [checkAvailability]);
 
   useEffect(() => {
     if (!open) return;
@@ -206,7 +204,11 @@ export function AskInDin() {
         }))
       });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.');
+      const message = e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.';
+      setAvailable(false);
+      setAvailabilityChecked(true);
+      setAvailabilityError(message);
+      setError(message);
     } finally {
       setLoading(false);
     }
