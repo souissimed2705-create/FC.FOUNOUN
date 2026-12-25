@@ -355,7 +355,6 @@ export function AskInDin() {
                     المرجع: {result.sources.map(source => source.work).filter((work, index, all) => all.indexOf(work) === index).join('، ')}
                   </p>
                 )}
-}
               </div>
             )}
 
