@@ -25,6 +25,30 @@ const index = {
       source: { work: "مختصر خليل", author: "خليل بن إسحاق", digitalLocator: "PageV01P113" }
     },
     {
+      id: "khalil-wudu-topic",
+      text: "فرائض الوضوء غسل الوجه واليدين ومسح الرأس وغسل الرجلين",
+      kind: "matn",
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending",
+      source: { work: "مختصر خليل", author: "خليل بن إسحاق", digitalLocator: "PageV01P018" }
+    },
+    {
+      id: "khalil-tayammum-topic",
+      text: "فصل في التيمم وأحكامه وشرائطه عند فقد الماء أو العجز عن استعماله",
+      kind: "matn",
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending",
+      source: { work: "مختصر خليل", author: "خليل بن إسحاق", digitalLocator: "PageV01P026" }
+    },
+    {
+      id: "khalil-hayd-topic",
+      text: "فصل في الحيض والنفاس وانقطاع الدم وأحكام الغسل بعد الحيض",
+      kind: "matn",
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending",
+      source: { work: "مختصر خليل", author: "خليل بن إسحاق", digitalLocator: "PageV01P030" }
+    },
+    {
       id: "minah-incidental-tayammum",
       text: "التيمم لا يرفع الحدث الأكبر ولا الأصغر وتلزم نية الأكبر عند التيمم المتكرر",
       kind: "commentary",
@@ -185,6 +209,37 @@ test("Tunisian ghusl-obligations query matches the commentary heading with attac
     body: JSON.stringify({ question: "شنوة واجبات الغسل؟" })
   });
   const response = await onRequestPost({ request: dialectRequest, env });
+  const data = await response.json() as { matches: Array<{ id: string }> };
+  assert.ok(data.matches.some(match => match.id === "minah-1"));
+});
+
+test("single-topic Tunisian questions find wudu, tayammum and menstruation chapters", async () => {
+  const cases = [
+    { question: "كيفاش نتوضى؟", expected: "khalil-wudu-topic" },
+    { question: "وقتاش نتيمم؟", expected: "khalil-tayammum-topic" },
+    { question: "شنوة نعمل بعد الحيض؟", expected: "khalil-hayd-topic" }
+  ];
+  for (const item of cases) {
+    const { env, request } = context();
+    const scoped = new Request(request.url, {
+      method: "POST",
+      headers: request.headers,
+      body: JSON.stringify({ question: item.question })
+    });
+    const response = await onRequestPost({ request: scoped, env });
+    const data = await response.json() as { matches: Array<{ id: string }> };
+    assert.ok(data.matches.some(match => match.id === item.expected), item.question);
+  }
+});
+
+test("Tunisian question about ghusl from janabah finds the ghusl section", async () => {
+  const { env, request } = context();
+  const scoped = new Request(request.url, {
+    method: "POST",
+    headers: request.headers,
+    body: JSON.stringify({ question: "كيفاش نغتسل من الجنابة؟" })
+  });
+  const response = await onRequestPost({ request: scoped, env });
   const data = await response.json() as { matches: Array<{ id: string }> };
   assert.ok(data.matches.some(match => match.id === "minah-1"));
 });
