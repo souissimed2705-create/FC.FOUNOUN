@@ -365,3 +365,17 @@ test("readiness ignores approved passages from books outside the two allowed ref
   assert.equal(data.verifiedPassages, 0);
   assert.equal(data.approvedSourcesCovered, 0);
 });
+
+test("malformed source metadata is ignored without crashing or invoking AI", async () => {
+  const malformed = {
+    ...khalil,
+    id: "malformed-source",
+    source: undefined
+  } as unknown as TestPassage;
+  const { env, getAiCalls } = environment([malformed]);
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string };
+  assert.equal(response.status, 200);
+  assert.equal(data.status, "insufficient_sources");
+  assert.equal(getAiCalls(), 0);
+});
