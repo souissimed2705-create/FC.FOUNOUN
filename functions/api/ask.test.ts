@@ -166,6 +166,18 @@ test("answer payload contains explanation and references, not digital source exc
   assert.equal(data.answer.includes(khalil.text), false);
   assert.equal(data.sources.length, 2);
 });
+test("answer references list each approved book once even when several passages match", async () => {
+  const secondKhalilPassage: TestPassage = { ...khalil, id: "khalil-ghusl-second-passage" };
+  const { env } = environment([khalil, secondKhalilPassage, minah]);
+  const response = await onRequestPost({ request: postRequest(), env });
+  const data = await response.json() as { status: string; sources: Array<{ work: string }> };
+  assert.equal(data.status, "answered");
+  assert.deepEqual(data.sources.map(source => source.work), [
+    "مختصر خليل",
+    "منح الجليل شرح مختصر خليل"
+  ]);
+});
+
 test("foreign origins are rejected before reading the corpus", async () => {
   const { env } = environment([khalil, minah]);
   const response = await onRequestPost({
