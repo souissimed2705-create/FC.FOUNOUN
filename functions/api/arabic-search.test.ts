@@ -85,7 +85,9 @@ test("does not match query terms scattered far apart in a long passage", () => {
   const distant: SearchablePassage = {
     ...verified,
     id: "ghusl-distant-terms",
-    text: `الغسل ${Array.from({ length: 80 }, () => "تفصيل").join(" ")} والنية`
+    text: `الغسل ${Array.from({ length: 80 }, () => "تفصيل").join(" ")} والنية`,
+    topics: [],
+    keywords: []
   };
   assert.deepEqual(retrieveArabicPassages("الغسل والنية", [distant], 2), []);
 });
