@@ -36,6 +36,10 @@ const MORPHOLOGY: Record<string, string> = {
   توضيت: "وضوء",
   توضيتش: "وضوء",
   نوضى: "وضوء",
+  // Tunisian everyday words for water, including the colloquial form "الما".
+  الما: "ماء",
+  ماي: "ماء",
+  مياه: "ماء",
   نغتسل: "غسل",
   نتغسل: "غسل",
   نغسل: "غسل",
