@@ -574,3 +574,21 @@ test("retrieves verified congregation prayer rules from Arabic and Tunisian ques
   assert.equal(arabic[0]?.passage.id, "congregation-rules-verified");
   assert.equal(tunisian[0]?.passage.id, "congregation-rules-verified");
 });
+
+
+test("understands common Tunisian dialect forms for ablution and prayer", () => {
+  const ablution = arabicSearchTokens("نتوضى قبل الصلاة");
+  assert.ok(ablution.includes("وضوء"));
+  const prayer = arabicSearchTokens("نصلي");
+  assert.ok(prayer.includes("صلاة"));
+});
+
+test("understands Tunisian ability phrasing as a permissibility query", () => {
+  const tokens = arabicSearchTokens("نجم نمسح على الجورب؟");
+  assert.ok(tokens.includes("يجوز"));
+  assert.ok(tokens.includes("مسح"));
+});
+
+test("keeps the search tolerant of unvocalized and lightly misspelled Arabic", () => {
+  assert.equal(normalizeArabic("الصَّلَاة"), normalizeArabic("الصلاه"));
+});
