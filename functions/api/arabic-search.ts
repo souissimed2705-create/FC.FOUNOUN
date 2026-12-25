@@ -146,7 +146,10 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
 ): PassageMatch<T>[] {
   const questionGroups = tokenGroups(question);
   if (questionGroups.length === 0) return [];
-  const threshold = Math.min(minimumScore, questionGroups.length);
+  // Enforce the requested minimum; a one-term query must not silently
+  // lower the threshold and return broad, weakly related passages.
+  if (questionGroups.length < minimumScore) return [];
+  const threshold = minimumScore;
 
   return passages
     .filter(p => (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) && p.text?.trim() && p.source?.work && p.source?.author)
