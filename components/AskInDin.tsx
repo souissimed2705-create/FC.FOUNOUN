@@ -199,13 +199,13 @@ export function AskInDin() {
         type="button"
         onClick={() => setOpen(true)}
         className="flex w-full items-center justify-center gap-3 rounded-2xl border border-emerald-200 bg-white px-5 py-4 text-base font-black text-[#176747] shadow-sm transition hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-        aria-label="اسأل في دينك"
+        aria-label="الفقه المالكي"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="ask-in-din-dialog"
       >
         <MessageCircleQuestion className="h-4 w-4 shrink-0" />
-        <span>اسأل في دينك</span>
+        <span>الفقه المالكي</span>
       </button>
 
       {open && (
@@ -250,10 +250,10 @@ export function AskInDin() {
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <div id="ask-in-din-title" className="flex items-center gap-2 text-lg font-black text-[#176747]">
-                  <MessageCircleQuestion className="h-5 w-5" /> اسأل في دينك
+                  <MessageCircleQuestion className="h-5 w-5" /> الفقه المالكي
                 </div>
                 <p id="ask-in-din-description" className="mt-1 text-xs leading-6 text-slate-500">
-                  بحث نصي في مختصر خليل ومنح الجليل على المذهب المالكي. النتائج الأولية ليست فتاوى معتمدة حتى تتم مراجعتها علمياً.
+                  أسئلة فقه العبادات والمعاملات وفق المذهب المالكي، بالرجوع إلى مختصر خليل ومنح الجليل. لا تُعرض النتائج الأولية على أنها فتاوى معتمدة قبل المراجعة العلمية.
                 </p>
               </div>
               <button
