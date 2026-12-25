@@ -177,6 +177,18 @@ test("shortlists full-text passages for Tunisian Arabic queries", async () => {
 });
 
 
+test("Tunisian ghusl-obligations query matches the commentary heading with attached pronoun", async () => {
+  const { env, request } = context();
+  const dialectRequest = new Request(request.url, {
+    method: "POST",
+    headers: request.headers,
+    body: JSON.stringify({ question: "شنوة واجبات الغسل؟" })
+  });
+  const response = await onRequestPost({ request: dialectRequest, env });
+  const data = await response.json() as { matches: Array<{ id: string }> };
+  assert.ok(data.matches.some(match => match.id === "minah-1"));
+});
+
 test("broad ghusl result excerpt starts at the actual ghusl chapter heading", async () => {
   const { env, request } = context();
   const broadRequest = new Request(request.url, {
