@@ -108,7 +108,6 @@ type AskResult = {
   sources?: Source[];
   error?: string;
   message?: string;
-  sources?: Source[];
 };
 
 export function AskInDin() {
