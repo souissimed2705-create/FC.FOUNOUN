@@ -57,6 +57,7 @@ function makeChunks(source) {
     if (!line) continue;
     const marker = line.match(/PageV(\d{2})P(\d{3})/);
     if (marker) {
+      if (buffer.length) flush();
       volume = Number(marker[1]);
       locator = `PageV${marker[1]}P${marker[2]}`;
     }
