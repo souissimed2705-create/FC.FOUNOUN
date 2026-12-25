@@ -102,7 +102,7 @@ function getVerifiedPassages(corpus: Corpus | null) {
   return corpus?.passages?.filter(p =>
     p.reviewStatus === "verified" &&
     p.scholarlyReviewStatus === "approved" &&
-    ALLOWED_WORKS.has(p.source?.work) &&
+    ALLOWED_WORKS.has(p.source?.work ?? "") &&
     p.kind !== "teaching" &&
     p.text?.trim() &&
     p.source?.author &&
