@@ -84,8 +84,13 @@ const MORPHOLOGY: Record<string, string> = {
   تنقض: "نقض",
   ينقضه: "نقض",
   نواقض: "نقض",
-  // Common Arabic spelling slip: "وجبات الغسل" for "واجبات الغسل".
+  // Common spelling and attached-pronoun forms used in chapter headings.
   وجبات: "واجبات",
+  واجباته: "واجبات",
+  واجباتها: "واجبات",
+  واجبه: "واجبات",
+  موجباته: "موجبات",
+  موجباتها: "موجبات",
   // Tunisian phrasing for making up a missed prayer.
   نقضي: "قضاء",
   نقضيش: "قضاء",
