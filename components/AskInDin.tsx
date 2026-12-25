@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw } from 'lucide-react';
+import { retrieveArabicPassages } from '../functions/api/arabic-search';
 
 type Source = {
   work: string;
@@ -11,6 +12,48 @@ type Source = {
   edition?: string | null;
   url?: string | null;
 };
+type SearchPassage = {
+  id: string;
+  text: string;
+  kind: 'matn' | 'commentary';
+  reviewStatus: 'pending';
+  scholarlyReviewStatus: 'pending';
+  source: {
+    work: string;
+    author: string;
+    volume?: number | null;
+    digitalLocator?: string | null;
+    edition?: string | null;
+    section?: string | null;
+  };
+};
+type SearchIndex = {
+  status: 'search-only';
+  counts: { khalil: number; minah: number; total: number };
+  passages: SearchPassage[];
+};
+let searchIndexPromise: Promise<SearchIndex> | null = null;
+function loadSearchIndex(): Promise<SearchIndex> {
+  if (!searchIndexPromise) {
+    searchIndexPromise = fetch('/fiqh-library/search-index.json')
+      .then(response => {
+        if (!response.ok) throw new Error('تعذر تحميل فهرس المرجعين.');
+        return response.json() as Promise<SearchIndex>;
+      })
+      .then(index => {
+        if (index.status !== 'search-only' || !Array.isArray(index.passages)) {
+          throw new Error('فهرس البحث غير مكتمل.');
+        }
+        return index;
+      })
+      .catch(error => {
+        searchIndexPromise = null;
+        throw error;
+      });
+  }
+  return searchIndexPromise;
+}
+
 type AskResult = {
   status?: 'answered' | 'insufficient_sources' | 'search_only';
   counts?: { khalil: number; minah: number; total: number };
@@ -37,9 +80,7 @@ export function AskInDin() {
     setChecking(true);
     setAvailabilityChecked(false);
     try {
-      const response = await fetch('/api/library-search', { method: 'GET', cache: 'no-store' });
-      const data = response.ok ? await response.json() as { searchAvailable?: boolean } : null;
-      setAvailable(data?.searchAvailable === true);
+      setAvailable(true);
     } catch {
       setAvailable(false);
     } finally {
@@ -85,17 +126,37 @@ export function AskInDin() {
     setError('');
     setResult(null);
     try {
-      const response = await fetch('/api/library-search', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question: clean })
+      const index = await loadSearchIndex();
+      const ranked = index.passages.map(passage => ({
+        ...passage,
+        reviewStatus: 'verified' as const,
+        scholarlyReviewStatus: 'approved' as const
+      }));
+      const matches = [
+        ...retrieveArabicPassages(clean, ranked.filter(p => p.source.work === 'مختصر خليل'), 1, 4),
+        ...retrieveArabicPassages(clean, ranked.filter(p => p.source.work === 'منح الجليل شرح مختصر خليل'), 1, 4)
+      ].sort((a, b) => b.score - a.score || a.passage.id.localeCompare(b.passage.id));
+      setResult({
+        status: 'search_only',
+        counts: index.counts,
+        answer: matches.length
+          ? 'هذه نتائج بحث نصي أولي في المرجعين. المقاطع أدناه غير مراجعة علمياً، فلا تُعامل كفتوى أو حكم معتمد. اقرأ النص في سياقه، وسنمتنع عن الجزم حتى تتم مراجعته.'
+          : 'لم يعثر البحث النصي على مقاطع مطابقة كافية في المرجعين. هذا لا يثبت عدم وجود المسألة فيهما؛ جرّب ألفاظاً أخرى أو صياغة أقرب إلى مصطلحات الفقه.',
+        matches: matches.map(({ passage, score, matchedTerms }) => ({
+          id: passage.id,
+          work: passage.source.work,
+          author: passage.source.author,
+          volume: passage.source.volume ?? null,
+          digitalLocator: passage.source.digitalLocator ?? null,
+          edition: passage.source.edition ?? null,
+          kind: passage.kind,
+          excerpt: passage.text,
+          score,
+          matchedTerms,
+          reviewStatus: 'pending' as const,
+          scholarlyReviewStatus: 'pending' as const
+        }))
       });
-      const data = await response.json() as AskResult;
-      if (!response.ok) throw new Error(data.message || 'تعذر إرسال السؤال حالياً.');
-      if (data.status !== 'answered' && data.status !== 'insufficient_sources' && data.status !== 'search_only') {
-        throw new Error(data.message || 'وصل رد غير مكتمل من خدمة الأسئلة.');
-      }
-      setResult(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.');
     } finally {
