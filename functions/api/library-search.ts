@@ -206,19 +206,36 @@ export const onRequestPost = async ({ request, env }: Context) => {
     status: "search_only",
     answer,
     counts: index.counts,
-    matches: matches.map(({ passage, score, matchedTerms }) => ({
-      id: passage.id,
-      work: passage.source.work,
-      author: passage.source.author,
-      volume: passage.source.volume ?? null,
-      digitalLocator: passage.source.digitalLocator ?? null,
-      edition: passage.source.edition ?? null,
-      kind: passage.kind,
-      excerpt: passage.text,
-      score,
-      matchedTerms,
-      reviewStatus: "pending",
-      scholarlyReviewStatus: "pending"
-    }))
+    matches: matches.map(({ passage, score, matchedTerms }) => {
+      let excerpt = passage.text;
+      if (isBroadGhuslQuestion) {
+        // Some commentary chunks begin with the end of the previous chapter
+        // and only then introduce the ghusl section. Show the learner the
+        // relevant section, not the unrelated preceding discussion.
+        const anchors = [
+          "فصل في موجبات الغسل",
+          "فصل في أحكام الغسل",
+          "فصل في احكام الغسل",
+          "واجباته: وسننه:",
+          "واجباته"
+        ];
+        const positions = anchors.map(anchor => excerpt.indexOf(anchor)).filter(position => position >= 0);
+        if (positions.length) excerpt = excerpt.slice(Math.min(...positions)).trim();
+      }
+      return {
+        id: passage.id,
+        work: passage.source.work,
+        author: passage.source.author,
+        volume: passage.source.volume ?? null,
+        digitalLocator: passage.source.digitalLocator ?? null,
+        edition: passage.source.edition ?? null,
+        kind: passage.kind,
+        excerpt,
+        score,
+        matchedTerms,
+        reviewStatus: "pending",
+        scholarlyReviewStatus: "pending"
+      };
+    })
   }, 200, origin);
 };
