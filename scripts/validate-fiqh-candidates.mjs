@@ -10,6 +10,8 @@ const referencedFiles = new Set(
   Object.values(coverage.candidateCoverage ?? {}).flatMap((entry) => entry.candidateFiles ?? [])
 );
 const totals = new Map();
+const allPassageIds = new Set();
+const sourceCounts = new Map([...approvedWorks].map(work => [work, 0]));
 const sourceCache = new Map();
 
 function normalizeWitness(value) {
@@ -49,10 +51,13 @@ for (const relativePath of referencedFiles) {
   for (const passage of data.passages) {
     if (!passage.id || ids.has(passage.id)) throw new Error(`${relativePath}: missing or duplicate passage id`);
     ids.add(passage.id);
+    if (allPassageIds.has(passage.id)) throw new Error(`Duplicate passage id across candidate files: ${passage.id}`);
+    allPassageIds.add(passage.id);
     if (!passage.text || !passage.source || !approvedWorks.has(passage.source.work)) {
       throw new Error(`${relativePath}: passage lacks text/source or uses an unapproved work`);
     }
     worksInFile.add(passage.source.work);
+    sourceCounts.set(passage.source.work, (sourceCounts.get(passage.source.work) ?? 0) + 1);
     if (!passage.source.author || !passage.source.edition || !passage.source.section || !passage.source.license || !passage.source.sourceFile || !passage.source.digitalLocator) {
       throw new Error(`${relativePath}: incomplete source attribution/locator for ${passage.id}`);
     }
@@ -89,7 +94,15 @@ for (const [domain, entry] of Object.entries(coverage.candidateCoverage ?? {})) 
     throw new Error(`${domain}: invalid verifiedCount`);
   }
 }
-console.log(`Validated ${referencedFiles.size} candidate files; all excerpts match their cited digital witnesses, all passages remain pending, and coverage counts match.`);
+const domainRows = [];
+for (const [domain, entry] of Object.entries(coverage.candidateCoverage ?? {})) {
+  const count = (entry.candidateFiles ?? []).reduce((sum, file) => sum + (totals.get(file) ?? 0), 0);
+  domainRows.push(`${domain}: ${count} candidates / ${entry.verifiedCount} scholarly verified`);
+}
+console.log(`Validated ${referencedFiles.size} candidate files and ${allPassageIds.size} unique passages.`);
+console.log(`Source distribution: ${[...sourceCounts].map(([work, count]) => `${work}=${count}`).join("; ")}`);
+console.log(`Domain coverage (${domainRows.length} domains):\n${domainRows.join("\n")}`);
+console.log("All excerpts match their cited digital witnesses; candidates remain pending; coverage counts match.");
 
 
 const catalogPath = path.join(root, "data/fiqh-library/catalog.json");
