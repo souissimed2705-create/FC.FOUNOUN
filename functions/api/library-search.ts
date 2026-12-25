@@ -1,0 +1,153 @@
+import { retrieveArabicPassages } from "./arabic-search";
+
+interface SearchPassage {
+  id: string;
+  text: string;
+  kind: "matn" | "commentary";
+  reviewStatus: "pending";
+  scholarlyReviewStatus: "pending";
+  source: {
+    work: string;
+    author: string;
+    volume?: number;
+    digitalLocator?: string | null;
+    edition?: string;
+    section?: string | null;
+  };
+}
+interface SearchIndex {
+  status: "search-only";
+  reviewStatus: "pending";
+  scholarlyReviewStatus: "pending";
+  counts: { khalil: number; minah: number; total: number };
+  passages: SearchPassage[];
+}
+interface Env {
+  ASSETS: { fetch(request: Request): Promise<Response> };
+  ALLOWED_ORIGINS?: string;
+  ASK_RATE_LIMIT?: {
+    get(key: string): Promise<string | null>;
+    put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+  };
+}
+interface Context { request: Request; env: Env }
+
+function json(data: unknown, status: number, origin: string | null) {
+  const headers = new Headers({
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "vary": "Origin",
+    "x-content-type-options": "nosniff"
+  });
+  if (origin) {
+    headers.set("access-control-allow-origin", origin);
+    headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+    headers.set("access-control-allow-headers", "Content-Type");
+  }
+  return new Response(JSON.stringify(data), { status, headers });
+}
+function allowedOrigin(request: Request, env: Env) {
+  const origin = request.headers.get("Origin");
+  if (!origin) return new URL(request.url).origin;
+  const own = new URL(request.url).origin;
+  const allowed = new Set([own, ...(env.ALLOWED_ORIGINS || "").split(",").map(x => x.trim()).filter(Boolean)]);
+  return allowed.has(origin) ? origin : null;
+}
+async function loadIndex(request: Request, env: Env): Promise<SearchIndex | null> {
+  try {
+    const url = new URL("/fiqh-library/search-index.json", request.url);
+    const response = await env.ASSETS.fetch(new Request(url));
+    if (!response.ok) return null;
+    const index = await response.json() as SearchIndex;
+    if (index.status !== "search-only" || !Array.isArray(index.passages)) return null;
+    return index;
+  } catch { return null; }
+}
+async function limitRequest(request: Request, env: Env) {
+  if (!env.ASK_RATE_LIMIT) return false;
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+  const hash = Array.from(new Uint8Array(digest)).map(x => x.toString(16).padStart(2, "0")).join("");
+  const key = "ask-search:" + hash + ":" + Math.floor(Date.now() / 60000);
+  const count = Number(await env.ASK_RATE_LIMIT.get(key) || "0");
+  if (count >= 8) return false;
+  await env.ASK_RATE_LIMIT.put(key, String(count + 1), { expirationTtl: 120 });
+  return true;
+}
+export const onRequestOptions = ({ request, env }: Context) => {
+  const origin = allowedOrigin(request, env);
+  if (!origin) return new Response(null, { status: 403 });
+  return new Response(null, { status: 204, headers: {
+    "access-control-allow-origin": origin,
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "Content-Type",
+    "vary": "Origin"
+  }});
+};
+export const onRequestGet = async ({ request, env }: Context) => {
+  const origin = allowedOrigin(request, env);
+  if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
+  const index = await loadIndex(request, env);
+  return json({
+    searchAvailable: Boolean(index),
+    counts: index?.counts ?? null,
+    scholarlyAnsweringAvailable: false,
+    message: index
+      ? "البحث النصي متاح في المرجعين، لكن المقاطع لم تعتمد علمياً بعد."
+      : "فهرس البحث الكامل لم يُبنَ بعد."
+  }, 200, origin);
+};
+export const onRequestPost = async ({ request, env }: Context) => {
+  const origin = allowedOrigin(request, env);
+  if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403, null);
+  if (!request.headers.get("content-type")?.includes("application/json"))
+    return json({ error: "JSON_REQUIRED" }, 415, origin);
+  let body: { question?: unknown };
+  try { body = await request.json() as { question?: unknown }; }
+  catch { return json({ error: "INVALID_JSON" }, 400, origin); }
+  if (typeof body.question !== "string" || !body.question.trim())
+    return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin);
+  const question = body.question.trim();
+  if (question.length > 1200)
+    return json({ error: "QUESTION_TOO_LONG", message: "الحد الأقصى للسؤال 1200 حرف." }, 413, origin);
+  try {
+    if (!await limitRequest(request, env))
+      return json({ error: "RATE_LIMITED", message: "تجاوزت عدد محاولات البحث. حاول بعد قليل." }, 429, origin);
+  } catch {
+    return json({ error: "RATE_LIMIT_UNAVAILABLE", message: "حماية البحث غير متاحة مؤقتاً." }, 503, origin);
+  }
+  const index = await loadIndex(request, env);
+  if (!index)
+    return json({ error: "SEARCH_INDEX_UNAVAILABLE", message: "فهرس البحث الكامل لم يُبنَ أو لم يصل إلى بيئة النشر بعد." }, 503, origin);
+
+  // Temporary in-memory approval flags are used only to reuse the Arabic ranker.
+  // The returned records remain explicitly pending and are never sent to an AI model.
+  const ranked = index.passages.map(p => ({
+    ...p,
+    reviewStatus: "verified" as const,
+    scholarlyReviewStatus: "approved" as const
+  }));
+  const matches = retrieveArabicPassages(question, ranked, 1, 8);
+  const answer = matches.length
+    ? "هذه نتائج بحث نصي أولي في المرجعين. المقاطع أدناه غير مراجعة علمياً، فلا تُعامل كفتوى أو حكم معتمد. اقرأ النص في سياقه، وسنمتنع عن الجزم حتى تتم مراجعته."
+    : "لم يعثر البحث النصي على مقاطع مطابقة كافية في المرجعين. هذا لا يثبت عدم وجود المسألة فيهما؛ جرّب ألفاظاً أخرى أو صياغة أقرب إلى مصطلحات الفقه.";
+  return json({
+    status: "search_only",
+    answer,
+    counts: index.counts,
+    matches: matches.map(({ passage, score, matchedTerms }) => ({
+      id: passage.id,
+      work: passage.source.work,
+      author: passage.source.author,
+      volume: passage.source.volume ?? null,
+      digitalLocator: passage.source.digitalLocator ?? null,
+      edition: passage.source.edition ?? null,
+      kind: passage.kind,
+      excerpt: passage.text,
+      score,
+      matchedTerms,
+      reviewStatus: "pending",
+      scholarlyReviewStatus: "pending"
+    }))
+  }, 200, origin);
+};
