@@ -20,7 +20,7 @@ const searchHtml = `<!doctype html><html><body>
 <div class="result"><a rel="nofollow" class="result__a" href="https://example.org/ghusl">أحكام الغسل وشروطه</a>
 <a class="result__snippet">شرح مبسط لأحكام الغسل والطهارة.</a></div>
 </body></html>`;
-const pageHtml = `<!doctype html><html><head><title>أحكام الغسل</title></head><body><main><p>الغسل هو تعميم البدن بالماء مع النية، وتفصيل أحكامه وشروطه.</p></main></body></html>`;
+const pageHtml = `<!doctype html><html><head><title>مختصر خليل في أحكام الغسل</title></head><body><main><p>ينقل الموقع نص مختصر خليل: قال خليل: «وواجبه نية وموالاة كالوضوء، وتفصيل أحكامه وشروطه على ما ورد في المتن».</p></main></body></html>`;
 
 test("GET advertises open web search mode", async () => {
   const response = onRequestGet({ request: new Request(origin + "/api/library-search"), env: env() });
@@ -53,6 +53,52 @@ test("searches the web, reads result pages, and returns linked sources", async (
     assert.equal(data.sources[0].url, "https://example.org/ghusl");
     assert.match(data.sources[0].snippet, /شرح مبسط/);
     assert.equal(data.searchMode, "open-web");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+
+test("does not treat a page that merely mentions Mukhtasar Khalil as evidence", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: any) => {
+    const url = String(input);
+    if (url.includes("duckduckgo.com")) return new Response(searchHtml, { status: 200, headers: { "content-type": "text/html" } });
+    if (url === "https://example.org/ghusl") {
+      return new Response(`<!doctype html><html><head><title>ذكر مختصر خليل</title></head><body><main><p>هذا مقال تعريفي يذكر مختصر خليل بالاسم فقط، ولا ينقل نصاً منه ولا يورد عبارته.</p></main></body></html>`, { status: 200, headers: { "content-type": "text/html" } });
+    }
+    throw new Error("Unexpected URL " + url);
+  }) as any;
+  try {
+    const response = await onRequestPost({ request: request(), env: env() });
+    const data = await response.json() as any;
+    assert.equal(data.status, "insufficient_maliki_sources");
+    assert.deepEqual(data.sources, []);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("removes repeated sentences from generated learner answers", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: any) => {
+    const url = String(input);
+    if (url.includes("duckduckgo.com")) return new Response(searchHtml, { status: 200, headers: { "content-type": "text/html" } });
+    if (url === "https://example.org/ghusl") return new Response(pageHtml, { status: 200, headers: { "content-type": "text/html" } });
+    throw new Error("Unexpected URL " + url);
+  }) as any;
+  let calls = 0;
+  const ai = { run: async () => {
+    calls++;
+    return calls === 1
+      ? { response: JSON.stringify({ queries: ["أحكام الغسل"] }) }
+      : { response: "الحكم واضح في المسألة. الحكم واضح في المسألة." };
+  }};
+  try {
+    const response = await onRequestPost({ request: request(), env: env(ai) });
+    const data = await response.json() as any;
+    assert.equal(data.status, "answered_unreviewed");
+    assert.equal(data.answer, "الحكم واضح في المسألة.");
   } finally {
     globalThis.fetch = originalFetch;
   }
