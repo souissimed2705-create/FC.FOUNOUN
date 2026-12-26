@@ -92,14 +92,14 @@ function isFiqhQuestion(_question: string): boolean {
 }
 function extractBingResults(html: string): WebHit[] {
   const results: WebHit[] = [];
-  const blocks = html.match(/<li\\b[^>]*class=["'][^"']*b_algo[^"']*["'][^>]*>[\\s\\S]*?<\\/li>/gi) || [];
+  const blocks = html.match(/<li\b[^>]*class=["'][^"']*b_algo[^"']*["'][^>]*>[\s\S]*?<\/li>/gi) || [];
   for (const block of blocks.slice(0, 8)) {
-    const anchor = block.match(/<h2[^>]*>\\s*<a\\b[^>]*href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/i);
+    const anchor = block.match(/<h2[^>]*>\s*<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i);
     if (!anchor) continue;
     try {
       const url = new URL(decodeHtml(anchor[1]));
       if (url.protocol !== "https:" && url.protocol !== "http:") continue;
-      const snippet = block.match(/<p[^>]*>([\\s\\S]*?)<\\/p>/i)?.[1] || "";
+      const snippet = block.match(/<p[^>]*>([\s\S]*?)<\/p>/i)?.[1] || "";
       results.push({ title: stripHtml(anchor[2]).slice(0, 240), url: url.href, snippet: stripHtml(snippet).slice(0, 700) });
     } catch { /* Ignore malformed result URLs. */ }
   }
@@ -107,21 +107,21 @@ function extractBingResults(html: string): WebHit[] {
 }
 function extractGoogleResults(html: string): WebHit[] {
   const results: WebHit[] = [];
-  const pattern = /<a\\b[^>]*href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi;
+  const pattern = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(html)) && results.length < 8) {
-    if (!/<h3\\b/i.test(match[2])) continue;
+    if (!/<h3\b/i.test(match[2])) continue;
     let rawUrl = decodeHtml(match[1]);
     if (rawUrl.startsWith("/url?")) {
       try { rawUrl = new URL(rawUrl, "https://www.google.com").searchParams.get("q") || ""; } catch { continue; }
     }
     try {
       const url = new URL(rawUrl);
-      if ((url.protocol !== "https:" && url.protocol !== "http:") || /(^|\\.)google\\.com$/i.test(url.hostname)) continue;
+      if ((url.protocol !== "https:" && url.protocol !== "http:") || /(^|\.)google\.com$/i.test(url.hostname)) continue;
       const title = stripHtml(match[2]);
       if (!title) continue;
       const surrounding = html.slice(Math.max(0, match.index - 900), Math.min(html.length, pattern.lastIndex + 1400));
-      const snippet = surrounding.match(/<div[^>]*>([\\s\\S]{0,1000}?)<\\/div>/i)?.[1] || "";
+      const snippet = surrounding.match(/<div[^>]*>([\s\S]{0,1000}?)<\/div>/i)?.[1] || "";
       results.push({ title: title.slice(0, 240), url: url.href, snippet: stripHtml(snippet).slice(0, 700) });
     } catch { /* Ignore malformed result URLs. */ }
   }
