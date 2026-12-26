@@ -1,6 +1,5 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw } from 'lucide-react';
-import { retrieveArabicPassages } from '../functions/api/arabic-search';
 
 type Source = {
   number?: number;
@@ -16,94 +15,6 @@ type Source = {
   edition?: string | null;
   url?: string | null;
 };
-type SearchPassage = {
-  id: string;
-  text: string;
-  kind: 'matn' | 'commentary';
-  reviewStatus: 'pending';
-  scholarlyReviewStatus: 'pending';
-  source: {
-    work: string;
-    author: string;
-    volume?: number | null;
-    digitalLocator?: string | null;
-    edition?: string | null;
-    section?: string | null;
-  };
-};
-type SearchIndex = {
-  status: 'search-only';
-  counts: { khalil: number; minah: number; total: number };
-  passages: SearchPassage[];
-};
-function validateSearchIndex(value: unknown): SearchIndex {
-  if (!value || typeof value !== 'object') {
-    throw new Error('بيانات فهرس البحث غير صالحة.');
-  }
-  const index = value as Partial<SearchIndex>;
-  if (
-    index.status !== 'search-only' ||
-    !Array.isArray(index.passages) ||
-    !index.counts ||
-    !Number.isInteger(index.counts.khalil) ||
-    !Number.isInteger(index.counts.minah) ||
-    !Number.isInteger(index.counts.total)
-  ) {
-    throw new Error('فهرس البحث غير مكتمل أو تالف.');
-  }
-
-  let khalil = 0;
-  let minah = 0;
-  for (const passage of index.passages) {
-    if (
-      !passage ||
-      typeof passage.id !== 'string' ||
-      !passage.id ||
-      typeof passage.text !== 'string' ||
-      passage.text.trim().length < 1 ||
-      passage.reviewStatus !== 'pending' ||
-      passage.scholarlyReviewStatus !== 'pending' ||
-      !passage.source ||
-      typeof passage.source.author !== 'string' ||
-      typeof passage.source.digitalLocator !== 'string'
-    ) {
-      throw new Error('يحتوي فهرس البحث على مقطع ناقص أو غير موسوم للمراجعة.');
-    }
-    if (passage.source.work === 'مختصر خليل') khalil += 1;
-    else if (passage.source.work === 'منح الجليل شرح مختصر خليل') minah += 1;
-    else throw new Error('يحتوي فهرس البحث على مصدر غير معتمد.');
-  }
-
-  if (
-    khalil === 0 ||
-    minah === 0 ||
-    index.counts.khalil !== khalil ||
-    index.counts.minah !== minah ||
-    index.counts.total !== index.passages.length ||
-    index.counts.total !== khalil + minah
-  ) {
-    throw new Error('أعداد المقاطع لا تطابق محتوى المرجعين في الفهرس.');
-  }
-  return index as SearchIndex;
-}
-
-let searchIndexPromise: Promise<SearchIndex> | null = null;
-function loadSearchIndex(): Promise<SearchIndex> {
-  if (!searchIndexPromise) {
-    searchIndexPromise = fetch('/fiqh-library/search-index.json')
-      .then(response => {
-        if (!response.ok) throw new Error('تعذر تحميل فهرس المرجعين.');
-        return response.json() as Promise<SearchIndex>;
-      })
-      .then(validateSearchIndex)
-      .catch(error => {
-        searchIndexPromise = null;
-        throw error;
-      });
-  }
-  return searchIndexPromise;
-}
-
 function formatLearnerAnswer(value: string): string {
   return value.replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -136,20 +47,26 @@ export function AskInDin() {
     setChecking(true);
     setAvailabilityChecked(false);
     try {
-      const index = await loadSearchIndex();
-      if (index.status !== 'search-only' || index.passages.length === 0) {
-        throw new Error('فهرس البحث لا يحتوي على مقاطع قابلة للبحث.');
+      const response = await fetch('/api/library-search', { method: 'GET', cache: 'no-store' });
+      if (!response.ok) throw new Error('خدمة البحث على الإنترنت غير متاحة حالياً.');
+      const status = await response.json() as { searchAvailable?: boolean; searchMode?: string; answerEngineAvailable?: boolean; message?: string };
+      if (status.searchAvailable !== true || status.searchMode !== 'open-web' || status.answerEngineAvailable !== true) {
+        throw new Error(status.message || 'لم تكتمل جاهزية البحث المفتوح على الويب.');
       }
       setAvailabilityError('');
       setAvailable(true);
     } catch (error) {
       setAvailable(false);
-      setAvailabilityError(error instanceof Error ? error.message : 'تعذر التحقق من فهرس البحث.');
+      setAvailabilityError(error instanceof Error ? error.message : 'تعذر التحقق من خدمة البحث على الإنترنت.');
     } finally {
       setAvailabilityChecked(true);
       setChecking(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (open) void checkAvailability();
+  }, [open, checkAvailability]);
 
   useEffect(() => {
     if (!open) return;
@@ -276,13 +193,13 @@ export function AskInDin() {
               <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900" role="status" aria-live="polite">
                 <div className="font-extrabold">
                   {checking || !availabilityChecked
-                    ? 'جارٍ التحقق من فهرس البحث...'
-                    : 'تعذر تحميل فهرس البحث'}
+                    ? 'جارٍ التحقق من البحث على الإنترنت...'
+                    : 'تعذر الاتصال بخدمة البحث'}
                 </div>
                 <p className="mt-1 text-xs leading-6">
                   {availabilityChecked
-                    ? `${availabilityError || 'فهرس البحث غير متاح حالياً.'} تأكد من اتصالك ثم أعد الفحص. لا تُعرض أي نتيجة على أنها فتوى معتمدة.`
-                    : 'نتحقق من تحميل فهرس مختصر خليل ومنح الجليل.'}
+                    ? `${availabilityError || 'خدمة البحث على الإنترنت غير متاحة حالياً.'} تأكد من اتصالك ثم أعد الفحص. لا تُعرض أي نتيجة على أنها فتوى معتمدة.`
+                    : 'نتحقق من جاهزية البحث المفتوح ومحرك الإجابة.'}
                 </p>
                 {availabilityChecked && (
                   <button
