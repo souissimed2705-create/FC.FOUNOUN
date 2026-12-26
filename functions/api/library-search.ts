@@ -202,9 +202,8 @@ export const onRequestPost = async ({ request, env }: Context) => {
     const malikiQueries = isFiqhQuestion(question)
       ? [
           question + ' "مختصر خليل" نص المسألة',
-          question + ' "قال خليل" في الفقه المالكي',
-          question + ' "مختصر خليل" شرح الدردير الدسوقي'
-        ]
+          ...queries.slice(1, 3).map(query => query + ' "مختصر خليل"')
+        ].slice(0, 3)
       : queries.slice(0, 3);
     const batches = await Promise.allSettled(malikiQueries.map(searchWeb));
     const found = batches.flatMap(item => item.status === "fulfilled" ? item.value : []);
