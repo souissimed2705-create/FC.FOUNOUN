@@ -48,7 +48,7 @@ test("searches the web, reads result pages, and returns linked sources", async (
     const response = await onRequestPost({ request: request(), env: env(ai) });
     const data = await response.json() as any;
     assert.equal(data.status, "answered_unreviewed");
-    assert.match(data.answer, /\\[1\\]/);
+    assert.match(data.answer, /\[1\]/);
     assert.ok(data.sources.length > 0);
     assert.equal(data.sources[0].url, "https://example.org/ghusl");
     assert.match(data.sources[0].snippet, /شرح مبسط/);
