@@ -4,7 +4,6 @@ import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw } from 'lucide-
 type Source = {
   number?: number;
   title?: string;
-  url?: string;
   snippet?: string;
   work?: string;
   author?: string;
@@ -265,7 +264,7 @@ export function AskInDin() {
                   ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
                   : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
                   <div className="mb-2 text-xs font-black text-slate-700">
-                    {result.status === 'answered' || result.status === 'answered_unreviewed' ? 'إجابة البحث' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'تعذر إكمال البحث'}
+                    {result.status === 'answered' || result.status === 'answered_unreviewed' ? 'إجابة البحث في المكتبة' : result.status === 'retrieval_low_confidence' ? 'لم يصل البحث إلى الموضع المناسب بعد' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'تعذر إكمال البحث'}
                   </div>
                   <p className="text-sm leading-8 text-slate-800">{result.answer ? formatLearnerAnswer(result.answer) : result.message}</p>
                 </div>
@@ -284,7 +283,7 @@ export function AskInDin() {
                           ) : (
                             <span className="font-bold">{source.work || source.title || 'مصدر'}</span>
                           )}
-                          {source.author ? ` — ${source.author}` : ''}{source.volume ? `، الجزء ${source.volume}` : ''}{source.digitalLocator ? `، الموضع ${source.digitalLocator}` : ''}{source.kind === 'matn' ? ' (المتن)' : source.kind === 'commentary' ? ' (الشرح)' : ''}
+                          {source.author ? ` — ${source.author}` : ''}{source.volume ? `، الجزء ${source.volume}` : ''}{source.digitalLocator ? `، الموضع ${source.digitalLocator}` : ''}{source.kind === 'matn' ? ' (المتن)' : source.kind === 'commentary' ? ' (الشرح)' : ''}{source.volume ? `، الجزء ${source.volume}` : ''}{source.digitalLocator ? `، الموضع ${source.digitalLocator}` : ''}{source.kind === 'matn' ? ' (المتن)' : source.kind === 'commentary' ? ' (الشرح)' : ''}
                           {source.snippet ? <p className="mt-1 text-slate-500">{source.snippet}</p> : ''}
                         </li>
                       ))}
