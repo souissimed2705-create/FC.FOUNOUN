@@ -62,11 +62,29 @@ function extractSearchResults(html: string): WebHit[] {
   }
   return results;
 }
-// لا يُقبل للاستدلال إلا ما يثبت صلته بنص مختصر خليل نفسه.
+// لا يكفي مجرد ذكر اسم مختصر خليل؛ يجب أن تحتوي الصفحة نفسها على إحالة
+// إلى المختصر مع نقل نصّي ظاهر يمكن فحصه، وإلا فلا تُعامل كمصدر مثبت.
 const KHALIL_MARKERS = ["مختصر خليل", "قال خليل", "قول خليل", "لفظ خليل", "نص خليل"];
 function hasMukhtasarKhalilText(hit: WebHit): boolean {
-  const text = (hit.title + " " + hit.snippet + " " + (hit.pageText || "")).toLowerCase();
-  return KHALIL_MARKERS.some(marker => text.includes(marker.toLowerCase()));
+  const page = (hit.pageText || "").trim();
+  if (!page) return false;
+  const lower = page.toLowerCase();
+  const mentionsKhalil = KHALIL_MARKERS.some(marker => lower.includes(marker.toLowerCase()));
+  if (!mentionsKhalil) return false;
+  const quotedPassages = page.match(/[«"][^»"]{35,}[»"]/g) || [];
+  const explicitMatnTransfer = /(?:قال|نص|لفظ)\s+خليل[：:]?\s*[«"][^»"]{35,}[»"]/i.test(page);
+  return explicitMatnTransfer || quotedPassages.some(quote => quote.length >= 45);
+}
+function cleanLearnerAnswer(value: string): string {
+  const normalized = value.replace(/\r?\n+/g, " ").replace(/\s+/g, " ").trim();
+  const sentences = normalized.split(/(?<=[.!؟؛])\s+/);
+  const seen = new Set<string>();
+  return sentences.filter(sentence => {
+    const key = sentence.toLowerCase().replace(/[\s،؛.!؟:ـ]/g, "");
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).join(" ").trim();
 }
 function isFiqhQuestion(_question: string): boolean {
   // هذا المسار مخصص لأيقونة الأسئلة الفقهية المالكية.
@@ -219,14 +237,14 @@ export const onRequestPost = async ({ request, env }: Context) => {
       messages: [
         {
           role: "system",
-          content: "أنت مساعد فقه مالكي، وطريقة الإجابة تبقى كما هي: جواب مباشر واضح ومفصل بقدر الحاجة، في فقرة عربية واحدة مترابطة، ثم تُعرض المصادر بعد الجواب. لكن الدليل المعتمد لإثبات الحكم في هذه الأيقونة هو مختصر خليل وحده. يجب أن يكون أصل الحكم مستنداً إلى نص مختصر خليل نفسه، لا إلى قول الجمهور ولا إلى فتوى موقع عام ولا إلى مذهب آخر. يجوز الرجوع إلى شروح مختصر خليل المعروفة مثل منح الجليل والشرح الكبير للدردير وحاشية الدسوقي لفهم ألفاظ خليل وتفسيرها، لكن لا تجعل الشرح ينشئ حكماً غير موجود في المختصر، ولا تنسب إلى خليل ما هو مجرد شرح أو ترجيح للشارح. إذا لم يظهر نص مختصر خليل المتعلق بالمسألة أو تعذر التحقق منه، فقل بوضوح إنك لم تعثر على نص كافٍ في مختصر خليل، ولا تستبدل به أي مرجع آخر. لا تستخدم المدونة أو مواهب الجليل أو التاج والإكليل أو الذخيرة أو كتب المذاهب الأخرى لإثبات الحكم في هذه الأيقونة؛ يمكن ذكر شرح خليل فقط بصفته مفسراً لعبارة المختصر. ميّز دائماً بين عبارة خليل وشرحها، ولا تخترع نصاً أو إحالة أو رقم باب أو صفحة. استشهد داخل الجواب بأرقام المصادر، ولا تستخدم معلومة لا تسندها النتائج. افهم السؤال حتى لو كان بالدارجة أو فيه أخطاء. لا تدّع أن البحث مراجعة علمية بشرية أو فتوى معتمدة. اكتب الجواب في فقرة واحدة مترابطة بلغة عربية سهلة، دون عناوين أو تعداد أو نقاط أو تنسيق Markdown، وبقدر حاجة السؤال دون حشو."
+          content: "أنت مساعد يجيب عن الأسئلة الفقهية على المذهب المالكي. افهم السؤال كما يكتبه صاحبه، بالفصحى أو الدارجة أو مع أخطاء إملائية، ولا تفرض عليه أسئلة أو صيغاً جاهزة. أجب عن المسألة التي سأل عنها فقط. ابدأ بالحكم مباشرة، ثم اشرح معناه بلغة عربية سهلة وبسيطة في فقرة واحدة مترابطة، على غرار: الحكم الواضح ثم أثره العملي على السائل. لا تكرر المعنى ولا تضف احتمالات أو مسائل جانبية لا يحتاج إليها السؤال، ولا تستعمل عبارات تثير الشك في حكم لم يسأل عنه القارئ. الدليل المعتمد لإثبات الحكم المالكي في هذه الأيقونة هو نص مختصر خليل وحده. يجوز الرجوع إلى شروح خليل لفهم عبارته فقط، ولا يجوز أن تنشئ الشروح حكماً غير موجود في المختصر أو أن تنسب إلى خليل كلام الشارح. لا تعتمد قول الجمهور أو كتب المذاهب الأخرى أو الفتاوى العامة لإثبات الحكم. إذا لم يظهر نص مختصر خليل المتعلق بالمسألة بوضوح، فقل باختصار إنك لم تعثر على نص كافٍ في مختصر خليل، ولا تخمّن الحكم ولا تستبدل به مرجعاً آخر. لا تخترع نصاً أو إحالة أو صفحة. اجعل الجواب فقرة واحدة بلا عناوين أو تعداد، ثم اعرض المصادر ذات الصلة بعده. لا تدّع أن الإجابة مراجعة بشرية أو فتوى معتمدة."
         },
         { role: "user", content: "سؤال المستخدم: " + question + "\n\nنتائج البحث ومحتوى الصفحات:\n" + context }
       ],
       max_completion_tokens: 1100, temperature: 0.15,
       chat_template_kwargs: { enable_thinking: false }, store: false
     });
-    const answer = modelText(generated).trim();
+    const answer = cleanLearnerAnswer(modelText(generated));
     if (!answer || answer.length > 5000) return json({
       status: "answer_failed", answer: "عثرت على نتائج بحث، لكن تعذر توليد إجابة واضحة منها الآن.",
       sources: usable.map(({ title, url }) => ({ title, url }))
