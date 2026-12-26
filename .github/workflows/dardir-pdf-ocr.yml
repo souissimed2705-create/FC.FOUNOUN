@@ -1,6 +1,7 @@
 name: Dardir PDF OCR (server-side)
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - tools/dardir-pdf-ocr-runner
