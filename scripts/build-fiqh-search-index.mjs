@@ -44,6 +44,7 @@ function makeChunks(source) {
   let buffer = [];
   let locator = null;
   let volume = null;
+  let section = null;
 
   const flush = () => {
     const text = buffer.join(" ").replace(/\s+/g, " ").trim();
@@ -61,7 +62,7 @@ function makeChunks(source) {
           volume,
           digitalLocator: locator,
           edition: source.edition,
-          section: null,
+          section,
         },
       });
     }
@@ -71,6 +72,11 @@ function makeChunks(source) {
   for (const rawLine of lines) {
     const line = rawLine.replace(/^~~/, "").trim();
     if (!line) continue;
+    const heading = line.match(/^#{1,6}\s*\|\s*(.+)$/);
+    if (heading) {
+      if (buffer.length) flush();
+      section = heading[1].trim();
+    }
     const marker = line.match(/PageV(\d{2})P(\d{3})/);
     if (marker) {
       if (buffer.length) flush();
