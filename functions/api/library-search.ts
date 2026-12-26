@@ -62,6 +62,23 @@ function extractSearchResults(html: string): WebHit[] {
   }
   return results;
 }
+// مصادر مالكية أصلية مشهورة؛ لا تُقبل نتائج المواقع العامة لمجرد أنها تذكر "الجمهور".
+const MALIKI_REFERENCE_MARKERS = [
+  "مختصر خليل", "منح الجليل", "الشرح الكبير", "حاشية الدسوقي",
+  "مواهب الجليل", "التاج والإكليل", "المدونة", "النوادر والزيادات",
+  "البيان والتحصيل", "الذخيرة للقرافي", "بداية المجتهد",
+  "رسالة ابن أبي زيد", "الرسالة لابن أبي زيد", "كفاية الطالب الرباني",
+  "الشرح الصغير", "بلغة السالك", "الفواكه الدواني", "عقد الجواهر الثمينة",
+  "الجامع لمسائل المدونة", "المقدمات الممهدات"
+];
+function hasMalikiReference(hit: WebHit): boolean {
+  const text = (hit.title + " " + hit.snippet + " " + (hit.pageText || "")).toLowerCase();
+  return MALIKI_REFERENCE_MARKERS.some(marker => text.includes(marker.toLowerCase()));
+}
+function isFiqhQuestion(_question: string): boolean {
+  // هذا المسار مخصص لأيقونة الأسئلة الفقهية المالكية.
+  return true;
+}
 async function searchWeb(query: string): Promise<WebHit[]> {
   const headers = { "user-agent": "Mozilla/5.0 (compatible; DaleelAlBidaya/1.0)", "accept": "text/html,application/xhtml+xml" };
   const endpoints = [
@@ -171,17 +188,32 @@ export const onRequestPost = async ({ request, env }: Context) => {
       }
     } catch { /* Search the original wording if query reformulation fails. */ }
 
-    const batches = await Promise.allSettled(queries.slice(0, 3).map(searchWeb));
+    const malikiQueries = isFiqhQuestion(question)
+      ? [
+          question + " مختصر خليل منح الجليل",
+          question + " مواهب الجليل التاج والإكليل المدونة",
+          question + " الشرح الكبير الدردير حاشية الدسوقي"
+        ]
+      : queries.slice(0, 3);
+    const batches = await Promise.allSettled(malikiQueries.map(searchWeb));
     const found = batches.flatMap(item => item.status === "fulfilled" ? item.value : []);
-    const unique = [...new Map(found.map(hit => [hit.url, hit])).values()].slice(0, 8);
+    const unique = [...new Map(found.map(hit => [hit.url, hit])).values()].slice(0, 12);
     if (!unique.length) return json({
       status: "search_unavailable",
       answer: "لم أستطع الوصول إلى نتائج بحث الويب الآن. لم أجب من الذاكرة بديلاً عن البحث.",
       sources: [], searchMode: "open-web"
     }, 200, origin);
 
-    const pages = await Promise.all(unique.slice(0, 6).map(readPage));
-    const usable = pages.map((hit, i) => ({
+    const pages = await Promise.all(unique.map(readPage));
+    const acceptedPages = isFiqhQuestion(question) ? pages.filter(hasMalikiReference) : pages;
+    if (!acceptedPages.length) return json({
+      status: "insufficient_maliki_sources",
+      answer: "بحثت في المصادر المالكية المعروفة، لكن لم أعثر في النتائج المتاحة على نصٍّ كافٍ من مرجع مالكي معروف يثبت الحكم. لذلك لن أنقل حكماً من مذهب آخر على أنه المذهب المالكي، ولن أستنتج الحكم دون مستند.",
+      sources: [], searchMode: "open-web",
+      note: "لم تُقبل نتائج المواقع العامة أو المذاهب الأخرى بديلاً عن المرجع المالكي."
+    }, 200, origin);
+    const pagesForAnswer = acceptedPages.slice(0, 6);
+    const usable = pagesForAnswer.map((hit, i) => ({
       number: i + 1, title: hit.title, url: hit.url, snippet: hit.snippet,
       pageText: hit.pageText || "لم أتمكن من قراءة نص الصفحة مباشرة؛ المتاح مقتطف محرك البحث فقط."
     }));
@@ -194,7 +226,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       messages: [
         {
           role: "system",
-          content: "أنت مساعد بحث وإجابة. ابحث اعتماداً على نتائج الويب المرفقة، لا على مكتبة محلية مغلقة. افهم سؤال المستخدم حتى لو كان بالدارجة أو فيه أخطاء. أجب مباشرة بلغة عربية سهلة وواضحة. إذا كان السؤال فقهياً فاجعل المذهب المالكي محور الجواب، ولا تنسب حكماً إليه إلا إذا كان المصدر يذكر المالكية صراحة أو ينقل قولاً مالكياً بوضوح؛ لا تستنتج مذهب المالكية من مجرد قول الجمهور إلا إذا نص المصدر على دخولهم فيه. المصادر غير المالكية تصلح لعرض الخلاف أو المقارنة فقط، ولا تجعلها وحدها دليلاً على الحكم المالكي. لا تشترط أن تكون المصادر من كتابين محددين، وابحث في الويب المفتوح، وبيّن إذا وجدت اختلافاً أو إذا كانت النتائج غير كافية. لا تخترع مصدراً أو نسبة أو رابطاً. استشهد داخل الجواب بأرقام المصادر مثل [1] و[2]، ولا تستخدم معلومة لا تسندها النتائج. ميّز بين النص الرسمي والرأي الشخصي والمقال العام. لا تدّع أن البحث مراجعة علمية بشرية أو فتوى معتمدة. إذا لم تكف النتائج فقل ذلك بوضوح ولا تكمل باستنتاجات غير مسندة. اكتب الجواب في فقرة واحدة مترابطة بلغة عربية سهلة، دون عناوين أو تعداد أو نقاط أو تنسيق Markdown، وبقدر حاجة السؤال دون حشو."
+          content: "أنت مساعد بحث فقهي متخصص في المذهب المالكي. المصادر المقبولة لإثبات الحكم المالكي هي النصوص المنقولة من المراجع المالكية المعروفة فقط، مثل مختصر خليل وشروحه المعتمدة (منح الجليل، الشرح الكبير للدردير، حاشية الدسوقي، الشرح الصغير، بلغة السالك)، ومواهب الجليل، والتاج والإكليل، والمدونة، والنوادر والزيادات، والبيان والتحصيل، والذخيرة للقرافي، ورسالة ابن أبي زيد وشروحها، والفواكه الدواني، وكفاية الطالب الرباني، وبداية المجتهد عند المقارنة المذهبية. لا تعتمد مواقع الفتاوى العامة أو المواقع الحنبلية أو الشافعية أو الحنفية أو الموسوعات المقارنة لإثبات الحكم المالكي، حتى لو قالت إن هذا قول الجمهور. لا تنسب قولاً للمالكية إلا إذا كان نص المرجع المالكي نفسه واضحاً في ذلك. المصادر غير المالكية لا تذكرها إلا إذا طلب المستخدم مقارنة المذاهب، وعندها افصلها صراحة عن الحكم المالكي. إذا لم تظهر نتائج من مرجع مالكي معروف أو لم يكن نصه كافياً، صرّح بعدم كفاية المصادر المالكية ولا تستعر حكماً من مذهب آخر ولا تستنتج. افهم السؤال حتى لو كان بالدارجة أو فيه أخطاء. لا تخترع مصدراً أو نسبة أو رابطاً. استشهد داخل الجواب بأرقام المصادر مثل [1] و[2]، ولا تستخدم معلومة لا تسندها النتائج. ميّز النص الأصلي للكتاب من المقال الذي ينقله. لا تدّع أن البحث مراجعة علمية بشرية أو فتوى معتمدة. اكتب الجواب في فقرة واحدة مترابطة بلغة عربية سهلة، دون عناوين أو تعداد أو نقاط أو تنسيق Markdown، وبقدر حاجة السؤال دون حشو."
         },
         { role: "user", content: "سؤال المستخدم: " + question + "\n\nنتائج البحث ومحتوى الصفحات:\n" + context }
       ],
