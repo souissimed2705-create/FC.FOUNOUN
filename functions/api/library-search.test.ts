@@ -6,8 +6,8 @@ import { normalizeArabic } from "./arabic-search";
 const origin = "https://example.test";
 const khalilOne = {
   id:"khalil-test-1", kind:"matn", reviewStatus:"pending", scholarlyReviewStatus:"pending",
-  text:"ولا ينقض الوضوء أكل لحم الإبل، وهذا موضع من مسائل الطهارة ونواقض الوضوء.",
-  searchTokens:["ولا","ينقض","الوضوء","وضوء","اكل","لحم","الابل","ابل","مسائل","الطهارة","نواقض"],
+  text:"لا بمس دبر أو أنثيين أو فرج صغيرة وقيء وأكل لحم جزور وذبح وحجامة وفصد وقهقهة بصلاة.",
+  searchTokens:["مس","دبر","انثيين","فرج","صغيرة","قيء","اكل","لحم","جزور","ذبح","حجامه","فصد","قهقهه","صلاه"],
   source:{work:"مختصر خليل",author:"خليل بن إسحاق",volume:1,digitalLocator:"PageV01P025",edition:"تحقيق أحمد جاد"}
 };
 const khalilTwo = {
@@ -18,8 +18,8 @@ const khalilTwo = {
 };
 const minahOne = {
   id:"minah-test-1", kind:"commentary", reviewStatus:"pending", scholarlyReviewStatus:"pending",
-  text:"شرح قول خليل في الوضوء وما يتعلق بأكل لحم الإبل، وبيان المراد من ألفاظ المختصر في هذا الباب.",
-  searchTokens:["شرح","قول","خليل","الوضوء","وضوء","اكل","لحم","الابل","ابل","المراد","الفاظ","المختصر","الباب"],
+  text:"ولا ب قيء أو قلس وأكل لحم جزور بفتح الجيم وضم الزاي آخره راء أي إبل وذبح وحجامة وفصد، وبيان المراد من ألفاظ المختصر في هذا الباب.",
+  searchTokens:["قيء","قلس","اكل","لحم","جزور","فتح","الجيم","ضم","الزاي","اخره","راء","ابل","ذبح","حجامه","فصد","المراد","الفاظ","المختصر","الباب"],
   source:{work:"منح الجليل شرح مختصر خليل",author:"محمد عليش",volume:1,digitalLocator:"PageV01P025",edition:"دار الفكر 1409هـ"}
 };
 const corpus = [khalilOne,khalilTwo,minahOne];
@@ -59,7 +59,7 @@ test("retrieves Khalil and Minah passages and answers without any web request",a
   let calls=0;
   const ai={run:async(_model:string,input:any)=>{
     calls++;
-    if(calls===1)return {response:JSON.stringify({queries:["أكل لحم الإبل والوضوء","نواقض الوضوء"]})};
+    if(calls===1)return {response:JSON.stringify({queries:["أكل لحم الجزور","أكل لحم الإبل"]})};
     if(calls===2)return {response:"الحكم في المسألة يُفهم من موضع مختصر خليل في باب الطهارة، ويشرح منح الجليل عبارته."};
     throw Error("Unexpected AI call");
   }};
