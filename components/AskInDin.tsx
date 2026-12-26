@@ -1,0 +1,310 @@
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw } from 'lucide-react';
+
+type Source = {
+  number?: number;
+  title?: string;
+  snippet?: string;
+  work?: string;
+  author?: string;
+  volume?: string | number | null;
+  printedPage?: string | number | null;
+  digitalLocator?: string | null;
+  section?: string | null;
+  edition?: string | null;
+  url?: string | null;
+  kind?: string;
+  score?: number;
+};
+function formatLearnerAnswer(value: string): string {
+  return value.replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+type AskResult = {
+  status?: 'answered' | 'answered_unreviewed' | 'insufficient_sources' | 'out_of_scope' | 'search_unavailable' | 'answer_failed' | 'rate_limited' | 'unavailable' | 'retrieval_low_confidence' | 'technical_failure';
+  counts?: { khalil: number; minah: number; total: number };
+  answer?: string;
+  sources?: Source[];
+  error?: string;
+  message?: string;
+  note?: string;
+  searchMode?: string;
+};
+
+export function AskInDin() {
+  // Do not parse the full 10k-passage index during ordinary app startup.
+  // Load it only when the learner submits the first question.
+  const [available, setAvailable] = useState(true);
+  const [availabilityChecked, setAvailabilityChecked] = useState(true);
+  const [checking, setChecking] = useState(false);
+  const [availabilityError, setAvailabilityError] = useState('');
+  const [open, setOpen] = useState(false);
+  const [question, setQuestion] = useState('');
+  const [result, setResult] = useState<AskResult | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+
+  const checkAvailability = useCallback(async () => {
+    setChecking(true);
+    setAvailabilityChecked(false);
+    try {
+      const response = await fetch('/api/library-search', { method: 'GET', cache: 'no-store' });
+      if (!response.ok) throw new Error('مكتبة المراجع الفقهية غير متاحة حالياً.');
+      const status = await response.json() as { searchAvailable?: boolean; searchMode?: string; answerEngineAvailable?: boolean; message?: string };
+      if (status.searchAvailable !== true || status.searchMode !== 'internal-maliki-library' || status.answerEngineAvailable !== true) {
+        throw new Error(status.message || 'لم تكتمل جاهزية مكتبة مختصر خليل ومنح الجليل.');
+      }
+      setAvailabilityError('');
+      setAvailable(true);
+    } catch (error) {
+      setAvailable(false);
+      setAvailabilityError(error instanceof Error ? error.message : 'تعذر التحقق من مكتبة المراجع.');
+    } finally {
+      setAvailabilityChecked(true);
+      setChecking(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (open) void checkAvailability();
+  }, [open, checkAvailability]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const firstField = dialogRef.current?.querySelector<HTMLElement>(
+      'textarea:not([disabled]), button:not([disabled]), input:not([disabled])'
+    );
+    firstField?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus();
+      else triggerRef.current?.focus();
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !loading) setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, loading]);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const clean = question.trim();
+    if (!clean || loading) return;
+    setLoading(true);
+    setError('');
+    setResult(null);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 45000);
+    try {
+      // Use the full-library retrieval and explanation route directly.
+      // Bound the wait so a stalled edge request never leaves the learner in an endless loading state.
+      const response = await fetch('/api/library-search', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question: clean }),
+        signal: controller.signal
+      });
+      const data = await response.json() as AskResult;
+      if (!response.ok) throw new Error(data.message || 'تعذر إتمام الإجابة حالياً.');
+      setResult(data);
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') {
+        setError('تجاوز البحث الوقت المحدد ولم يصل رد من الخدمة. انتهت المحاولة؛ أعد الإرسال بعد قليل.');
+      } else {
+        setError(e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.');
+      }
+    } finally {
+      window.clearTimeout(timeoutId);
+      setLoading(false);
+    }
+  }
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setOpen(true)}
+        className="flex w-full items-center justify-center gap-3 rounded-2xl border border-emerald-200 bg-white px-5 py-4 text-base font-black text-[#176747] shadow-sm transition hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+        aria-label="اسأل في الفقه المالكي"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls="ask-in-din-dialog"
+      >
+        <MessageCircleQuestion className="h-4 w-4 shrink-0" />
+        <span>اسأل في الفقه المالكي</span>
+      </button>
+
+      {open && (
+        <div
+          className="fixed inset-0 z-[100] flex h-[100dvh] w-screen items-stretch justify-center overflow-hidden bg-white p-0"
+          role="presentation"
+          onMouseDown={event => {
+            if (event.target === event.currentTarget && !loading) setOpen(false);
+          }}
+        >
+          <section
+            ref={dialogRef}
+            id="ask-in-din-dialog"
+            className="h-[100dvh] min-h-0 w-full max-w-none overflow-y-auto rounded-none bg-white px-5 pb-8 pt-[max(1.25rem,env(safe-area-inset-top))] shadow-none sm:px-8 sm:pt-8"
+            dir="rtl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ask-in-din-title"
+            onKeyDown={event => {
+              if (event.key !== 'Tab') return;
+              const focusable = Array.from(
+                event.currentTarget.querySelectorAll<HTMLElement>(
+                  'button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                )
+              );
+              if (focusable.length === 0) return;
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+              if (!event.currentTarget.contains(document.activeElement)) {
+                event.preventDefault();
+                first.focus();
+              } else if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+              } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+              }
+            }}
+          >
+            <div className="mb-5 flex items-start justify-between gap-4">
+              <div>
+                <div id="ask-in-din-title" className="flex items-center gap-2 text-lg font-black text-[#176747]">
+                  <MessageCircleQuestion className="h-5 w-5" /> اسأل في الفقه المالكي
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                disabled={loading}
+                className="rounded-full bg-slate-100 p-2 text-slate-600 transition hover:bg-slate-200 disabled:opacity-50"
+                aria-label="إغلاق"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {!available && (
+              <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900" role="status" aria-live="polite">
+                <div className="font-extrabold">
+                  {checking || !availabilityChecked
+                    ? 'جارٍ التحقق من مكتبة المراجع...'
+                    : 'تعذر الاتصال بمكتبة المراجع'}
+                </div>
+                <p className="mt-1 text-xs leading-6">
+                  {availabilityChecked
+                    ? `${availabilityError || 'مكتبة المراجع غير متاحة حالياً.'} تأكد من اتصالك ثم أعد الفحص. لا تُعرض أي نتيجة على أنها فتوى معتمدة.`
+                    : 'نتحقق من جاهزية متن مختصر خليل وشرح منح الجليل.'}
+                </p>
+                {availabilityChecked && (
+                  <button
+                    type="button"
+                    onClick={() => void checkAvailability()}
+                    disabled={checking}
+                    className="mt-3 inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-bold text-amber-900 transition hover:bg-amber-100 disabled:opacity-50"
+                  >
+                    {checking ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+                    إعادة فحص الجاهزية
+                  </button>
+                )}
+              </div>
+            )}
+
+            <form onSubmit={submit} className="space-y-3">
+              <label htmlFor="ask-fiqh-question" className="block text-sm font-bold text-slate-700">
+                اكتب سؤالك كما تتكلم عادةً
+              </label>
+              <textarea
+                id="ask-fiqh-question"
+                value={question}
+                onChange={event => {
+                  setQuestion(event.target.value);
+                  setResult(null);
+                  setError('');
+                }}
+                maxLength={1200}
+                rows={4}
+                placeholder="اكتب بالفصحى أو بالدارجة التونسية، ولا يشترط ضبط النحو أو الإملاء. اذكر تفاصيل المسألة..."
+                className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 outline-none transition focus:border-emerald-500 focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                required
+                disabled={loading}
+              />
+              <div className="flex items-center justify-between text-[11px] text-slate-400">
+                <span>لا تكتب معلومات شخصية لا تحتاجها المسألة.</span>
+                <span>{question.length}/1200</span>
+              </div>
+              <button
+                type="submit"
+                disabled={loading || !question.trim()}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#10563a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {loading
+                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في مختصر خليل ومنح الجليل...</>
+                  : <><Send className="h-4 w-4" /> إرسال السؤال</>}
+              </button>
+            </form>
+
+            {error && (
+              <p role="alert" className="mt-4 rounded-xl bg-rose-50 p-3 text-sm leading-6 text-rose-700">
+                {error}
+              </p>
+            )}
+
+            {result && (
+              <div className="mt-5 space-y-3" aria-live="polite">
+                <div className={result.status === 'answered'
+                  ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
+                  : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
+                  <div className="mb-2 text-xs font-black text-slate-700">
+                    {result.status === 'answered' || result.status === 'answered_unreviewed' ? 'إجابة البحث في المكتبة' : result.status === 'retrieval_low_confidence' ? 'لم يصل البحث إلى الموضع المناسب بعد' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'تعذر إكمال البحث'}
+                  </div>
+                  <p className="text-sm leading-8 text-slate-800">{result.answer ? formatLearnerAnswer(result.answer) : result.message}</p>
+                </div>
+                {result.note && <p className="text-xs leading-6 text-slate-500">{result.note}</p>}
+
+                {result.sources && result.sources.length > 0 && (
+                  <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs leading-6 text-slate-600">
+                    <div className="mb-1 font-black text-slate-700">مواضع النصوص المستخرجة من المكتبة</div>
+                    <ul className="space-y-2">
+                      {result.sources.map((source, index) => (
+                        <li key={source.url || source.title || index}>
+                          {source.url ? (
+                            <a href={source.url} target="_blank" rel="noreferrer" className="font-bold text-emerald-800 underline">
+                              [{source.number || index + 1}] {source.title || source.url}
+                            </a>
+                          ) : (
+                            <span className="font-bold">{source.work || source.title || 'مصدر'}</span>
+                          )}
+                          {source.author ? ` — ${source.author}` : ''}{source.volume ? `، الجزء ${source.volume}` : ''}{source.digitalLocator ? `، الموضع ${source.digitalLocator}` : ''}{source.kind === 'matn' ? ' (المتن)' : source.kind === 'commentary' ? ' (الشرح)' : ''}{source.volume ? `، الجزء ${source.volume}` : ''}{source.digitalLocator ? `، الموضع ${source.digitalLocator}` : ''}{source.kind === 'matn' ? ' (المتن)' : source.kind === 'commentary' ? ' (الشرح)' : ''}
+                          {source.snippet ? <p className="mt-1 text-slate-500">{source.snippet}</p> : ''}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-2 text-[10px] text-slate-500">المقاطع مستخرجة آلياً؛ راجع النص والموضع في المرجع قبل اعتماد الاستدلال.</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+          </section>
+        </div>
+      )}
+    </>
+  );
+}

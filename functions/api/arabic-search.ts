@@ -1,0 +1,402 @@
+export interface SearchablePassage {
+  id: string;
+  text: string;
+  reviewStatus: "verified" | "pending";
+  scholarlyReviewStatus: "approved" | "pending";
+  source: { work: string; author: string };
+  topics?: string[];
+  keywords?: string[];
+}
+
+export interface PassageMatch<T extends SearchablePassage = SearchablePassage> {
+  passage: T;
+  score: number;
+  matchedTerms: string[];
+  proximity?: number;
+}
+
+const DIACRITICS = /[\u064B-\u065F\u0670\u06D6-\u06EDـ]/g;
+const STOP_WORDS = new Set([
+  "ما", "ماذا", "ماهو", "ماهي", "هل", "كيف", "كيفاش", "متى", "اين", "لماذا", "شنوة", "شنيا", "شنو", "وقتاش", "علاش", "قداش", "قداه", "وين", "شكون",
+  "من", "عن", "في", "على", "الي", "الى", "به", "بها", "هو", "هي", "هذا", "هذه", "للي", "انا", "وانا", "بعد", "نعمل",
+  "نحب", "نحبش", "نحبوا", "نحبّ", "نعرف", "تعرف", "تعرفش", "عندي", "عندك", "عندو", "عندها", "صار", "صارت", "صارلي", "شنوة", "كيفاش",
+  "الذي", "التي", "ان", "انما", "ثم", "شنو", "شنوه", "شنيا", "اش", "حكم"
+]);
+const MORPHOLOGY: Record<string, string> = {
+  // Common Tunisian spoken forms mapped to the corresponding searchable fiqh terms.
+  نتوضى: "وضوء",
+  نتوضي: "وضوء",
+  نتوضا: "وضوء",
+  نتوضىء: "وضوء",
+  وضو: "وضوء",
+  الوضو: "وضوء",
+  توضى: "وضوء",
+  توضو: "وضوء",
+  توضىء: "وضوء",
+  توضيت: "وضوء",
+  توضيتش: "وضوء",
+  نوضى: "وضوء",
+  // Tunisian everyday words for water, including the colloquial form "الما".
+  الما: "ماء",
+  ماي: "ماء",
+  مياه: "ماء",
+  نغتسل: "غسل",
+  جنابه: "مني",
+  التيمم: "تيمم",
+  نتيمم: "تيمم",
+  نتيممت: "تيمم",
+  تيممت: "تيمم",
+  نتغسل: "غسل",
+  نغسل: "غسل",
+  يغسل: "غسل",
+  تغسل: "غسل",
+  غسلت: "غسل",
+  غسلتش: "غسل",
+  نغسلش: "غسل",
+  نغتسلش: "غسل",
+  نجم: "يجوز",
+  تنجم: "يجوز",
+  ينجم: "يجوز",
+  نقدر: "يجوز",
+  نعمل: "فعل",
+  نصلي: "صلاة",
+  نصليش: "صلاة",
+  نصليوش: "صلاة",
+  صليتش: "صلاة",
+  صليتوش: "صلاة",
+  تصلي: "صلاة",
+  يصلي: "صلاة",
+  صليت: "صلاة",
+  صلاتي: "صلاة",
+  صلاتك: "صلاة",
+  نمسح: "مسح",
+  تمسح: "مسح",
+  يمسح: "مسح",
+  نحي: "ازالة",
+  نحيت: "ازالة",
+  قداه: "قدر",
+  قداش: "قدر",
+  شكون: "من",
+  وين: "اين",
+  علاش: "لماذا",
+  وقتاش: "متى",
+  اغتسال: "غسل",
+  اغتسل: "غسل",
+  يغتسل: "غسل",
+  اغتسلت: "غسل",
+  يغتسلان: "غسل",
+  ينقض: "نقض",
+  تنقض: "نقض",
+  ينقضه: "نقض",
+  نواقض: "نقض",
+  // Common spelling and attached-pronoun forms used in chapter headings.
+  وجبات: "واجبات",
+  واجباته: "واجبات",
+  واجباتها: "واجبات",
+  واجبه: "واجبات",
+  موجباته: "موجبات",
+  موجباتها: "موجبات",
+  // Tunisian phrasing for making up a missed prayer.
+  نقضي: "قضاء",
+  نقضيش: "قضاء",
+  نقضيو: "قضاء",
+  فاتتني: "فائتة",
+  فاتني: "فائتة",
+  فاتت: "فائتة",
+  يلزمني: "وجوب",
+  لازم: "وجوب",
+  يلزم: "وجوب",
+  يولي: "يصير",
+  تولي: "يصير",
+  نولي: "يصير",
+  // Tunisian phrasing for loans and gifts connected with a debt.
+  سلفني: "قرض",
+  نسلف: "قرض",
+  سلفت: "قرض",
+  تسلف: "قرض",
+  نهدي: "هدية",
+  نهديلو: "هدية",
+  هديت: "هدية",
+  يهدي: "هدية",
+  // Everyday Tunisian wording for agricultural produce and its zakat.
+  الغله: "حرث",
+  غله: "حرث",
+  الغلال: "حرث",
+  زرع: "حرث",
+  الزرع: "حرث",
+  // Tunisian wording for marriage and family-law questions.
+  نعرس: "نكاح",
+  عرست: "نكاح",
+  نتزوج: "نكاح",
+  تزوجت: "نكاح",
+  مرتي: "زوج",
+  راجلي: "زوج",
+  // Common Tunisian forms for divorce and separation.
+  طلقني: "طلاق",
+  طلقتني: "طلاق",
+  نطلق: "طلاق",
+  طلقت: "طلاق",
+  // Everyday inheritance and estate wording.
+  نرث: "ميراث",
+  ورثت: "ميراث",
+  نصيبي: "ميراث",
+  التركة: "تركة",
+  التركه: "تركة",
+  // Common purchase and sale verbs.
+  نشري: "بيع",
+  شريت: "بيع",
+  نبيع: "بيع",
+  بعت: "بيع",
+  // Tunisian fasting expressions.
+  نصوم: "صوم",
+  صمت: "صوم",
+  نفطر: "فطر",
+  فطرت: "فطر",
+  // Hajj and umrah expressions.
+  نحج: "حج",
+  حجيت: "حج",
+  نعتمر: "عمرة",
+  // Tunisian wording for hunting and compensation during ihram.
+  قتلت: "قتل",
+  نقتل: "قتل",
+  تقتل: "قتل",
+  صيدت: "صيد",
+  اصطدت: "صيد",
+  نصطاد: "صيد",
+  نصيد: "صيد",
+  محرم: "احرام",
+  محرمة: "احرام",
+  احرامي: "احرام",
+  // Tunisian wording for the hady, fidya and tamattu questions.
+  نتمتع: "تمتع",
+  تمتعت: "تمتع",
+  نقرن: "قران",
+  قرنت: "قران",
+  نذبح: "هدي",
+  ذبحت: "هدي",
+  نفدي: "فدية",
+  فديت: "فدية",
+  // Additional Tunisian family-law wording.
+  نصرف: "نفقة",
+  نصرفش: "نفقة",
+  يصرف: "نفقة",
+  تصرف: "نفقة",
+  يصرفلي: "نفقة",
+  يصرفليش: "نفقة",
+  مايصرفليش: "نفقة",
+  يخلصلي: "نفقة",
+  خلصليش: "نفقة",
+  نخلص: "اداء",
+  خلصت: "اداء",
+  مهر: "صداق",
+  مهري: "صداق",
+  صداقي: "صداق",
+  نرضع: "رضاع",
+  رضعت: "رضاع",
+  يرضع: "رضاع",
+  // Common oath and vow wording.
+  حلفت: "يمين",
+  نحلف: "يمين",
+  حلف: "يمين",
+  نذرت: "نذر",
+  ننذر: "نذر",
+  // Common rental and security-deposit wording.
+  نكري: "كراء",
+  كريت: "كراء",
+  يكري: "كراء",
+  كراء: "اجارة",
+  نرهن: "رهن",
+  رهنت: "رهن",
+  // Everyday wording around food slaughter.
+  ذبحت: "ذبح"
+};
+
+export function normalizeArabic(value: string): string {
+  return value
+    .toLocaleLowerCase("ar")
+    .normalize("NFKC")
+    .replace(DIACRITICS, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function tokenForms(token: string): string[] {
+  const forms = [token];
+  let stem = token;
+
+  const addMorphology = (value: string) => {
+    if (MORPHOLOGY[value]) {
+      // Query aliases must be compared in the same normalized form as corpus tokens.
+      // Keep the readable alias too for callers that inspect arabicSearchTokens().
+      forms.push(MORPHOLOGY[value], normalizeArabic(MORPHOLOGY[value]));
+    }
+  };
+  addMorphology(stem);
+
+  if (stem.length > 4 && /^[وف]/.test(stem)) {
+    stem = stem.slice(1);
+    forms.push(stem);
+    addMorphology(stem);
+  }
+  if (stem.length > 4 && /^[بكل]/.test(stem)) {
+    stem = stem.slice(1);
+    forms.push(stem);
+    addMorphology(stem);
+  }
+  if (stem.length > 4 && /^ال/.test(stem)) {
+    stem = stem.slice(2);
+    forms.push(stem);
+    addMorphology(stem);
+  }
+  return [...new Set(forms.filter(x => x.length > 1))];
+}
+
+function tokenGroups(value: string): Array<{ original: string; forms: string[] }> {
+  const tokens = normalizeArabic(value).split(" ").filter(x => x.length > 1 && !STOP_WORDS.has(x));
+  return [...new Set(tokens)].map(original => ({ original, forms: tokenForms(original) }));
+}
+
+export function arabicSearchTokens(value: string): string[] {
+  return [...new Set(tokenGroups(value).flatMap(group => group.forms))];
+}
+
+function isOneArabicEditAway(left: string, right: string): boolean {
+  if (left === right) return true;
+  if (Math.abs(left.length - right.length) > 1 || Math.min(left.length, right.length) < 4) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < left.length && j < right.length) {
+    if (left[i] === right[j]) {
+      i += 1;
+      j += 1;
+      continue;
+    }
+    edits += 1;
+    if (edits > 1) return false;
+    if (left.length > right.length) i += 1;
+    else if (right.length > left.length) j += 1;
+    else {
+      i += 1;
+      j += 1;
+    }
+  }
+  if (i < left.length || j < right.length) edits += 1;
+  return edits <= 1;
+}
+
+const passageTokenCache = new WeakMap<SearchablePassage, Map<string, number[]>>();
+
+function searchableTokenPositionsForPassage(passage: SearchablePassage): Map<string, number[]> {
+  const cached = passageTokenCache.get(passage);
+  if (cached) return cached;
+  const positions = new Map<string, number[]>();
+  const tokens = normalizeArabic([
+    passage.text,
+    ...(passage.topics || []),
+    ...(passage.keywords || [])
+  ].join(" ")).split(" ");
+  tokens.forEach((token, position) => {
+    for (const form of tokenForms(token)) {
+      const entries = positions.get(form) || [];
+      entries.push(position);
+      positions.set(form, entries);
+    }
+  });
+  passageTokenCache.set(passage, positions);
+  return positions;
+}
+
+export function retrieveArabicPassages<T extends SearchablePassage>(
+  question: string,
+  passages: T[],
+  minimumScore = 2,
+  limit = 5,
+  includePending = false
+): PassageMatch<T>[] {
+  const questionGroups = tokenGroups(question);
+  if (questionGroups.length === 0) return [];
+  // Enforce the requested minimum; a one-term query must not silently
+  // lower the threshold and return broad, weakly related passages.
+  if (questionGroups.length < minimumScore) return [];
+  const threshold = minimumScore;
+
+  return passages
+    .filter(p => (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) && p.text?.trim() && p.source?.work && p.source?.author)
+    .map(p => {
+      const positions = searchableTokenPositionsForPassage(p);
+      const occurrences: Array<{ position: number; groupIndex: number }> = [];
+      questionGroups.forEach((group, groupIndex) => {
+        const found = new Set<number>();
+        for (const form of group.forms) {
+          for (const position of positions.get(form) || []) found.add(position);
+        }
+        // If the exact and dialect-normalized forms fail, allow one small
+        // Arabic spelling slip for longer words. The query still needs at
+        // least two distinct nearby terms, limiting accidental broad matches.
+        if (found.size === 0 && group.original.length >= 5) {
+          for (const [candidate, candidatePositions] of positions) {
+            if (group.forms.some(form => isOneArabicEditAway(form, candidate))) {
+              for (const position of candidatePositions) found.add(position);
+            }
+          }
+        }
+        for (const position of found) occurrences.push({ position, groupIndex });
+      });
+      occurrences.sort((a, b) => a.position - b.position);
+
+      // Require the matching query terms to occur near one another, not merely
+      // somewhere in the same long passage.
+      const counts = new Map<number, number>();
+      let left = 0;
+      let bestSpan = Number.POSITIVE_INFINITY;
+      let bestGroups = new Set<number>();
+      for (let right = 0; right < occurrences.length; right += 1) {
+        const groupIndex = occurrences[right].groupIndex;
+        counts.set(groupIndex, (counts.get(groupIndex) || 0) + 1);
+
+        // Keep a bounded positional window and maximize the number of
+        // distinct query terms it contains. Shrinking as soon as the minimum
+        // threshold is reached would discard earlier terms before later ones
+        // can join the same window, artificially capping the score.
+        while (
+          left <= right &&
+          occurrences[right].position - occurrences[left].position > 36
+        ) {
+          const leftGroup = occurrences[left].groupIndex;
+          const leftCount = counts.get(leftGroup) || 0;
+          if (leftCount <= 1) counts.delete(leftGroup);
+          else counts.set(leftGroup, leftCount - 1);
+          left += 1;
+        }
+
+        const span = occurrences[right].position - occurrences[left].position;
+        if (
+          counts.size > bestGroups.size ||
+          (counts.size === bestGroups.size && span < bestSpan)
+        ) {
+          bestSpan = span;
+          bestGroups = new Set(counts.keys());
+        }
+      }
+
+      const matchedTerms = questionGroups
+        .filter((_, index) => bestGroups.has(index))
+        .map(group => group.original);
+      return {
+        passage: p,
+        score: matchedTerms.length,
+        matchedTerms,
+        proximity: Number.isFinite(bestSpan) ? bestSpan : undefined
+      };
+    })
+    .filter(match => match.score >= threshold && (match.proximity ?? Number.POSITIVE_INFINITY) <= 36)
+    .sort((a, b) => b.score - a.score || (a.proximity ?? 0) - (b.proximity ?? 0) || a.passage.id.localeCompare(b.passage.id))
+    .slice(0, limit);
+}

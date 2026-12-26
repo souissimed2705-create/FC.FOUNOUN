@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D6B4B"/><stop offset="1" stop-color="#20A77A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1B8"/><stop offset="1" stop-color="#E8B94D"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="230" r="178" fill="#FFFFFF" opacity=".055"/>
+  <path d="M256 96c-70-48-137-38-169-20v232c51-20 111-16 169 27 58-43 118-47 169-27V76c-32-18-99-28-169 20Z" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M256 100v235" stroke="#F9EBC1" stroke-width="10" stroke-linecap="round"/>
+  <path d="M119 132c40-12 84-4 116 17M119 178c40-12 84-4 116 17M393 132c-40-12-84-4-116 17M393 178c-40-12-84-4-116 17" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".9"/>
+  <path d="M256 56l12 24 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4Z" fill="url(#gold)"/>
+  <text x="256" y="421" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="800" fill="#FFFFFF">دليل البداية</text>
+</svg>

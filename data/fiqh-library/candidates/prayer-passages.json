@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "topic": "الصلاة: الأذان والإقامة والجماعة وأوقات الصلاة",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "مختصر خليل أصل تحرير الحكم ورتبته؛ ومنح الجليل شرح مستقل. هذه مقتطفات مرشحة متصلة من شاهدي OpenITI، وليست معتمدة علمياً ولا يجوز تحويلها إلى verified قبل مطابقة السياق والمراجعة.",
+  "passages": [
+    {
+      "id": "prayer-khalil-adhan-sunnah",
+      "text": "[سن الأذان لجماعة طلبت غيرها] في فرض وقتي ولو جمعة وهو مثنى ولو: الصلاة خير من النوم مرجع الشهادتين بأرفع من صوته أولا مجزوم بلا فصل ولو بإشارة لكسلام وبنى إن لم يطل غير مقدم على الوقت إلا الصبح فبسدس الليل الأخير",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "فصل في الأذان والإقامة وما يتعلق بها، الشاهد الرقمي PageV01P028",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "312–316",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P028"
+      },
+      "topics": [
+        "الصلاة",
+        "الأذان",
+        "الأذان للجماعة",
+        "حكم الأذان"
+      ],
+      "notes": "تم الاحتفاظ بعلامتي القوسين المربعين اللتين تميزان العبارة المفسرة في شاهد OpenITI؛ يبقى المقطع pending للمراجعة العلمية.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; editorial brackets and punctuation retained"
+    },
+    {
+      "id": "prayer-minah-adhan-status",
+      "text": "سن بضم السين المهملة وشد النون ونائب فاعله الأذان أي الإعلام بدخول وقت\nالصلاة بألفاظ مخصوصة في كل مسجد ولو تلاصقت أو علا بعضها بعضا وبكل محل\nجرت العادة بصلاة الجماعة فيه ويجب في كل بلد كفاية وإن تركوه فإنهم\nيقاتلون هذا الذي جزم به ابن عرفة وجعله المذهب خلافا للمصنف وابن الحاجب\nأنه سنة في كل بلد\n وحكى ابن عرفة الخلاف في وجوبه في مساجد الجماعات واستظهره\nالحطاب وصلة سن لجماعة أي منها  كفاية لا لمنفرد ونعتها بجملة طلبت أي جماعة\nغيرها للصلاة معها لا لجماعة محصورة غير طالبة غيرها وصلة سن في فرض لا في",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "volume": 1,
+        "section": "شرح قول خليل في سن الأذان للجماعة، الشاهد الرقمي PageV01P196",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
+        "sourceLines": "4078–4085",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "fullTitle": "منح الجليل شرح على مختصر سيد خليل",
+        "digitalLocator": "PageV01P196"
+      },
+      "topics": [
+        "الصلاة",
+        "الأذان",
+        "حكم الأذان",
+        "الأذان في البلد والمساجد"
+      ],
+      "notes": "شرح رتبة الأذان في البلد والمساجد، مع نقل تحرير ابن عرفة وابن الحاجب، وبيان حكم الجماعة التي يسن لها الأذان. لا يختزل الخلاف في قول واحد؛ بقي pending.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
+    },
+    {
+      "id": "prayer-khalil-congregation-status",
+      "text": "الجماعة بفرض غير جمعة سنة",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "فصل في صلاة الجماعة وما يتصل بها من أحكام",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "535–536",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P039"
+      },
+      "topics": [
+        "الصلاة",
+        "صلاة الجماعة",
+        "حكم صلاة الجماعة"
+      ],
+      "notes": "مقتطف قصير من صدر فصل الجماعة. لا يستقل وحده بتفصيل حكم الجماعة أو شروطها؛ يلزم ضم سياق الشرح والتحقق العلمي.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; exact short matn segment"
+    },
+    {
+      "id": "prayer-minah-congregation-status",
+      "text": "وظاهر كلام المصنف أنها سنة في البلد وفي كل مسجد ولكل مصل وهذه طريقة\nالأكثر ويقاتل تاركوها لتفريطهم في السنة والشعيرة\nوقال ابن رشد وابن بشير فرض كفاية في البلد يقاتل أهله إن تركوه وسنة في\nكل مسجد ومندوبة للرجل في خاصة نفسه الأبي  هذا أقرب للحق",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "section": "شرح قول خليل: الجماعة بفرض غير جمعة سنة",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-02.txt",
+        "sourceLines": "1584–1587",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "digitalLocator": "PageV01P350"
+      },
+      "topics": [
+        "الصلاة",
+        "صلاة الجماعة",
+        "حكم صلاة الجماعة",
+        "فرض كفاية",
+        "السنة"
+      ],
+      "notes": "شرح حكم صلاة الجماعة: ظاهر كلام المصنف وطريقة الأكثر، ثم نقل قول ابن رشد وابن بشير، وتعقيب الأبي. يجب تمييز طبقات النقل وعدم عرض الأقوال على أنها قول واحد؛ بقي pending.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
+    },
+    {
+      "id": "prayer-khalil-isha-time",
+      "text": "وللعشاء من غروب حمرة الشفق للثلث الأول",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام الصلاة، بيان أوقات الصلوات الخمس",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "292–296",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P026–PageV01P027"
+      },
+      "topics": [
+        "الصلاة",
+        "وقت العشاء",
+        "الوقت المختار",
+        "الشفق"
+      ],
+      "notes": "مقتطف من متن خليل يحدد بداية الوقت المختار للعشاء ونهايته؛ يجب مراجعة القيود والتفصيل في الشرح قبل صياغة جواب.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; exact short matn segment"
+    },
+    {
+      "id": "prayer-minah-isha-time",
+      "text": "وينتهي مختار العشاء لآخر الثلث الأول من الليل من غروب الشمس وقيل اختياريها ممتد للفجر فلا ضرورة لها",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "section": "شرح وقت العشاء المختار",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
+        "sourceLines": "3760–3762",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "digitalLocator": "PageV01P181"
+      },
+      "topics": [
+        "الصلاة",
+        "وقت العشاء",
+        "الثلث الأول من الليل",
+        "وقت مختار"
+      ],
+      "notes": "الشرح يذكر المشهور ثم ينقل قولاً آخر في امتداد الوقت المختار؛ يلزم قراءة ما قبله وما بعده وتحرير ما اعتمده عليش قبل اعتماد جواب.",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; spacing normalized"
+    },
+    {
+      "id": "prayer-khalil-travel-shortening",
+      "topic": [
+        "الصلاة",
+        "صلاة السفر",
+        "قصر الصلاة",
+        "مسافة القصر",
+        "شروط القصر"
+      ],
+      "text": "سن لمسافر غير عاص به ولاه أربعة برد ولو ببحر ذهابا قصدت دفعة إن عدى البلدي1: البساتين المسكونة وتؤولت أيضا على مجاوزة ثلاثة أميال بقرية الجمعة والعمودي حلته وانفصل غيرهما قصر رباعية وقتية أو فائتة فيه وإن نوتيا بأهله2 إلى محل البدء - لا أقل -",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; footnote markers retained",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "فصل في أحكام صلاة السفر",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "598–602",
+        "license": "CC BY-NC-SA 4.0",
+        "digitalLocator": "PageV01P043",
+        "sourceUrl": "https://github.com/OpenITI/0775AH"
+      },
+      "topics": [
+        "الصلاة",
+        "صلاة السفر",
+        "قصر الصلاة",
+        "مسافة القصر",
+        "شروط القصر"
+      ],
+      "notes": "تم الاحتفاظ بعلامتي الحاشية 1 و2 كما في شاهد OpenITI؛ يبقى المقطع pending للمراجعة العلمية."
+    },
+    {
+      "id": "prayer-minah-travel-shortening",
+      "topic": [
+        "الصلاة",
+        "صلاة السفر",
+        "قصر الصلاة",
+        "حكم القصر",
+        "شروط القصر"
+      ],
+      "text": "في أحكام صلاة السفر سن بضم السين وشد النون سنة مؤكدة هذا هو الراجح\nعياض في الإكمال كونه سنة هو المشهور من مذهب مالك وأكثر أصحابه وأكثر\nالعلماء من السلف والخلف رضي الله تعالى عنهم ا ه\nوقيل فرض\nوقيل مستحب\nوقيل مباح\nوعلى السنية ففي آكديته على الجماعة وعكسه قولا ابن رشد واللخمي فإذا لم\nيجد المسافر إلا مقيما يقتدي به فلا يقتدي به على الأول\nويندب اقتداؤه به على الثاني ل شخص مسافر رجل أو امرأة ولو على خلاف\nالعادة بأن كان بطيران أو خطوة في لحظة غير عاص به أي بسبب السفر فالعاصي\nبه كالآبق والعاق\nوقاطع الطريق لا يسن له القصر بل يمنع\nوقيل يكره فإن تاب في أثنائه فإن بقي بعدها أربعة برد قصر وإلا فلا\nوإن عصى به في أثنائه أتم وجوبا من حينه فإن قصر العاصي به فلا يعيد على\nالصواب وأثم أو أساء\nواحترز بقوله به عن العاصي فيه كشارب وزان فيسن له القصر اتفاقا\nو غير لاه به فاللاهي به كالمسافر لمجرد التسلي لا يسن له القصر بل يكره \nوقيل يباح فإن قصر فلا يعيد وصلة مسافر قوله أربعة برد بضم الموحدة\nوالراء جمع بريد وهو أربعة فراسخ والفرسخ ثلاثة أميال والميل ألفا ذراع هذا\nهو المشهور\nوالصحيح أنه ثلاثة آلاف وخمسمائة ذراع والذراع من طي المرفق لآخر الوسطى",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+        "volume": 1,
+        "section": "فصل في أحكام صلاة السفر",
+        "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-02.txt",
+        "sourceLines": "2775–2795",
+        "license": "CC BY-NC-SA 4.0",
+        "digitalLocator": "PageV01P400–PageV01P401",
+        "sourceUrl": "https://github.com/OpenITI/1300AH"
+      },
+      "topics": [
+        "الصلاة",
+        "صلاة السفر",
+        "قصر الصلاة",
+        "حكم القصر",
+        "شروط القصر"
+      ],
+      "notes": "شرح رتبة قصر الصلاة في السفر، والخلاف في سنيته وآكديته، واستثناء العاصي بالسفر واللاهي به، وأثر التوبة في أثنائه، وبيان مسافة أربعة برد. لا يُختزل المقطع إلى حكم القصر دون هذه القيود؛ بقي pending."
+    }
+  ],
+  "reviewChecklist": [
+    "مطابقة النصين حرفياً مع ملفات OpenITI وحفظ حدود المتن والشرح.",
+    "مراجعة سياق شرح عليش كاملاً قبل تحرير حكم الأذان للفرد والجماعة والبلد.",
+    "تمييز قول ابن عرفة عن قول المصنف وابن الحاجب وعدم دمج الأقوال.",
+    "التحقق من الجزء والصفحة المطبوعة من نسخة موثوقة؛ PageV01P196 علامة رقمية وليست إثباتاً للصفحة المطبوعة.",
+    "اعتماد كل مقطع من مراجع علمي قبل تغيير reviewStatus إلى verified."
+  ]
+}

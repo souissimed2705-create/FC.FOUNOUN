@@ -1,0 +1,2032 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "mukhtasar-khalil-openiti-0767",
+  "title": "فهرس مواضع مختصر خليل في شاهد OpenITI",
+  "attribution": {
+    "author": "خليل بن إسحاق الجندي المالكي (ت 776هـ)",
+    "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م",
+    "openitiUri": "0767.KhalilIbnIshaq.MukhtasarKhalil",
+    "sourceCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "license": "CC BY-NC-SA 4.0",
+    "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt"
+  },
+  "extraction": {
+    "sourceLines": 4738,
+    "sourceCharacters": 315286,
+    "headingMarkers": 177,
+    "babMarkers": 60,
+    "fasilMarkers": 65,
+    "subheadings": 50
+  },
+  "policy": "الفهرسة آلية بحسب علامات OpenITI. أرقام الأسطر وPageV مواضع تقنية في الشاهد وليست بديلاً عن التحقق من الصفحات المطبوعة. كل مدخل مستورد وغير مراجع فقهياً حتى الآن.",
+  "sections": [
+    {
+      "title": "مقدمة",
+      "lineStart": 41,
+      "lineEnd": 66,
+      "pageMarker": "PageV01P011",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "مقدمة ومقدمات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "القسم الأول: في العبادات وما يتعلق بها",
+      "lineStart": 67,
+      "lineEnd": 67,
+      "pageMarker": null,
+      "kind": "قسم",
+      "status": "imported-unreviewed",
+      "domain": "العبادات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الطهارة وما يناسبهما",
+      "lineStart": 68,
+      "lineEnd": 68,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 69,
+      "lineEnd": 89,
+      "pageMarker": "PageV01P015",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان الأعيان الطاهرة من الأعيان النجسة",
+      "lineStart": 90,
+      "lineEnd": 110,
+      "pageMarker": "PageV01P016",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في حكم إزالة النجاسة وما يعفى عنه منها",
+      "lineStart": 111,
+      "lineEnd": 134,
+      "pageMarker": "PageV01P017",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في فرائض الوضوء وسننه وفضائله",
+      "lineStart": 135,
+      "lineEnd": 150,
+      "pageMarker": "PageV01P018",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "سنن الوضوء",
+      "lineStart": 151,
+      "lineEnd": 157,
+      "pageMarker": "PageV01P019",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فضائل الوضوء",
+      "lineStart": 158,
+      "lineEnd": 166,
+      "pageMarker": "PageV01P020",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في آداب قضاء الحاجة والاستنجاء",
+      "lineStart": 167,
+      "lineEnd": 183,
+      "pageMarker": "PageV01P020",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في نواقض الوضوء",
+      "lineStart": 184,
+      "lineEnd": 200,
+      "pageMarker": "PageV01P021",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام الغسل",
+      "lineStart": 201,
+      "lineEnd": 223,
+      "pageMarker": "PageV01P022",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في المسح على الخف",
+      "lineStart": 224,
+      "lineEnd": 237,
+      "pageMarker": "PageV01P023",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في التيمم",
+      "lineStart": 238,
+      "lineEnd": 262,
+      "pageMarker": "PageV01P024",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في المسح على الجرح أو الجبيرة أو العصابة",
+      "lineStart": 263,
+      "lineEnd": 271,
+      "pageMarker": "PageV01P025",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في الحيض والنفاس والإستحاضة",
+      "lineStart": 272,
+      "lineEnd": 285,
+      "pageMarker": "PageV01P026",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الطهارة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في احكام الصلاة",
+      "lineStart": 286,
+      "lineEnd": 286,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "بيان أوقات الصلوات الخمس",
+      "lineStart": 287,
+      "lineEnd": 311,
+      "pageMarker": "PageV01P027",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في الأذان والإقامة ومايتعلق بها",
+      "lineStart": 312,
+      "lineEnd": 323,
+      "pageMarker": "PageV01P028",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في شروط صحة الصلاة: طهارة الحدث والخبث",
+      "lineStart": 324,
+      "lineEnd": 337,
+      "pageMarker": "PageV01P029",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في ستر العورة وصفة الساتر",
+      "lineStart": 338,
+      "lineEnd": 354,
+      "pageMarker": "PageV01P029",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في استقبال القبلة وما يتعلق به",
+      "lineStart": 355,
+      "lineEnd": 368,
+      "pageMarker": "PageV01P030",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في فرائض الصلاة وسننها ومندوباتها ومكروهاتها",
+      "lineStart": 369,
+      "lineEnd": 383,
+      "pageMarker": "PageV01P031",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "سنن ms013 الصلاة",
+      "lineStart": 384,
+      "lineEnd": 392,
+      "pageMarker": "PageV01P032",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مندوبات الصلاة",
+      "lineStart": 393,
+      "lineEnd": 407,
+      "pageMarker": "PageV01P032",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مكروهات الصلاة",
+      "lineStart": 408,
+      "lineEnd": 418,
+      "pageMarker": "PageV01P033",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في القيام وبدله ومراتبهما",
+      "lineStart": 419,
+      "lineEnd": 431,
+      "pageMarker": "PageV01P034",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في قضاء الفائتة مطلقا",
+      "lineStart": 432,
+      "lineEnd": 445,
+      "pageMarker": "PageV01P034",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في حكم سجود السهو وما يتعلق به",
+      "lineStart": 446,
+      "lineEnd": 499,
+      "pageMarker": "PageV01P035",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في سجود التلاوة",
+      "lineStart": 500,
+      "lineEnd": 515,
+      "pageMarker": "PageV01P038",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان صلاة النافلة وحكمها",
+      "lineStart": 516,
+      "lineEnd": 535,
+      "pageMarker": "PageV01P039",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في صلاة الجماعة وما يتصل بها من أحكام",
+      "lineStart": 536,
+      "lineEnd": 583,
+      "pageMarker": "PageV01P040",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام الإستخلاف",
+      "lineStart": 584,
+      "lineEnd": 597,
+      "pageMarker": "PageV01P042",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام صلاة السفر",
+      "lineStart": 598,
+      "lineEnd": 628,
+      "pageMarker": "PageV01P043",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في صلاة الجمعة",
+      "lineStart": 629,
+      "lineEnd": 629,
+      "pageMarker": null,
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "1-",
+      "lineStart": 630,
+      "lineEnd": 642,
+      "pageMarker": "PageV01P044",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "2-",
+      "lineStart": 643,
+      "lineEnd": 647,
+      "pageMarker": "PageV01P045",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مندوبات الجمعة",
+      "lineStart": 648,
+      "lineEnd": 658,
+      "pageMarker": "PageV01P045",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مسنونات الجمعة",
+      "lineStart": 659,
+      "lineEnd": 662,
+      "pageMarker": "PageV01P046",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "جائزات الجمعة",
+      "lineStart": 663,
+      "lineEnd": 667,
+      "pageMarker": "PageV01P046",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مكروهات الجمعة",
+      "lineStart": 668,
+      "lineEnd": 678,
+      "pageMarker": "PageV01P046",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في صلاة الخوف",
+      "lineStart": 679,
+      "lineEnd": 690,
+      "pageMarker": "PageV01P046",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في صلاة العيد",
+      "lineStart": 691,
+      "lineEnd": 707,
+      "pageMarker": "PageV01P047",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في حكم صلاة الكسوف والخسوف",
+      "lineStart": 708,
+      "lineEnd": 715,
+      "pageMarker": "PageV01P048",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في صلاة الاستسقاء",
+      "lineStart": 716,
+      "lineEnd": 723,
+      "pageMarker": "PageV01P048",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في صلاة الجنازة وما يتعلق بالميت",
+      "lineStart": 724,
+      "lineEnd": 795,
+      "pageMarker": "PageV01P049",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصلاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب أحكام الزكاة",
+      "lineStart": 796,
+      "lineEnd": 796,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الزكاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "زكاة الماشية",
+      "lineStart": 797,
+      "lineEnd": 832,
+      "pageMarker": "PageV01P053",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الزكاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "زكاة الحرث",
+      "lineStart": 833,
+      "lineEnd": 850,
+      "pageMarker": "PageV01P054",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الزكاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "زكاة النقود وما يتعلق بها",
+      "lineStart": 851,
+      "lineEnd": 871,
+      "pageMarker": "PageV01P055",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الزكاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "زكاة الدين",
+      "lineStart": 872,
+      "lineEnd": 884,
+      "pageMarker": "PageV01P056",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الزكاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "زكاة العروض",
+      "lineStart": 885,
+      "lineEnd": 914,
+      "pageMarker": "PageV01P057",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الزكاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "زكاة المعادن",
+      "lineStart": 915,
+      "lineEnd": 925,
+      "pageMarker": "PageV01P058",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الزكاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في مصرف الزكاة",
+      "lineStart": 926,
+      "lineEnd": 951,
+      "pageMarker": "PageV01P059",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الزكاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في زكاة الفطر",
+      "lineStart": 952,
+      "lineEnd": 962,
+      "pageMarker": "PageV01P060",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الزكاة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب أحكام الصيام",
+      "lineStart": 963,
+      "lineEnd": 1020,
+      "pageMarker": "PageV01P061",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الصيام",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في حكم الاعتكاف",
+      "lineStart": 1021,
+      "lineEnd": 1044,
+      "pageMarker": "PageV01P064",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الصيام",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام كتاب الحج والعمرة",
+      "lineStart": 1045,
+      "lineEnd": 1045,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الحج والعمرة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 1046,
+      "lineEnd": 1169,
+      "pageMarker": "PageV01P066",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الحج والعمرة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في محظورات الإحرام",
+      "lineStart": 1170,
+      "lineEnd": 1266,
+      "pageMarker": "PageV01P072",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الحج والعمرة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في ms049 موانع الحج والعمرة بعد الإحرام",
+      "lineStart": 1267,
+      "lineEnd": 1286,
+      "pageMarker": "PageV01P076",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الحج والعمرة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في الذكاة",
+      "lineStart": 1287,
+      "lineEnd": 1287,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الذبائح والأطعمة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 1288,
+      "lineEnd": 1324,
+      "pageMarker": "PageV01P078",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الذبائح والأطعمة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل فيما يباح من الأطعمة والأشربة",
+      "lineStart": 1325,
+      "lineEnd": 1333,
+      "pageMarker": "PageV01P080",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الذبائح والأطعمة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في حكم الاضحية والعقيقة",
+      "lineStart": 1334,
+      "lineEnd": 1362,
+      "pageMarker": "PageV01P080",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأضحية والعقيقة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في اليمين",
+      "lineStart": 1363,
+      "lineEnd": 1363,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأيمان والنذور والكفارات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 1364,
+      "lineEnd": 1452,
+      "pageMarker": "PageV01P082",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الأيمان والنذور والكفارات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في النذر ms057",
+      "lineStart": 1453,
+      "lineEnd": 1486,
+      "pageMarker": "PageV01P086",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأيمان والنذور والكفارات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الجهاد",
+      "lineStart": 1487,
+      "lineEnd": 1487,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الجهاد والسير",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 1488,
+      "lineEnd": 1572,
+      "pageMarker": "PageV01P088",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الجهاد والسير",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في الجزية وأحكامها",
+      "lineStart": 1573,
+      "lineEnd": 1600,
+      "pageMarker": "PageV01P092",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الجهاد والسير",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام المسابقة المعينة على الجهاد",
+      "lineStart": 1601,
+      "lineEnd": 1610,
+      "pageMarker": "PageV01P094",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الجهاد والسير",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في خصائص النبي صلى الله عليه وسلم",
+      "lineStart": 1611,
+      "lineEnd": 1620,
+      "pageMarker": "PageV01P095",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الخصائص والسيرة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام النكاح وما يتبعه",
+      "lineStart": 1621,
+      "lineEnd": 1621,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنكاح",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 1622,
+      "lineEnd": 1754,
+      "pageMarker": "PageV01P096",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنكاح",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في الخيار لأحد الزوجين",
+      "lineStart": 1755,
+      "lineEnd": 1788,
+      "pageMarker": "PageV01P102",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنكاح",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في خيار الأمة",
+      "lineStart": 1789,
+      "lineEnd": 1797,
+      "pageMarker": "PageV01P104",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنكاح",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في الصداق وأحكامه",
+      "lineStart": 1798,
+      "lineEnd": 1897,
+      "pageMarker": "PageV01P104",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنكاح",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان أحكام تنازع الزوجين",
+      "lineStart": 1898,
+      "lineEnd": 1922,
+      "pageMarker": "PageV01P109",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنكاح",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في الوليمة",
+      "lineStart": 1923,
+      "lineEnd": 1929,
+      "pageMarker": "PageV01P110",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنكاح",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان القسم للزوجات وما يناسبه",
+      "lineStart": 1930,
+      "lineEnd": 1955,
+      "pageMarker": "PageV01P110",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنكاح",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في الخلع وما يتعلق به",
+      "lineStart": 1956,
+      "lineEnd": 1956,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والطلاق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 1957,
+      "lineEnd": 2011,
+      "pageMarker": "PageV01P112",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والطلاق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أركان الطلاق",
+      "lineStart": 2012,
+      "lineEnd": 2123,
+      "pageMarker": "PageV01P114",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والطلاق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام الإستنابة على الطلاق وأنواعها",
+      "lineStart": 2124,
+      "lineEnd": 2152,
+      "pageMarker": "PageV01P120",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والطلاق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام الرجعة",
+      "lineStart": 2153,
+      "lineEnd": 2176,
+      "pageMarker": "PageV01P121",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والطلاق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في الإيلاء وما يتعلق به",
+      "lineStart": 2177,
+      "lineEnd": 2206,
+      "pageMarker": "PageV01P123",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والطلاق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في الظهار وأحكامه وما يتعلق به",
+      "lineStart": 2207,
+      "lineEnd": 2259,
+      "pageMarker": "PageV01P125",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والطلاق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام اللعان وما يتعلق به",
+      "lineStart": 2260,
+      "lineEnd": 2290,
+      "pageMarker": "PageV01P128",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والأنساب",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في العدة",
+      "lineStart": 2291,
+      "lineEnd": 2291,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والعدة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 2292,
+      "lineEnd": 2325,
+      "pageMarker": "PageV01P130",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والعدة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في مسائل زوجة المفقود",
+      "lineStart": 2326,
+      "lineEnd": 2364,
+      "pageMarker": "PageV01P131",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والعدة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام الاستبراء",
+      "lineStart": 2365,
+      "lineEnd": 2388,
+      "pageMarker": "PageV01P133",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والعدة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان أحكام تداخل العدة والاستبراء",
+      "lineStart": 2389,
+      "lineEnd": 2400,
+      "pageMarker": "PageV01P134",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والعدة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الرضاع",
+      "lineStart": 2401,
+      "lineEnd": 2417,
+      "pageMarker": "PageV01P135",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والرضاع",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في النفقة بالنكاح والملك والقرابة",
+      "lineStart": 2418,
+      "lineEnd": 2418,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنفقات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 2419,
+      "lineEnd": 2462,
+      "pageMarker": "PageV01P136",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنفقات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في النفقة الرقيق والدابة والقريب وخادمه و",
+      "lineStart": 2463,
+      "lineEnd": 2463,
+      "pageMarker": null,
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنفقات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "الحضانة",
+      "lineStart": 2464,
+      "lineEnd": 2479,
+      "pageMarker": "PageV01P138",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنفقات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "الحضانة",
+      "lineStart": 2480,
+      "lineEnd": 2498,
+      "pageMarker": "PageV01P139",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الأسرة والنفقات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "القسم الثاني: في المعاملات",
+      "lineStart": 2499,
+      "lineEnd": 2499,
+      "pageMarker": null,
+      "kind": "قسم",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام: البيع شروط الصحة واللزوم",
+      "lineStart": 2500,
+      "lineEnd": 2500,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 2501,
+      "lineEnd": 2508,
+      "pageMarker": "PageV01P143",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "شروط الجواز (تتعلق بالبائع)",
+      "lineStart": 2509,
+      "lineEnd": 2518,
+      "pageMarker": "PageV01P143",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "شروط المشتري",
+      "lineStart": 2519,
+      "lineEnd": 2540,
+      "pageMarker": "PageV01P143",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "شروط الجزاف",
+      "lineStart": 2541,
+      "lineEnd": 2548,
+      "pageMarker": "PageV01P144",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "ما يجوز في الجزاف",
+      "lineStart": 2549,
+      "lineEnd": 2557,
+      "pageMarker": "PageV01P145",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "موانع البيع",
+      "lineStart": 2558,
+      "lineEnd": 2593,
+      "pageMarker": "PageV01P145",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان ما يحرم فيه ربا الفضل والنساء من الطعام ومتعلقاته",
+      "lineStart": 2594,
+      "lineEnd": 2650,
+      "pageMarker": "PageV01P147",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيع الآجال وأحكامه",
+      "lineStart": 2651,
+      "lineEnd": 2673,
+      "pageMarker": "PageV01P150",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان العينة وأحكامه",
+      "lineStart": 2674,
+      "lineEnd": 2686,
+      "pageMarker": "PageV01P151",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في البيع بشرط الخيار",
+      "lineStart": 2687,
+      "lineEnd": 2701,
+      "pageMarker": "PageV01P152",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "موانع شرط الخيار",
+      "lineStart": 2702,
+      "lineEnd": 2715,
+      "pageMarker": "PageV01P153",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "شروط بيع الاختيار (التروي)",
+      "lineStart": 2716,
+      "lineEnd": 2721,
+      "pageMarker": "PageV01P153",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "خيار العيب (أي رد البيع)",
+      "lineStart": 2722,
+      "lineEnd": 2756,
+      "pageMarker": "PageV01P154",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "أحكام التدليس",
+      "lineStart": 2757,
+      "lineEnd": 2766,
+      "pageMarker": "PageV01P155",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "التنازع أسباب رد المبيع",
+      "lineStart": 2767,
+      "lineEnd": 2780,
+      "pageMarker": "PageV01P156",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فيما اختلف فيه (أي المشهور) عدم الرد به",
+      "lineStart": 2781,
+      "lineEnd": 2795,
+      "pageMarker": "PageV01P156",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "ضمان الصحيح والفاسد من البيع",
+      "lineStart": 2796,
+      "lineEnd": 2810,
+      "pageMarker": "PageV01P157",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "ما يحترز في قيد البيع",
+      "lineStart": 2811,
+      "lineEnd": 2821,
+      "pageMarker": "PageV01P158",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام المرابحة",
+      "lineStart": 2822,
+      "lineEnd": 2840,
+      "pageMarker": "PageV01P158",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان ما يتناوله البيع وما لا يتناوله",
+      "lineStart": 2841,
+      "lineEnd": 2874,
+      "pageMarker": "PageV01P159",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام اختلاف المتبايعين",
+      "lineStart": 2875,
+      "lineEnd": 2889,
+      "pageMarker": "PageV01P161",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام السلم",
+      "lineStart": 2890,
+      "lineEnd": 2890,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 2891,
+      "lineEnd": 2951,
+      "pageMarker": "PageV01P162",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان أحكام القرض ومتعلقاته",
+      "lineStart": 2952,
+      "lineEnd": 2961,
+      "pageMarker": "PageV01P164",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل ms119 في بيان المقاصة",
+      "lineStart": 2962,
+      "lineEnd": 2970,
+      "pageMarker": "PageV01P165",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الرهن",
+      "lineStart": 2971,
+      "lineEnd": 3028,
+      "pageMarker": "PageV01P166",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات المالية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام إحاطة الدين بمال المدين والتفليس",
+      "lineStart": 3029,
+      "lineEnd": 3085,
+      "pageMarker": "PageV01P169",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الديون والإفلاس",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أسباب الحجر1 وأحكامه ومتعلقاته",
+      "lineStart": 3086,
+      "lineEnd": 3119,
+      "pageMarker": "PageV01P172",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الحجر وأهلية التصرف",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام أقسام الصلح",
+      "lineStart": 3120,
+      "lineEnd": 3147,
+      "pageMarker": "PageV01P174",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات والصلح",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان شروط الحوالة ومتعلقاتها",
+      "lineStart": 3148,
+      "lineEnd": 3157,
+      "pageMarker": "PageV01P175",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات والحوالة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان الضمان وأقسامه",
+      "lineStart": 3158,
+      "lineEnd": 3194,
+      "pageMarker": "PageV01P176",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات والضمان",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان حقيقة الشركة وأقسامها وأحكامها",
+      "lineStart": 3195,
+      "lineEnd": 3195,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الشركات والقراض",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 3196,
+      "lineEnd": 3252,
+      "pageMarker": "PageV01P178",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الشركات والقراض",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان أحكام الشركة في الزرع",
+      "lineStart": 3253,
+      "lineEnd": 3262,
+      "pageMarker": "PageV01P180",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الشركات والقراض",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الوكالة",
+      "lineStart": 3263,
+      "lineEnd": 3310,
+      "pageMarker": "PageV01P181",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات والوكالة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام الإقرار",
+      "lineStart": 3311,
+      "lineEnd": 3311,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الإقرار والحقوق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 3312,
+      "lineEnd": 3349,
+      "pageMarker": "PageV01P184",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الإقرار والحقوق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان أحكام الاستلحاق1 (الإقرار بالنسب)",
+      "lineStart": 3350,
+      "lineEnd": 3369,
+      "pageMarker": "PageV01P185",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الإقرار والحقوق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام الوديعة ومتعلقاتها",
+      "lineStart": 3370,
+      "lineEnd": 3400,
+      "pageMarker": "PageV01P187",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأمانات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام العارية",
+      "lineStart": 3401,
+      "lineEnd": 3419,
+      "pageMarker": "PageV01P189",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الأمانات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان حقيقة الغصب وأحكامه وما يتعلق به",
+      "lineStart": 3420,
+      "lineEnd": 3420,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الغصب والإتلاف",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 3421,
+      "lineEnd": 3458,
+      "pageMarker": "PageV01P190",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الغصب والإتلاف",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان أحكام الإستحقاق",
+      "lineStart": 3459,
+      "lineEnd": 3483,
+      "pageMarker": "PageV01P191",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الغصب والإتلاف",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في حقيقة الشفعة1 وأحكامها",
+      "lineStart": 3484,
+      "lineEnd": 3532,
+      "pageMarker": "PageV01P193",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الشفعة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام القسمة ومتعلقاتها",
+      "lineStart": 3533,
+      "lineEnd": 3571,
+      "pageMarker": "PageV01P196",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "القسمة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام القراض",
+      "lineStart": 3572,
+      "lineEnd": 3619,
+      "pageMarker": "PageV01P198",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الشركات والقراض",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام المساقاة",
+      "lineStart": 3620,
+      "lineEnd": 3645,
+      "pageMarker": "PageV01P201",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات الزراعية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام المغارسة",
+      "lineStart": 3646,
+      "lineEnd": 3666,
+      "pageMarker": "PageV01P203",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "المعاملات الزراعية",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الإجارة والكراء",
+      "lineStart": 3667,
+      "lineEnd": 3667,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الإجارة والكراء",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 3668,
+      "lineEnd": 3723,
+      "pageMarker": "PageV01P204",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "الإجارة والكراء",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام كراء الدواب",
+      "lineStart": 3724,
+      "lineEnd": 3742,
+      "pageMarker": "PageV01P206",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الإجارة والكراء",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في أحكام كراء الحمام والدار والأرض وما يناسبها",
+      "lineStart": 3743,
+      "lineEnd": 3783,
+      "pageMarker": "PageV01P207",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "الإجارة والكراء",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الجعل وما يتعلق به",
+      "lineStart": 3784,
+      "lineEnd": 3792,
+      "pageMarker": "PageV01P210",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الجعل",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان إحياء الموات",
+      "lineStart": 3793,
+      "lineEnd": 3815,
+      "pageMarker": "PageV01P211",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "إحياء الموات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام الوقف",
+      "lineStart": 3816,
+      "lineEnd": 3858,
+      "pageMarker": "PageV01P212",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الوقف",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الهبة ومتعلقاتها",
+      "lineStart": 3859,
+      "lineEnd": 3893,
+      "pageMarker": "PageV01P214",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الهبة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في اللقطة والضالة والآبق واللقيط",
+      "lineStart": 3894,
+      "lineEnd": 3928,
+      "pageMarker": "PageV01P216",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "اللقطة واللقيط",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في شروط القضاء وأحكامه",
+      "lineStart": 3929,
+      "lineEnd": 3998,
+      "pageMarker": "PageV01P218",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "القضاء",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الشهادة",
+      "lineStart": 3999,
+      "lineEnd": 4143,
+      "pageMarker": "PageV01P222",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الشهادات",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام الدماء والقصاص وما يتعلق بذلك",
+      "lineStart": 4144,
+      "lineEnd": 4289,
+      "pageMarker": "PageV01P229",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الجنايات والقصاص",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان حد الباغية وأحكامها",
+      "lineStart": 4290,
+      "lineEnd": 4297,
+      "pageMarker": "PageV01P237",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "البغي",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان حقيقة الردة وأحكامها",
+      "lineStart": 4298,
+      "lineEnd": 4333,
+      "pageMarker": "PageV01P238",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الردة",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في حد الزنا ومتعلقاته",
+      "lineStart": 4334,
+      "lineEnd": 4359,
+      "pageMarker": "PageV01P240",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الحدود",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام القذف",
+      "lineStart": 4360,
+      "lineEnd": 4375,
+      "pageMarker": "PageV01P242",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الحدود",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في أحكام السرقة وما يتعلق بها",
+      "lineStart": 4376,
+      "lineEnd": 4408,
+      "pageMarker": "PageV01P243",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الحدود",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان حقيقة المحارب وأحكامه",
+      "lineStart": 4409,
+      "lineEnd": 4420,
+      "pageMarker": "PageV01P245",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الحدود",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان حد شارب الخمر",
+      "lineStart": 4421,
+      "lineEnd": 4436,
+      "pageMarker": "PageV01P246",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الحدود",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام الإعتاق ومتعلقاته",
+      "lineStart": 4437,
+      "lineEnd": 4483,
+      "pageMarker": "PageV01P247",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "العتق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان حقيقة التدبير وأحكامه",
+      "lineStart": 4484,
+      "lineEnd": 4502,
+      "pageMarker": "PageV01P250",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "العتق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام الكتابة والمكاتب",
+      "lineStart": 4503,
+      "lineEnd": 4546,
+      "pageMarker": "PageV01P251",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "العتق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام أم الولد",
+      "lineStart": 4547,
+      "lineEnd": 4547,
+      "pageMarker": null,
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "العتق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "مدخل",
+      "lineStart": 4548,
+      "lineEnd": 4565,
+      "pageMarker": "PageV01P254",
+      "kind": "عنوان فرعي",
+      "status": "imported-unreviewed",
+      "domain": "العتق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "فصل في بيان أحكام الولاء",
+      "lineStart": 4566,
+      "lineEnd": 4580,
+      "pageMarker": "PageV01P254",
+      "kind": "فصل",
+      "status": "imported-unreviewed",
+      "domain": "العتق",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان أحكام الوصية",
+      "lineStart": 4581,
+      "lineEnd": 4654,
+      "pageMarker": "PageV01P256",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الوصايا",
+      "classificationStatus": "automatic-pending-review"
+    },
+    {
+      "title": "باب في بيان الفرائض",
+      "lineStart": 4655,
+      "lineEnd": 4738,
+      "pageMarker": "PageV01P260",
+      "kind": "باب",
+      "status": "imported-unreviewed",
+      "domain": "الفرائض والمواريث",
+      "classificationStatus": "automatic-pending-review"
+    }
+  ],
+  "domainSummary": [
+    {
+      "domain": "مقدمة ومقدمات",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "العبادات",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الطهارة",
+      "sections": 14,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الصلاة",
+      "sections": 30,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الزكاة",
+      "sections": 9,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الصيام",
+      "sections": 2,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الحج والعمرة",
+      "sections": 4,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الذبائح والأطعمة",
+      "sections": 3,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الأضحية والعقيقة",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الأيمان والنذور والكفارات",
+      "sections": 3,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الجهاد والسير",
+      "sections": 4,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الخصائص والسيرة",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الأسرة والنكاح",
+      "sections": 8,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الأسرة والطلاق",
+      "sections": 7,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الأسرة والأنساب",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الأسرة والعدة",
+      "sections": 5,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الأسرة والرضاع",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الأسرة والنفقات",
+      "sections": 5,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "المعاملات المالية",
+      "sections": 28,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الديون والإفلاس",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الحجر وأهلية التصرف",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "المعاملات والصلح",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "المعاملات والحوالة",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "المعاملات والضمان",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الشركات والقراض",
+      "sections": 4,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "المعاملات والوكالة",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الإقرار والحقوق",
+      "sections": 3,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الأمانات",
+      "sections": 2,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الغصب والإتلاف",
+      "sections": 3,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الشفعة",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "القسمة",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "المعاملات الزراعية",
+      "sections": 2,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الإجارة والكراء",
+      "sections": 4,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الجعل",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "إحياء الموات",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الوقف",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الهبة",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "اللقطة واللقيط",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "القضاء",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الشهادات",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الجنايات والقصاص",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "البغي",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الردة",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الحدود",
+      "sections": 5,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "العتق",
+      "sections": 6,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الوصايا",
+      "sections": 1,
+      "reviewStatus": "pending"
+    },
+    {
+      "domain": "الفرائض والمواريث",
+      "sections": 1,
+      "reviewStatus": "pending"
+    }
+  ],
+  "extractionStatus": "full-text imported; structural index and provisional subject mapping generated; no legal review"
+}

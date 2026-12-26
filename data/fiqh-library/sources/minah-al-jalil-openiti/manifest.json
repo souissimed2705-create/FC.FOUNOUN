@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "work": "منح الجليل شرح على مختصر سيد خليل",
+  "author": "محمد بن أحمد عليش (ت 1299هـ)",
+  "source": "OpenITI",
+  "openitiUri": "1299MuhammadCulayshMaliki.MinahJalil",
+  "version": "JK007132-ara1",
+  "sourceRepository": "https://github.com/OpenITI/1300AH",
+  "sourceCommit": "56531a03bedb2603f5fec0eae1651a112d051620",
+  "sourceBlobSha": "3951f3752864b219d5b46361af3d67048a11e2f7",
+  "sourceCharacters": 7439205,
+  "chunkCount": 19,
+  "chunkSize": 400000,
+  "chunkOrder": "part-01.txt through part-19.txt",
+  "license": "CC BY-NC-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "status": "full-text-imported-in-19-ordered-parts; 4919 page markers indexed; candidate topic locators generated",
+  "reviewStatus": "pending",
+  "notes": "Full OpenITI witness is stored in 19 ordered parts. The index contains 4,919 PageV locators across 9 volumes and candidate keyword hits for major fiqh topics. Candidate hits are not confirmed chapter boundaries or verified printed-page citations. OpenITI Clean metadata says paratext was removed in 2023.",
+  "indexPath": "public/fiqh-library/minah-al-jalil/index.json"
+}

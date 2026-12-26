@@ -1,0 +1,79 @@
+name: Ask in Din contract tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "data/fiqh-library/candidates/**"
+      - "data/fiqh-library/domain-coverage.json"
+      - "data/fiqh-library/catalog.json"
+      - "data/fiqh-library/extraction-plan.json"
+      - "public/fiqh-library/verified-passages.json"
+      - "scripts/validate-fiqh-candidates.mjs"
+      - "data/fiqh-library/catalog.json"
+      - "data/fiqh-library/extraction-plan.json"
+      - "public/fiqh-library/verified-passages.json"
+      - "functions/api/answer-contract.ts"
+      - "functions/api/answer-contract.test.ts"
+      - "functions/api/ask.ts"
+      - "components/AskInDin.tsx"
+      - "App.tsx"
+      - "functions/api/ask.test.ts"
+      - "functions/api/arabic-search.ts"
+      - "functions/api/arabic-search.test.ts"
+      - "functions/api/library-search.ts"
+      - "functions/api/library-search.test.ts"
+      - "scripts/build-fiqh-search-index.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/ask-in-din-tests.yml"
+  push:
+    branches:
+      - "rebrand/zad-islamic-learning"
+    paths:
+      - "data/fiqh-library/candidates/**"
+      - "data/fiqh-library/domain-coverage.json"
+      - "data/fiqh-library/catalog.json"
+      - "data/fiqh-library/extraction-plan.json"
+      - "public/fiqh-library/verified-passages.json"
+      - "scripts/validate-fiqh-candidates.mjs"
+      - "data/fiqh-library/catalog.json"
+      - "data/fiqh-library/extraction-plan.json"
+      - "public/fiqh-library/verified-passages.json"
+      - "functions/api/answer-contract.ts"
+      - "functions/api/answer-contract.test.ts"
+      - "functions/api/ask.ts"
+      - "components/AskInDin.tsx"
+      - "App.tsx"
+      - "functions/api/ask.test.ts"
+      - "functions/api/arabic-search.ts"
+      - "functions/api/arabic-search.test.ts"
+      - "functions/api/library-search.ts"
+      - "functions/api/library-search.test.ts"
+      - "scripts/build-fiqh-search-index.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/ask-in-din-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  answer-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.12.0
+          cache: npm
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Validate fiqh candidate library
+        run: node scripts/validate-fiqh-candidates.mjs
+      - name: Test answer contract
+        run: npm run test:ask
+      - name: Build application
+        run: npm run build

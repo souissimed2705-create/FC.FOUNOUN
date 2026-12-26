@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "status": "full-text-imported; structural index created; page and legal review pending",
+  "attribution": {
+    "work": "مختصر خليل",
+    "author": "خليل بن إسحاق الجندي",
+    "digitalSource": "OpenITI, derived from al-Maktaba al-Shamela, book no. 11355",
+    "openitiUri": "0767.KhalilIbnIshaq.MukhtasarKhalil",
+    "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "conditions": "Non-commercial use, attribution, and share-alike for adapted material.",
+    "openitiRepository": "https://github.com/OpenITI/0775AH",
+    "openitiCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+    "openitiTextPath": "data/0767KhalilIbnIshaq/0767KhalilIbnIshaq.MukhtasarKhalil/0767KhalilIbnIshaq.MukhtasarKhalil.Shamela0011355-ara1",
+    "openitiTextUrl": "https://raw.githubusercontent.com/OpenITI/0775AH/6abbc68e11b268171fdcd86b571ee6e262edce4c/data/0767KhalilIbnIshaq/0767KhalilIbnIshaq.MukhtasarKhalil/0767KhalilIbnIshaq.MukhtasarKhalil.Shamela0011355-ara1",
+    "textLengthWords": 58725,
+    "textLengthCharacters": 237362,
+    "metadataFileUrl": "https://github.com/OpenITI/0775AH/blob/6abbc68e11b268171fdcd86b571ee6e262edce4c/data/0767KhalilIbnIshaq/0767KhalilIbnIshaq.MukhtasarKhalil/0767KhalilIbnIshaq.MukhtasarKhalil.Shamela0011355-ara1.yml"
+  },
+  "sections": [
+    {
+      "id": "khalil-ghusl",
+      "title": "فصل في أحكام الغسل",
+      "domain": "الطهارة",
+      "sourceUrl": "https://babelmadina.com/livre/s_fkhalil/13",
+      "printedLocator": "ص 22–23 في الشاهد الرقمي",
+      "indexUrl": "https://babelmadina.com/livre/s_fkhalil",
+      "status": "located; exact page and heading checked; awaiting cross-check with Minah al-Jalil"
+    }
+  ],
+  "note": "The full licensed OpenITI witness is now stored in the repository with a separate attribution/license file. Structural heading index is generated from OpenITI markers; all entries remain unreviewed and their technical line ranges/PageV markers must not be mistaken for printed page citations.",
+  "indexPath": "data/fiqh-library/sources/khalil-openiti-index.json",
+  "sourcePath": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+  "extractionSummary": {
+    "characters": 315286,
+    "sourceLines": 4738,
+    "headingMarkers": 177,
+    "babMarkers": 60,
+    "fasilMarkers": 65,
+    "subheadings": 50,
+    "reviewStatus": "unreviewed"
+  }
+}

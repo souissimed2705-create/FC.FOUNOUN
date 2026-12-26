@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "topic": "الطهارة / الغسل",
+  "status": "candidate-only-not-ready-for-public-answering",
+  "approvedSources": [
+    {
+      "work": "مختصر خليل",
+      "author": "خليل بن إسحاق الجندي",
+      "layer": "matn"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "author": "محمد بن أحمد عليش",
+      "layer": "commentary"
+    }
+  ],
+  "candidateFile": "data/fiqh-library/candidates/ghusl-passages.json",
+  "crosswalkFile": "data/fiqh-library/candidates/ghusl-source-crosswalk.json",
+  "retrievalPolicy": "لا تستخدم إلا نصوص مختصر خليل ومنح الجليل. مختصر خليل أصل تحرير الحكم ورتبته، ومنح الجليل لشرح عباراته وقيوده. لا تستعمل أي كتاب ثالث مصدراً لإجابة الأيقونة.",
+  "coverage": [
+    "موجبات الغسل وخروج المني",
+    "مغيب الحشفة",
+    "الحيض والنفاس والاستحاضة",
+    "واجبات الغسل: النية والموالاة وتخليل الشعر والدلك",
+    "سنن الغسل ومندوباته"
+  ],
+  "notices": [
+    "كل المقاطع في ملف المرشحات pending ولم يعتمد أي منها علمياً.",
+    "علامات PageV مواضع رقمية في شاهد OpenITI وليست إثباتاً مستقلاً لرقم الصفحة المطبوعة.",
+    "لا يُحوّل أي مقطع إلى verified إلا بعد مطابقة النص والسياق والنسبة والرتبة الفقهية ومراجعة بشرية مختصة.",
+    "لا يُستخدم هذا الملف أو المرشحات لإصدار أجوبة عامة ما دامت حالة المكتبة not-ready."
+  ],
+  "lastAudited": "2026-12-21",
+  "candidateCount": 8,
+  "pageCrossChecks": [
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 120,
+      "digitalLocator": "PageV01P118–PageV01P119",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 121,
+      "digitalLocator": "PageV01P118",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 122,
+      "digitalLocator": "PageV01P120",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 123,
+      "digitalLocator": "PageV01P122",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": 128,
+      "digitalLocator": "PageV01P127",
+      "status": "cross-checked against Islamweb text witness; passage pending scholarly approval"
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "volume": 1,
+      "printedPage": null,
+      "digitalLocator": "PageV01P124–PageV01P125",
+      "status": "digital locator only; printed page not independently checked"
+    }
+  ]
+}

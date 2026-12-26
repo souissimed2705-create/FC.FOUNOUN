@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 2,
+  "purpose": "Registry and coverage plan for a comprehensive Maliki fiqh retrieval library. A listed topic is a target for extraction, not evidence that its text has already been ingested or reviewed.",
+  "policy": {
+    "school": "Maliki",
+    "primaryText": "مختصر خليل",
+    "primaryCommentary": "منح الجليل شرح مختصر خليل",
+    "teachingReference": null,
+    "answerRule": "لا تجب وظيفة اسأل في دينك إلا من مقاطع موثقة من مختصر خليل ومنح الجليل وحدهما. مختصر خليل أصل تحرير الحكم ورتبته، ومنح الجليل لشرح المتن وقيوده. إذا نقص الدليل أو تعذر توثيق النص والموضع فالواجب الامتناع، ولا يستعمل أي مصدر ثالث أو معرفة عامة لإكمال النقص.",
+    "citationRule": "Every substantive legal conclusion must identify the exact source work and author, the digital witness/edition, and volume/page/section or chapter locator when verifiable. Distinguish Khalil's matn from Aliish's commentary. Never invent quotations, page numbers, or attributions.",
+    "conflictRule": "يحرر الحكم ورتبته من مختصر خليل، ويستعمل منح الجليل لشرح المتن وقيوده ونقول الخلاف. لا ينسب كلام عليش أو نقوله إلى خليل، ولا يحسم التعارض دون مراجعة علمية.",
+    "otherSchools": "Do not present rulings from other madhhabs as Maliki rulings.",
+    "licenseGuard": "شاهد OpenITI لمختصر خليل وشاهد OpenITI لمنح الجليل لكل منهما ترخيص مستقل CC BY-NC-SA 4.0؛ يلزم التوثيق وعدم الاستعمال التجاري ومشاركة الاشتقاقات بالترخيص نفسه. هذا لا يرخص طبعات أو شواهد أخرى."
+  },
+  "sources": [
+    {
+      "id": "mukhtasar-khalil-matn-separate-layer",
+      "work": "مختصر خليل (المتن)",
+      "author": "خليل بن إسحاق الجندي",
+      "role": "primary-matn-layer",
+      "digitalWitness": "المكتبة الشاملة، ضمن النسخة الرقمية التي تجمع المتن بشرح منح الجليل",
+      "url": "https://shamela.org/pdf/e72c1689925a8bca88ac1fb6957ad3c5",
+      "ingestionStatus": "source-located; independent matn segmentation and full chapter extraction not yet completed",
+      "notes": "This is a logical separate layer for Khalil's matn, not a claim that a separate standalone digital file has been verified. Extract the exact matn wording and preserve boundaries from Aliish's commentary; verify against the printed edition or another reliable witness before production."
+    },
+    {
+      "id": "mukhtasar-khalil-minah-al-jalil-shamela",
+      "work": "مختصر خليل مع شرح منح الجليل",
+      "authors": [
+        "خليل بن إسحاق الجندي",
+        "محمد بن أحمد عليش"
+      ],
+      "role": "primary",
+      "digitalWitness": "المكتبة الشاملة",
+      "url": "https://shamela.org/pdf/e72c1689925a8bca88ac1fb6957ad3c5",
+      "verifiedMetadata": {
+        "commentaryAuthor": "محمد بن أحمد عليش",
+        "commentaryDeath": "1299 هـ",
+        "digitalBookId": "21614",
+        "pdfPages": 2777,
+        "ghuslSection": "فصل في موجبات الغسل وواجباته وسننه ومندوباته وما يناسبها",
+        "ghuslSectionPdfPage": 77,
+        "ghuslPrintedPageStart": 120
+      },
+      "ingestionStatus": "source-located; full-text extraction and page-level verification pending",
+      "notes": "The digital witness presents Mukhtasar Khalil with the commentary. Verify the matn/commentary boundary and the printed pagination before citing individual legal claims. A browsable text witness is also available on Islamweb; the opening passage begins at printed page 120. Cross-check its text against the Shamela PDF before finalizing extracted passages. The chapter index exposes a contiguous range of 42 entries (248–289); individual entries must be fetched and reconciled against the Shamela witness, including the matn/commentary distinction and page references.",
+      "textWitness": "إسلام ويب، المكتبة الإسلامية",
+      "textUrl": "https://www.islamweb.net/ar/library/content/24/248/",
+      "sectionIndexRange": {
+        "from": 248,
+        "to": 289
+      }
+    },
+    {
+      "id": "mukhtasar-khalil-openiti-0767",
+      "work": "مختصر خليل",
+      "author": "خليل بن إسحاق الجندي",
+      "role": "primary-matn-layer",
+      "digitalWitness": "مشروع OpenITI، النص منقول عن المكتبة الشاملة رقم 11355",
+      "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م",
+      "url": "https://babelmadina.com/livre/s_fkhalil",
+      "sourceProject": "https://openiti.org",
+      "license": {
+        "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+        "code": "CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "conditions": [
+          "نسبة المصدر والمشروع والطبعة",
+          "عدم الاستعمال التجاري",
+          "مشاركة المشتقات بالترخيص نفسه"
+        ]
+      },
+      "verifiedMetadata": {
+        "texts": 234,
+        "chapters": 176,
+        "printedPages": 272,
+        "sourceId": "0767.KhalilIbnIshaq.MukhtasarKhalil"
+      },
+      "ingestionStatus": "full-text-imported; 177 structural sections indexed; provisional domain mapping added; legal review pending",
+      "notes": "Imported the complete 315,286-character OpenITI witness under CC BY-NC-SA 4.0 with attribution. 177 structural headings (60 باب, 65 فصل, 50 other headings) were segmented into a public static corpus and mapped provisionally to 47 subject labels. Every segment remains pending review; the automatic subject labels and technical PageV/line locators are not legal verification or printed-page citations. This license applies only to the OpenITI Khalil witness.",
+      "repositoryPath": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+      "indexPath": "data/fiqh-library/sources/khalil-openiti-index.json",
+      "sourceCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+      "importedAt": "2026-12-21",
+      "publicIndexedPath": "public/fiqh-library/khalil-sections.json",
+      "crosswalkPath": "data/fiqh-library/source-crosswalk.json"
+    },
+    {
+      "id": "minah-al-jalil-openiti-1299",
+      "work": "منح الجليل شرح مختصر خليل",
+      "author": "محمد بن أحمد عليش المالكي",
+      "role": "primary-commentary",
+      "digitalWitness": "OpenITI, version JK007132-ara1",
+      "edition": "دار الفكر، بيروت، 1409هـ/1989م، 9 مجلدات",
+      "sourceProject": "https://openiti.org",
+      "repository": "https://github.com/OpenITI/1300AH",
+      "openitiUri": "1299MuhammadCulayshMaliki.MinahJalil",
+      "sourcePath": "data/fiqh-library/sources/minah-al-jalil-openiti/",
+      "indexPath": "public/fiqh-library/minah-al-jalil/index.json",
+      "sourceCommit": "56531a03bedb2603f5fec0eae1651a112d051620",
+      "sourceCharacters": 7439205,
+      "sourceWords": 1449946,
+      "pageMarkers": 4919,
+      "headingMarkers": 0,
+      "license": {
+        "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+        "code": "CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "ingestionStatus": "full text publicly imported in 19 ordered parts; 4919 digital page markers indexed; legal review pending",
+      "notes": "The source is the OpenITI cleaned witness, not the Islamweb/Shamela transcription. It is the commentary layer and must remain distinct from Khalil's matn. Candidate topic hits and PageV markers require manual review against the printed edition before citation. OpenITI license CC BY-NC-SA 4.0 applies to this witness. The full text parts, LICENSE.md, manifest.json, and page index are present in public/fiqh-library/minah-al-jalil/.",
+      "publicIndexPath": "public/fiqh-library/minah-al-jalil/index.json",
+      "repositoryPath": "data/fiqh-library/sources/minah-al-jalil-openiti/",
+      "publicPath": "public/fiqh-library/minah-al-jalil/",
+      "publicTextPath": "public/fiqh-library/minah-al-jalil/part-01.txt … part-19.txt"
+    }
+  ],
+  "researchExpansion": {
+    "status": "source-discovery-only; runtime-not-enabled",
+    "purpose": "توسيع مكتبة البحث لتشمل مراجع مالكية معتبرة أخرى، مع بقاء الجواب الحالي محصوراً في النصوص المفهرسة فعلياً حتى يتم إدخال كل مصدر والتحقق من نصه ومواضعه وحقوق استخدامه.",
+    "targetAnswerPolicy": {
+      "school": "Maliki",
+      "scope": "فقه المذهب المالكي في العبادات والمعاملات والأسرة والقضاء وسائر الأبواب الفقهية",
+      "sourceRule": "يجوز البحث في أكثر من مرجع مالكي موثوق، ولا يجوز اعتماد مصدر لمجرد ظهوره في نتائج البحث. يجب توثيق المؤلف والكتاب والنسخة الرقمية والموضع، وبيان وظيفة المصدر ورتبته، وعدم نسبة قول الشارح إلى المتن أو قول بعض المالكية إلى المذهب كله.",
+      "conflictRule": "يبدأ الترجيح بتحديد المعتمد في المذهب بحسب الباب والمرحلة العلمية للمصدر، ويُستفاد من شروح المختصرات والحواشي في تحرير القيود والنقول، ومن المدونات والمصنفات المبكرة في تتبع الروايات والأصول. إذا لم يمكن تحرير المعتمد أو ظهر خلاف مؤثر، يذكر الخلاف ولا يصطنع اتفاقاً.",
+      "comparativeWorksRule": "المصنفات المقارنة مثل بداية المجتهد لا تستخدم لإسناد قول غير مالكي إلى المذهب؛ تستعمل فقط لتمييز الأقوال ونسبة القول المالكي بدقة مع التصريح بالمقارنة.",
+      "citationRule": "كل مرجع يظهر للمستخدم يجب أن يكون قد استُخدم فعلاً في بناء الجواب، مع اسم الكتاب والمؤلف والجزء والصفحة أو الباب/الموضع الرقمي، وبيان النسخة عند توفرها. لا تُختلق أرقام الصفحات أو الروابط.",
+      "runtimeGate": "هذه السياسة هدف معماري وليست تفعيلًا فورياً. لا يدخل أي مصدر في البحث الحي قبل استيراد نصه أو توفير بحث موثوق فيه، والتحقق من سلامة النص والمواضع، وفحص حقوق النسخة، وإضافة اختبارات استرجاع واستشهاد وامتناع."
+    },
+    "candidateSources": [
+      {
+        "id": "mudawwana",
+        "work": "المدونة",
+        "author": "سحنون بن سعيد التنوخي، عن ابن القاسم عن مالك",
+        "role": "روايات المذهب وأصول مسائل الفروع",
+        "catalogUrl": "https://thahabi.org/book/118",
+        "catalogEvidence": "سجل فهرسة يصف الكتاب بأنه فقه مالكي، ويذكر طبعة دار الكتب العلمية 1415هـ/1994م وأربعة أجزاء.",
+        "verificationStatus": "bibliographic-metadata-only",
+        "ingestionStatus": "not-ingested",
+        "notes": "يلزم التحقق من ضبط الروايات ونسبة كل قول إلى ناقله، ومن حقوق النسخة الرقمية والطبعة قبل الإدخال."
+      },
+      {
+        "id": "mawahib-al-jalil",
+        "work": "مواهب الجليل في شرح مختصر خليل",
+        "author": "محمد بن محمد الحطاب الرعيني",
+        "role": "شرح معتمد مهم لتحرير مسائل مختصر خليل ونقول المذهب",
+        "catalogUrl": "https://thahabi.org/book/114",
+        "catalogEvidence": "سجل فهرسة يذكر المؤلف والناشر وطبعة دار الفكر وعدد الأجزاء.",
+        "verificationStatus": "bibliographic-metadata-only",
+        "ingestionStatus": "not-ingested",
+        "notes": "يُفصل نص خليل عن شرح الحطاب ونقولاته، ولا تُنسب اختيارات الشارح إلى خليل."
+      },
+      {
+        "id": "al-taj-wa-al-iklil",
+        "work": "التاج والإكليل لمختصر خليل",
+        "author": "محمد بن يوسف المواق",
+        "role": "شرح ونقول فقهية على مختصر خليل",
+        "catalogUrl": "https://thahabi.org/book/9534",
+        "catalogEvidence": "سجل فهرسة يذكر المؤلف والناشر ودار الفكر وعدد الأجزاء.",
+        "verificationStatus": "bibliographic-metadata-only",
+        "ingestionStatus": "not-ingested",
+        "notes": "يلزم تمييز كلام المواق عن النص المنقول عن غيره، وتوثيق الجزء والصفحة من نسخة محددة."
+      },
+      {
+        "id": "kharshi-commentary",
+        "work": "شرح مختصر خليل للخرشي",
+        "author": "محمد بن عبد الله الخرشي",
+        "role": "شرح للمختصر وتحرير لمسائله",
+        "catalogUrl": "https://thahabi.org/book/5",
+        "catalogEvidence": "سجل فهرسة يذكر المؤلف ودار الفكر وثمانية أجزاء، ويذكر وجود حاشية العدوي على الهامش.",
+        "verificationStatus": "bibliographic-metadata-only",
+        "ingestionStatus": "not-ingested",
+        "notes": "يجب فصل شرح الخرشي عن حاشية العدوي المطبوعين معاً."
+      },
+      {
+        "id": "dardir-dasuqi",
+        "work": "الشرح الكبير للدردير وحاشية الدسوقي",
+        "author": "أحمد الدردير، ومحمد بن أحمد الدسوقي",
+        "role": "شرح وحاشية لتحرير المعتمد والقيود والخلاف",
+        "catalogUrl": "https://thahabi.org/book/2717",
+        "catalogEvidence": "سجل فهرسة يوضح أن الشرح الكبير للدردير في أعلى الصفحة وحاشية الدسوقي مفصولة عنه، ويذكر أربعة أجزاء.",
+        "verificationStatus": "bibliographic-metadata-only",
+        "ingestionStatus": "not-ingested",
+        "notes": "الفصل الصارم بين نص الدردير وتعليقات الدسوقي شرط قبل استخدام أي شاهد."
+      },
+      {
+        "id": "al-qawanin-al-fiqhiyya",
+        "work": "القوانين الفقهية",
+        "author": "محمد بن أحمد ابن جزي الكلبي",
+        "role": "تلخيص فقهي مالكي منظم ومقارنة منقولة عند الحاجة",
+        "catalogUrl": "https://thahabi.org/book/5165",
+        "catalogEvidence": "سجل فهرسة يذكر المؤلف وتصنيف الكتاب ضمن الفقه المالكي.",
+        "verificationStatus": "bibliographic-metadata-only",
+        "ingestionStatus": "not-ingested",
+        "notes": "يجب عدم الخلط بين أبواب العقيدة الموجودة في مقدمة الكتاب وبين نطاق الأيقونة الفقهي."
+      },
+      {
+        "id": "al-dhakhira",
+        "work": "الذخيرة",
+        "author": "أحمد بن إدريس القرافي",
+        "role": "مصنف فقهي موسع لتحرير الفروع والتعليل والتخريج",
+        "catalogUrl": "https://thahabi.org/book/2236",
+        "catalogEvidence": "سجل فهرسة يذكر المؤلف ودار الغرب الإسلامي والطبعة الأولى 1994م وأربعة عشر مجلداً.",
+        "verificationStatus": "bibliographic-metadata-only",
+        "ingestionStatus": "not-ingested",
+        "notes": "مرجع موسع؛ يلزم التحقق من النسخة والترقيم وتفريق تقرير القرافي عن النقول."
+      },
+      {
+        "id": "al-muntaqa",
+        "work": "المنتقى شرح الموطأ",
+        "author": "سليمان بن خلف الباجي",
+        "role": "شرح مالكي للموطأ يجمع الاستدلال الفقهي وشرح الآثار",
+        "catalogUrl": "https://thahabi.org/book/2124",
+        "catalogEvidence": "سجل فهرسة يذكر المؤلف والطبعة وعدد الأجزاء، وينبه إلى أن الموطأ في أعلى الصفحة وشرح الباجي مفصول عنه.",
+        "verificationStatus": "bibliographic-metadata-only",
+        "ingestionStatus": "not-ingested",
+        "notes": "يستخدم في تحرير الفقه والاستدلال فقط؛ لا يحول تلقائياً إلى أداة لتصحيح الحديث أو تخريجه، ويجب فصل نص الموطأ عن شرح الباجي."
+      },
+      {
+        "id": "bidayat-al-mujtahid",
+        "work": "بداية المجتهد ونهاية المقتصد",
+        "author": "محمد بن أحمد ابن رشد الحفيد",
+        "role": "مرجع مقارن مساعد لتمييز الأقوال وأسباب الخلاف",
+        "catalogUrl": "https://waqfeya.net/books/بداية-المجتهد-ونهاية-المقتصد-ط-الحلبي-2d337a6ec17b45e4815668d70d40bcc7",
+        "catalogEvidence": "سجل المكتبة الوقفية يثبت بيانات الكتاب والمؤلف والطبعة والمجلدات.",
+        "verificationStatus": "bibliographic-metadata-only",
+        "ingestionStatus": "not-ingested",
+        "notes": "ليس مصدراً منفرداً لإسناد الحكم إلى المالكية؛ لا يستخدم إلا مع نسبة الأقوال بوضوح وبيان أنه كتاب مقارن."
+      }
+    ],
+    "discoverySources": [
+      "https://thahabi.org",
+      "https://waqfeya.net"
+    ],
+    "nextSteps": [
+      "التحقق من حقوق الاستخدام لكل شاهد رقمي على حدة؛ لا تكفي ملكية المؤلف القديمة لإباحة إعادة نشر تفريغ أو طبعة حديثة.",
+      "اختيار أول دفعة مصادر ذات أولوية: المدونة، مواهب الجليل، التاج والإكليل، والشرح الكبير مع حاشية الدسوقي.",
+      "الحصول على النصوص من مصادر يمكن توثيقها وإعادة استخدامها، أو بناء موصل بحث خارجي لا يخزن النصوص المحمية.",
+      "بناء طبقة موحدة لبيانات المصدر والمؤلف والطبعة والموضع، مع فصل المتن والشرح والحاشية والنقول.",
+      "إضافة اختبارات تمنع نسبة كلام الشارح إلى المتن، أو نسبة القول المقارن إلى المذهب المالكي دون بيان.",
+      "عدم تحويل المصادر المرشحة إلى مصادر فعالة قبل نجاح اختبارات الاسترجاع والتوثيق والحقوق."
+    ]
+  },
+  "scope": {
+    "coveragePolicy": "All major chapters of Maliki fiqh are in scope for questions. Coverage status is tracked per chapter and per source; a target chapter is not considered answerable until relevant passages are extracted, checked, cited, and reviewed. Missing coverage triggers abstention, not a refusal to accept the question.",
+    "domains": [
+      {
+        "id": "tahara",
+        "title": "الطهارة",
+        "chapters": [
+          "المياه",
+          "النجاسات وإزالتها",
+          "الغسل",
+          "الوضوء",
+          "التيمم",
+          "الحيض والاستحاضة والنفاس",
+          "الجبائر والجروح وأحكام العجز"
+        ]
+      },
+      {
+        "id": "prayer",
+        "title": "الصلاة",
+        "chapters": [
+          "الأوقات والأذان والإقامة",
+          "شروط الصلاة",
+          "فرائض الصلاة وسننها وفضائلها",
+          "السهو وسجود السهو",
+          "الجماعة والإمامة",
+          "الجمعة والعيدان",
+          "الجنائز",
+          "صلاة المسافر والمريض والخوف",
+          "النوافل"
+        ]
+      },
+      {
+        "id": "zakat",
+        "title": "الزكاة",
+        "chapters": [
+          "زكاة العين والنقد",
+          "عروض التجارة",
+          "الحرث والثمار",
+          "الماشية",
+          "زكاة الفطر",
+          "مصارف الزكاة وأحكام الأداء"
+        ]
+      },
+      {
+        "id": "fasting",
+        "title": "الصيام",
+        "chapters": [
+          "ثبوت الشهر والنية",
+          "المفطرات",
+          "الأعذار والقضاء",
+          "الكفارات",
+          "الاعتكاف"
+        ]
+      },
+      {
+        "id": "hajj",
+        "title": "الحج والعمرة",
+        "chapters": [
+          "الإحرام والمواقيت",
+          "المناسك والواجبات والسنن",
+          "محظورات الإحرام والفدية",
+          "الهدي والأضحية",
+          "النيابة والأعذار"
+        ]
+      },
+      {
+        "id": "family",
+        "title": "الأسرة",
+        "chapters": [
+          "النكاح وأركانه وشروطه",
+          "الصداق والحقوق الزوجية",
+          "الطلاق والخلع",
+          "الرجعة والعدة والاستبراء",
+          "الرضاع والحضانة والنفقات",
+          "الأنساب والولاية",
+          "الوصايا والمواريث"
+        ]
+      },
+      {
+        "id": "transactions",
+        "title": "المعاملات المالية",
+        "chapters": [
+          "البيع وشروطه وخياراته",
+          "الربا والصرف",
+          "السلم",
+          "الكراء والإجارة",
+          "القرض والرهن",
+          "الشركة والقراض",
+          "الوكالة والضمان والكفالة",
+          "الوديعة والعارية",
+          "الغصب والإتلاف",
+          "الشفعة والإقالة",
+          "الصلح والحوالة",
+          "الديون والإفلاس والحجر"
+        ]
+      },
+      {
+        "id": "oaths",
+        "title": "الأيمان والنذور والكفارات",
+        "chapters": [
+          "الأيمان",
+          "النذر",
+          "الظهار",
+          "الإيلاء",
+          "اللعان",
+          "كفارات الأيمان وغيرها"
+        ]
+      },
+      {
+        "id": "food",
+        "title": "الأطعمة والذبائح",
+        "chapters": [
+          "الذكاة وشروطها",
+          "الصيد",
+          "الأطعمة والأشربة",
+          "المحرمات والضرورات"
+        ]
+      },
+      {
+        "id": "judiciary",
+        "title": "القضاء والشهادات والحقوق",
+        "chapters": [
+          "القضاء وآداب القاضي",
+          "الدعاوى والبينات",
+          "الشهادات",
+          "الإقرار",
+          "الصلح والتحكيم"
+        ]
+      },
+      {
+        "id": "other_fiqh",
+        "title": "أبواب فقهية أخرى",
+        "chapters": [
+          "الوقف والهبة",
+          "اللقطة واللقيط",
+          "العتق وأحكامه",
+          "الحدود والجنايات والديات",
+          "الفرائض",
+          "الأدب والآداب ذات الحكم الفقهي"
+        ]
+      }
+    ],
+    "excludedOrSpecialHandling": [
+      "النوازل المعاصرة التي لا تتناولها النصوص المتاحة: لا يصدر فيها حكم جازم دون مادة مؤهلة ومراجعة مختصة.",
+      "الطب والمسائل الطبية ذات الأثر الفقهي: يوضح حدود المادة ويطلب تفاصيل لازمة ولا يقدم تشخيصاً طبياً.",
+      "القضاء والحقوق المتنازع عليها والحدود والجنايات: تعليم عام فقط، ولا يحل محل القضاء أو الفتوى المؤهلة ولا يوجه إلى تنفيذ عقوبة.",
+      "كل مسألة لا يتوفر لها نص كاف موثق في مختصر خليل ومنح الجليل: يصرح بعدم كفاية المكتبة."
+    ],
+    "previousInitialPilot": [
+      "الطهارة: الغسل"
+    ]
+  },
+  "runtimeCandidate": {
+    "provider": "Cloudflare Workers AI",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "selectionStatus": "candidate-verified-in-account-model-catalog",
+    "evidence": {
+      "modelListedInAccount": true,
+      "modelRequiresPaidPlan": false,
+      "officialFreePlanAvailability": "Cloudflare changelog explicitly lists this model among models remaining available on Workers Free.",
+      "dailyFreeAllowanceNeurons": 10000,
+      "resetTime": "00:00 UTC",
+      "overQuotaBehavior": "Workers AI requests fail after the free daily allocation is exhausted on the Free plan; no automatic paid overage.",
+      "sources": [
+        "https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/",
+        "https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/",
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      ]
+    },
+    "billingGuardrails": [
+      "Do not enable a Paid Workers plan or attach a paid billing method.",
+      "Do not use models marked as requiring a paid plan.",
+      "On quota exhaustion, return a clear unavailable-until-reset response; never retry through a paid provider.",
+      "Use 00:00 UTC as the quota reset boundary only after verifying the runtime error is the daily free-neuron exhaustion."
+    ],
+    "nextSteps": [
+      "Complete and validate the structural chapter index from Mukhtasar Khalil, retaining pending status for automatic classifications.",
+      "Map every in-scope Khalil chapter and issue to the corresponding Minah al-Jalil commentary passages using contextual review, not keyword hits alone.",
+      "Extract Khalil's matn and Minah al-Jalil commentary into separate passage layers with contiguous exact text and verified source locators.",
+      "Verify printed pagination against the cited edition; keep OpenITI PageV markers explicitly labeled as digital locators until cross-checked.",
+      "Create retrieval and abstention tests across every fiqh domain, including topics not yet covered.",
+      "Keep Ashal al-Masalik archival metadata excluded from the Ask in Din answer corpus.",
+      "Do not enable public answers until scholarly review and all release gates pass."
+    ]
+  },
+  "ingestionPlan": {
+    "sequence": "بناء فهرس شامل لجميع أبواب مختصر خليل أولاً، ثم استخراج المتن والشرح في طبقتين منفصلتين، ثم مراجعة النصوص والمواضع والفقه، ثم اختبار التغطية والامتناع قبل التفعيل.",
+    "passageFields": [
+      "passageId",
+      "domainId",
+      "chapterId",
+      "sourceId",
+      "work",
+      "author",
+      "textKind (matn/commentary/teaching)",
+      "exactText",
+      "volume",
+      "printedPageStart",
+      "printedPageEnd",
+      "digitalLocator",
+      "witnessUrl",
+      "edition",
+      "verificationStatus",
+      "reviewStatus",
+      "topicTags"
+    ],
+    "requiredChecks": [
+      "صحة نسبة النص للمصدر والشاهد الرقمي المحدد",
+      "الفصل بين متن خليل وشرح عليش وعدم خلط عبارتيهما",
+      "مطابقة النص مع الشاهد الرقمي المحدد",
+      "التحقق من رقم الجزء والصفحة المطبوعة وعدم اعتبار PageV صفحة مطبوعة دون مقابلة",
+      "عدم تحويل التلخيص إلى اقتباس حرفي",
+      "مراجعة فقهية بشرية مستقلة للمسألة ورتبتها وقيودها والخلاف المؤثر"
+    ],
+    "rightsGate": "قبل إدراج نسخ نصية واسعة أو نشرها ضمن التطبيق، نتحقق من حالة حقوق النسخة الرقمية والطبعة المحققة وشروط إعادة الاستخدام؛ قدم النصوص المقتبسة بالقدر اللازم أو اطلب الإذن عند الحاجة. لا نفترض أن قدم المؤلف يعني أن كل طبعة أو تفريغ رقمي حديث متاح لإعادة النشر.",
+    "releaseGate": "لا يفتح المجيب للمستخدمين حتى توجد مقاطع معتمدة علمياً من المرجعين كافية لكل موضوع يجيب عنه، واختبارات استرجاع وامتناع، واختبار مصدر/صفحة لكل جواب."
+  },
+  "lastResearchUpdate": {
+    "date": "2026-12-22",
+    "finding": "The active answer-library policy is limited to the OpenITI witnesses of Mukhtasar Khalil and Minah al-Jalil. Imported source text and digital page markers remain pending; no passage has scholarly approval.",
+    "references": [
+      "https://openiti.org",
+      "https://github.com/OpenITI/1300AH",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  }
+}
