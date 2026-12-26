@@ -104,6 +104,33 @@ test("removes repeated sentences from generated learner answers", async () => {
   }
 });
 
+test("falls back to Bing when DuckDuckGo is blocked", async () => {
+  const originalFetch = globalThis.fetch;
+  const bingHtml = `<!doctype html><ol><li class="b_algo"><h2><a href="https://example.org/ghusl">أحكام الغسل</a></h2><p>شرح أحكام الغسل في الفقه.</p></li></ol>`;
+  globalThis.fetch = (async (input: any) => {
+    const url = String(input);
+    if (url.includes("duckduckgo.com")) return new Response("blocked", { status: 403 });
+    if (url.includes("bing.com/search")) return new Response(bingHtml, { status: 200, headers: { "content-type": "text/html" } });
+    if (url === "https://example.org/ghusl") return new Response(pageHtml, { status: 200, headers: { "content-type": "text/html" } });
+    throw new Error("Unexpected URL " + url);
+  }) as any;
+  let calls = 0;
+  const ai = { run: async () => {
+    calls++;
+    return calls === 1
+      ? { response: JSON.stringify({ queries: ["أحكام الغسل"] }) }
+      : { response: "الغسل له أحكام وشروط معلومة، وتفاصيلها في المصدر [1]." };
+  }};
+  try {
+    const response = await onRequestPost({ request: request(), env: env(ai) });
+    const data = await response.json() as any;
+    assert.equal(data.status, "answered_unreviewed");
+    assert.equal(data.sources[0].url, "https://example.org/ghusl");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("does not answer from memory when both web search endpoints return no results", async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = (async () => new Response("blocked", { status: 403 })) as any;
