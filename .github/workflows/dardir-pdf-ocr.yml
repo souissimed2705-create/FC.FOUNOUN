@@ -37,7 +37,7 @@ jobs:
           seq 1 "$pages" | xargs -P 2 -I '{}' bash -c '
             n="$1"
             printf -v id "%05d" "$n"
-            if ! pdftoppm -f "$n" -l "$n" -r 180 -gray -singlefile "$PDF" "$IMAGE_DIR/page-$id"; then
+            if ! pdftoppm -png -f "$n" -l "$n" -r 180 -gray -singlefile "$PDF" "$IMAGE_DIR/page-$id"; then
               echo "PDF_RENDER_FAILED page=$n" >&2
               exit 1
             fi
