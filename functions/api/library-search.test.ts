@@ -131,6 +131,35 @@ test("falls back to Bing when DuckDuckGo is blocked", async () => {
   }
 });
 
+test("blocks camel-meat wudu answers that drift into water-purity claims", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: any) => {
+    const url = String(input);
+    if (url.includes("duckduckgo.com")) return new Response(searchHtml, { status: 200, headers: { "content-type": "text/html" } });
+    if (url === "https://example.org/ghusl") return new Response(pageHtml, { status: 200, headers: { "content-type": "text/html" } });
+    throw new Error("Unexpected URL " + url);
+  }) as any;
+  let calls = 0;
+  const ai = { run: async () => {
+    calls++;
+    return calls === 1
+      ? { response: JSON.stringify({ queries: ["حكم أكل لحم الإبل والوضوء"] }) }
+      : { response: "حكم الوضوء من لحم الإبل هو الجواز، لأن لحم الإبل نجس والماء الذي يغسله طاهر إذا كان كثيراً." };
+  }};
+  try {
+    const response = await onRequestPost({
+      request: request("ما حكم الوضوء من أكل لحم الإبل عند المالكية؟"),
+      env: env(ai)
+    });
+    const data = await response.json() as any;
+    assert.equal(data.status, "insufficient_maliki_sources");
+    assert.deepEqual(data.sources, []);
+    assert.match(data.answer, /لن أعرض حكماً غير موثوق/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("does not answer from memory when both web search endpoints return no results", async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = (async () => new Response("blocked", { status: 403 })) as any;
