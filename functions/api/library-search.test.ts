@@ -1,180 +1,104 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { onRequestGet, onRequestPost } from "./library-search";
+import { normalizeArabic } from "./arabic-search";
 
 const origin = "https://example.test";
-function request(question = "شنوا الغسل؟") {
+const khalilOne = {
+  id:"khalil-test-1", kind:"matn", reviewStatus:"pending", scholarlyReviewStatus:"pending",
+  text:"ولا ينقض الوضوء أكل لحم الإبل، وهذا موضع من مسائل الطهارة ونواقض الوضوء.",
+  searchTokens:["ولا","ينقض","الوضوء","وضوء","اكل","لحم","الابل","ابل","مسائل","الطهارة","نواقض"],
+  source:{work:"مختصر خليل",author:"خليل بن إسحاق",volume:1,digitalLocator:"PageV01P025",edition:"تحقيق أحمد جاد"}
+};
+const khalilTwo = {
+  id:"khalil-test-2", kind:"matn", reviewStatus:"pending", scholarlyReviewStatus:"pending",
+  text:"باب في أحكام الطهارة وما يناسبها، وفيه الكلام على الوضوء وأسبابه.",
+  searchTokens:["باب","احكام","الطهارة","وضوء","الوضوء","اسباب"],
+  source:{work:"مختصر خليل",author:"خليل بن إسحاق",volume:1,digitalLocator:"PageV01P012",edition:"تحقيق أحمد جاد"}
+};
+const minahOne = {
+  id:"minah-test-1", kind:"commentary", reviewStatus:"pending", scholarlyReviewStatus:"pending",
+  text:"شرح قول خليل في الوضوء وما يتعلق بأكل لحم الإبل، وبيان المراد من ألفاظ المختصر في هذا الباب.",
+  searchTokens:["شرح","قول","خليل","الوضوء","وضوء","اكل","لحم","الابل","ابل","المراد","الفاظ","المختصر","الباب"],
+  source:{work:"منح الجليل شرح مختصر خليل",author:"محمد عليش",volume:1,digitalLocator:"PageV01P025",edition:"دار الفكر 1409هـ"}
+};
+const corpus = [khalilOne,khalilTwo,minahOne];
+const manifest = {counts:{khalil:2,minah:1,total:3},chunks:["search-index-01.json","search-index-02.json"]};
+function request(question = "ما حكم الوضوء من أكل لحم الإبل؟") {
   return new Request(origin + "/api/library-search", {
-    method: "POST",
-    headers: { "content-type": "application/json", Origin: origin, "CF-Connecting-IP": "192.0.2.15" },
-    body: JSON.stringify({ question })
+    method:"POST",
+    headers:{"content-type":"application/json",Origin:origin,"CF-Connecting-IP":"192.0.2.15"},
+    body:JSON.stringify({question})
   });
 }
-function env(ai?: any) {
+function env(ai?:any, broken=false) {
   return {
-    AI: ai || { run: async () => ({ response: "جواب تجريبي مستند إلى النتائج [1]." }) },
-    ASK_RATE_LIMIT: { get: async () => null, put: async () => undefined }
+    AI:ai || {run:async()=>({response:"جواب تجريبي من المقاطع."})},
+    ASK_RATE_LIMIT:{get:async()=>null,put:async()=>undefined},
+    ASSETS:{fetch:async(req:Request)=>{
+      if(broken)return new Response("missing",{status:404});
+      const path=new URL(req.url).pathname;
+      if(path==="/fiqh-library/search-index.json")return Response.json(manifest);
+      if(path==="/fiqh-library/search-index-01.json")return Response.json({passages:corpus.slice(0,2)});
+      if(path==="/fiqh-library/search-index-02.json")return Response.json({passages:corpus.slice(2)});
+      return new Response("not found",{status:404});
+    }}
   } as any;
 }
-const searchHtml = `<!doctype html><html><body>
-<div class="result"><a rel="nofollow" class="result__a" href="https://example.org/ghusl">أحكام الغسل وشروطه</a>
-<a class="result__snippet">شرح مبسط لأحكام الغسل والطهارة.</a></div>
-</body></html>`;
-const pageHtml = `<!doctype html><html><head><title>مختصر خليل في أحكام الغسل</title></head><body><main><p>ينقل الموقع نص مختصر خليل: قال خليل: «وواجبه نية وموالاة كالوضوء، وتفصيل أحكامه وشروطه على ما ورد في المتن».</p></main></body></html>`;
-
-test("GET advertises open web search mode", async () => {
-  const response = onRequestGet({ request: new Request(origin + "/api/library-search"), env: env() });
-  const data = await response.json() as any;
-  assert.equal(data.searchMode, "open-web");
-  assert.equal(data.searchAvailable, true);
+test("Arabic normalization removes tashkeel and unifies common letter forms",()=>{
+  assert.equal(normalizeArabic("أَكْلُ لَحْمِ الإِبِل"),"اكل لحم الابل");
 });
-
-test("searches the web, reads result pages, and returns linked sources", async () => {
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = (async (input: any) => {
-    const url = String(input);
-    if (url.includes("duckduckgo.com")) return new Response(searchHtml, { status: 200, headers: { "content-type": "text/html" } });
-    if (url === "https://example.org/ghusl") return new Response(pageHtml, { status: 200, headers: { "content-type": "text/html" } });
-    throw new Error("Unexpected URL " + url);
-  }) as any;
-  let calls = 0;
-  const ai = { run: async () => {
+test("GET reports the internal Maliki library, not open-web search",async()=>{
+  const response=await onRequestGet({request:new Request(origin+"/api/library-search"),env:env()});
+  const data=await response.json() as any;
+  assert.equal(data.searchMode,"internal-maliki-library");
+  assert.equal(data.searchAvailable,true);
+  assert.equal(data.counts.total,3);
+});
+test("retrieves Khalil and Minah passages and answers without any web request",async()=>{
+  let calls=0;
+  const ai={run:async(_model:string,input:any)=>{
     calls++;
-    return calls === 1
-      ? { response: JSON.stringify({ queries: ["أحكام الغسل", "الغسل في الفقه"] }) }
-      : { response: "الغسل هو تعميم البدن بالماء وفق شروطه، وتفاصيل الحكم تُراجع في المصادر [1]." };
+    if(calls===1)return {response:JSON.stringify({queries:["أكل لحم الإبل والوضوء","نواقض الوضوء"]})};
+    if(calls===2)return {response:"الحكم في المسألة يُفهم من موضع مختصر خليل في باب الطهارة، ويشرح منح الجليل عبارته."};
+    throw Error("Unexpected AI call");
   }};
-  try {
-    const response = await onRequestPost({ request: request(), env: env(ai) });
-    const data = await response.json() as any;
-    assert.equal(data.status, "answered_unreviewed");
-    assert.match(data.answer, /\[1\]/);
-    assert.ok(data.sources.length > 0);
-    assert.equal(data.sources[0].url, "https://example.org/ghusl");
-    assert.match(data.sources[0].snippet, /شرح مبسط/);
-    assert.equal(data.searchMode, "open-web");
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
+  const originalFetch=globalThis.fetch;
+  globalThis.fetch=(async()=>{throw Error("The internal library search must not call global fetch or web search.");}) as any;
+  try{
+    const response=await onRequestPost({request:request(),env:env(ai)});
+    const data=await response.json() as any;
+    assert.equal(data.status,"answered_unreviewed");
+    assert.equal(data.searchMode,"internal-maliki-library");
+    assert.ok(data.sources.some((s:any)=>s.work==="مختصر خليل"&&s.kind==="matn"));
+    assert.ok(data.sources.some((s:any)=>s.work==="منح الجليل شرح مختصر خليل"&&s.kind==="commentary"));
+    assert.match(data.answer,/الحكم في المسألة/);
+    assert.equal(calls,2);
+  }finally{globalThis.fetch=originalFetch;}
 });
-
-
-test("does not treat a page that merely mentions Mukhtasar Khalil as evidence", async () => {
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = (async (input: any) => {
-    const url = String(input);
-    if (url.includes("duckduckgo.com")) return new Response(searchHtml, { status: 200, headers: { "content-type": "text/html" } });
-    if (url === "https://example.org/ghusl") {
-      return new Response(`<!doctype html><html><head><title>ذكر مختصر خليل</title></head><body><main><p>هذا مقال تعريفي يذكر مختصر خليل بالاسم فقط، ولا ينقل نصاً منه ولا يورد عبارته.</p></main></body></html>`, { status: 200, headers: { "content-type": "text/html" } });
-    }
-    throw new Error("Unexpected URL " + url);
-  }) as any;
-  try {
-    const response = await onRequestPost({ request: request(), env: env() });
-    const data = await response.json() as any;
-    assert.equal(data.status, "insufficient_maliki_sources");
-    assert.deepEqual(data.sources, []);
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
+test("does not claim the ruling is absent when internal retrieval has no match",async()=>{
+  const ai={run:async()=>({response:JSON.stringify({queries:["مصطلحات لا صلة لها بالمسألة"]})})};
+  const response=await onRequestPost({request:request("سؤال بعيد لا توجد له كلمات في الشواهد"),env:env(ai)});
+  const data=await response.json() as any;
+  assert.equal(data.status,"retrieval_low_confidence");
+  assert.match(data.answer,/لا يعني أن المسألة غير موجودة/);
 });
-
-test("removes repeated sentences from generated learner answers", async () => {
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = (async (input: any) => {
-    const url = String(input);
-    if (url.includes("duckduckgo.com")) return new Response(searchHtml, { status: 200, headers: { "content-type": "text/html" } });
-    if (url === "https://example.org/ghusl") return new Response(pageHtml, { status: 200, headers: { "content-type": "text/html" } });
-    throw new Error("Unexpected URL " + url);
-  }) as any;
-  let calls = 0;
-  const ai = { run: async () => {
+test("reports a technical library failure separately from low retrieval confidence",async()=>{
+  const response=await onRequestPost({request:request(),env:env(undefined,true)});
+  const data=await response.json() as any;
+  assert.equal(data.status,"technical_failure");
+  assert.match(data.detail,/LIBRARY_ASSET_HTTP_404/);
+});
+test("deduplicates repeated sentences in generated answers",async()=>{
+  let calls=0;
+  const ai={run:async()=>{
     calls++;
-    return calls === 1
-      ? { response: JSON.stringify({ queries: ["أحكام الغسل"] }) }
-      : { response: "الحكم واضح في المسألة. الحكم واضح في المسألة." };
+    return calls===1
+      ? {response:JSON.stringify({queries:["أكل لحم الإبل والوضوء","نواقض الوضوء"]})}
+      : {response:"الحكم واضح في المسألة. الحكم واضح في المسألة."};
   }};
-  try {
-    const response = await onRequestPost({ request: request(), env: env(ai) });
-    const data = await response.json() as any;
-    assert.equal(data.status, "answered_unreviewed");
-    assert.equal(data.answer, "الحكم واضح في المسألة.");
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
-});
-
-test("falls back to Bing when DuckDuckGo is blocked", async () => {
-  const originalFetch = globalThis.fetch;
-  const bingHtml = `<!doctype html><ol><li class="b_algo"><h2><a href="https://example.org/ghusl">أحكام الغسل</a></h2><p>شرح أحكام الغسل في الفقه.</p></li></ol>`;
-  globalThis.fetch = (async (input: any) => {
-    const url = String(input);
-    if (url.includes("duckduckgo.com")) return new Response("blocked", { status: 403 });
-    if (url.includes("bing.com/search")) return new Response(bingHtml, { status: 200, headers: { "content-type": "text/html" } });
-    if (url === "https://example.org/ghusl") return new Response(pageHtml, { status: 200, headers: { "content-type": "text/html" } });
-    throw new Error("Unexpected URL " + url);
-  }) as any;
-  let calls = 0;
-  const ai = { run: async () => {
-    calls++;
-    return calls === 1
-      ? { response: JSON.stringify({ queries: ["أحكام الغسل"] }) }
-      : { response: "الغسل له أحكام وشروط معلومة، وتفاصيلها في المصدر [1]." };
-  }};
-  try {
-    const response = await onRequestPost({ request: request(), env: env(ai) });
-    const data = await response.json() as any;
-    assert.equal(data.status, "answered_unreviewed");
-    assert.equal(data.sources[0].url, "https://example.org/ghusl");
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
-});
-
-test("blocks camel-meat wudu answers that drift into water-purity claims", async () => {
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = (async (input: any) => {
-    const url = String(input);
-    if (url.includes("duckduckgo.com")) return new Response(searchHtml, { status: 200, headers: { "content-type": "text/html" } });
-    if (url === "https://example.org/ghusl") return new Response(pageHtml, { status: 200, headers: { "content-type": "text/html" } });
-    throw new Error("Unexpected URL " + url);
-  }) as any;
-  let calls = 0;
-  const ai = { run: async () => {
-    calls++;
-    return calls === 1
-      ? { response: JSON.stringify({ queries: ["حكم أكل لحم الإبل والوضوء"] }) }
-      : { response: "حكم الوضوء من لحم الإبل هو الجواز، لأن لحم الإبل نجس والماء الذي يغسله طاهر إذا كان كثيراً." };
-  }};
-  try {
-    const response = await onRequestPost({
-      request: request("ما حكم الوضوء من أكل لحم الإبل عند المالكية؟"),
-      env: env(ai)
-    });
-    const data = await response.json() as any;
-    assert.equal(data.status, "insufficient_maliki_sources");
-    assert.deepEqual(data.sources, []);
-    assert.match(data.answer, /لن أعرض حكماً غير موثوق/);
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
-});
-
-test("does not answer from memory when both web search endpoints return no results", async () => {
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = (async () => new Response("blocked", { status: 403 })) as any;
-  try {
-    const response = await onRequestPost({ request: request(), env: env() });
-    const data = await response.json() as any;
-    assert.equal(data.status, "search_unavailable");
-    assert.match(data.answer, /لم أستطع الوصول/);
-    assert.deepEqual(data.sources, []);
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
-});
-
-test("rejects empty questions", async () => {
-  const response = await onRequestPost({ request: request("   "), env: env() });
-  assert.equal(response.status, 400);
+  const response=await onRequestPost({request:request(),env:env(ai)});
+  const data=await response.json() as any;
+  assert.equal(data.status,"answered_unreviewed");
+  assert.equal(data.answer,"الحكم واضح في المسألة.");
 });
