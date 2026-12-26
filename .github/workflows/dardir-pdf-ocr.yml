@@ -1,0 +1,46 @@
+name: Dardir PDF OCR (server-side)
+
+on:
+  push:
+    branches:
+      - tools/dardir-pdf-ocr-runner
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Install Arabic OCR tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ocrmypdf tesseract-ocr-ara poppler-utils
+      - name: Download the PDF directly from Dropbox
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 5 --retry-all-errors \
+            'https://www.dropbox.com/scl/fi/b6xz381y86zmhtac4zch9/Noor-Book.com-1522-3.pdf?rlkey=5hjx3ivvubigig1a2mk9k59mt&st=21kcaque&dl=1' \
+            --output source.pdf
+          file source.pdf
+          pdfinfo source.pdf | tee pdf-info.txt
+      - name: Extract Arabic text on the GitHub runner
+        run: |
+          set -euo pipefail
+          # Force OCR so scanned pages are handled consistently; retain a text sidecar.
+          ocrmypdf --force-ocr --language ara+eng --jobs 2 \
+            --output-type pdf --optimize 0 --sidecar dardir-extracted.txt \
+            source.pdf searchable-output.pdf
+          test -s dardir-extracted.txt
+          printf '\nExtraction completed. Pages: ' >> dardir-extracted.txt
+          pdfinfo source.pdf | awk '/^Pages:/ {print $2}' >> dardir-extracted.txt
+      - name: Upload extracted text
+        uses: actions/upload-artifact@v4
+        with:
+          name: dardir-small-commentary-arabic-ocr
+          path: |
+            dardir-extracted.txt
+            pdf-info.txt
+          if-no-files-found: error
+          retention-days: 30
