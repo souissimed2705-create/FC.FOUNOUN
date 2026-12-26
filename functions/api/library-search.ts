@@ -90,23 +90,68 @@ function isFiqhQuestion(_question: string): boolean {
   // هذا المسار مخصص لأيقونة الأسئلة الفقهية المالكية.
   return true;
 }
-async function searchWeb(query: string): Promise<WebHit[]> {
-  const headers = { "user-agent": "Mozilla/5.0 (compatible; DaleelAlBidaya/1.0)", "accept": "text/html,application/xhtml+xml" };
-  const endpoints = [
-    "https://lite.duckduckgo.com/lite/?kl=wt-wt&q=" + encodeURIComponent(query),
-    "https://html.duckduckgo.com/html/?kl=wt-wt&q=" + encodeURIComponent(query)
-  ];
-  let lastError: unknown;
-  for (const url of endpoints) {
+function extractBingResults(html: string): WebHit[] {
+  const results: WebHit[] = [];
+  const blocks = html.match(/<li\\b[^>]*class=["'][^"']*b_algo[^"']*["'][^>]*>[\\s\\S]*?<\\/li>/gi) || [];
+  for (const block of blocks.slice(0, 8)) {
+    const anchor = block.match(/<h2[^>]*>\\s*<a\\b[^>]*href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/i);
+    if (!anchor) continue;
     try {
-      const response = await fetch(url, { headers, signal: AbortSignal.timeout(10000), redirect: "follow" });
-      if (!response.ok) throw new Error("محرك البحث أعاد HTTP " + response.status);
-      const hits = extractSearchResults((await response.text()).slice(0, 900000));
-      if (hits.length) return hits;
-      lastError = new Error("وصل رد من محرك البحث لكن لم تُستخرج منه نتائج؛ قد تكون صفحة حظر أو تغيّر تنسيقها.");
-    } catch (error) { lastError = error; }
+      const url = new URL(decodeHtml(anchor[1]));
+      if (url.protocol !== "https:" && url.protocol !== "http:") continue;
+      const snippet = block.match(/<p[^>]*>([\\s\\S]*?)<\\/p>/i)?.[1] || "";
+      results.push({ title: stripHtml(anchor[2]).slice(0, 240), url: url.href, snippet: stripHtml(snippet).slice(0, 700) });
+    } catch { /* Ignore malformed result URLs. */ }
   }
-  throw lastError instanceof Error ? lastError : new Error("تعذر الوصول إلى محرك البحث.");
+  return results;
+}
+function extractGoogleResults(html: string): WebHit[] {
+  const results: WebHit[] = [];
+  const pattern = /<a\\b[^>]*href=["']([^"']+)["'][^>]*>([\\s\\S]*?)<\\/a>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(html)) && results.length < 8) {
+    if (!/<h3\\b/i.test(match[2])) continue;
+    let rawUrl = decodeHtml(match[1]);
+    if (rawUrl.startsWith("/url?")) {
+      try { rawUrl = new URL(rawUrl, "https://www.google.com").searchParams.get("q") || ""; } catch { continue; }
+    }
+    try {
+      const url = new URL(rawUrl);
+      if ((url.protocol !== "https:" && url.protocol !== "http:") || /(^|\\.)google\\.com$/i.test(url.hostname)) continue;
+      const title = stripHtml(match[2]);
+      if (!title) continue;
+      const surrounding = html.slice(Math.max(0, match.index - 900), Math.min(html.length, pattern.lastIndex + 1400));
+      const snippet = surrounding.match(/<div[^>]*>([\\s\\S]{0,1000}?)<\\/div>/i)?.[1] || "";
+      results.push({ title: title.slice(0, 240), url: url.href, snippet: stripHtml(snippet).slice(0, 700) });
+    } catch { /* Ignore malformed result URLs. */ }
+  }
+  return results;
+}
+async function searchWeb(query: string): Promise<WebHit[]> {
+  const headers = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122 Safari/537.36", "accept": "text/html,application/xhtml+xml" };
+  const engines = [
+    { name: "DuckDuckGo Lite", url: "https://lite.duckduckgo.com/lite/?kl=wt-wt&q=" + encodeURIComponent(query), parse: extractSearchResults },
+    { name: "DuckDuckGo HTML", url: "https://html.duckduckgo.com/html/?kl=wt-wt&q=" + encodeURIComponent(query), parse: extractSearchResults },
+    { name: "Bing", url: "https://www.bing.com/search?q=" + encodeURIComponent(query) + "&count=8", parse: extractBingResults },
+    { name: "Google", url: "https://www.google.com/search?q=" + encodeURIComponent(query) + "&num=8", parse: extractGoogleResults }
+  ];
+  const failures: string[] = [];
+  for (const engine of engines) {
+    try {
+      const response = await fetch(engine.url, { headers, signal: AbortSignal.timeout(9000), redirect: "follow" });
+      if (!response.ok) {
+        failures.push(engine.name + ": HTTP " + response.status);
+        continue;
+      }
+      const html = (await response.text()).slice(0, 900000);
+      const hits = engine.parse(html);
+      if (hits.length) return hits;
+      failures.push(engine.name + ": لم تُستخرج نتائج (قد تكون صفحة حظر أو تغيّر التنسيق)");
+    } catch (error) {
+      failures.push(engine.name + ": " + (error instanceof Error ? error.message : "فشل الاتصال"));
+    }
+  }
+  throw new Error(failures.join("؛ ") || "تعذر الوصول إلى محركات البحث.");
 }
 async function readPage(hit: WebHit): Promise<WebHit> {
   try {
