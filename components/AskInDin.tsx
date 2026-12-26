@@ -14,18 +14,22 @@ type Source = {
   section?: string | null;
   edition?: string | null;
   url?: string | null;
+  kind?: string;
+  score?: number;
 };
 function formatLearnerAnswer(value: string): string {
   return value.replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 type AskResult = {
-  status?: 'answered' | 'answered_unreviewed' | 'insufficient_sources' | 'out_of_scope' | 'search_unavailable' | 'answer_failed' | 'rate_limited' | 'unavailable';
+  status?: 'answered' | 'answered_unreviewed' | 'insufficient_sources' | 'out_of_scope' | 'search_unavailable' | 'answer_failed' | 'rate_limited' | 'unavailable' | 'retrieval_low_confidence' | 'technical_failure';
   counts?: { khalil: number; minah: number; total: number };
   answer?: string;
   sources?: Source[];
   error?: string;
   message?: string;
+  note?: string;
+  searchMode?: string;
 };
 
 export function AskInDin() {
@@ -48,16 +52,16 @@ export function AskInDin() {
     setAvailabilityChecked(false);
     try {
       const response = await fetch('/api/library-search', { method: 'GET', cache: 'no-store' });
-      if (!response.ok) throw new Error('خدمة البحث على الإنترنت غير متاحة حالياً.');
+      if (!response.ok) throw new Error('مكتبة المراجع الفقهية غير متاحة حالياً.');
       const status = await response.json() as { searchAvailable?: boolean; searchMode?: string; answerEngineAvailable?: boolean; message?: string };
-      if (status.searchAvailable !== true || status.searchMode !== 'open-web' || status.answerEngineAvailable !== true) {
-        throw new Error(status.message || 'لم تكتمل جاهزية البحث المفتوح على الويب.');
+      if (status.searchAvailable !== true || status.searchMode !== 'internal-maliki-library' || status.answerEngineAvailable !== true) {
+        throw new Error(status.message || 'لم تكتمل جاهزية مكتبة مختصر خليل ومنح الجليل.');
       }
       setAvailabilityError('');
       setAvailable(true);
     } catch (error) {
       setAvailable(false);
-      setAvailabilityError(error instanceof Error ? error.message : 'تعذر التحقق من خدمة البحث على الإنترنت.');
+      setAvailabilityError(error instanceof Error ? error.message : 'تعذر التحقق من مكتبة المراجع.');
     } finally {
       setAvailabilityChecked(true);
       setChecking(false);
@@ -193,13 +197,13 @@ export function AskInDin() {
               <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900" role="status" aria-live="polite">
                 <div className="font-extrabold">
                   {checking || !availabilityChecked
-                    ? 'جارٍ التحقق من البحث على الإنترنت...'
-                    : 'تعذر الاتصال بخدمة البحث'}
+                    ? 'جارٍ التحقق من مكتبة المراجع...'
+                    : 'تعذر الاتصال بمكتبة المراجع'}
                 </div>
                 <p className="mt-1 text-xs leading-6">
                   {availabilityChecked
-                    ? `${availabilityError || 'خدمة البحث على الإنترنت غير متاحة حالياً.'} تأكد من اتصالك ثم أعد الفحص. لا تُعرض أي نتيجة على أنها فتوى معتمدة.`
-                    : 'نتحقق من جاهزية البحث المفتوح ومحرك الإجابة.'}
+                    ? `${availabilityError || 'مكتبة المراجع غير متاحة حالياً.'} تأكد من اتصالك ثم أعد الفحص. لا تُعرض أي نتيجة على أنها فتوى معتمدة.`
+                    : 'نتحقق من جاهزية متن مختصر خليل وشرح منح الجليل.'}
                 </p>
                 {availabilityChecked && (
                   <button
@@ -244,7 +248,7 @@ export function AskInDin() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#10563a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
-                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث على الإنترنت...</>
+                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في مختصر خليل ومنح الجليل...</>
                   : <><Send className="h-4 w-4" /> إرسال السؤال</>}
               </button>
             </form>
@@ -265,11 +269,11 @@ export function AskInDin() {
                   </div>
                   <p className="text-sm leading-8 text-slate-800">{result.answer ? formatLearnerAnswer(result.answer) : result.message}</p>
                 </div>
+                {result.note && <p className="text-xs leading-6 text-slate-500">{result.note}</p>}
 
-                
                 {result.sources && result.sources.length > 0 && (
                   <div className="rounded-xl border border-slate-200 bg-white p-3 text-xs leading-6 text-slate-600">
-                    <div className="mb-1 font-black text-slate-700">مصادر البحث وروابطها</div>
+                    <div className="mb-1 font-black text-slate-700">مواضع النصوص المستخرجة من المكتبة</div>
                     <ul className="space-y-2">
                       {result.sources.map((source, index) => (
                         <li key={source.url || source.title || index}>
@@ -280,12 +284,12 @@ export function AskInDin() {
                           ) : (
                             <span className="font-bold">{source.work || source.title || 'مصدر'}</span>
                           )}
-                          {source.author ? ` — ${source.author}` : ''}
+                          {source.author ? ` — ${source.author}` : ''}{source.volume ? `، الجزء ${source.volume}` : ''}{source.digitalLocator ? `، الموضع ${source.digitalLocator}` : ''}{source.kind === 'matn' ? ' (المتن)' : source.kind === 'commentary' ? ' (الشرح)' : ''}
                           {source.snippet ? <p className="mt-1 text-slate-500">{source.snippet}</p> : ''}
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-2 text-[10px] text-slate-500">الإجابة آلية وتجريبية؛ افتح المصادر الأصلية للتحقق من دقة النقل والاستدلال.</p>
+                    <p className="mt-2 text-[10px] text-slate-500">المقاطع مستخرجة آلياً؛ راجع النص والموضع في المرجع قبل اعتماد الاستدلال.</p>
                   </div>
                 )}
               </div>
