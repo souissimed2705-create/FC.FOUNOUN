@@ -36,9 +36,19 @@ jobs:
           seq 1 "$pages" | xargs -P 2 -I '{}' bash -c '
             n="$1"
             printf -v id "%05d" "$n"
-            pdftoppm -f "$n" -l "$n" -r 180 -gray -singlefile "$PDF" "$IMAGE_DIR/page-$id"
-            tesseract "$IMAGE_DIR/page-$id.png" "$TEXT_DIR/page-$id" -l ara+eng --psm 3
-            rm -f "$IMAGE_DIR/page-$id.png"
+            if ! pdftoppm -f "$n" -l "$n" -r 180 -gray -singlefile "$PDF" "$IMAGE_DIR/page-$id"; then
+              echo "PDF_RENDER_FAILED page=$n" >&2
+              exit 1
+            fi
+            image="$IMAGE_DIR/page-$id.png"
+            if [ ! -s "$image" ]; then
+              echo "PDF_RENDER_OUTPUT_MISSING page=$n expected=$image" >&2
+              find "$IMAGE_DIR" -maxdepth 1 -type f -printf "%f\\n" | head -20 >&2
+              exit 1
+            fi
+            tesseract "$image" "$TEXT_DIR/page-$id" -l ara+eng --psm 3
+            test -s "$TEXT_DIR/page-$id.txt" || { echo "OCR_OUTPUT_EMPTY page=$n" >&2; exit 1; }
+            rm -f "$image"
             echo "Finished page $n"
           ' _ '{}'
           : > dardir-extracted.txt
