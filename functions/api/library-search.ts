@@ -90,6 +90,16 @@ function isFiqhQuestion(_question: string): boolean {
   // هذا المسار مخصص لأيقونة الأسئلة الفقهية المالكية.
   return true;
 }
+function isCamelMeatEatingWuduQuestion(question: string): boolean {
+  const q = question.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").toLowerCase();
+  return /(?:اكل|أكل|تناول)/.test(q) &&
+    /(?:لحم\s*(?:ال)?ابل|لحم\s*(?:ال)?جمل)/.test(q) &&
+    /(?:وضوء|الوضوء)/.test(q);
+}
+function answerConfusesCamelMeatWithWaterPurity(question: string, answer: string): boolean {
+  if (!isCamelMeatEatingWuduQuestion(question)) return false;
+  return /(?:الماء|نجس|النجاسه|قليل|كثير|يغسل اللحم)/.test(answer);
+}
 function extractBingResults(html: string): WebHit[] {
   const results: WebHit[] = [];
   const blocks = html.match(/<li\b[^>]*class=["'][^"']*b_algo[^"']*["'][^>]*>[\s\S]*?<\/li>/gi) || [];
@@ -289,6 +299,13 @@ export const onRequestPost = async ({ request, env }: Context) => {
       chat_template_kwargs: { enable_thinking: false }, store: false
     });
     const answer = cleanLearnerAnswer(modelText(generated));
+    // منع الخلط المعروف بين حكم أكل اللحم ومسألة الماء الذي لامسه.
+    // عند ظهور هذا الخلط نمتنع عن عرض جواب مضلل بدلاً من تمريره.
+    if (answerConfusesCamelMeatWithWaterPurity(question, answer)) return json({
+      status: "insufficient_maliki_sources",
+      answer: "لم أتمكن من التحقق من نص مختصر خليل المتعلق بسؤالك على وجه يمنع الخلط بين المسائل. لذلك لن أعرض حكماً غير موثوق.",
+      sources: [], searchMode: "open-web"
+    }, 200, origin);
     if (!answer || answer.length > 5000) return json({
       status: "answer_failed", answer: "عثرت على نتائج بحث، لكن تعذر توليد إجابة واضحة منها الآن.",
       sources: usable.map(({ title, url }) => ({ title, url }))
