@@ -103,20 +103,28 @@ export function AskInDin() {
     setLoading(true);
     setError('');
     setResult(null);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 45000);
     try {
       // Use the full-library retrieval and explanation route directly.
-      // Avoid a slow first request to the approved-only route followed by a second fallback request.
+      // Bound the wait so a stalled edge request never leaves the learner in an endless loading state.
       const response = await fetch('/api/library-search', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question: clean })
+        body: JSON.stringify({ question: clean }),
+        signal: controller.signal
       });
       const data = await response.json() as AskResult;
       if (!response.ok) throw new Error(data.message || 'تعذر إتمام الإجابة حالياً.');
       setResult(data);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.');
+      if (e instanceof DOMException && e.name === 'AbortError') {
+        setError('تجاوز البحث الوقت المحدد ولم يصل رد من الخدمة. انتهت المحاولة؛ أعد الإرسال بعد قليل.');
+      } else {
+        setError(e instanceof Error ? e.message : 'حدث خطأ غير متوقع. حاول لاحقاً.');
+      }
     } finally {
+      window.clearTimeout(timeoutId);
       setLoading(false);
     }
   }
