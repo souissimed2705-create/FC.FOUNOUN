@@ -16,7 +16,7 @@ jobs:
       - name: Install Arabic OCR tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ocrmypdf tesseract-ocr-ara poppler-utils
+          sudo apt-get install -y tesseract-ocr-ara tesseract-ocr-eng poppler-utils
       - name: Download the PDF directly from Dropbox
         run: |
           set -euo pipefail
@@ -25,16 +25,30 @@ jobs:
             --output source.pdf
           file source.pdf
           pdfinfo source.pdf | tee pdf-info.txt
-      - name: Extract Arabic text on the GitHub runner
+      - name: Render and OCR pages without Ghostscript
         run: |
           set -euo pipefail
-          # Force OCR so scanned pages are handled consistently; retain a text sidecar.
-          ocrmypdf --force-ocr --language ara+eng --jobs 2 \
-            --output-type pdf --optimize 0 --sidecar dardir-extracted.txt \
-            source.pdf searchable-output.pdf
+          pages=$(pdfinfo source.pdf | awk '/^Pages:/ {print $2}')
+          mkdir -p page-images page-text
+          export PDF="$PWD/source.pdf"
+          export IMAGE_DIR="$PWD/page-images"
+          export TEXT_DIR="$PWD/page-text"
+          seq 1 "$pages" | xargs -P 2 -I '{}' bash -c '
+            n="$1"
+            printf -v id "%05d" "$n"
+            pdftoppm -f "$n" -l "$n" -r 180 -gray -singlefile "$PDF" "$IMAGE_DIR/page-$id"
+            tesseract "$IMAGE_DIR/page-$id.png" "$TEXT_DIR/page-$id" -l ara+eng --psm 3
+            rm -f "$IMAGE_DIR/page-$id.png"
+            echo "Finished page $n"
+          ' _ '{}'
+          : > dardir-extracted.txt
+          for f in page-text/page-*.txt; do
+            printf '\n========== الصفحة %s ==========\n' "${f##*page-}" | sed 's/\.txt//' >> dardir-extracted.txt
+            cat "$f" >> dardir-extracted.txt
+            printf '\n' >> dardir-extracted.txt
+          done
           test -s dardir-extracted.txt
-          printf '\nExtraction completed. Pages: ' >> dardir-extracted.txt
-          pdfinfo source.pdf | awk '/^Pages:/ {print $2}' >> dardir-extracted.txt
+          printf '\nExtraction completed. Pages: %s\n' "$pages" >> dardir-extracted.txt
       - name: Upload extracted text
         uses: actions/upload-artifact@v4
         with:
