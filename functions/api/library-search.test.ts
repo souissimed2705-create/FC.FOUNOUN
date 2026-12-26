@@ -102,3 +102,32 @@ test("deduplicates repeated sentences in generated answers",async()=>{
   assert.equal(data.status,"answered_unreviewed");
   assert.equal(data.answer,"الحكم واضح في المسألة.");
 });
+
+test("single-word chapter question retrieves the matching chapter only",async()=>{
+  const ghusl={...khalilTwo,id:"khalil-ghusl",text:"فصل في أحكام الغسل: يجب غسل ظاهر الجسد، وواجبه نية وموالاة وتخليل شعر ودلك.",searchTokens:["فصل","احكام","الغسل","غسل","ظاهر","الجسد","واجب","نية","موالاة","تخليل","شعر","دلك"],source:{...khalilTwo.source,section:"فصل في أحكام الغسل"}};
+  const unrelated={...khalilTwo,id:"khalil-prayer",text:"فصل في الصلاة وأركانها وشروطها.",searchTokens:["فصل","الصلاة","اركان","شروط"],source:{...khalilTwo.source,section:"فصل في الصلاة"}};
+  let call=0; let generationInput="";
+  const ai={run:async(_model:string,input:any)=>{
+    call++;
+    if(call===1)return {response:JSON.stringify({queries:[]})};
+    generationInput=input.messages?.[1]?.content||"";
+    return {response:"الغسل هو غسل ظاهر الجسد بنية الطهارة، وله واجبات يذكرها المختصر."};
+  }};
+  const originalFetch=globalThis.fetch;
+  globalThis.fetch=(async()=>{throw Error("No web search expected");}) as any;
+  try{
+    const customEnv=env(ai);
+    customEnv.ASSETS.fetch=async(req:Request)=>{
+      const path=new URL(req.url).pathname;
+      if(path==="/fiqh-library/search-index.json")return Response.json({counts:{khalil:4,minah:1,total:5},chunks:["search-index-01.json","search-index-02.json"]});
+      if(path==="/fiqh-library/search-index-01.json")return Response.json({passages:[khalilOne,khalilTwo,ghusl,unrelated]});
+      if(path==="/fiqh-library/search-index-02.json")return Response.json({passages:[minahOne]});
+      return new Response("not found",{status:404});
+    };
+    const response=await onRequestPost({request:request("ما هو الغسل؟"),env:customEnv});
+    const data=await response.json() as any;
+    assert.equal(data.status,"answered_unreviewed");
+    assert.match(generationInput,/فصل في أحكام الغسل/);
+    assert.doesNotMatch(generationInput,/فصل في الصلاة/);
+  }finally{globalThis.fetch=originalFetch;}
+});
