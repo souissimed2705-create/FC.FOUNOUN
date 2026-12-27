@@ -416,3 +416,42 @@ button:focus-visible {
   .islamic-home { min-height: 690px; }
   .islamic-home > .islamic-mosque-background { object-position: 48% 28% !important; }
 }
+
+
+/* Gentle blue reduction: keep the original mosque photo and its natural palette */
+.islamic-home > .islamic-mosque-background {
+  filter: saturate(.88) contrast(1.04) brightness(.97) !important;
+}
+.islamic-home > .islamic-mosque-overlay {
+  background:
+    linear-gradient(180deg, rgba(45,39,29,.08) 0%, rgba(31,34,31,.12) 27%, rgba(20,27,27,.57) 65%, rgba(14,22,22,.78) 100%),
+    linear-gradient(90deg, rgba(73,63,45,.10), transparent 28%, transparent 72%, rgba(73,63,45,.10)) !important;
+}
+
+/* Slightly translucent emerald glass buttons; labels remain fully opaque */
+.islamic-home .menu-3d-button,
+.islamic-home .gold-3d-button {
+  background:
+    linear-gradient(180deg, rgba(91,174,139,.78) 0%, rgba(26,116,83,.82) 48%, rgba(7,65,48,.86) 100%) !important;
+  backdrop-filter: blur(2px) saturate(1.08);
+  -webkit-backdrop-filter: blur(2px) saturate(1.08);
+  box-shadow:
+    0 8px 0 rgba(73,55,31,.96),
+    0 14px 22px rgba(0,0,0,.40),
+    inset 0 2px 2px rgba(255,255,255,.62),
+    inset 0 -5px 9px rgba(0,0,0,.28) !important;
+  transition: transform 110ms cubic-bezier(.2,.8,.2,1), box-shadow 110ms ease, filter 110ms ease !important;
+}
+.islamic-home .menu-3d-button:active,
+.islamic-home .gold-3d-button:active {
+  transform: translateY(8px) scale(.975) !important;
+  filter: brightness(.91) saturate(1.08);
+  box-shadow:
+    0 0 0 rgba(73,55,31,0),
+    0 3px 6px rgba(0,0,0,.32),
+    inset 0 5px 11px rgba(0,0,0,.34),
+    inset 0 1px 2px rgba(255,255,255,.25) !important;
+}
+.islamic-home .menu-button-label {
+  opacity: 1 !important;
+}
