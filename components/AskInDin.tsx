@@ -156,9 +156,10 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
     if (open) void checkAvailability();
   }, [open, checkAvailability]);
 
-  useEffect(() => {
-    if (initialOpen && !open) onClose?.();
-  }, [initialOpen, open, onClose]);
+  const closeDialog = useCallback(() => {
+    setOpen(false);
+    onClose?.();
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -171,8 +172,8 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
     firstField?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
-      if (previousFocus?.isConnected) previousFocus.focus();
-      else triggerRef.current?.focus();
+      if (previousFocus && previousFocus !== document.body && previousFocus.isConnected) previousFocus.focus();
+      else if (!initialOpen) triggerRef.current?.focus();
     };
   }, [open]);
 
@@ -294,11 +295,11 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !loading) setOpen(false);
+      if (event.key === 'Escape' && !loading) closeDialog();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, loading]);
+  }, [open, loading, closeDialog]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -368,7 +369,7 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
           className="fixed inset-0 z-[100] flex h-[100dvh] w-screen items-stretch justify-center overflow-hidden bg-white p-0"
           role="presentation"
           onMouseDown={event => {
-            if (event.target === event.currentTarget && !loading) setOpen(false);
+            if (event.target === event.currentTarget && !loading) closeDialog();
           }}
         >
           <section
@@ -409,7 +410,7 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
               </div>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={closeDialog}
                 disabled={loading}
                 className="rounded-full bg-slate-100 p-2 text-slate-600 transition hover:bg-slate-200 disabled:opacity-50"
                 aria-label="إغلاق"
