@@ -67,6 +67,9 @@ export function AskInDin() {
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const speechBaseTextRef = useRef('');
   const speechFinalTextRef = useRef('');
+  const audioStreamRef = useRef<MediaStream | null>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const meterFrameRef = useRef<number | null>(null);
   const [audioLevel, setAudioLevel] = useState(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
@@ -116,13 +119,70 @@ export function AskInDin() {
     if (open) return;
     recognitionRef.current?.stop();
     recognitionRef.current = null;
+    stopAudioMeter();
     setListening(false);
   }, [open]);
 
   useEffect(() => () => {
     recognitionRef.current?.stop();
     recognitionRef.current = null;
+    stopAudioMeter();
+  }, [stopAudioMeter]);
+
+  const stopAudioMeter = useCallback(() => {
+    if (meterFrameRef.current !== null) {
+      window.cancelAnimationFrame(meterFrameRef.current);
+      meterFrameRef.current = null;
+    }
+    audioStreamRef.current?.getTracks().forEach(track => track.stop());
+    audioStreamRef.current = null;
+    if (audioContextRef.current) {
+      void audioContextRef.current.close().catch(() => undefined);
+      audioContextRef.current = null;
+    }
+    setAudioLevel(0);
   }, []);
+
+  const startAudioMeter = useCallback(async () => {
+    if (!navigator.mediaDevices?.getUserMedia) return false;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+      audioStreamRef.current = stream;
+      const AudioContextClass = window.AudioContext;
+      if (!AudioContextClass) {
+        stream.getTracks().forEach(track => track.stop());
+        audioStreamRef.current = null;
+        return false;
+      }
+      const context = new AudioContextClass();
+      audioContextRef.current = context;
+      if (context.state === 'suspended') await context.resume();
+      const analyser = context.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.72;
+      context.createMediaStreamSource(stream).connect(analyser);
+      const samples = new Uint8Array(analyser.fftSize);
+      const measure = () => {
+        analyser.getByteTimeDomainData(samples);
+        let sum = 0;
+        for (let i = 0; i < samples.length; i += 1) {
+          const normalized = (samples[i] - 128) / 128;
+          sum += normalized * normalized;
+        }
+        const rms = Math.sqrt(sum / samples.length);
+        const level = Math.max(0, Math.min(1, (rms - 0.012) * 7.5));
+        setAudioLevel(previous => previous * 0.35 + level * 0.65);
+        meterFrameRef.current = window.requestAnimationFrame(measure);
+      };
+      measure();
+      return true;
+    } catch {
+      stopAudioMeter();
+      return false;
+    }
+  }, [stopAudioMeter]);
 
   function toggleVoiceInput() {
     if (listening) {
@@ -137,6 +197,8 @@ export function AskInDin() {
     }
     try {
       setVoiceError('');
+      stopAudioMeter();
+      void startAudioMeter();
       const recognition = new SpeechRecognition();
       recognition.lang = 'ar';
       recognition.continuous = true;
@@ -172,7 +234,7 @@ export function AskInDin() {
       };
       recognition.onerror = event => {
         setListening(false);
-        setAudioLevel(0);
+        stopAudioMeter();
         const messages: Record<string, string> = {
           'not-allowed': 'لم تسمح باستعمال الميكروفون. فعّل إذن الميكروفون للمتصفح ثم أعد المحاولة.',
           'service-not-allowed': 'خدمة التعرف على الكلام غير متاحة في هذا المتصفح.',
@@ -183,7 +245,7 @@ export function AskInDin() {
       };
       recognition.onend = () => {
         setListening(false);
-        setAudioLevel(0);
+        stopAudioMeter();
         const spoken = speechFinalTextRef.current.trim();
         const base = speechBaseTextRef.current;
         if (spoken) setQuestion(base ? `${base} ${spoken}` : spoken);
@@ -193,8 +255,8 @@ export function AskInDin() {
       recognitionRef.current = recognition;
       recognition.start();
     } catch {
+      stopAudioMeter();
       setListening(false);
-      setAudioLevel(0);
       setVoiceError('تعذر تشغيل الإملاء الصوتي. تحقق من إذن الميكروفون ثم حاول مجدداً.');
     }
   }
