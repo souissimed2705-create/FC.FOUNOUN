@@ -1,5 +1,24 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw } from 'lucide-react';
+import { MessageCircleQuestion, Send, X, LoaderCircle, RefreshCw, Mic, MicOff } from 'lucide-react';
+
+type SpeechAlternative = { transcript: string };
+type SpeechResult = { isFinal: boolean; 0: SpeechAlternative };
+type SpeechResultEvent = { resultIndex: number; results: ArrayLike<SpeechResult> };
+type SpeechRecognitionLike = {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  onstart: (() => void) | null;
+  onend: (() => void) | null;
+  onerror: ((event: { error?: string }) => void) | null;
+  onresult: ((event: SpeechResultEvent) => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+type SpeechWindow = Window & {
+  SpeechRecognition?: new () => SpeechRecognitionLike;
+  webkitSpeechRecognition?: new () => SpeechRecognitionLike;
+};
 
 type Source = {
   number?: number;
@@ -43,6 +62,9 @@ export function AskInDin() {
   const [result, setResult] = useState<AskResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [listening, setListening] = useState(false);
+  const [voiceError, setVoiceError] = useState('');
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
 
@@ -86,6 +108,67 @@ export function AskInDin() {
       else triggerRef.current?.focus();
     };
   }, [open]);
+
+  useEffect(() => {
+    if (open) return;
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    setListening(false);
+  }, [open]);
+
+  useEffect(() => () => {
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+  }, []);
+
+  function toggleVoiceInput() {
+    if (listening) {
+      recognitionRef.current?.stop();
+      return;
+    }
+    const speechWindow = window as SpeechWindow;
+    const SpeechRecognition = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      setVoiceError('الإملاء الصوتي غير مدعوم في هذا المتصفح. يمكنك استعمال ميكروفون لوحة مفاتيح الهاتف.');
+      return;
+    }
+    try {
+      setVoiceError('');
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'ar';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.onstart = () => setListening(true);
+      recognition.onresult = event => {
+        let finalText = '';
+        for (let index = event.resultIndex; index < event.results.length; index += 1) {
+          const item = event.results[index];
+          if (item.isFinal) finalText += item[0].transcript;
+        }
+        if (finalText.trim()) {
+          setQuestion(current => (current.trim() ? current.trimEnd() + ' ' : '') + finalText.trim());
+          setResult(null);
+          setError('');
+        }
+      };
+      recognition.onerror = event => {
+        setListening(false);
+        const messages: Record<string, string> = {
+          'not-allowed': 'لم تسمح باستعمال الميكروفون. فعّل إذن الميكروفون للمتصفح ثم أعد المحاولة.',
+          'service-not-allowed': 'خدمة التعرف على الكلام غير متاحة في هذا المتصفح.',
+          'no-speech': 'لم نلتقط كلاماً. حاول الاقتراب من الميكروفون والتحدث بوضوح.',
+          'network': 'خدمة تحويل الصوت إلى نص تحتاج إلى اتصال بالإنترنت حالياً.'
+        };
+        setVoiceError(messages[event.error || ''] || 'تعذر تحويل الصوت إلى نص. يمكنك كتابة السؤال بدلاً من ذلك.');
+      };
+      recognition.onend = () => setListening(false);
+      recognitionRef.current = recognition;
+      recognition.start();
+    } catch {
+      setListening(false);
+      setVoiceError('تعذر تشغيل الميكروفون. تحقق من إذن المتصفح ثم حاول مجدداً.');
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -136,13 +219,13 @@ export function AskInDin() {
         type="button"
         onClick={() => setOpen(true)}
         className="flex w-full items-center justify-center gap-3 rounded-2xl border border-emerald-200 bg-white px-5 py-4 text-base font-black text-[#176747] shadow-sm transition hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-        aria-label="اسأل في الفقه المالكي"
+        aria-label="اسأل في دينك"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="ask-in-din-dialog"
       >
         <MessageCircleQuestion className="h-4 w-4 shrink-0" />
-        <span>اسأل في الفقه المالكي</span>
+        <span>اسأل في دينك</span>
       </button>
 
       {open && (
@@ -186,7 +269,7 @@ export function AskInDin() {
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <div id="ask-in-din-title" className="flex items-center gap-2 text-lg font-black text-[#176747]">
-                  <MessageCircleQuestion className="h-5 w-5" /> اسأل في الفقه المالكي
+                  <MessageCircleQuestion className="h-5 w-5" /> اسأل في دينك
                 </div>
               </div>
               <button
@@ -228,7 +311,7 @@ export function AskInDin() {
 
             <form onSubmit={submit} className="space-y-3">
               <label htmlFor="ask-fiqh-question" className="block text-sm font-bold text-slate-700">
-                اكتب سؤالك كما تتكلم عادةً
+                اكتب سؤالك أو تحدث عبر الميكروفون
               </label>
               <textarea
                 id="ask-fiqh-question"
@@ -245,6 +328,19 @@ export function AskInDin() {
                 required
                 disabled={loading}
               />
+              <button
+                type="button"
+                onClick={toggleVoiceInput}
+                disabled={loading}
+                aria-pressed={listening}
+                className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${listening ? 'border-rose-300 bg-rose-50 text-rose-700' : 'border-emerald-200 bg-white text-[#176747] hover:bg-emerald-50'}`}
+              >
+                {listening ? <><MicOff className="h-4 w-4" /> إيقاف التسجيل الصوتي</> : <><Mic className="h-4 w-4" /> تحدث لإملاء سؤالك</>}
+              </button>
+              <p className="text-xs leading-6 text-slate-500" aria-live="polite">
+                {listening ? 'نستمع إليك الآن؛ اضغط إيقاف عند الانتهاء، ثم راجع النص قبل الإرسال.' : 'يمكنك الكلام بالفصحى أو بالتونسية. قد يتطلب تحويل الصوت اتصالاً بالإنترنت، ولا يُحفظ التسجيل الصوتي.'}
+              </p>
+              {voiceError && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-800">{voiceError}</p>}
               <div className="flex items-center justify-between text-[11px] text-slate-400">
                 <span>لا تكتب معلومات شخصية لا تحتاجها المسألة.</span>
                 <span>{question.length}/1200</span>
