@@ -490,3 +490,48 @@ body:has(.islamic-home:not(.hidden)) { overflow: hidden; }
   .islamic-home .menu-3d-button { min-height: 4.15rem !important; }
   .islamic-home { gap: .15rem !important; }
 }
+
+
+/* Final interaction and identity refinements */
+.islamic-home > .islamic-mosque-background,
+.islamic-home > .islamic-mosque-overlay {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+.islamic-home > .islamic-mosque-background { z-index: 0 !important; }
+.islamic-home > .islamic-mosque-overlay { z-index: 1 !important; }
+.islamic-home > *:not(.islamic-mosque-background):not(.islamic-mosque-overlay) {
+  position: relative !important;
+  z-index: 2 !important;
+}
+.islamic-home .home-brand {
+  transform: translateY(-.55rem);
+}
+.islamic-home .home-school-logo {
+  opacity: .86 !important;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 7px 16px rgba(0,0,0,.42)) !important;
+}
+.islamic-home .home-brand h1 {
+  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif !important;
+  font-weight: 900 !important;
+  letter-spacing: .01em;
+  text-shadow: 0 2px 0 rgba(111,73,22,.8), 0 5px 12px rgba(0,0,0,.72) !important;
+}
+.islamic-home .home-brand p {
+  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif !important;
+  font-weight: 800 !important;
+  text-shadow: 0 2px 7px rgba(0,0,0,.85) !important;
+}
+.islamic-home .menu-3d-button {
+  touch-action: manipulation;
+  pointer-events: auto !important;
+}
+#ask-in-din-panel:has(#ask-in-din-dialog) {
+  position: static;
+  z-index: auto;
+}
+#ask-in-din-dialog {
+  pointer-events: auto;
+  isolation: isolate;
+}
