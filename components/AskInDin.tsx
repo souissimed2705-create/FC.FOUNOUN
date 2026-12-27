@@ -335,10 +335,10 @@ export function AskInDin() {
                 aria-pressed={listening}
                 className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${listening ? 'border-rose-300 bg-rose-50 text-rose-700' : 'border-emerald-200 bg-white text-[#176747] hover:bg-emerald-50'}`}
               >
-                {listening ? <><MicOff className="h-4 w-4" /> إيقاف التسجيل الصوتي</> : <><Mic className="h-4 w-4" /> تحدث لإملاء سؤالك</>}
+                {listening ? <><span className="relative flex h-3 w-3"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" /><span className="relative inline-flex h-3 w-3 rounded-full bg-rose-600" /></span><span className="flex items-center gap-0.5" aria-hidden="true"><span className="h-2 w-1 animate-bounce rounded-full bg-rose-600" /><span className="h-4 w-1 animate-bounce rounded-full bg-rose-600 [animation-delay:120ms]" /><span className="h-3 w-1 animate-bounce rounded-full bg-rose-600 [animation-delay:240ms]" /><span className="h-2 w-1 animate-bounce rounded-full bg-rose-600 [animation-delay:360ms]" /></span><MicOff className="h-4 w-4" /> جارٍ الاستماع — اضغط للإيقاف</> : <><Mic className="h-4 w-4" /> تحدث لإملاء سؤالك</>}
               </button>
               <p className="text-xs leading-6 text-slate-500" aria-live="polite">
-                {listening ? 'نستمع إليك الآن؛ اضغط إيقاف عند الانتهاء، ثم راجع النص قبل الإرسال.' : 'يمكنك الكلام بالفصحى أو بالتونسية. قد يتطلب تحويل الصوت اتصالاً بالإنترنت، لا يحفظ التطبيق ملفاً صوتياً؛ وقد يعالج المتصفح الصوت عبر خدمته.'}
+                {listening ? '● التسجيل يعمل الآن والميكروفون يستمع إليك. ستظهر الكلمات بعد التقاطها؛ اضغط الزر الأحمر عند الانتهاء ثم راجع النص.' : 'يمكنك الكلام بالفصحى أو بالتونسية. قد يتطلب تحويل الصوت اتصالاً بالإنترنت، لا يحفظ التطبيق ملفاً صوتياً؛ وقد يعالج المتصفح الصوت عبر خدمته.'}
               </p>
               {voiceError && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-800">{voiceError}</p>}
               <div className="flex items-center justify-between text-[11px] text-slate-400">
