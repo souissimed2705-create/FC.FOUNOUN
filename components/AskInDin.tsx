@@ -95,40 +95,6 @@ export function AskInDin() {
     }
   }, []);
 
-  useEffect(() => {
-    if (open) void checkAvailability();
-  }, [open, checkAvailability]);
-
-  useEffect(() => {
-    if (!open) return;
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const firstField = dialogRef.current?.querySelector<HTMLElement>(
-      'textarea:not([disabled]), button:not([disabled]), input:not([disabled])'
-    );
-    firstField?.focus();
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      if (previousFocus?.isConnected) previousFocus.focus();
-      else triggerRef.current?.focus();
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (open) return;
-    recognitionRef.current?.stop();
-    recognitionRef.current = null;
-    stopAudioMeter();
-    setListening(false);
-  }, [open]);
-
-  useEffect(() => () => {
-    recognitionRef.current?.stop();
-    recognitionRef.current = null;
-    stopAudioMeter();
-  }, [stopAudioMeter]);
-
   const stopAudioMeter = useCallback(() => {
     if (meterFrameRef.current !== null) {
       window.cancelAnimationFrame(meterFrameRef.current);
@@ -183,6 +149,42 @@ export function AskInDin() {
       return false;
     }
   }, [stopAudioMeter]);
+
+  useEffect(() => {
+    if (open) void checkAvailability();
+  }, [open, checkAvailability]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const firstField = dialogRef.current?.querySelector<HTMLElement>(
+      'textarea:not([disabled]), button:not([disabled]), input:not([disabled])'
+    );
+    firstField?.focus();
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus();
+      else triggerRef.current?.focus();
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (open) return;
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    stopAudioMeter();
+    setListening(false);
+  }, [open]);
+
+  useEffect(() => () => {
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    stopAudioMeter();
+  }, [stopAudioMeter]);
+
+
 
   function toggleVoiceInput() {
     if (listening) {
