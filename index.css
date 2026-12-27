@@ -198,3 +198,127 @@ button:focus-visible {
   .menu-3d-button { min-height: 94px !important; border-radius: 1.2rem !important; }
   .menu-button-label { font-size: 1.15rem; }
 }
+
+
+/* Real-material redesign: carved limestone, aged brass and enamel */
+.islamic-home {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(198,166,105,.12), transparent 48%),
+    linear-gradient(90deg, rgba(16,35,28,.42), transparent 12%, transparent 88%, rgba(16,35,28,.42)),
+    linear-gradient(180deg, #173f32 0%, #0d3026 48%, #09271f 100%) !important;
+  border: 7px solid #9a7742 !important;
+  outline: 1px solid rgba(244,222,173,.82);
+  outline-offset: -11px;
+  box-shadow:
+    0 20px 36px rgba(18,23,18,.38),
+    inset 0 0 0 2px #d6bd86,
+    inset 0 0 0 7px rgba(65,43,24,.52),
+    inset 0 18px 28px rgba(255,255,255,.035),
+    inset 0 -18px 30px rgba(0,0,0,.28) !important;
+}
+.islamic-home::before {
+  content: "";
+  top: 9px;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(220,190,130,.7);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(221,190,126,.2) 0 2px, transparent 3px),
+    repeating-conic-gradient(from 0deg, rgba(205,173,113,.4) 0deg 2deg, transparent 2deg 30deg);
+  box-shadow: 0 1px 4px rgba(0,0,0,.45), inset 0 0 0 4px rgba(8,29,22,.8);
+  color: transparent;
+}
+.islamic-home::after {
+  content: " ";
+  bottom: 10px;
+  left: 4%;
+  width: 92%;
+  height: 17px;
+  border-top: 1px solid rgba(206,177,119,.72);
+  border-bottom: 1px solid rgba(206,177,119,.45);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(206,177,119,.4) 10px 11px, transparent 11px 20px);
+  opacity: .7;
+}
+.islamic-arch {
+  top: 2.5rem !important;
+  inset-inline: 9% !important;
+  height: 19rem !important;
+  border: 8px solid #927344 !important;
+  border-bottom: 0 !important;
+  border-radius: 52% 52% 0 0 / 32% 32% 0 0 !important;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.18), transparent 9%, transparent 91%, rgba(0,0,0,.18)),
+    repeating-linear-gradient(90deg, rgba(218,195,151,.045) 0 2px, transparent 2px 8px);
+  box-shadow:
+    0 0 0 2px rgba(229,211,170,.7),
+    0 0 0 7px rgba(44,29,17,.42),
+    inset 0 9px 16px rgba(0,0,0,.22),
+    0 9px 17px rgba(0,0,0,.25) !important;
+  opacity: 1 !important;
+}
+.islamic-arch::before {
+  inset: 8px 8px 0 !important;
+  border: 2px solid rgba(225,204,160,.68) !important;
+  border-bottom: 0 !important;
+  border-radius: 52% 52% 0 0 / 32% 32% 0 0 !important;
+  box-shadow: inset 0 0 0 4px rgba(32,24,16,.18);
+}
+.islamic-arch::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  transform: translateX(-50%) rotate(45deg);
+  border: 2px solid #c9a96b;
+  background: linear-gradient(135deg, #e3cb94, #826239 62%, #4e3a23);
+  box-shadow: 1px 2px 5px rgba(0,0,0,.45);
+}
+.menu-3d-button, .gold-3d-button {
+  border: 2px solid #c5a56b !important;
+  border-radius: 13px !important;
+  color: #f7edd7 !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.19), transparent 18%, rgba(0,0,0,.08) 100%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #287456 0%, #18583f 38%, #10432f 78%, #0a3324 100%) !important;
+  box-shadow:
+    0 5px 0 #49391f,
+    0 9px 16px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -3px 5px rgba(0,0,0,.42),
+    inset 0 0 0 1px rgba(232,211,163,.4) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.8) !important;
+}
+.menu-3d-button::before {
+  inset: 4px !important;
+  border: 1px solid rgba(221,196,145,.62) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.18) !important;
+}
+.menu-3d-button::after {
+  top: 5px !important;
+  left: 8% !important;
+  width: 84% !important;
+  height: 8% !important;
+  border-radius: 3px !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.22), transparent) !important;
+}
+.menu-3d-button:active, .gold-3d-button:active {
+  transform: translateY(4px) !important;
+  box-shadow:
+    0 1px 0 #49391f,
+    0 3px 6px rgba(0,0,0,.35),
+    inset 0 3px 7px rgba(0,0,0,.4) !important;
+}
+.menu-button-label {
+  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif !important;
+  font-size: clamp(1.2rem, 4.8vw, 1.65rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  color: #f2e7cf !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.9) !important;
+}
