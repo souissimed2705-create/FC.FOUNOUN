@@ -717,30 +717,36 @@ export default function App() {
           <WifiOff className="h-4 w-4" /> أنت الآن في وضع عدم الاتصال
         </div>
       )}
-      <header className="brand-header sticky top-0 z-30 border-b border-[#B88A35] bg-[#0B3A28]/95 backdrop-blur-xl">
+      <header className={`brand-header sticky top-0 z-30 border-b border-[#B88A35] bg-[#0B3A28]/95 backdrop-blur-xl ${page === "home" ? "hidden" : ""}`}>
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-2.5 sm:px-6">
-          {page !== "home" && <button type="button" onClick={() => setPage("home")} className="rounded-full border border-[#D6B66B] bg-[#0B3A28] px-4 py-2 text-sm font-bold text-[#F6D58A] shadow-[0_3px_0_#674717,0_5px_10px_rgba(0,0,0,.25)]">رجوع للرئيسية</button>}
-          {page === "home" && <span className="w-16" aria-hidden="true" />}
-          <img src="https://www.dropbox.com/scl/fi/v3ij52u810v1ldj3ud8ne/file_000000003eb4824387e5c77dea0f7a2b.png?rlkey=xywo247u3jo690jcbekkern6m&raw=1" alt="شعار مدرسة طريق القرآن" className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-1 shadow-[0_4px_14px_-7px_rgba(24,55,45,.35)]" />
-          <div className="text-[11px] font-bold text-[#F2D18A]">مدرسة طريق القرآن</div>
+          <button type="button" onClick={() => setPage("home")} className="rounded-full border border-[#D6B66B] bg-[#0B3A28] px-4 py-2 text-sm font-bold text-[#F6D58A] shadow-[0_3px_0_#674717,0_5px_10px_rgba(0,0,0,.25)]">رجوع للرئيسية</button>
           <PWAInstallBadge />
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-3 pb-12 pt-4 sm:px-6 sm:pt-7">
+      <main className={page === "home" ? "m-0 w-full max-w-none p-0" : "mx-auto max-w-5xl px-3 pb-12 pt-4 sm:px-6 sm:pt-7"}>
         <section className={`islamic-home ${page === "home" ? "" : "hidden"} relative isolate overflow-hidden rounded-[2.2rem] border-[5px] border-[#D6A83E] px-4 pb-7 pt-8 shadow-[0_16px_35px_rgba(0,0,0,.28),inset_0_0_0_3px_#6B4718] sm:px-8 sm:pt-10`}>
           <img
             src="https://d3b39vpyptsv01.cloudfront.net/photo/1/2/cca6acbfcace31402be226fe95a71150.jpg"
             alt="مسجد السلطان أحمد في إسطنبول بقبابه العثمانية ومآذنه العالية تحت السماء الزرقاء"
             className="islamic-mosque-background"
             loading="eager"
+            fetchPriority="high"
+            decoding="async"
             aria-hidden="true"
           />
           <div className="islamic-mosque-overlay" aria-hidden="true" />
-          <div className="relative mx-auto mb-6 max-w-2xl rounded-[2rem] border-[4px] border-[#E3B94E] bg-gradient-to-b from-[#075438] via-[#06432E] to-[#032C20] px-4 py-5 text-center shadow-[0_8px_0_#714914,0_13px_22px_rgba(0,0,0,.3),inset_0_2px_5px_rgba(255,255,255,.25)]">
-            <div className="absolute inset-1 rounded-[1.6rem] border border-[#F5D889]/70 pointer-events-none" />
-            <h1 className="relative text-2xl font-black text-[#FFE28B] drop-shadow-[0_3px_2px_rgba(0,0,0,.55)] sm:text-4xl">دليل البداية</h1>
-            <p className="relative mt-1 text-sm font-bold text-[#F6D58A] sm:text-base">من مدرسة طريق القرآن</p>
+          <div className="home-brand relative z-10 mx-auto mb-4 flex w-full max-w-xl flex-col items-center justify-center text-center">
+            <img
+              src="https://www.dropbox.com/scl/fi/v3ij52u810v1ldj3ud8ne/file_000000003eb4824387e5c77dea0f7a2b.png?rlkey=xywo247u3jo690jcbekkern6m&raw=1"
+              alt="شعار مدرسة طريق القرآن"
+              className="home-school-logo h-40 w-40 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,.55)] sm:h-52 sm:w-52"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <h1 className="mt-2 text-4xl font-black leading-tight text-[#FFE28B] drop-shadow-[0_4px_4px_rgba(0,0,0,.8)] sm:text-5xl">دليل البداية</h1>
+            <p className="mt-1 text-lg font-extrabold text-[#FFF4D5] drop-shadow-[0_2px_4px_rgba(0,0,0,.85)] sm:text-xl">من مدرسة طريق القرآن</p>
           </div>
           <div className="relative mb-6 flex items-center justify-center gap-3 text-[#F7D77E]">
             <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#D9AD4A] to-transparent" />
@@ -783,7 +789,7 @@ export default function App() {
         )}
         <div id="ask-in-din-panel" className={`mt-5 scroll-mt-24 ${page === "ask" ? "" : "hidden"}`}>
           <Suspense fallback={<div className="rounded-2xl border border-emerald-100 bg-white p-4 text-center text-sm text-slate-500" dir="rtl">جارٍ تحميل نافذة السؤال...</div>}>
-            <AskInDin initialOpen />
+            <AskInDin initialOpen onClose={() => setPage("home")} />
           </Suspense>
         </div>
 
