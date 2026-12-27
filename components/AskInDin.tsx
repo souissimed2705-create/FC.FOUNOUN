@@ -211,9 +211,9 @@ export function AskInDin() {
       recognition.onstart = () => {
         setListening(true);
         setVoiceError('');
-        // Start the level meter only after speech recognition has claimed the microphone.
-        // If the browser cannot share microphone access, transcription remains active.
-        void startAudioMeter();
+        // Do not open a second microphone stream here: on Android WebView/Chrome
+        // it can take audio focus away from SpeechRecognition and prevent transcripts.
+        setAudioLevel(0);
       };
       recognition.onresult = event => {
         // Rebuild from the browser's complete current result list. Some Android
@@ -233,6 +233,8 @@ export function AskInDin() {
         speechFinalTextRef.current = finalText;
         const spoken = `${finalText} ${interimText}`.trim();
         speechDraftTextRef.current = spoken;
+        // Reflect successful speech recognition activity without opening a competing mic stream.
+        setAudioLevel(spoken ? 0.72 : 0);
         if (spoken) {
           const base = speechBaseTextRef.current;
           setQuestion(base ? `${base} ${spoken}` : spoken);
