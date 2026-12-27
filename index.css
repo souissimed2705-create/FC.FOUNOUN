@@ -455,3 +455,38 @@ button:focus-visible {
 .islamic-home .menu-button-label {
   opacity: 1 !important;
 }
+
+
+/* Full-screen home experience with a prominent, preloaded school identity */
+html, body, #root { min-height: 100%; }
+body:has(.islamic-home:not(.hidden)) { overflow: hidden; }
+.islamic-home {
+  width: 100% !important;
+  min-height: 100svh !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: max(1.1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom)) !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: .35rem !important;
+}
+.islamic-home > .islamic-mosque-background {
+  object-position: center 30% !important;
+}
+.home-brand { flex: 0 0 auto; }
+.home-school-logo {
+  width: clamp(9.5rem, 36vw, 13.5rem) !important;
+  height: clamp(9.5rem, 36vw, 13.5rem) !important;
+  max-width: 42vw;
+  filter: drop-shadow(0 9px 18px rgba(0,0,0,.55));
+}
+.islamic-home > .home-brand + div { margin-bottom: .8rem !important; }
+.islamic-home .menu-3d-button { min-height: clamp(4.4rem, 11vh, 6.2rem) !important; }
+.islamic-home > .relative.mt-7 { margin-top: .85rem !important; }
+@media (max-height: 740px) {
+  .home-school-logo { width: clamp(8rem, 29vw, 10.5rem) !important; height: clamp(8rem, 29vw, 10.5rem) !important; }
+  .islamic-home .menu-3d-button { min-height: 4.15rem !important; }
+  .islamic-home { gap: .15rem !important; }
+}
