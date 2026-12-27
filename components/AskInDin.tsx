@@ -54,7 +54,7 @@ export function AskInDin() {
       if (!response.ok) throw new Error('مكتبة المراجع الفقهية غير متاحة حالياً.');
       const status = await response.json() as { searchAvailable?: boolean; searchMode?: string; answerEngineAvailable?: boolean; message?: string };
       if (status.searchAvailable !== true || status.searchMode !== 'internal-maliki-library' || status.answerEngineAvailable !== true) {
-        throw new Error(status.message || 'لم تكتمل جاهزية مكتبة مختصر خليل ومنح الجليل.');
+        throw new Error(status.message || 'لم تكتمل جاهزية مكتبة الشرح الصغير للدردير.');
       }
       setAvailabilityError('');
       setAvailable(true);
@@ -210,7 +210,7 @@ export function AskInDin() {
                 <p className="mt-1 text-xs leading-6">
                   {availabilityChecked
                     ? `${availabilityError || 'مكتبة المراجع غير متاحة حالياً.'} تأكد من اتصالك ثم أعد الفحص. لا تُعرض أي نتيجة على أنها فتوى معتمدة.`
-                    : 'نتحقق من جاهزية متن مختصر خليل وشرح منح الجليل.'}
+                    : 'نتحقق من جاهزية متن الشرح الصغير للدردير.'}
                 </p>
                 {availabilityChecked && (
                   <button
@@ -255,7 +255,7 @@ export function AskInDin() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#10563a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
-                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في مختصر خليل ومنح الجليل...</>
+                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في الشرح الصغير للدردير...</>
                   : <><Send className="h-4 w-4" /> إرسال السؤال</>}
               </button>
             </form>
