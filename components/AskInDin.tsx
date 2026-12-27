@@ -338,7 +338,7 @@ export function AskInDin() {
                 {listening ? <><MicOff className="h-4 w-4" /> إيقاف التسجيل الصوتي</> : <><Mic className="h-4 w-4" /> تحدث لإملاء سؤالك</>}
               </button>
               <p className="text-xs leading-6 text-slate-500" aria-live="polite">
-                {listening ? 'نستمع إليك الآن؛ اضغط إيقاف عند الانتهاء، ثم راجع النص قبل الإرسال.' : 'يمكنك الكلام بالفصحى أو بالتونسية. قد يتطلب تحويل الصوت اتصالاً بالإنترنت، ولا يُحفظ التسجيل الصوتي.'}
+                {listening ? 'نستمع إليك الآن؛ اضغط إيقاف عند الانتهاء، ثم راجع النص قبل الإرسال.' : 'يمكنك الكلام بالفصحى أو بالتونسية. قد يتطلب تحويل الصوت اتصالاً بالإنترنت، لا يحفظ التطبيق ملفاً صوتياً؛ وقد يعالج المتصفح الصوت عبر خدمته.'}
               </p>
               {voiceError && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-800">{voiceError}</p>}
               <div className="flex items-center justify-between text-[11px] text-slate-400">
