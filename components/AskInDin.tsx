@@ -252,7 +252,8 @@ export function AskInDin() {
           'no-speech': 'لم نلتقط كلاماً. حاول الاقتراب من الميكروفون والتحدث بوضوح.',
           'network': 'خدمة تحويل الصوت إلى نص تحتاج إلى اتصال بالإنترنت حالياً.'
         };
-        setVoiceError(messages[event.error || ''] || 'تعذر تحويل الصوت إلى نص. يمكنك كتابة السؤال بدلاً من ذلك.');
+        const code = event.error || 'unknown';
+        setVoiceError(messages[code] || `تعذر تحويل الصوت إلى نص (رمز الخطأ: ${code}). يمكنك كتابة السؤال بدلاً من ذلك.`);
       };
       recognition.onend = () => {
         setListening(false);
