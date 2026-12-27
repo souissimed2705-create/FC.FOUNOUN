@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Install PDF inspection tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Download the PDF directly from Dropbox
         run: |
           set -euo pipefail
@@ -42,7 +44,7 @@ jobs:
       max-parallel: 4
       matrix:
         start: [1, 101, 201, 301, 401, 501, 601, 701, 801, 901, 1001, 1101, 1201, 1301, 1401, 1501, 1601, 1701, 1801, 1901, 2001, 2101, 2201, 2301, 2401, 2501, 2601, 2701, 2801, 2901, 3001, 3101, 3201]
-    name: OCR pages ${{ matrix.start }}-${{ matrix.start + 99 }}
+    name: OCR chunk starting at ${{ matrix.start }}
     steps:
       - name: Download source PDF
         uses: actions/download-artifact@v4
@@ -93,8 +95,15 @@ jobs:
             cat "$f" >> "dardir-pages-$START_PAGE-$end.txt"
             printf '\n' >> "dardir-pages-$START_PAGE-$end.txt"
           done
+          completed=$(find page-text -name 'page-*.txt' -size +0c | wc -l)
+          expected=$((end - START_PAGE + 1))
           echo "Range: $START_PAGE-$end / $total" > chunk-status.txt
-          echo "Completed pages: $(find page-text -name 'page-*.txt' -size +0c | wc -l)" >> chunk-status.txt
+          echo "Completed pages: $completed / $expected" >> chunk-status.txt
+          if [ "$completed" -eq "$expected" ]; then
+            echo "Status: complete" >> chunk-status.txt
+          else
+            echo "Status: partial - retry missing pages only" >> chunk-status.txt
+          fi
           test -s "dardir-pages-$START_PAGE-$end.txt"
       - name: Upload this chunk even if some pages failed
         if: always()
