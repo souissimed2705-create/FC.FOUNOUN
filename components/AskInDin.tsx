@@ -50,14 +50,14 @@ type AskResult = {
   searchMode?: string;
 };
 
-export function AskInDin() {
+export function AskInDin({ initialOpen = false }: { initialOpen?: boolean }) {
   // Do not parse the full 10k-passage index during ordinary app startup.
   // Load it only when the learner submits the first question.
   const [available, setAvailable] = useState(true);
   const [availabilityChecked, setAvailabilityChecked] = useState(true);
   const [checking, setChecking] = useState(false);
   const [availabilityError, setAvailabilityError] = useState('');
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [question, setQuestion] = useState('');
   const [result, setResult] = useState<AskResult | null>(null);
   const [loading, setLoading] = useState(false);
