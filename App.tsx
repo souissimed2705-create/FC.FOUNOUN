@@ -708,19 +708,19 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5FAF7] text-[#18372D]" dir="rtl">
+    <div className="min-h-screen bg-[#F7F4EC] text-[#203B38]" dir="rtl">
       {!isOnline && (
         <div className="bg-[#E4F3EC] px-4 py-2 text-center text-xs font-semibold text-[#246B4E] flex items-center justify-center gap-2">
           <WifiOff className="h-4 w-4" /> أنت الآن في وضع عدم الاتصال
         </div>
       )}
-      <header className="sticky top-0 z-30 border-b border-emerald-900/5 bg-white/90 backdrop-blur-xl">
+      <header className="brand-header sticky top-0 z-30 border-b border-[#E8DFC9] bg-[#FFFCF5]/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <img src="/icon.svg" alt="شعار دليل البداية" className="h-11 w-11 rounded-2xl shadow-sm" />
-            <div>
-              <div className="text-xl font-black tracking-tight text-[#176747]">دليل البداية</div>
-              <div className="text-[11px] font-semibold text-[#729084]">علمٌ موثّق، وفهمٌ واضح، وتطبيقٌ في الحياة</div>
+          <div className="flex min-w-0 items-center gap-3">
+            <img src="https://www.dropbox.com/scl/fi/v3ij52u810v1ldj3ud8ne/file_000000003eb4824387e5c77dea0f7a2b.png?rlkey=xywo247u3jo690jcbekkern6m&raw=1" alt="شعار مدرسة طريق القرآن" className="h-12 w-12 shrink-0 rounded-2xl bg-white object-contain p-1 shadow-[0_4px_14px_-7px_rgba(24,55,45,.35)]" />
+            <div className="min-w-0">
+              <div className="text-xl font-black tracking-tight text-[#173F3A]">دليل البداية</div>
+              <div className="mt-0.5 text-xs font-semibold text-[#A17B3F]">من مدرسة طريق القرآن</div>
             </div>
           </div>
           <div className="flex items-center gap-2"><PWAInstallBadge /></div>
