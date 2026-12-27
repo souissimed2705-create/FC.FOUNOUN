@@ -66,6 +66,7 @@ export function AskInDin() {
   const [voiceError, setVoiceError] = useState('');
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const speechBaseTextRef = useRef('');
+  const speechFinalTextRef = useRef('');
   const [audioLevel, setAudioLevel] = useState(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
@@ -141,21 +142,29 @@ export function AskInDin() {
       recognition.continuous = true;
       recognition.interimResults = true;
       speechBaseTextRef.current = question.trimEnd();
+      speechFinalTextRef.current = '';
       recognition.onstart = () => { setListening(true); setVoiceError(''); };
       recognition.onresult = event => {
-        let recognizedText = '';
-        let hasFinal = false;
+        let interimText = '';
+        let finalText = speechFinalTextRef.current;
         for (let index = 0; index < event.results.length; index += 1) {
           const item = event.results[index];
-          const transcript = item[0]?.transcript || '';
-          if (transcript) recognizedText += `${transcript} `;
-          if (item.isFinal) hasFinal = true;
+          const transcript = item[0]?.transcript?.trim() || '';
+          if (!transcript) continue;
+          if (item.isFinal) {
+            // Keep finalized phrases separately so interim updates never erase or duplicate them.
+            if (index >= event.resultIndex || !finalText.includes(transcript)) {
+              finalText = `${finalText} ${transcript}`.trim();
+            }
+          } else {
+            interimText = `${interimText} ${transcript}`.trim();
+          }
         }
-        const spoken = recognizedText.trim();
+        speechFinalTextRef.current = finalText;
+        const spoken = `${finalText} ${interimText}`.trim();
         if (spoken) {
           const base = speechBaseTextRef.current;
           setQuestion(base ? `${base} ${spoken}` : spoken);
-          setAudioLevel(hasFinal ? 0.35 : 0.85);
           setResult(null);
           setError('');
           setVoiceError('');
@@ -172,7 +181,15 @@ export function AskInDin() {
         };
         setVoiceError(messages[event.error || ''] || 'تعذر تحويل الصوت إلى نص. يمكنك كتابة السؤال بدلاً من ذلك.');
       };
-      recognition.onend = () => { setListening(false); setAudioLevel(0); recognitionRef.current = null; };
+      recognition.onend = () => {
+        setListening(false);
+        setAudioLevel(0);
+        const spoken = speechFinalTextRef.current.trim();
+        const base = speechBaseTextRef.current;
+        if (spoken) setQuestion(base ? `${base} ${spoken}` : spoken);
+        else if (base) setQuestion(base);
+        recognitionRef.current = null;
+      };
       recognitionRef.current = recognition;
       recognition.start();
     } catch {
