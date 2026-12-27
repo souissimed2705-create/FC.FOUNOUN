@@ -50,7 +50,7 @@ type AskResult = {
   searchMode?: string;
 };
 
-export function AskInDin({ initialOpen = false }: { initialOpen?: boolean }) {
+export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boolean; onClose?: () => void }) {
   // Do not parse the full 10k-passage index during ordinary app startup.
   // Load it only when the learner submits the first question.
   const [available, setAvailable] = useState(true);
@@ -155,6 +155,10 @@ export function AskInDin({ initialOpen = false }: { initialOpen?: boolean }) {
   useEffect(() => {
     if (open) void checkAvailability();
   }, [open, checkAvailability]);
+
+  useEffect(() => {
+    if (initialOpen && !open) onClose?.();
+  }, [initialOpen, open, onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -343,19 +347,21 @@ export function AskInDin({ initialOpen = false }: { initialOpen?: boolean }) {
 
   return (
     <>
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setOpen(true)}
-        className="gold-3d-button flex w-full items-center justify-center gap-3 px-5 py-4 text-base font-black"
-        aria-label="اسأل في دينك"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls="ask-in-din-dialog"
-      >
-        <MessageCircleQuestion className="h-4 w-4 shrink-0" />
-        <span>اسأل في دينك</span>
-      </button>
+      {!initialOpen && (
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setOpen(true)}
+          className="gold-3d-button flex w-full items-center justify-center gap-3 px-5 py-4 text-base font-black"
+          aria-label="اسأل في دينك"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls="ask-in-din-dialog"
+        >
+          <MessageCircleQuestion className="h-4 w-4 shrink-0" />
+          <span>اسأل في دينك</span>
+        </button>
+      )}
 
       {open && (
         <div
