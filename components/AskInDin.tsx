@@ -200,26 +200,30 @@ export function AskInDin() {
     try {
       setVoiceError('');
       stopAudioMeter();
-      void startAudioMeter();
       const recognition = new SpeechRecognition();
       recognition.lang = 'ar';
       recognition.continuous = true;
       recognition.interimResults = true;
       speechBaseTextRef.current = question.trimEnd();
       speechFinalTextRef.current = '';
-      recognition.onstart = () => { setListening(true); setVoiceError(''); };
+      recognition.onstart = () => {
+        setListening(true);
+        setVoiceError('');
+        // Start the level meter only after speech recognition has claimed the microphone.
+        // If the browser cannot share microphone access, transcription remains active.
+        void startAudioMeter();
+      };
       recognition.onresult = event => {
         let interimText = '';
         let finalText = speechFinalTextRef.current;
-        for (let index = 0; index < event.results.length; index += 1) {
+        // SpeechRecognition reports the first changed result in resultIndex.
+        // Process only changed results to avoid re-appending earlier finalized phrases.
+        for (let index = event.resultIndex; index < event.results.length; index += 1) {
           const item = event.results[index];
           const transcript = item[0]?.transcript?.trim() || '';
           if (!transcript) continue;
           if (item.isFinal) {
-            // Keep finalized phrases separately so interim updates never erase or duplicate them.
-            if (index >= event.resultIndex || !finalText.includes(transcript)) {
-              finalText = `${finalText} ${transcript}`.trim();
-            }
+            finalText = `${finalText} ${transcript}`.trim();
           } else {
             interimText = `${interimText} ${transcript}`.trim();
           }
