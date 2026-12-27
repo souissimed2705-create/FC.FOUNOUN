@@ -738,7 +738,7 @@ export default function App() {
           <div className="islamic-mosque-overlay" aria-hidden="true" />
           <div className="home-brand relative z-10 mx-auto mb-4 flex w-full max-w-xl flex-col items-center justify-center text-center">
             <img
-              src="https://www.dropbox.com/scl/fi/v3ij52u810v1ldj3ud8ne/file_000000003eb4824387e5c77dea0f7a2b.png?rlkey=xywo247u3jo690jcbekkern6m&raw=1"
+              src="/images/file_000000003eb4824387e5c77dea0f7a2b.png"
               alt="شعار مدرسة طريق القرآن"
               className="home-school-logo h-40 w-40 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,.55)] sm:h-52 sm:w-52"
               loading="eager"
