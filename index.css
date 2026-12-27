@@ -535,3 +535,23 @@ body:has(.islamic-home:not(.hidden)) { overflow: hidden; }
   pointer-events: auto;
   isolation: isolate;
 }
+
+
+/* Correct mosque asset layering and preserve the school's original logo colors */
+.islamic-home > .islamic-mosque-background {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 30% !important;
+}
+.islamic-home > .islamic-mosque-overlay { z-index: 1 !important; }
+.islamic-home > *:not(.islamic-mosque-background):not(.islamic-mosque-overlay) { z-index: 2 !important; }
+.islamic-home .home-school-logo {
+  opacity: .82 !important;
+  mix-blend-mode: normal !important;
+  filter: drop-shadow(0 7px 16px rgba(0,0,0,.38)) !important;
+}
