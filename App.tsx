@@ -742,16 +742,16 @@ export default function App() {
           </div>
           <div className="relative grid grid-cols-2 gap-3 sm:gap-5">
             <button type="button" onClick={() => setPage('ask')} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
-              <span>اسأل في دينك</span>
+              <span className="menu-button-label">اسأل في دينك</span>
             </button>
             <button type="button" onClick={() => setPage('settings')} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
-              <span>إعدادات</span>
+              <span className="menu-button-label">إعدادات</span>
             </button>
             <button type="button" onClick={() => setPage('topics')} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
-              <span>المحاور</span>
+              <span className="menu-button-label">المحاور</span>
             </button>
             <button type="button" onClick={() => {setPage('search'); setTimeout(()=>document.getElementById('lesson-search-input')?.focus(),50);}} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
-              <span>ابحث في الدرس</span>
+              <span className="menu-button-label">ابحث في الدرس</span>
             </button>
           </div>
           <div className="relative mt-7 flex items-center justify-center gap-3 text-[#F5D27B]">
