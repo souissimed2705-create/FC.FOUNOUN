@@ -718,15 +718,10 @@ export default function App() {
         </div>
       )}
       <header className="brand-header sticky top-0 z-30 border-b border-[#B88A35] bg-[#0B3A28]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-center px-4 py-3.5 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3 text-center">
-            <img src="https://www.dropbox.com/scl/fi/v3ij52u810v1ldj3ud8ne/file_000000003eb4824387e5c77dea0f7a2b.png?rlkey=xywo247u3jo690jcbekkern6m&raw=1" alt="شعار مدرسة طريق القرآن" className="h-12 w-12 shrink-0 rounded-2xl bg-white object-contain p-1 shadow-[0_4px_14px_-7px_rgba(24,55,45,.35)]" />
-            <div className="min-w-0">
-              <div className="text-2xl font-black tracking-tight text-[#FFE08A]">دليل البداية</div>
-              <div className="mt-0.5 text-xs font-semibold text-[#F2D18A]">من مدرسة طريق القرآن</div>
-            </div>
-            <div className="absolute left-4"><PWAInstallBadge /></div>
-          </div>
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-2.5 sm:px-6">
+          <img src="https://www.dropbox.com/scl/fi/v3ij52u810v1ldj3ud8ne/file_000000003eb4824387e5c77dea0f7a2b.png?rlkey=xywo247u3jo690jcbekkern6m&raw=1" alt="شعار مدرسة طريق القرآن" className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-1 shadow-[0_4px_14px_-7px_rgba(24,55,45,.35)]" />
+          <div className="text-[11px] font-bold text-[#F2D18A]">مدرسة طريق القرآن</div>
+          <PWAInstallBadge />
         </div>
       </header>
 
