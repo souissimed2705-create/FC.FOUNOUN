@@ -363,3 +363,56 @@ button:focus-visible {
   .architecture-photo img { height: 310px; }
   .architecture-photo-caption { font-size: 1rem; padding: .8rem; }
 }
+
+
+/* Full-bleed Ottoman mosque home background: no framed photo or caption */
+.islamic-home {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  min-height: 650px;
+  background: #153d68 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 1.7rem !important;
+  box-shadow: 0 18px 38px rgba(4,18,38,.34) !important;
+}
+.islamic-home > .islamic-mosque-background {
+  position: absolute !important;
+  z-index: -2 !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 32% !important;
+  filter: saturate(1.08) contrast(1.04) brightness(.94) !important;
+}
+.islamic-home > .islamic-mosque-overlay {
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: 0 !important;
+  background:
+    linear-gradient(180deg, rgba(9,48,91,.08) 0%, rgba(7,34,66,.14) 26%, rgba(6,29,54,.62) 62%, rgba(4,23,43,.82) 100%),
+    linear-gradient(90deg, rgba(5,31,60,.22), transparent 24%, transparent 76%, rgba(5,31,60,.22)) !important;
+  pointer-events: none !important;
+}
+.islamic-home::before,
+.islamic-home::after { display: none !important; content: none !important; }
+.islamic-home > *:not(.islamic-mosque-background):not(.islamic-mosque-overlay) {
+  position: relative;
+  z-index: 1;
+}
+.islamic-home .architecture-photo,
+.islamic-home .architecture-photo-caption { display: none !important; }
+.islamic-home .menu-3d-button,
+.islamic-home .gold-3d-button {
+  background: linear-gradient(180deg,#278b70 0%,#12634f 52%,#0a453e 100%) !important;
+  border-color: #e6c77d !important;
+  box-shadow: 0 5px 0 #4c3c27, 0 10px 18px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -3px 5px rgba(0,0,0,.35) !important;
+}
+@media (max-width: 640px) {
+  .islamic-home { min-height: 690px; }
+  .islamic-home > .islamic-mosque-background { object-position: 48% 28% !important; }
+}
