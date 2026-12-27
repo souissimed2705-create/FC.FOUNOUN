@@ -67,6 +67,7 @@ export function AskInDin() {
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const speechBaseTextRef = useRef('');
   const speechFinalTextRef = useRef('');
+  const speechDraftTextRef = useRef('');
   const audioStreamRef = useRef<MediaStream | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const meterFrameRef = useRef<number | null>(null);
@@ -206,6 +207,7 @@ export function AskInDin() {
       recognition.interimResults = true;
       speechBaseTextRef.current = question.trimEnd();
       speechFinalTextRef.current = '';
+      speechDraftTextRef.current = '';
       recognition.onstart = () => {
         setListening(true);
         setVoiceError('');
@@ -214,22 +216,23 @@ export function AskInDin() {
         void startAudioMeter();
       };
       recognition.onresult = event => {
-        let interimText = '';
-        let finalText = speechFinalTextRef.current;
-        // SpeechRecognition reports the first changed result in resultIndex.
-        // Process only changed results to avoid re-appending earlier finalized phrases.
-        for (let index = event.resultIndex; index < event.results.length; index += 1) {
+        // Rebuild from the browser's complete current result list. Some Android
+        // implementations revise interim results and shift resultIndex; relying
+        // only on resultIndex can leave the text field empty or incomplete.
+        const finalParts: string[] = [];
+        const interimParts: string[] = [];
+        for (let index = 0; index < event.results.length; index += 1) {
           const item = event.results[index];
           const transcript = item[0]?.transcript?.trim() || '';
           if (!transcript) continue;
-          if (item.isFinal) {
-            finalText = `${finalText} ${transcript}`.trim();
-          } else {
-            interimText = `${interimText} ${transcript}`.trim();
-          }
+          if (item.isFinal) finalParts.push(transcript);
+          else interimParts.push(transcript);
         }
+        const finalText = finalParts.join(' ').trim();
+        const interimText = interimParts.join(' ').trim();
         speechFinalTextRef.current = finalText;
         const spoken = `${finalText} ${interimText}`.trim();
+        speechDraftTextRef.current = spoken;
         if (spoken) {
           const base = speechBaseTextRef.current;
           setQuestion(base ? `${base} ${spoken}` : spoken);
@@ -252,7 +255,7 @@ export function AskInDin() {
       recognition.onend = () => {
         setListening(false);
         stopAudioMeter();
-        const spoken = speechFinalTextRef.current.trim();
+        const spoken = (speechDraftTextRef.current || speechFinalTextRef.current).trim();
         const base = speechBaseTextRef.current;
         if (spoken) setQuestion(base ? `${base} ${spoken}` : spoken);
         else if (base) setQuestion(base);
