@@ -65,6 +65,10 @@ export function AskInDin() {
   const [listening, setListening] = useState(false);
   const [voiceError, setVoiceError] = useState('');
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const [audioLevel, setAudioLevel] = useState(0);
+  const audioStreamRef = useRef<MediaStream | null>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const meterFrameRef = useRef<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
 
@@ -121,6 +125,52 @@ export function AskInDin() {
     recognitionRef.current = null;
   }, []);
 
+  async function startAudioMeter() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioStreamRef.current = stream;
+      const AudioContextClass = window.AudioContext;
+      const context = new AudioContextClass();
+      audioContextRef.current = context;
+      const analyser = context.createAnalyser();
+      analyser.fftSize = 512;
+      context.createMediaStreamSource(stream).connect(analyser);
+      const samples = new Uint8Array(analyser.fftSize);
+      let lastUpdate = 0;
+      const measure = (now: number) => {
+        analyser.getByteTimeDomainData(samples);
+        let sum = 0;
+        for (let i = 0; i < samples.length; i += 1) {
+          const value = (samples[i] - 128) / 128;
+          sum += value * value;
+        }
+        const rms = Math.sqrt(sum / samples.length);
+        const level = Math.min(1, Math.max(0, (rms - 0.012) * 9));
+        if (now - lastUpdate > 75) {
+          setAudioLevel(level);
+          lastUpdate = now;
+        }
+        meterFrameRef.current = window.requestAnimationFrame(measure);
+      };
+      meterFrameRef.current = window.requestAnimationFrame(measure);
+    } catch {
+      setVoiceError('تعذّر تشغيل مؤشر مستوى الصوت. تحقق من إذن الميكروفون؛ وقد يستمر تحويل الكلام إذا كان المتصفح يدعمه.');
+    }
+  }
+
+  function stopAudioMeter() {
+    if (meterFrameRef.current !== null) {
+      window.cancelAnimationFrame(meterFrameRef.current);
+      meterFrameRef.current = null;
+    }
+    audioStreamRef.current?.getTracks().forEach(track => track.stop());
+    audioStreamRef.current = null;
+    const context = audioContextRef.current;
+    audioContextRef.current = null;
+    if (context && context.state !== 'closed') void context.close();
+    setAudioLevel(0);
+  }
+
   function toggleVoiceInput() {
     if (listening) {
       recognitionRef.current?.stop();
@@ -138,7 +188,7 @@ export function AskInDin() {
       recognition.lang = 'ar';
       recognition.continuous = true;
       recognition.interimResults = true;
-      recognition.onstart = () => setListening(true);
+      recognition.onstart = () => { setListening(true); void startAudioMeter(); };
       recognition.onresult = event => {
         let finalText = '';
         for (let index = event.resultIndex; index < event.results.length; index += 1) {
@@ -161,7 +211,7 @@ export function AskInDin() {
         };
         setVoiceError(messages[event.error || ''] || 'تعذر تحويل الصوت إلى نص. يمكنك كتابة السؤال بدلاً من ذلك.');
       };
-      recognition.onend = () => setListening(false);
+      recognition.onend = () => { setListening(false); stopAudioMeter(); };
       recognitionRef.current = recognition;
       recognition.start();
     } catch {
@@ -335,10 +385,10 @@ export function AskInDin() {
                 aria-pressed={listening}
                 className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${listening ? 'border-rose-300 bg-rose-50 text-rose-700' : 'border-emerald-200 bg-white text-[#176747] hover:bg-emerald-50'}`}
               >
-                {listening ? <><span className="relative flex h-3 w-3"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" /><span className="relative inline-flex h-3 w-3 rounded-full bg-rose-600" /></span><span className="flex items-center gap-0.5" aria-hidden="true"><span className="h-2 w-1 animate-bounce rounded-full bg-rose-600" /><span className="h-4 w-1 animate-bounce rounded-full bg-rose-600 [animation-delay:120ms]" /><span className="h-3 w-1 animate-bounce rounded-full bg-rose-600 [animation-delay:240ms]" /><span className="h-2 w-1 animate-bounce rounded-full bg-rose-600 [animation-delay:360ms]" /></span><MicOff className="h-4 w-4" /> جارٍ الاستماع — اضغط للإيقاف</> : <><Mic className="h-4 w-4" /> تحدث لإملاء سؤالك</>}
+                {listening ? <><span className="relative flex h-3 w-3"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" /><span className="relative inline-flex h-3 w-3 rounded-full bg-rose-600" /></span><span className="flex h-6 items-center gap-0.5" aria-hidden="true">{[0,1,2,3,4,5,6].map((bar) => <span key={bar} className="w-1 rounded-full bg-rose-600 transition-[height] duration-75" style={{height: `${4 + audioLevel * (bar % 2 === 0 ? 22 : 15)}px`}} />)}</span><MicOff className="h-4 w-4" /> جارٍ الاستماع — اضغط للإيقاف</> : <><Mic className="h-4 w-4" /> تحدث لإملاء سؤالك</>}
               </button>
               <p className="text-xs leading-6 text-slate-500" aria-live="polite">
-                {listening ? '● التسجيل يعمل الآن والميكروفون يستمع إليك. ستظهر الكلمات بعد التقاطها؛ اضغط الزر الأحمر عند الانتهاء ثم راجع النص.' : 'يمكنك الكلام بالفصحى أو بالتونسية. قد يتطلب تحويل الصوت اتصالاً بالإنترنت، لا يحفظ التطبيق ملفاً صوتياً؛ وقد يعالج المتصفح الصوت عبر خدمته.'}
+                {listening ? 'التسجيل يعمل الآن؛ الأعمدة تتحرك مع صوتك وتهدأ عند السكوت. اضغط الزر الأحمر عند الانتهاء ثم راجع النص.' : 'يمكنك الكلام بالفصحى أو بالتونسية. قد يتطلب تحويل الصوت اتصالاً بالإنترنت، لا يحفظ التطبيق ملفاً صوتياً؛ وقد يعالج المتصفح الصوت عبر خدمته.'}
               </p>
               {voiceError && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-800">{voiceError}</p>}
               <div className="flex items-center justify-between text-[11px] text-slate-400">
