@@ -89,57 +89,51 @@ button:focus-visible {
 }
 
 
-/* Ornate Islamic home screen: deep emerald, gold filigree and raised menu tiles */
+/* Clear, restrained Islamic home screen with tactile text-first buttons */
 .islamic-home {
-  background-color: #063D2A;
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(31,145,91,.62), transparent 48%),
-    radial-gradient(circle at 14px 14px, rgba(224,184,83,.19) 1.2px, transparent 1.8px),
-    radial-gradient(circle at 7px 7px, rgba(224,184,83,.10) 1px, transparent 1.7px),
-    linear-gradient(145deg, #075336 0%, #063A28 48%, #02291D 100%);
-  background-size: auto, 28px 28px, 28px 28px, auto;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(47,132,91,.24), transparent 58%),
+    linear-gradient(155deg, #073D2C 0%, #062F23 55%, #04271D 100%);
+  border-color: #CBA45A !important;
+  box-shadow: 0 14px 28px rgba(14,32,23,.22), inset 0 0 0 1px rgba(255,230,169,.7) !important;
 }
 .islamic-home::before,
-.islamic-home::after {
-  content: "۞";
-  position: absolute;
-  z-index: -1;
-  color: rgba(238,194,88,.17);
-  font-family: serif;
-  font-size: clamp(8rem, 24vw, 18rem);
-  line-height: 1;
-  pointer-events: none;
-}
-.islamic-home::before { top: 7rem; right: -2rem; }
-.islamic-home::after { bottom: 1rem; left: -2rem; }
+.islamic-home::after { content: none !important; }
 .islamic-arch {
+  border: 2px solid rgba(218,184,111,.38) !important;
   border-bottom: 0 !important;
-  box-shadow: 0 -2px 0 rgba(255,226,145,.35), inset 0 9px 0 rgba(255,226,145,.08);
-  pointer-events: none;
+  box-shadow: none !important;
+  opacity: .65 !important;
 }
 .menu-3d-button {
-  border-radius: 2rem !important;
-  min-height: 132px;
+  position: relative;
+  min-height: 82px !important;
+  border-radius: 1.4rem !important;
+  border: 2px solid #D9B66E !important;
+  outline: 1px solid rgba(255,241,202,.55);
+  outline-offset: -6px;
+  color: #FFF8E8 !important;
+  background: linear-gradient(180deg, #27945B 0%, #147445 48%, #0A5635 100%) !important;
   box-shadow:
-    0 7px 0 #805516,
-    0 12px 18px rgba(0,0,0,.32),
-    inset 0 3px 5px rgba(255,255,255,.72),
-    inset 0 -7px 10px rgba(0,0,0,.28) !important;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.42), transparent 52%),
-    linear-gradient(180deg, #35D66E 0%, #10A64E 36%, #00652F 100%) !important;
-  border: 4px solid #E6BD58 !important;
-  outline: 1px solid rgba(255,239,177,.85);
-  outline-offset: -8px;
-  text-shadow: 0 2px 3px rgba(0,0,0,.55);
+    0 6px 0 #76521F,
+    0 10px 17px rgba(0,0,0,.28),
+    inset 0 2px 3px rgba(255,255,255,.42),
+    inset 0 -4px 7px rgba(0,0,0,.2) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.38);
+  letter-spacing: .01em;
+}
+.menu-3d-button::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(255,237,190,.42);
+  border-radius: 1rem;
+  pointer-events: none;
 }
 .menu-3d-button:active {
-  transform: translateY(5px) scale(.985) !important;
-  box-shadow:
-    0 2px 0 #805516,
-    0 5px 9px rgba(0,0,0,.25),
-    inset 0 5px 10px rgba(0,0,0,.25) !important;
+  transform: translateY(5px) scale(.99) !important;
+  box-shadow: 0 1px 0 #76521F, 0 3px 7px rgba(0,0,0,.2), inset 0 3px 6px rgba(0,0,0,.2) !important;
 }
 @media (max-width: 380px) {
-  .menu-3d-button { min-height: 116px; border-radius: 1.55rem !important; }
+  .menu-3d-button { min-height: 76px !important; border-radius: 1.2rem !important; }
 }
