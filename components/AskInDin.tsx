@@ -300,6 +300,18 @@ export function AskInDin() {
     event.preventDefault();
     const clean = question.trim();
     if (!clean || loading) return;
+
+    // Sending a question ends voice capture immediately; keep the captured text.
+    if (speechPulseTimeoutRef.current !== null) {
+      window.clearTimeout(speechPulseTimeoutRef.current);
+      speechPulseTimeoutRef.current = null;
+    }
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    stopAudioMeter();
+    setListening(false);
+    setVoiceError('');
+
     setLoading(true);
     setError('');
     setResult(null);
