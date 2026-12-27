@@ -640,8 +640,6 @@ export default function App() {
   const isOnline = useOnlineStatus();
   const [selected, setSelected] = useState<string | null>(null);
   const [page, setPage] = useState<'home' | 'ask' | 'topics' | 'settings' | 'search'>('home');
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [ghuslAnswer, setGhuslAnswer] = useState<string | null>(null);
   const [ghuslChecked, setGhuslChecked] = useState(false);
@@ -662,6 +660,7 @@ export default function App() {
     try { return JSON.parse(localStorage.getItem('zad-last-learning-place') || 'null') as { lessonId: string; topicId: string | null } | null; } catch { return null; }
   });
   const openLesson = (lessonId: string) => {
+    setPage('topics');
     setSelected(lessonId);
     setLessonTopic(null);
     const next = { lessonId, topicId: null };
@@ -729,7 +728,7 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-5xl px-3 pb-12 pt-4 sm:px-6 sm:pt-7">
-        <section className={`islamic-home ${page === "home" ? "" : "hidden"} relative isolate overflow-hidden rounded-[2.2rem] border-[5px] border-[#D6A83E] px-4 pb-7 pt-8 shadow-[0_16px_35px_rgba(0,0,0,.28),inset_0_0_0_3px_#6B4718] sm:px-8 sm:pt-10">
+        <section className={`islamic-home ${page === "home" ? "" : "hidden"} relative isolate overflow-hidden rounded-[2.2rem] border-[5px] border-[#D6A83E] px-4 pb-7 pt-8 shadow-[0_16px_35px_rgba(0,0,0,.28),inset_0_0_0_3px_#6B4718] sm:px-8 sm:pt-10`}>
           <div className="islamic-arch pointer-events-none absolute inset-x-3 top-2 h-44 rounded-t-[50%] border-[5px] border-[#E6BD58]/90 opacity-80" />
           <div className="relative mx-auto mb-6 max-w-2xl rounded-[2rem] border-[4px] border-[#E3B94E] bg-gradient-to-b from-[#075438] via-[#06432E] to-[#032C20] px-4 py-5 text-center shadow-[0_8px_0_#714914,0_13px_22px_rgba(0,0,0,.3),inset_0_2px_5px_rgba(255,255,255,.25)]">
             <div className="absolute inset-1 rounded-[1.6rem] border border-[#F5D889]/70 pointer-events-none" />
@@ -751,7 +750,7 @@ export default function App() {
             <button type="button" onClick={() => setPage('topics')} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
               <span>المحاور</span>
             </button>
-            <button type="button" onClick={() => {setPage('search'); setSearchOpen(true); setTimeout(()=>document.getElementById('lesson-search-input')?.focus(),50);}} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
+            <button type="button" onClick={() => {setPage('search'); setTimeout(()=>document.getElementById('lesson-search-input')?.focus(),50);}} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
               <span>ابحث في الدرس</span>
             </button>
           </div>
