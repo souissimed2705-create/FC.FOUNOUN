@@ -347,7 +347,7 @@ export function AskInDin() {
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-full items-center justify-center gap-3 rounded-2xl border border-emerald-200 bg-white px-5 py-4 text-base font-black text-[#176747] shadow-sm transition hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+        className="gold-3d-button flex w-full items-center justify-center gap-3 px-5 py-4 text-base font-black"
         aria-label="اسأل في دينك"
         aria-haspopup="dialog"
         aria-expanded={open}
