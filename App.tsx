@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useState } from 'react';
-import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Heart, ChevronLeft, GraduationCap, ShieldCheck, WifiOff } from 'lucide-react';
+import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Heart, ChevronLeft, GraduationCap, ShieldCheck, WifiOff, MessageCircle } from 'lucide-react';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { PWAInstallBadge } from './components/PWAInstallBadge';
 const AskInDin = lazy(() => import('./components/AskInDin').then(module => ({ default: module.AskInDin })));
@@ -740,7 +740,7 @@ export default function App() {
               رحلة تعلّم متدرجة تجمع الفقه المالكي، وأخلاق الدين وآدابه، وأصول العقيدة؛ بشرح واضح وأدلة موثقة وتطبيقات من واقع الحياة.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button onClick={() => openLesson('ghusl')} className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-extrabold text-[#126B4B] shadow-lg transition hover:-translate-y-0.5">
+              <button onClick={() => openLesson('ghusl')} className="gold-3d-button inline-flex items-center gap-2 px-6 py-3 text-sm font-extrabold">
                 ابدأ التعلّم <ChevronLeft className="h-4 w-4" />
               </button>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/85"><BookOpen className="h-4 w-4" /> شرح مفصّل ورسوم توضيحية</span>
@@ -748,7 +748,16 @@ export default function App() {
           </div>
         </section>
 
-        <div className="mt-5">
+        <button
+          type="button"
+          onClick={() => document.getElementById('ask-in-din-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className="gold-3d-button mt-5 flex w-full items-center justify-center gap-3 px-5 py-4 text-base font-black"
+        >
+          <MessageCircle className="h-6 w-6" />
+          اسأل في دينك
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <div id="ask-in-din-panel" className="mt-4 scroll-mt-24">
           <Suspense fallback={<div className="rounded-2xl border border-emerald-100 bg-white p-4 text-center text-sm text-slate-500" dir="rtl">جارٍ تحميل نافذة السؤال...</div>}>
             <AskInDin />
           </Suspense>
