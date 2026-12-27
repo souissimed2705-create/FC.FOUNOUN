@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useState } from 'react';
-import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Heart, ChevronLeft, GraduationCap, ShieldCheck, WifiOff, MessageCircle } from 'lucide-react';
+import { BookOpen, Droplets, HandHeart, Moon, Sparkles, Heart, ChevronLeft, GraduationCap, ShieldCheck, WifiOff, MessageCircle, Settings, Search, Layers, X } from 'lucide-react';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { PWAInstallBadge } from './components/PWAInstallBadge';
 const AskInDin = lazy(() => import('./components/AskInDin').then(module => ({ default: module.AskInDin })));
@@ -639,6 +639,9 @@ function LessonParagraph({ text }: { text: string }) {
 export default function App() {
   const isOnline = useOnlineStatus();
   const [selected, setSelected] = useState<string | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [ghuslAnswer, setGhuslAnswer] = useState<string | null>(null);
   const [ghuslChecked, setGhuslChecked] = useState(false);
   const [wuduAnswer, setWuduAnswer] = useState<string | null>(null);
@@ -714,81 +717,85 @@ export default function App() {
           <WifiOff className="h-4 w-4" /> أنت الآن في وضع عدم الاتصال
         </div>
       )}
-      <header className="brand-header sticky top-0 z-30 border-b border-[#E8DFC9] bg-[#FFFCF5]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+      <header className="brand-header sticky top-0 z-30 border-b border-[#B88A35] bg-[#0B3A28]/95 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-center px-4 py-3.5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3 text-center">
             <img src="https://www.dropbox.com/scl/fi/v3ij52u810v1ldj3ud8ne/file_000000003eb4824387e5c77dea0f7a2b.png?rlkey=xywo247u3jo690jcbekkern6m&raw=1" alt="شعار مدرسة طريق القرآن" className="h-12 w-12 shrink-0 rounded-2xl bg-white object-contain p-1 shadow-[0_4px_14px_-7px_rgba(24,55,45,.35)]" />
             <div className="min-w-0">
-              <div className="text-xl font-black tracking-tight text-[#173F3A]">دليل البداية</div>
-              <div className="mt-0.5 text-xs font-semibold text-[#A17B3F]">من مدرسة طريق القرآن</div>
+              <div className="text-2xl font-black tracking-tight text-[#FFE08A]">دليل البداية</div>
+              <div className="mt-0.5 text-xs font-semibold text-[#F2D18A]">من مدرسة طريق القرآن</div>
             </div>
+            <div className="absolute left-4"><PWAInstallBadge /></div>
           </div>
-          <div className="flex items-center gap-2"><PWAInstallBadge /></div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 pb-12 pt-6 sm:px-6 sm:pt-10">
-        <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#126B4B] via-[#16845B] to-[#27A17A] px-5 py-7 text-white shadow-[0_18px_45px_-24px_rgba(18,107,75,.65)] sm:px-9 sm:py-10">
-          <div className="pointer-events-none absolute -left-12 -top-16 h-48 w-48 rounded-full border-[28px] border-white/5" />
-          <div className="pointer-events-none absolute -bottom-24 right-1/3 h-56 w-56 rounded-full bg-[#B8E9D0]/10 blur-2xl" />
-          <div className="relative max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold text-emerald-50">
-              <GraduationCap className="h-4 w-4" /> تعلّم عملي على المذهب المالكي
-            </span>
-            <h1 className="mt-5 text-3xl font-black leading-tight sm:text-4xl">ابدأ من الأساس،<br />وافهم دينك بثقة.</h1>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-emerald-50/90 sm:text-base">
-              رحلة تعلّم متدرجة تجمع الفقه المالكي، وأخلاق الدين وآدابه، وأصول العقيدة؛ بشرح واضح وأدلة موثقة وتطبيقات من واقع الحياة.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button onClick={() => openLesson('ghusl')} className="gold-3d-button inline-flex items-center gap-2 px-6 py-3 text-sm font-extrabold">
-                ابدأ التعلّم <ChevronLeft className="h-4 w-4" />
-              </button>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/85"><BookOpen className="h-4 w-4" /> شرح مفصّل ورسوم توضيحية</span>
-            </div>
+      <main className="mx-auto max-w-5xl px-3 pb-12 pt-4 sm:px-6 sm:pt-7">
+        <section className="islamic-home relative isolate overflow-hidden rounded-[2.2rem] border-[5px] border-[#D6A83E] px-4 pb-7 pt-8 shadow-[0_16px_35px_rgba(0,0,0,.28),inset_0_0_0_3px_#6B4718] sm:px-8 sm:pt-10">
+          <div className="islamic-arch pointer-events-none absolute inset-x-3 top-2 h-44 rounded-t-[50%] border-[5px] border-[#E6BD58]/90 opacity-80" />
+          <div className="relative mx-auto mb-6 max-w-2xl rounded-[2rem] border-[4px] border-[#E3B94E] bg-gradient-to-b from-[#075438] via-[#06432E] to-[#032C20] px-4 py-5 text-center shadow-[0_8px_0_#714914,0_13px_22px_rgba(0,0,0,.3),inset_0_2px_5px_rgba(255,255,255,.25)]">
+            <div className="absolute inset-1 rounded-[1.6rem] border border-[#F5D889]/70 pointer-events-none" />
+            <h1 className="relative text-2xl font-black text-[#FFE28B] drop-shadow-[0_3px_2px_rgba(0,0,0,.55)] sm:text-4xl">دليل البداية</h1>
+            <p className="relative mt-1 text-sm font-bold text-[#F6D58A] sm:text-base">من مدرسة طريق القرآن</p>
+          </div>
+          <div className="relative mb-6 flex items-center justify-center gap-3 text-[#F7D77E]">
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#D9AD4A] to-transparent" />
+            <span className="text-xs font-bold">بِسْمِ اللهِ نَبْدَأُ طَرِيقَ التَّعَلُّم</span>
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D9AD4A] to-transparent" />
+          </div>
+          <div className="relative grid grid-cols-2 gap-3 sm:gap-5">
+            <button type="button" onClick={() => document.getElementById('ask-in-din-panel')?.scrollIntoView({behavior:'smooth',block:'start'})} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
+              <MessageCircle className="h-9 w-9 text-[#FFE08A] sm:h-11 sm:w-11" /> <span>اسأل في دينك</span>
+            </button>
+            <button type="button" onClick={() => setSettingsOpen(true)} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
+              <Settings className="h-9 w-9 text-[#FFE08A] sm:h-11 sm:w-11" /> <span>إعدادات</span>
+            </button>
+            <button type="button" onClick={() => document.getElementById('learning-sections')?.scrollIntoView({behavior:'smooth',block:'start'})} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
+              <Layers className="h-9 w-9 text-[#FFE08A] sm:h-11 sm:w-11" /> <span>المحاور</span>
+            </button>
+            <button type="button" onClick={() => {setSearchOpen(v=>!v); setTimeout(()=>document.getElementById('lesson-search-input')?.focus(),50);}} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
+              <Search className="h-9 w-9 text-[#FFE08A] sm:h-11 sm:w-11" /> <span>ابحث في الدرس</span>
+            </button>
+          </div>
+          <div className="relative mt-7 flex items-center justify-center gap-3 text-[#F5D27B]">
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#D9AD4A] to-transparent" />
+            <span className="text-2xl">۞</span><span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D9AD4A] to-transparent" />
           </div>
         </section>
 
-        <button
-          type="button"
-          onClick={() => document.getElementById('ask-in-din-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-          className="gold-3d-button mt-5 flex w-full items-center justify-center gap-3 px-5 py-4 text-base font-black"
-        >
-          <MessageCircle className="h-6 w-6" />
-          اسأل في دينك
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <div id="ask-in-din-panel" className="mt-4 scroll-mt-24">
+        {searchOpen && (
+          <section className="mt-5 rounded-3xl border-2 border-[#D5A63A] bg-[#FFFDF6] p-4 shadow-lg" dir="rtl">
+            <label htmlFor="lesson-search-input" className="mb-2 block text-sm font-black text-[#174A34]">ابحث عن درس</label>
+            <input id="lesson-search-input" value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} placeholder="مثال: الوضوء، البيع، الأخلاق..." className="w-full rounded-2xl border border-[#C9A75C] bg-white px-4 py-3 text-sm text-[#173F3A] outline-none focus:ring-2 focus:ring-[#C99A35]" />
+            {searchQuery.trim() && (
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                {[...worshipLessons,...transactionLessons,...mannersLessons].filter(item=>(item.title+' '+item.subtitle).includes(searchQuery.trim())).map(item=>(
+                  <button key={item.id} onClick={()=>openLesson(item.id)} className="rounded-xl border border-[#D9C48E] bg-[#F7F2E4] p-3 text-right text-sm font-bold text-[#174A34]">{item.title}<span className="mt-1 block text-xs font-medium text-[#7A6844]">{item.subtitle}</span></button>
+                ))}
+                {[...worshipLessons,...transactionLessons,...mannersLessons].filter(item=>(item.title+' '+item.subtitle).includes(searchQuery.trim())).length===0 && <p className="text-sm text-[#786B50]">لا توجد نتيجة مطابقة. جرّب كلمة أخرى.</p>}
+              </div>
+            )}
+          </section>
+        )}
+        <div id="ask-in-din-panel" className="mt-5 scroll-mt-24">
           <Suspense fallback={<div className="rounded-2xl border border-emerald-100 bg-white p-4 text-center text-sm text-slate-500" dir="rtl">جارٍ تحميل نافذة السؤال...</div>}>
             <AskInDin />
           </Suspense>
         </div>
 
-        <section className="mt-6 rounded-3xl border border-[#DCECE1] bg-white p-5 shadow-sm sm:p-6">
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-[#16845B]" />
-            <h2 className="text-lg font-black text-[#20583F]">من أين نتعلّم ديننا؟</h2>
+        {settingsOpen && (
+          <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#041D14]/75 p-4" role="dialog" aria-modal="true" aria-labelledby="settings-title" dir="rtl">
+            <section className="w-full max-w-md rounded-3xl border-2 border-[#D6A83E] bg-[#FFFDF6] p-5 shadow-2xl">
+              <div className="flex items-center justify-between gap-3">
+                <h2 id="settings-title" className="text-xl font-black text-[#174A34]">إعدادات التطبيق</h2>
+                <button type="button" onClick={()=>setSettingsOpen(false)} aria-label="إغلاق" className="rounded-full bg-[#EDE4CF] p-2 text-[#174A34]"><X className="h-5 w-5" /></button>
+              </div>
+              <p className="mt-3 text-sm leading-7 text-[#66583C]">يمكنك تثبيت دليل البداية على شاشة هاتفك لفتحه مثل التطبيقات. كما يُحفظ تقدمك في التعلّم على هذا الهاتف.</p>
+              <div className="mt-4 flex justify-center"><PWAInstallBadge /></div>
+              <button type="button" onClick={()=>{setSettingsOpen(false);window.scrollTo({top:0,behavior:'smooth'});}} className="gold-3d-button mt-5 w-full px-4 py-3 text-sm font-black">العودة إلى أعلى الصفحة</button>
+            </section>
           </div>
-          <p className="mt-2 text-sm leading-7 text-[#668073]">الأصل في كل درس أن نبدأ بالدليل من القرآن الكريم أو السنة النبوية، ثم نبيّن هدي رسول الله ﷺ في أفعاله وأخلاقه ومعاملاته، ونشرح الحكم على المذهب المالكي.</p>
-          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="rounded-2xl bg-[#F1F8F3] p-3">
-              <strong className="text-sm text-[#20583F]">١. القرآن الكريم</strong>
-              <p className="mt-1 text-xs leading-6 text-[#668073]">الآيات ذات الصلة، مع ذكر السورة ورقم الآية وشرح معناها.</p>
-            </div>
-            <div className="rounded-2xl bg-[#F1F8F3] p-3">
-              <strong className="text-sm text-[#20583F]">٢. السنة النبوية</strong>
-              <p className="mt-1 text-xs leading-6 text-[#668073]">الأحاديث المقبولة مع التخريج وبيان درجتها، دون نسبة حديث غير ثابت إلى النبي ﷺ.</p>
-            </div>
-            <div className="rounded-2xl bg-[#F1F8F3] p-3">
-              <strong className="text-sm text-[#20583F]">٣. هدي الرسول ﷺ</strong>
-              <p className="mt-1 text-xs leading-6 text-[#668073]">مواقفه وأعماله وأخلاقه ومعاملاته الثابتة، لتكون قدوة عملية في الحياة.</p>
-            </div>
-            <div className="rounded-2xl bg-[#F1F8F3] p-3">
-              <strong className="text-sm text-[#20583F]">٤. الفقه المالكي</strong>
-              <p className="mt-1 text-xs leading-6 text-[#668073]">بيان الحكم المعتمد ومصدره، مع التفريق بين الفرض والسنة والمندوب والخلاف المعتبر.</p>
-            </div>
-          </div>
-          <p className="mt-3 text-xs font-semibold leading-6 text-[#47745B]">الغاية: نفهم الدليل، ونتعلّم كيف طبّقه رسول الله ﷺ، ثم نعرف كيف نعمل به في واقعنا.</p>
-        </section>
+        )}
 
         <section className="mt-6 rounded-3xl border border-[#DCECE1] bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between gap-3">
@@ -811,7 +818,7 @@ export default function App() {
           </section>
         )}
 
-        <section className="mt-8 space-y-8">
+        <section id="learning-sections" className="mt-8 scroll-mt-24 space-y-8">
           <div>
             <div className="mb-4 flex items-end justify-between gap-3">
               <div>
