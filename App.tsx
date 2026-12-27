@@ -639,6 +639,7 @@ function LessonParagraph({ text }: { text: string }) {
 export default function App() {
   const isOnline = useOnlineStatus();
   const [selected, setSelected] = useState<string | null>(null);
+  const [page, setPage] = useState<'home' | 'ask' | 'topics' | 'settings' | 'search'>('home');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -719,6 +720,8 @@ export default function App() {
       )}
       <header className="brand-header sticky top-0 z-30 border-b border-[#B88A35] bg-[#0B3A28]/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-2.5 sm:px-6">
+          {page !== "home" && <button type="button" onClick={() => setPage("home")} className="rounded-full border border-[#D6B66B] bg-[#0B3A28] px-4 py-2 text-sm font-bold text-[#F6D58A] shadow-[0_3px_0_#674717,0_5px_10px_rgba(0,0,0,.25)]">رجوع للرئيسية</button>}
+          {page === "home" && <span className="w-16" aria-hidden="true" />}
           <img src="https://www.dropbox.com/scl/fi/v3ij52u810v1ldj3ud8ne/file_000000003eb4824387e5c77dea0f7a2b.png?rlkey=xywo247u3jo690jcbekkern6m&raw=1" alt="شعار مدرسة طريق القرآن" className="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-1 shadow-[0_4px_14px_-7px_rgba(24,55,45,.35)]" />
           <div className="text-[11px] font-bold text-[#F2D18A]">مدرسة طريق القرآن</div>
           <PWAInstallBadge />
@@ -726,7 +729,7 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-5xl px-3 pb-12 pt-4 sm:px-6 sm:pt-7">
-        <section className="islamic-home relative isolate overflow-hidden rounded-[2.2rem] border-[5px] border-[#D6A83E] px-4 pb-7 pt-8 shadow-[0_16px_35px_rgba(0,0,0,.28),inset_0_0_0_3px_#6B4718] sm:px-8 sm:pt-10">
+        <section className={`islamic-home ${page === "home" ? "" : "hidden"} relative isolate overflow-hidden rounded-[2.2rem] border-[5px] border-[#D6A83E] px-4 pb-7 pt-8 shadow-[0_16px_35px_rgba(0,0,0,.28),inset_0_0_0_3px_#6B4718] sm:px-8 sm:pt-10">
           <div className="islamic-arch pointer-events-none absolute inset-x-3 top-2 h-44 rounded-t-[50%] border-[5px] border-[#E6BD58]/90 opacity-80" />
           <div className="relative mx-auto mb-6 max-w-2xl rounded-[2rem] border-[4px] border-[#E3B94E] bg-gradient-to-b from-[#075438] via-[#06432E] to-[#032C20] px-4 py-5 text-center shadow-[0_8px_0_#714914,0_13px_22px_rgba(0,0,0,.3),inset_0_2px_5px_rgba(255,255,255,.25)]">
             <div className="absolute inset-1 rounded-[1.6rem] border border-[#F5D889]/70 pointer-events-none" />
@@ -739,17 +742,17 @@ export default function App() {
             <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#D9AD4A] to-transparent" />
           </div>
           <div className="relative grid grid-cols-2 gap-3 sm:gap-5">
-            <button type="button" onClick={() => document.getElementById('ask-in-din-panel')?.scrollIntoView({behavior:'smooth',block:'start'})} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
-              <MessageCircle className="h-9 w-9 text-[#FFE08A] sm:h-11 sm:w-11" /> <span>اسأل في دينك</span>
+            <button type="button" onClick={() => setPage('ask')} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
+              <span>اسأل في دينك</span>
             </button>
-            <button type="button" onClick={() => setSettingsOpen(true)} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
-              <Settings className="h-9 w-9 text-[#FFE08A] sm:h-11 sm:w-11" /> <span>إعدادات</span>
+            <button type="button" onClick={() => setPage('settings')} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
+              <span>إعدادات</span>
             </button>
-            <button type="button" onClick={() => document.getElementById('learning-sections')?.scrollIntoView({behavior:'smooth',block:'start'})} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
-              <Layers className="h-9 w-9 text-[#FFE08A] sm:h-11 sm:w-11" /> <span>المحاور</span>
+            <button type="button" onClick={() => setPage('topics')} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
+              <span>المحاور</span>
             </button>
-            <button type="button" onClick={() => {setSearchOpen(v=>!v); setTimeout(()=>document.getElementById('lesson-search-input')?.focus(),50);}} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
-              <Search className="h-9 w-9 text-[#FFE08A] sm:h-11 sm:w-11" /> <span>ابحث في الدرس</span>
+            <button type="button" onClick={() => {setPage('search'); setSearchOpen(true); setTimeout(()=>document.getElementById('lesson-search-input')?.focus(),50);}} className="gold-3d-button menu-3d-button flex min-h-[128px] flex-col items-center justify-center gap-2 px-2 py-4 text-center text-base font-black sm:min-h-[160px] sm:text-xl">
+              <span>ابحث في الدرس</span>
             </button>
           </div>
           <div className="relative mt-7 flex items-center justify-center gap-3 text-[#F5D27B]">
@@ -758,7 +761,7 @@ export default function App() {
           </div>
         </section>
 
-        {searchOpen && (
+        {page === "search" && (
           <section className="mt-5 rounded-3xl border-2 border-[#D5A63A] bg-[#FFFDF6] p-4 shadow-lg" dir="rtl">
             <label htmlFor="lesson-search-input" className="mb-2 block text-sm font-black text-[#174A34]">ابحث عن درس</label>
             <input id="lesson-search-input" value={searchQuery} onChange={e=>setSearchQuery(e.target.value)} placeholder="مثال: الوضوء، البيع، الأخلاق..." className="w-full rounded-2xl border border-[#C9A75C] bg-white px-4 py-3 text-sm text-[#173F3A] outline-none focus:ring-2 focus:ring-[#C99A35]" />
@@ -772,26 +775,21 @@ export default function App() {
             )}
           </section>
         )}
-        <div id="ask-in-din-panel" className="mt-5 scroll-mt-24">
+        <div id="ask-in-din-panel" className={`mt-5 scroll-mt-24 ${page === "ask" ? "" : "hidden"}`}>
           <Suspense fallback={<div className="rounded-2xl border border-emerald-100 bg-white p-4 text-center text-sm text-slate-500" dir="rtl">جارٍ تحميل نافذة السؤال...</div>}>
             <AskInDin />
           </Suspense>
         </div>
 
-        {settingsOpen && (
-          <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#041D14]/75 p-4" role="dialog" aria-modal="true" aria-labelledby="settings-title" dir="rtl">
-            <section className="w-full max-w-md rounded-3xl border-2 border-[#D6A83E] bg-[#FFFDF6] p-5 shadow-2xl">
-              <div className="flex items-center justify-between gap-3">
-                <h2 id="settings-title" className="text-xl font-black text-[#174A34]">إعدادات التطبيق</h2>
-                <button type="button" onClick={()=>setSettingsOpen(false)} aria-label="إغلاق" className="rounded-full bg-[#EDE4CF] p-2 text-[#174A34]"><X className="h-5 w-5" /></button>
-              </div>
-              <p className="mt-3 text-sm leading-7 text-[#66583C]">يمكنك تثبيت دليل البداية على شاشة هاتفك لفتحه مثل التطبيقات. كما يُحفظ تقدمك في التعلّم على هذا الهاتف.</p>
-              <div className="mt-4 flex justify-center"><PWAInstallBadge /></div>
-              <button type="button" onClick={()=>{setSettingsOpen(false);window.scrollTo({top:0,behavior:'smooth'});}} className="gold-3d-button mt-5 w-full px-4 py-3 text-sm font-black">العودة إلى أعلى الصفحة</button>
-            </section>
-          </div>
+        {page === "settings" && (
+          <section className="mx-auto mt-8 max-w-2xl rounded-[2rem] border-2 border-[#D6A83E] bg-[#FFFDF6] p-6 shadow-[0_12px_30px_rgba(34,48,29,.15)]">
+            <h2 className="text-center text-2xl font-black text-[#174A34]">إعدادات التطبيق</h2>
+            <p className="mt-4 text-center text-sm leading-8 text-[#66583C]">يمكنك تثبيت دليل البداية على شاشة هاتفك لفتحه مثل التطبيقات. كما يُحفظ تقدمك في التعلّم على هذا الهاتف.</p>
+            <div className="mt-5 flex justify-center"><PWAInstallBadge /></div>
+          </section>
         )}
 
+        <div className={page === 'topics' ? '' : 'hidden'}>
         <section className="mt-6 rounded-3xl border border-[#DCECE1] bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between gap-3">
             <div><h2 className="font-extrabold text-[#20583F]">تقدّمك في التعلّم</h2><p className="mt-1 text-xs text-[#789084]">يُحفظ هذا التقدم على هاتفك ويظل متاحاً دون اتصال.</p></div>
@@ -1689,6 +1687,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        </div>
       </main>
       <footer className="border-t border-[#E3EEE6] bg-white px-4 py-5 text-center text-[11px] font-medium text-[#8AA095]">
         دليل البداية · التعليم الفقهي المبسّط · وفق المذهب المالكي
