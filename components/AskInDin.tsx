@@ -21,7 +21,7 @@ function formatLearnerAnswer(value: string): string {
 }
 
 type AskResult = {
-  status?: 'answered' | 'answered_unreviewed' | 'insufficient_sources' | 'out_of_scope' | 'search_unavailable' | 'answer_failed' | 'rate_limited' | 'unavailable' | 'retrieval_low_confidence' | 'technical_failure';
+  status?: 'answered' | 'insufficient_sources' | 'out_of_scope' | 'search_unavailable' | 'answer_failed' | 'rate_limited' | 'unavailable' | 'retrieval_low_confidence' | 'technical_failure';
   counts?: { khalil: number; minah: number; total: number };
   answer?: string;
   sources?: Source[];
@@ -272,7 +272,7 @@ export function AskInDin() {
                   ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
                   : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
                   <div className="mb-2 text-xs font-black text-slate-700">
-                    {result.status === 'answered' || result.status === 'answered_unreviewed' ? 'إجابة البحث في المكتبة' : result.status === 'retrieval_low_confidence' ? 'لم يصل البحث إلى الموضع المناسب بعد' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'تعذر إكمال البحث'}
+                    {result.status === 'answered' ? 'إجابة البحث في المكتبة' : result.status === 'retrieval_low_confidence' ? 'لم يصل البحث إلى الموضع المناسب بعد' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'تعذر إكمال البحث'}
                   </div>
                   <p className="text-sm leading-8 text-slate-800">{result.answer ? formatLearnerAnswer(result.answer) : result.message}</p>
                 </div>
