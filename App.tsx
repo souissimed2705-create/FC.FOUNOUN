@@ -729,7 +729,10 @@ export default function App() {
 
       <main className="mx-auto max-w-5xl px-3 pb-12 pt-4 sm:px-6 sm:pt-7">
         <section className={`islamic-home ${page === "home" ? "" : "hidden"} relative isolate overflow-hidden rounded-[2.2rem] border-[5px] border-[#D6A83E] px-4 pb-7 pt-8 shadow-[0_16px_35px_rgba(0,0,0,.28),inset_0_0_0_3px_#6B4718] sm:px-8 sm:pt-10`}>
-          <div className="islamic-arch pointer-events-none absolute inset-x-3 top-2 h-44 rounded-t-[50%] border-[5px] border-[#E6BD58]/90 opacity-80" />
+          <div className="architecture-photo relative z-0 mb-6 overflow-hidden rounded-[1.5rem] border-[5px] border-[#b99a63] shadow-[0_12px_24px_rgba(0,0,0,.38),inset_0_0_0_2px_rgba(255,245,220,.7)]">
+            <img src="https://images.unsplash.com/photo-1700919816978-82de9d9474f4?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.0.3&q=60&w=3000" alt="قبة مسجد ومئذنته داخل عقد معماري إسلامي مزخرف" className="block h-[230px] w-full object-cover object-center sm:h-[310px]" loading="eager" />
+            <div className="architecture-photo-caption">عمارة إسلامية وزخارف حجرية أصيلة</div>
+          </div>
           <div className="relative mx-auto mb-6 max-w-2xl rounded-[2rem] border-[4px] border-[#E3B94E] bg-gradient-to-b from-[#075438] via-[#06432E] to-[#032C20] px-4 py-5 text-center shadow-[0_8px_0_#714914,0_13px_22px_rgba(0,0,0,.3),inset_0_2px_5px_rgba(255,255,255,.25)]">
             <div className="absolute inset-1 rounded-[1.6rem] border border-[#F5D889]/70 pointer-events-none" />
             <h1 className="relative text-2xl font-black text-[#FFE28B] drop-shadow-[0_3px_2px_rgba(0,0,0,.55)] sm:text-4xl">دليل البداية</h1>
