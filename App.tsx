@@ -783,7 +783,7 @@ export default function App() {
         )}
         <div id="ask-in-din-panel" className={`mt-5 scroll-mt-24 ${page === "ask" ? "" : "hidden"}`}>
           <Suspense fallback={<div className="rounded-2xl border border-emerald-100 bg-white p-4 text-center text-sm text-slate-500" dir="rtl">جارٍ تحميل نافذة السؤال...</div>}>
-            <AskInDin />
+            <AskInDin initialOpen />
           </Suspense>
         </div>
 
