@@ -727,8 +727,8 @@ export default function App() {
       <main className={page === "home" ? "m-0 w-full max-w-none p-0" : "mx-auto max-w-5xl px-3 pb-12 pt-4 sm:px-6 sm:pt-7"}>
         <section className={`islamic-home ${page === "home" ? "" : "hidden"} relative isolate overflow-hidden rounded-[2.2rem] border-[5px] border-[#D6A83E] px-4 pb-7 pt-8 shadow-[0_16px_35px_rgba(0,0,0,.28),inset_0_0_0_3px_#6B4718] sm:px-8 sm:pt-10`}>
           <img
-            src="/images/images.jpeg"
-            alt="مسجد السلطان أحمد في إسطنبول بقبابه العثمانية ومآذنه العالية تحت السماء الزرقاء"
+            src="/images/S%C3%BCleymaniye_Mosque_exterior%20(1).jpeg"
+            alt="مسجد السليمانية في إسطنبول بقبابه ومآذنه العثمانية في ضوء النهار"
             className="islamic-mosque-background"
             loading="eager"
             fetchPriority="high"
