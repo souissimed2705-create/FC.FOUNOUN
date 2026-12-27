@@ -72,6 +72,7 @@ export function AskInDin() {
   const audioContextRef = useRef<AudioContext | null>(null);
   const meterFrameRef = useRef<number | null>(null);
   const [audioLevel, setAudioLevel] = useState(0);
+  const speechPulseTimeoutRef = useRef<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
 
@@ -233,8 +234,17 @@ export function AskInDin() {
         speechFinalTextRef.current = finalText;
         const spoken = `${finalText} ${interimText}`.trim();
         speechDraftTextRef.current = spoken;
-        // Reflect successful speech recognition activity without opening a competing mic stream.
-        setAudioLevel(spoken ? 0.72 : 0);
+        // Pulse only when speech recognition receives speech; fade to idle during silence.
+        if (speechPulseTimeoutRef.current !== null) window.clearTimeout(speechPulseTimeoutRef.current);
+        if (spoken) {
+          setAudioLevel(1);
+          speechPulseTimeoutRef.current = window.setTimeout(() => {
+            setAudioLevel(0);
+            speechPulseTimeoutRef.current = null;
+          }, 320);
+        } else {
+          setAudioLevel(0);
+        }
         if (spoken) {
           const base = speechBaseTextRef.current;
           setQuestion(base ? `${base} ${spoken}` : spoken);
@@ -245,6 +255,8 @@ export function AskInDin() {
       };
       recognition.onerror = event => {
         setListening(false);
+        if (speechPulseTimeoutRef.current !== null) window.clearTimeout(speechPulseTimeoutRef.current);
+        speechPulseTimeoutRef.current = null;
         stopAudioMeter();
         const messages: Record<string, string> = {
           'not-allowed': 'لم تسمح باستعمال الميكروفون. فعّل إذن الميكروفون للمتصفح ثم أعد المحاولة.',
@@ -257,6 +269,8 @@ export function AskInDin() {
       };
       recognition.onend = () => {
         setListening(false);
+        if (speechPulseTimeoutRef.current !== null) window.clearTimeout(speechPulseTimeoutRef.current);
+        speechPulseTimeoutRef.current = null;
         stopAudioMeter();
         const spoken = (speechDraftTextRef.current || speechFinalTextRef.current).trim();
         const base = speechBaseTextRef.current;
