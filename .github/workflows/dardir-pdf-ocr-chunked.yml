@@ -1,0 +1,108 @@
+name: Dardir PDF OCR (resumable 100-page chunks)
+
+on:
+  push:
+    branches:
+      - tools/dardir-pdf-ocr-runner
+    paths:
+      - .github/workflows/dardir-pdf-ocr-chunked.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download the PDF directly from Dropbox
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 5 --retry-all-errors \
+            'https://www.dropbox.com/scl/fi/b6xz381y86zmhtac4zch9/Noor-Book.com-1522-3.pdf?rlkey=5hjx3ivvubigig1a2mk9k59mt&st=21kcaque&dl=1' \
+            --output source.pdf
+          file source.pdf
+          pdfinfo source.pdf | tee pdf-info.txt
+      - name: Save source PDF for chunk jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: dardir-source-pdf
+          path: |
+            source.pdf
+            pdf-info.txt
+          retention-days: 2
+
+  extract:
+    needs: download-source
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        start: [1, 101, 201, 301, 401, 501, 601, 701, 801, 901, 1001, 1101, 1201, 1301, 1401, 1501, 1601, 1701, 1801, 1901, 2001, 2101, 2201, 2301, 2401, 2501, 2601, 2701, 2801, 2901, 3001, 3101, 3201]
+    name: OCR pages ${{ matrix.start }}-${{ matrix.start + 99 }}
+    steps:
+      - name: Download source PDF
+        uses: actions/download-artifact@v4
+        with:
+          name: dardir-source-pdf
+      - name: Install Arabic OCR tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr-ara tesseract-ocr-eng poppler-utils
+      - name: Render and OCR this 100-page chunk
+        env:
+          START_PAGE: ${{ matrix.start }}
+        run: |
+          set -uo pipefail
+          total=$(pdfinfo source.pdf | awk '/^Pages:/ {print $2}')
+          end=$((START_PAGE + 99))
+          if [ "$end" -gt "$total" ]; then end="$total"; fi
+          mkdir -p page-images page-text
+          export PDF="$PWD/source.pdf"
+          export IMAGE_DIR="$PWD/page-images"
+          export TEXT_DIR="$PWD/page-text"
+          seq "$START_PAGE" "$end" | xargs -P 2 -I '{}' bash -c '
+            n="$1"
+            printf -v id "%05d" "$n"
+            if ! pdftoppm -png -f "$n" -l "$n" -r 180 -gray -singlefile "$PDF" "$IMAGE_DIR/page-$id"; then
+              echo "PDF_RENDER_FAILED page=$n" >&2
+              exit 1
+            fi
+            image="$IMAGE_DIR/page-$id.png"
+            if [ ! -s "$image" ]; then
+              echo "PDF_RENDER_OUTPUT_MISSING page=$n" >&2
+              exit 1
+            fi
+            if ! tesseract "$image" "$TEXT_DIR/page-$id" -l ara+eng --psm 3; then
+              echo "OCR_FAILED page=$n" >&2
+              exit 1
+            fi
+            test -s "$TEXT_DIR/page-$id.txt" || { echo "OCR_OUTPUT_EMPTY page=$n" >&2; exit 1; }
+            rm -f "$image"
+            echo "Finished page $n"
+          ' _ '{}' || echo "Some pages in range $START_PAGE-$end failed; preserving completed pages."
+          : > "dardir-pages-$START_PAGE-$end.txt"
+          for f in page-text/page-*.txt; do
+            [ -f "$f" ] || continue
+            page=${f##*page-}
+            page=${page%.txt}
+            printf '\n========== الصفحة %s ==========\n' "$page" >> "dardir-pages-$START_PAGE-$end.txt"
+            cat "$f" >> "dardir-pages-$START_PAGE-$end.txt"
+            printf '\n' >> "dardir-pages-$START_PAGE-$end.txt"
+          done
+          echo "Range: $START_PAGE-$end / $total" > chunk-status.txt
+          echo "Completed pages: $(find page-text -name 'page-*.txt' -size +0c | wc -l)" >> chunk-status.txt
+          test -s "dardir-pages-$START_PAGE-$end.txt"
+      - name: Upload this chunk even if some pages failed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dardir-ocr-pages-${{ matrix.start }}
+          path: |
+            dardir-pages-*.txt
+            chunk-status.txt
+          if-no-files-found: warn
+          retention-days: 30
