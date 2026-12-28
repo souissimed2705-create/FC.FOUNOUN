@@ -206,20 +206,20 @@ jobs:
           : > corpus/blank-pages.txt
           while IFS= read -r f; do
             page=${f##*/}; page=${page%.dardir.txt}
-            printf '\\n========== صفحة %s | متن الدردير ==========\\n' "$page" >> corpus/dardir-main-text.txt
+            printf '\n========== صفحة %s | متن الدردير ==========\\n' "$page" >> corpus/dardir-main-text.txt
             cat "$f" >> corpus/dardir-main-text.txt
           done < <(find separated/page-output -name '*.dardir.txt' | sort -V)
           while IFS= read -r f; do
             page=${f##*/}; page=${page%.sawi.txt}
-            printf '\\n========== صفحة %s | حاشية الصاوي ==========\\n' "$page" >> corpus/sawi-commentary.txt
+            printf '\n========== صفحة %s | حاشية الصاوي ==========\\n' "$page" >> corpus/sawi-commentary.txt
             cat "$f" >> corpus/sawi-commentary.txt
           done < <(find separated/page-output -name '*.sawi.txt' | sort -V)
           while IFS= read -r f; do
             page=${f##*/}; page=${page%.unclassified.txt}
-            printf '\\n========== صفحة غير مفصولة %s ==========\\n' "$page" >> corpus/unclassified-pages.txt
+            printf '\n========== صفحة غير مفصولة %s ==========\\n' "$page" >> corpus/unclassified-pages.txt
             cat "$f" >> corpus/unclassified-pages.txt
           done < <(find separated/page-output -name '*.unclassified.txt' | sort -V)
-          find separated/page-output -name '*.blank' -printf '%f\\n' | sort -V > corpus/blank-pages.txt
+          find separated/page-output -name '*.blank' -printf '%f\n' | sort -V > corpus/blank-pages.txt
           find separated/page-output -name '*.layout' -print0 | xargs -0 cat > corpus/layout-audit.txt
           echo "Main text page sections: $(grep -c 'متن الدردير' corpus/dardir-main-text.txt || true)"
           echo "Sawi page sections: $(grep -c 'حاشية الصاوي' corpus/sawi-commentary.txt || true)"
