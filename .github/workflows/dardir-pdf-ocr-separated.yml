@@ -135,7 +135,7 @@ jobs:
           mkdir -p corpus
           python3 - <<'PY'
           from pathlib import Path
-          import csv, re, sys
+          import csv, json, re, sys
           root = Path("separated/page-output")
           records = {}
           for f in root.iterdir():
@@ -153,12 +153,52 @@ jobs:
           if missing or extra or len(records) != 3297:
               print(f"PAGE_AUDIT_FAILED total={len(records)} missing={missing[:30]} extra={extra[:30]}")
               raise SystemExit(1)
+
+          dardir_rows, sawi_rows, unclassified_rows, audit_rows = [], [], [], []
+          for page in sorted(records):
+              kind, layout = records[page]
+              stem = f"{page:05d}"
+              if kind == "blank":
+                  classification, dtext, stext, utext = "blank", "", "", ""
+              elif "separator_y=" in layout:
+                  dfile = root / f"{stem}.dardir.txt"
+                  sfile = root / f"{stem}.sawi.txt"
+                  if not dfile.exists() or not sfile.exists():
+                      raise SystemExit(f"OCR_OUTPUT_MISSING page={page} classification=separated")
+                  dtext = dfile.read_text(errors="replace").strip()
+                  stext = sfile.read_text(errors="replace").strip()
+                  classification, utext = "dardir-separated", ""
+                  dardir_rows.append({"pdfPage": page, "classification": classification, "text": dtext})
+                  sawi_rows.append({"pdfPage": page, "classification": "sawi-separated", "text": stext})
+              elif "NO_SEPARATOR" in layout:
+                  ufile = root / f"{stem}.unclassified.txt"
+                  if not ufile.exists():
+                      raise SystemExit(f"OCR_OUTPUT_MISSING page={page} classification=unclassified")
+                  utext = ufile.read_text(errors="replace").strip()
+                  classification, dtext, stext = "unclassified", "", ""
+                  unclassified_rows.append({"pdfPage": page, "classification": classification, "text": utext})
+              else:
+                  raise SystemExit(f"UNKNOWN_LAYOUT_STATUS page={page}: {layout}")
+              audit_rows.append([page, classification, len(dtext), len(stext), len(utext), layout])
+
           with open("corpus/page-audit.csv", "w", newline="", encoding="utf-8-sig") as out:
               w = csv.writer(out)
-              w.writerow(["pdf_page", "classification", "layout"])
-              for page in sorted(records):
-                  w.writerow([page, records[page][0], records[page][1]])
-          print(f"PAGE_AUDIT_OK total={len(records)}")
+              w.writerow(["pdf_page", "classification", "dardir_chars", "sawi_chars", "unclassified_chars", "layout"])
+              w.writerows(audit_rows)
+
+          def write_jsonl(name, rows):
+              with open(f"corpus/{name}", "w", encoding="utf-8") as out:
+                  for row in rows:
+                      out.write(json.dumps(row, ensure_ascii=False) + "\\n")
+
+          write_jsonl("dardir-main-text.jsonl", dardir_rows)
+          write_jsonl("sawi-commentary.jsonl", sawi_rows)
+          write_jsonl("unclassified-pages.jsonl", unclassified_rows)
+          Path("corpus/blank-pages.txt").write_text(
+              "\\n".join(str(page) for page in sorted(records) if records[page][0] == "blank") + "\\n",
+              encoding="utf-8"
+          )
+          print(f"PAGE_AUDIT_OK total={len(records)} dardir={len(dardir_rows)} sawi={len(sawi_rows)} unclassified={len(unclassified_rows)} blank={sum(1 for kind, _ in records.values() if kind == 'blank')}")
           PY
           : > corpus/dardir-main-text.txt
           : > corpus/sawi-commentary.txt
