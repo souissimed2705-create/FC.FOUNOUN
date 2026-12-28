@@ -1,0 +1,61 @@
+name: Dardir OCR - consolidate verified chunks
+
+on:
+  push:
+    branches:
+      - tools/dardir-pdf-ocr-runner
+    paths:
+      - .github/workflows/dardir-pdf-ocr-consolidate.yml
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all completed OCR chunk artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts extracted
+          ids="17976181062 17975547994 17974592828 17974142714 17974058109 17974048908 17973886007 17973579549 17972830871 17971995417 17971610945 17971490577 17971365202 17971245157 17971002163 17970892706 17970298643 17969805150 17969475093 17969330844 17969220859 17968876599 17967260684 17967212310 17967211396 17967042154 17966695149 17966600688 17966473316 17966286828 17966224723 17966047246 17966034972"
+          for id in $ids; do
+            echo "Downloading artifact $id"
+            curl --fail --location --retry 3 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/$id/zip" \
+              --output "artifacts/$id.zip"
+            mkdir -p "extracted/$id"
+            unzip -q "artifacts/$id.zip" -d "extracted/$id"
+          done
+      - name: Merge page text in numeric order and audit coverage
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find extracted -type f -name 'dardir-pages-*.txt' | sort -V)
+          test "${#files[@]}" -eq 33
+          cat "${files[@]}" > dardir-sharh-saghir-ocr-raw.txt
+          : > chunk-audit.txt
+          for d in extracted/*; do
+            status="$d/chunk-status.txt"
+            if [ -f "$status" ]; then
+              echo "=== $(basename "$d") ===" >> chunk-audit.txt
+              cat "$status" >> chunk-audit.txt
+            fi
+          done
+          pages=$(grep -o 'الصفحة [0-9]\{5\}' dardir-sharh-saghir-ocr-raw.txt | wc -l)
+          echo "Chunk artifacts: ${#files[@]} / 33" | tee -a chunk-audit.txt
+          echo "Page headings in merged corpus: $pages" | tee -a chunk-audit.txt
+          wc -c dardir-sharh-saghir-ocr-raw.txt | tee -a chunk-audit.txt
+          test -s dardir-sharh-saghir-ocr-raw.txt
+      - name: Upload consolidated OCR corpus
+        uses: actions/upload-artifact@v4
+        with:
+          name: dardir-sharh-saghir-ocr-consolidated
+          path: |
+            dardir-sharh-saghir-ocr-raw.txt
+            chunk-audit.txt
+          retention-days: 90
