@@ -10,7 +10,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "npm run test:ask",
-    "test:ask": "tsx --test functions/api/answer-contract.test.ts functions/api/arabic-search.test.ts functions/api/ask.test.ts functions/api/library-search.test.ts"
+    "test:ask": "tsx --test functions/api/answer-contract.test.ts functions/api/arabic-search.test.ts functions/api/ask.test.ts functions/api/library-search.test.ts functions/api/source-priority.test.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
