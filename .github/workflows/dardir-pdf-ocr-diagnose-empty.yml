@@ -1,0 +1,39 @@
+name: Dardir PDF OCR - inspect empty source pages
+
+on:
+  push:
+    branches:
+      - tools/dardir-pdf-ocr-runner
+    paths:
+      - .github/workflows/dardir-pdf-ocr-diagnose-empty.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install PDF and image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils imagemagick
+      - name: Download source PDF and render sample pages
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 5 --retry-all-errors \
+            'https://www.dropbox.com/scl/fi/b6xz381y86zmhtac4zch9/Noor-Book.com-1522-3.pdf?rlkey=5hjx3ivvubigig1a2mk9k59mt&st=21kcaque&dl=1' \
+            --output source.pdf
+          mkdir -p samples
+          for n in 241 703 1437 1829 2117 2407 2557 3135; do
+            printf -v id "%05d" "$n"
+            pdftoppm -png -f "$n" -l "$n" -r 110 -gray -singlefile source.pdf "samples/page-$id"
+          done
+          montage samples/*.png -thumbnail 280x400 -tile 4x2 -geometry 280x400+8+8 samples/contact-sheet.jpg
+      - name: Upload rendered diagnostic images
+        uses: actions/upload-artifact@v4
+        with:
+          name: dardir-empty-pages-diagnostic
+          path: samples/
+          retention-days: 30
