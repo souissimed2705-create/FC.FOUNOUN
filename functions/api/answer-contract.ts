@@ -1,7 +1,7 @@
 export interface AnswerPassage { text: string; source: { work: string; author: string } }
 export interface AnswerMatch { passage: AnswerPassage }
 export interface AnswerValidation { valid: boolean }
-const ALLOWED_WORKS = new Set(["مختصر خليل", "منح الجليل شرح مختصر خليل"]);
+const ALLOWED_WORKS = new Set(["الشرح الصغير للدردير على أقرب المسالك", "منح الجليل شرح مختصر خليل"]);
 /** Accept a learner-facing paraphrase grounded in one or both approved books. */
 export function validateFiqhAnswer(answer: string, matches: AnswerMatch[]): AnswerValidation {
   const clean = answer.replace(/\\s+/g, " ").trim();
