@@ -63,14 +63,9 @@ function makeMinahChunks(source) {
   const flush = () => {
     const text = buffer.join(" ").replace(/\s+/g, " ").trim();
     if (text.length >= 80 && locator) {
-      chunks.push({
-        ...passage(source, text, `${source.key}-${chunks.length + 1}`, locator, section),
-        source: {
-          ...passage(source, text, "unused", locator, section).source,
-          volume,
-          digitalLocator: locator,
-        },
-      });
+      const item = passage(source, text, `${source.key}-${chunks.length + 1}`, locator, section);
+      item.source.volume = volume;
+      chunks.push(item);
     }
     buffer = [];
   };
