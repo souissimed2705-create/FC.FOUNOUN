@@ -1,11 +1,12 @@
 name: Dardir PDF OCR - separate author text and Sawi commentary
 
 on:
-  push:
-    branches:
-      - tools/dardir-pdf-ocr-runner
-    paths:
-      - .github/workflows/dardir-pdf-ocr-separated.yml
+  workflow_dispatch:
+
+# Keep OCR runs serialized. Never cancel a run that is already processing pages.
+concurrency:
+  group: dardir-pdf-ocr-separated
+  cancel-in-progress: false
 
 permissions:
   contents: read
