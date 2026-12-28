@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "title": "خريطة تغطية مكتبة الفقه المالكي لخدمة اسأل في دينك",
-  "status": "coverage-plan-only; no claim that source passages have been extracted or reviewed",
+  "status": "historical-topic-map-not-active-source-index",
   "sourcePolicy": {
-    "primary": "مختصر خليل",
-    "commentary": "منح الجليل شرح مختصر خليل",
-    "precedence": "يُحرر الحكم ورتبته من مختصر خليل، ويُستعمل منح الجليل لشرح المتن وقيوده ونقول الخلاف.",
-    "exclusions": "لا تُستعمل أي مصادر ثالثة في إجابات التطبيق، ولا تُستعمل معرفة النموذج العامة لإكمال نقص المرجعين المعتمدين."
+    "primary": "الشرح الصغير للدردير على أقرب المسالك",
+    "supporting": "منح الجليل شرح مختصر خليل",
+    "precedence": "يبدأ البحث في الشرح الصغير، ويستعان بمنح الجليل للتوضيح والتفصيل والقيود وبيان الاختلاف أو عند عدم العثور على المسألة في الشرح الصغير.",
+    "exclusions": "مختصر خليل ليس مصدراً مستقلاً للبحث أو الاسترجاع أو استخراج الأحكام أو الإجابة. لا تستعمل حاشية الصاوي على الشرح الصغير. لا تستخدم مصادر ثالثة ولا معرفة النموذج العامة لإكمال النقص."
   },
   "domains": [
     {
@@ -3537,161 +3537,12 @@
     }
   ],
   "statusByDomain": "Khalil-177-sections-mapped; Minah-keyword-locators-candidate-only; no approved answer passages",
-  "retrievalRule": "يقبل النظام السؤال من كل مجال، لكنه لا يستدعي النموذج ولا يصدر حكماً حتى يعثر على مقاطع موثقة كافية من المكتبة المعتمدة. غياب المادة يعني الامتناع مع بيان النقص.",
+  "retrievalRule": "هذه الخريطة الموضوعية القديمة تاريخية ولا تستخدم في استرجاع الإجابات. يجب إعادة بنائها من نص الشرح الصغير ومنح الجليل فقط بعد تدقيق النصين.",
   "citationRule": "لا يُذكر جزء أو صفحة إلا إذا تحققا من شاهد الطبعة/النص. يحفظ نص المتن منفصلاً عن الشرح وعن المادة التعليمية.",
   "privacy": "لا تخزين للأسئلة والأجوبة افتراضياً.",
   "cost": "Workers AI free quota only; no paid fallback; stop on quota exhaustion.",
   "coverageMapGeneratedAt": "2026-12-24",
-  "coverageMapNotice": "روابط وحدات خليل وتصنيفات المجال آلية أولية لتوجيه المراجعة. نتائج منح الجليل مواضع بحث لفظية فقط، وليست أبواباً أو إحالات علمية معتمدة. تم تحديث أعداد المرشحات آلياً من ملفات JSON الفعلية؛ تبقى جميعها pending ولا يعني العدد مراجعة أو اعتماداً. وأضيف مقطع مرشح من منح الجليل في شرح ربا الفضل وربا النساء عند PageV04P492، وبقي pending. أضيفت مرشحات في السرقة من متن خليل وشرح منح الجليل، وبقيت جميعها pending. أضيف مرشح مستقل من منح الجليل في رخصة الحامل والمرضع وأحكام الاستئجار، وبقي pending. أضيف شرح منح الجليل لثبوت رمضان برؤية الهلال أو إكمال شعبان وشروط الشهادة، وبقي pending. أضيف شرح منح الجليل في رؤية المنفرد ونقل الشهادة ورفعها للحاكم، وبقي pending. أضيف شرح منح الجليل في يوم الشك وصوره والإمساك المؤقت للتحقق، وبقي pending.",
-  "candidateCoverage": {
-    "tahara": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/ghusl-passages.json",
-        "data/fiqh-library/candidates/tahara-passages.json"
-      ],
-      "candidateCount": 12,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "prayer": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/prayer-passages.json"
-      ],
-      "candidateCount": 8,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "zakat": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/zakat-passages.json"
-      ],
-      "candidateCount": 7,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "fasting": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/fasting-passages.json"
-      ],
-      "candidateCount": 18,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "hajj": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/hajj-passages.json"
-      ],
-      "candidateCount": 13,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "marriage": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/marriage-passages.json"
-      ],
-      "candidateCount": 8,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "sales": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/sales-passages.json"
-      ],
-      "candidateCount": 7,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "finance": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/finance-passages.json"
-      ],
-      "candidateCount": 6,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "judiciary": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/judiciary-passages.json"
-      ],
-      "candidateCount": 4,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "inheritance": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/inheritance-passages.json",
-        "data/fiqh-library/candidates/waqf-hiba-wasiyya-passages.json"
-      ],
-      "candidateCount": 21,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "oaths": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/oaths-passages.json",
-        "data/fiqh-library/candidates/vows-passages.json"
-      ],
-      "candidateCount": 8,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "food": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/food-passages.json"
-      ],
-      "candidateCount": 4,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "crimes": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/crimes-passages.json"
-      ],
-      "candidateCount": 12,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "manumission": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/manumission-passages.json"
-      ],
-      "candidateCount": 4,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "vows": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/sacrifice-passages.json"
-      ],
-      "candidateCount": 2,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "misc": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/misc-passages.json",
-        "data/fiqh-library/candidates/jihad-passages.json"
-      ],
-      "candidateCount": 4,
-      "verifiedCount": 0,
-      "status": "pending-review-limited-topic"
-    },
-    "testimony": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/testimony-passages.json"
-      ],
-      "candidateCount": 2,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    },
-    "divorce": {
-      "candidateFiles": [
-        "data/fiqh-library/candidates/divorce-passages.json"
-      ],
-      "candidateCount": 6,
-      "verifiedCount": 0,
-      "status": "pending-review"
-    }
-  },
-  "candidateCoverageNotice": "Candidate counts are computed from the listed files and indicate extracted candidates only. All candidate passages remain pending and are excluded from the operational corpus. A file in a domain does not mean all topics in that domain are covered. Fasting candidates were expanded with two Minah al-Jalil contextual passages on intention and invalidators; this improves source pairing but does not complete the chapter. Fasting candidates now include a Minah passage on pregnancy and breastfeeding; all remain pending. Added the Minah al-Jalil passage on establishing Ramadan and testimony conditions; all fasting candidates remain pending. Added Minah passage on single-witness sighting and transmission to authorities; all remain pending. Added Minah commentary on day of doubt and conditional holding; all fasting candidates remain pending."
+  "coverageMapNotice": "خريطة موضوعات تاريخية من إعداد سابق وفق مصدر أولي لم يعد معتمداً؛ لا تمثل تغطية المرجعين المعتمدين ولا يجوز استعمالها في البحث أو الإجابة.",
+  "candidateCoverage": {},
+  "candidateCoverageNotice": "ملفات المرشحات القديمة مبنية جزئياً على مختصر خليل، وهي مؤرشفة وغير فعالة. يعاد بناء مرشحات جديدة من الشرح الصغير ومنح الجليل فقط."
 }
