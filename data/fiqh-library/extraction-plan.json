@@ -8,14 +8,14 @@
       "title": "الشرح الصغير للدردير على أقرب المسالك",
       "author": "أحمد بن محمد الدردير",
       "function": "المرجع الأول لتحرير المسألة والحكم",
-      "handling": "يُفصل نص الدردير عن حاشية الصاوي، ولا تستخدم الحاشية في الإجابة. مواضع PDF ليست صفحات مطبوعة."
+      "handling": "يفصل نص الدردير عن حاشية الصاوي؛ لا تدخل الحاشية في البحث أو الإجابة."
     },
     {
       "id": "minah-al-jalil",
       "title": "منح الجليل شرح مختصر خليل",
       "author": "محمد بن أحمد عليش",
-      "function": "الشرح والتفصيل والقيود وبيان الاختلاف، والرجوع إليه عند عدم وجود المسألة في الشرح الصغير",
-      "handling": "يُفصل كلام عليش عن النقول التي يحكيها، ولا يستعمل متن مختصر خليل كمصدر مستقل."
+      "function": "التوضيح والتفصيل والقيود وبيان الاختلاف، والرجوع إليه عند عدم وجود المسألة في الشرح الصغير",
+      "handling": "لا يستعمل مختصر خليل مصدراً مستقلاً أو نصاً للإجابة."
     }
   ],
   "domainOrder": [
@@ -47,36 +47,35 @@
   ],
   "answerContract": [
     "لا تستعمل إلا الشرح الصغير للدردير ومنح الجليل شرح مختصر خليل.",
-    "لا يستعمل مختصر خليل مستقلاً في البحث أو استخراج الأحكام أو الإجابة.",
-    "يبدأ البحث بالشرح الصغير، ويستعان بمنح الجليل عند الحاجة أو إذا لم توجد المسألة في الشرح الصغير.",
-    "يذكر كل مصدر استُعمل فعلاً، مع نسبة القول إلى قائله وبيان الاختلاف الحقيقي دون خلط بين الشرح والنقل.",
-    "إذا نقص النص أو تعذر توثيق الموضع أو بقي الخلاف غير محرر، يصرح بعدم كفاية المرجعين ولا يخترع حكماً.",
+    "يبدأ البحث بالشرح الصغير، ويستعان بمنح الجليل عند الحاجة أو عند عدم العثور على المسألة.",
+    "مختصر خليل مستبعد من البحث والاسترجاع واستخراج الأحكام والإجابة.",
+    "تنسب الأقوال إلى مصدرها وقائلها، ويفصل كلام الشارح عن النقول التي يحكيها.",
+    "إذا لم تكف النصوص الموثقة أو بقي الاختلاف غير محرر، يمتنع التطبيق عن إصدار حكم.",
     "لا تخزين للأسئلة والأجوبة افتراضياً."
   ],
   "legalAndReuseCaution": "النص التراثي القديم قد يكون في الملك العام، لكن الطبعات المحققة والتفريغات الرقمية وقواعد البيانات قد تكون لها حقوق وشروط مستقلة. يجب فحص شروط كل شاهد رقمي والطبعة قبل نسخ نصوص واسعة إلى المستودع أو إتاحتها للجمهور.",
   "currentProgress": {
     "located": [
-      "شاهد OpenITI لمختصر خليل، مع بيانات المصدر والترخيص",
-      "شاهد OpenITI لمنح الجليل، مع بيانات المصدر والترخيص وفهرس علامات الصفحات الرقمية"
+      "نسخة PDF مصورة للشرح الصغير للدردير على أقرب المسالك، 3297 صفحة PDF؛ بيانات الطبعة وحقوق إعادة الاستخدام قيد التحقق",
+      "شاهد OpenITI لمنح الجليل شرح مختصر خليل، 19 جزءاً و4919 علامة صفحة رقمية، بترخيص CC BY-NC-SA 4.0"
     ],
-    "extractedAndReviewed": "Full source witnesses are imported for Mukhtasar Khalil and Minah al-Jalil under their respective OpenITI CC BY-NC-SA 4.0 licenses. Khalil is segmented into 177 structural units; Minah is stored in 19 ordered parts with 4,919 digital page markers. The candidate inventory contains 146 passages in 22 JSON files across 18 coverage groups. The build generates a 10,075-passage search-only index (471 Khalil and 9,604 Minah). All 146 candidate and 105 operational passages remain pending; scholarly approvals are zero and the operational corpus status is not-ready. Automated exact digital-witness validation, 101 tests, and application build succeeded; this does not constitute scholarly approval.",
-    "next": "التحقق من طلبات البحث الفعلية في Preview ومعالجة أي خلل في مسارات POST، ثم مواصلة تدقيق الأبواب الفقهية ذات الأولوية. لا تُفعّل الإجابة قبل اعتماد الشواهد علمياً.",
+    "extractedAndReviewed": "تم استيراد نص منح الجليل في 19 جزءاً. استخراج الشرح الصغير وفصل نص الدردير عن حاشية الصاوي جارٍ؛ الدفعات الجزئية لا تمثل corpus كاملاً. أزيلت مقتطفات مختصر خليل من corpus التشغيلي، وبقيت 54 مقطعاً من منح الجليل pending، وصفر اعتماد علمي. ملفات المرشحات القديمة المبنية على مختصر خليل ومنح الجليل تاريخية ومستبعدة من البحث النشط، ويجب إعادة بنائها وفق الشرح الصغير ومنح الجليل.",
+    "next": "إكمال OCR الشرح الصغير وتدقيق 3297 صفحة بلا نقص أو تكرار، ثم إنشاء corpus من نص الدردير وحده، وإعادة بناء المقاطع المقابلة من منح الجليل، ثم اختبار البحث السريع والاختلاف والامتناع. لا تفتح الإجابة قبل المراجعة العلمية.",
     "licensedWitnesses": [
-      "مختصر خليل — شاهد OpenITI 0767.KhalilIbnIshaq.MukhtasarKhalil، ترخيص CC BY-NC-SA 4.0؛ يتطلب النسبة وعدم الاستخدام التجاري ومشاركة المشتقات بالمثل.",
-      "منح الجليل — شاهد OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1، ترخيص CC BY-NC-SA 4.0؛ مستقل عن أي تفريغ أو طبعة أخرى."
+      "منح الجليل — شاهد OpenITI، ترخيص CC BY-NC-SA 4.0؛ يتطلب النسبة وعدم الاستخدام التجاري ومشاركة المشتقات بالمثل.",
+      "الشرح الصغير — نسخة PDF مصورة من دار المعارف؛ حالة حقوق النسخة الرقمية والطبعة قيد التحقق، فلا يُعاد نشر OCR قبل حسمها."
     ],
     "rightsBlockedOrUnconfirmed": [
-      "شاهد OpenITI المستورد لمنح الجليل له سجل ترخيص CC BY-NC-SA 4.0؛ يجب الالتزام بشروط هذا الشاهد ونسبته، ولا يعني ذلك ترخيص نسخة إسلام ويب أو الشاملة أو طبعة أخرى.",
-      "شاهد إسلام ويب/الشاملة لمنح الجليل منفصل؛ لم يثبت إذن إعادة نشر نصه الكامل، فلا ينسخ بالجملة إلى التطبيق."
+      "الشرح الصغير: حقوق النسخة الرقمية والطبعة المصورة غير مثبتة بعد؛ يقتصر العمل حالياً على الاستخراج والتدقيق الداخلي.",
+      "حاشية الصاوي: مفصولة عن نص الدردير ولا تدخل في corpus الإجابات.",
+      "مختصر خليل: مستبعد تماماً من البحث والاسترجاع والإجابة، ولا يستعمل كمصدر مستقل."
     ],
     "fullTextImported": [
       {
-        "source": "مختصر خليل — OpenITI",
-        "status": "full text imported and segmented",
-        "path": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
-        "index": "data/fiqh-library/sources/khalil-openiti-index.json",
-        "sections": 177,
-        "review": "all pending; not enabled for answers"
+        "source": "الشرح الصغير للدردير — PDF مصور",
+        "status": "OCR extraction in progress; no complete page audit yet",
+        "path": "data/fiqh-library/sources/dardir-main-text.jsonl",
+        "review": "all extracted text pending; Sawi commentary excluded"
       },
       {
         "source": "منح الجليل — OpenITI",
@@ -85,31 +84,34 @@
         "index": "data/fiqh-library/sources/minah-al-jalil-openiti/index.json",
         "pageMarkers": 4919,
         "volumes": 9,
-        "review": "all pending; digital page markers are not automatically verified printed pagination"
+        "review": "all passages pending; printed-page verification not complete"
       }
     ],
-    "crossSourceCandidates": [
-      {
-        "id": "ghusl-source-crosswalk-001",
-        "path": "data/fiqh-library/candidates/ghusl-source-crosswalk.json",
-        "status": "source passages aligned for review; not approved for answer generation"
-      }
-    ],
+    "crossSourceCandidates": [],
     "sourceInventory": {
-      "khalil": {
-        "status": "full source imported; 177 structural segments; provisional domain map; scholarly review pending"
+      "dardir": {
+        "status": "OCR in progress; 3297 PDF pages; revised separator threshold and completeness audit added; full audit pending"
       },
       "minah": {
-        "status": "full OpenITI commentary imported in 19 parts; 4919 digital page markers; candidate topic locators; printed-page verification pending"
+        "status": "full OpenITI commentary imported in 19 parts; 4919 digital page markers; all passages pending"
       }
     },
     "candidateInventory": {
       "legacyExcluded": true,
-      "description": "Old candidate files were built under a Mukhtasar Khalil + Minah policy. They are not eligible for active search or answers under the new source policy and must be re-extracted/re-crosswalked against Dardir + Minah.",
-      "scholarlyApproved": 0
+      "candidateFiles": 22,
+      "coverageGroups": 18,
+      "note": "المرشحات القديمة تضم 70 مقتطفاً من مختصر خليل و76 من منح الجليل. مقتطفات خليل مستبعدة تماماً من البحث والإجابة، ومقتطفات منح الجليل لا تُعتمد تلقائياً لأنها لم تُقابل بعد بنص الشرح الصغير. يجب إعادة بناء المرشحات وفق المرجعين المعتمدين.",
+      "activeDardirCandidates": 0,
+      "activeMinahCandidates": 0,
+      "scholarlyApproved": 0,
+      "operationalCorpus": {
+        "passages": 54,
+        "status": "not-ready",
+        "pending": 54
+      }
     },
-    "lastAutomatedGate": "GitHub Actions on commit 531c8bebf6f982e12b124187aa6d9db25931acdb succeeded: 22 candidate files and 146 unique passages validated against their cited digital witnesses (70 from Mukhtasar Khalil, 76 from Minah al-Jalil); coverage counts and two-source policy passed; 102 tests passed, 0 failed; application build succeeded; build generated 10,075 search-only passages (471 Khalil, 9,604 Minah). All 146 candidates and all 105 operational corpus passages remain pending; scholarly approvals remain zero and corpus status not-ready.",
-    "fastingCandidates": 16,
+    "lastAutomatedGate": "لم يُجر بعد تشغيل CI على آخر تعديلات سياسة الشرح الصغير ومنح الجليل. لا تُنسب نتيجة تشغيل سابق إلى هذه التعديلات.",
+    "fastingCandidates": null,
     "dardirExtraction": {
       "status": "in-progress",
       "pdfPages": 3297,
