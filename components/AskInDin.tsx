@@ -81,10 +81,9 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
     setAvailabilityChecked(false);
     try {
       const response = await fetch('/api/library-search', { method: 'GET', cache: 'no-store' });
-      if (!response.ok) throw new Error('مكتبة المراجع الفقهية غير متاحة حالياً.');
       const status = await response.json() as { searchAvailable?: boolean; searchMode?: string; answerEngineAvailable?: boolean; message?: string };
-      if (status.searchAvailable !== true || status.searchMode !== 'internal-maliki-library' || status.answerEngineAvailable !== true) {
-        throw new Error(status.message || 'لم تكتمل جاهزية مكتبة الشرح الصغير للدردير.');
+      if (!response.ok || status.searchAvailable !== true || status.searchMode !== 'internal-maliki-library' || status.answerEngineAvailable !== true) {
+        throw new Error(status.message || 'لم تكتمل مراجعة مقاطع مختصر خليل ومنح الجليل علمياً.');
       }
       setAvailabilityError('');
       setAvailable(true);
@@ -429,7 +428,7 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
                 <p className="mt-1 text-xs leading-6">
                   {availabilityChecked
                     ? `${availabilityError || 'مكتبة المراجع غير متاحة حالياً.'} تأكد من اتصالك ثم أعد الفحص. لا تُعرض أي نتيجة على أنها فتوى معتمدة.`
-                    : 'نتحقق من جاهزية متن الشرح الصغير للدردير.'}
+                    : 'نتحقق من جاهزية مقاطع مختصر خليل ومنح الجليل.'}
                 </p>
                 {availabilityChecked && (
                   <button
@@ -487,7 +486,7 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#10563a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
-                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في الشرح الصغير للدردير...</>
+                  ? <><LoaderCircle className="h-4 w-4 animate-spin" /> جارٍ البحث في مختصر خليل ومنح الجليل...</>
                   : <><Send className="h-4 w-4" /> إرسال السؤال</>}
               </button>
             </form>
