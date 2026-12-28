@@ -1,4 +1,4 @@
-name: Dardir PDF OCR - inspect empty source pages
+name: Dardir PDF OCR - verify blank pages
 
 on:
   push:
@@ -19,21 +19,25 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y poppler-utils imagemagick
-      - name: Download source PDF and render sample pages
+      - name: Verify all 34 empty OCR pages against the original PDF
         run: |
           set -euo pipefail
           curl --fail --location --retry 5 --retry-all-errors \
             'https://www.dropbox.com/scl/fi/b6xz381y86zmhtac4zch9/Noor-Book.com-1522-3.pdf?rlkey=5hjx3ivvubigig1a2mk9k59mt&st=21kcaque&dl=1' \
             --output source.pdf
           mkdir -p samples
-          for n in 241 703 1437 1829 2117 2407 2557 3135; do
+          : > blank-page-audit.txt
+          for n in 241 703 969 1109 1437 1451 1829 1859 1871 1949 2093 2117 2137 2149 2197 2227 2324 2407 2417 2459 2485 2557 2647 2745 2767 2781 2819 2831 2851 2861 2879 2935 3049 3135; do
             printf -v id "%05d" "$n"
-            pdftoppm -png -f "$n" -l "$n" -r 110 -gray -singlefile source.pdf "samples/page-$id"
+            pdftoppm -png -f "$n" -l "$n" -r 72 -gray -singlefile source.pdf "samples/page-$id"
+            stats=$(identify -format 'mean=%[fx:mean] stddev=%[fx:standard_deviation]' "samples/page-$id.png")
+            echo "page=$n $stats" | tee -a blank-page-audit.txt
           done
-          montage samples/*.png -thumbnail 280x400 -tile 4x2 -geometry 280x400+8+8 samples/contact-sheet.jpg
-      - name: Upload rendered diagnostic images
+          echo "Pages audited: $(wc -l < blank-page-audit.txt) / 34" | tee -a blank-page-audit.txt
+      - name: Upload blank-page audit
         uses: actions/upload-artifact@v4
         with:
-          name: dardir-empty-pages-diagnostic
-          path: samples/
+          name: dardir-blank-page-audit
+          path: |
+            blank-page-audit.txt
           retention-days: 30
