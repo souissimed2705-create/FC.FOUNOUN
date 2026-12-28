@@ -220,7 +220,7 @@
       "النوازل المعاصرة التي لا تتناولها النصوص المتاحة: لا يصدر فيها حكم جازم دون مادة مؤهلة ومراجعة مختصة.",
       "الطب والمسائل الطبية ذات الأثر الفقهي: يوضح حدود المادة ويطلب تفاصيل لازمة ولا يقدم تشخيصاً طبياً.",
       "القضاء والحقوق المتنازع عليها والحدود والجنايات: تعليم عام فقط، ولا يحل محل القضاء أو الفتوى المؤهلة ولا يوجه إلى تنفيذ عقوبة.",
-      "كل مسألة لا يتوفر لها نص كاف موثق في مختصر خليل ومنح الجليل: يصرح بعدم كفاية المكتبة."
+      "كل مسألة لا يتوفر لها نص كاف موثق في الشرح الصغير ومنح الجليل: يصرح بعدم كفاية المكتبة."
     ],
     "previousInitialPilot": [
       "الطهارة: الغسل"
@@ -250,13 +250,10 @@
       "Use 00:00 UTC as the quota reset boundary only after verifying the runtime error is the daily free-neuron exhaustion."
     ],
     "nextSteps": [
-      "Complete and validate the structural chapter index from Mukhtasar Khalil, retaining pending status for automatic classifications.",
-      "Map every in-scope Khalil chapter and issue to the corresponding Minah al-Jalil commentary passages using contextual review, not keyword hits alone.",
-      "Extract Khalil's matn and Minah al-Jalil commentary into separate passage layers with contiguous exact text and verified source locators.",
-      "Verify printed pagination against the cited edition; keep OpenITI PageV markers explicitly labeled as digital locators until cross-checked.",
-      "Create retrieval and abstention tests across every fiqh domain, including topics not yet covered.",
-      "Keep Ashal al-Masalik archival metadata excluded from the Ask in Din answer corpus.",
-      "Do not enable public answers until scholarly review and all release gates pass."
+      "إكمال OCR الشرح الصغير وفصل نص الدردير عن حاشية الصاوي مع تدقيق جميع صفحات PDF.",
+      "التحقق من حقوق النسخة المصورة وبيانات الطبعة قبل نشر نص OCR.",
+      "ربط المسائل في الشرح الصغير بمواضع منح الجليل، دون استعمال مختصر خليل مصدراً مستقلاً.",
+      "إنشاء فهرس بحث لا يحتوي إلا الشرح الصغير ومنح الجليل، مع إبقاء الإجابة مغلقة حتى المراجعة العلمية."
     ]
   },
   "ingestionPlan": {
@@ -293,11 +290,10 @@
     "releaseGate": "لا يفتح المجيب حتى تكتمل مكتبة الشرح الصغير ومنح الجليل، ويُراجع النص والموضع والطبقة علمياً، وتنجح اختبارات الاسترجاع والاختلاف والامتناع."
   },
   "lastResearchUpdate": {
-    "date": "2026-12-22",
-    "finding": "The active answer-library policy is limited to the OpenITI witnesses of Mukhtasar Khalil and Minah al-Jalil. Imported source text and digital page markers remain pending; no passage has scholarly approval.",
+    "date": "2026-12-28",
+    "finding": "The only approved answer sources are Sharh al-Saghir by al-Dardir and Minah al-Jalil by Aliish. Mukhtasar Khalil is excluded from search and answers. Dardir OCR is in progress; Minah OpenITI is imported in 19 parts. No scholarly approvals; answer gate closed.",
     "references": [
       "https://openiti.org",
-      "https://github.com/OpenITI/1300AH",
       "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     ]
   }
