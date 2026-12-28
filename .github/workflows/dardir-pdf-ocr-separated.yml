@@ -93,10 +93,10 @@ jobs:
             fi
             python3 split_page.py "images/page-$id.png" "$OUT" "$id" || exit 1
             if [ -f "$OUT/$id.dardir.png" ]; then
-              tesseract "$OUT/$id.dardir.png" "$OUT/$id.dardir" -l ara+eng --psm 6 2>/dev/null || true
-              tesseract "$OUT/$id.sawi.png" "$OUT/$id.sawi" -l ara+eng --psm 6 2>/dev/null || true
+              tesseract "$OUT/$id.dardir.png" "$OUT/$id.dardir" -l ara --psm 6 2>/dev/null || true
+              tesseract "$OUT/$id.sawi.png" "$OUT/$id.sawi" -l ara --psm 6 2>/dev/null || true
             elif [ -f "$OUT/$id.unclassified.png" ]; then
-              tesseract "$OUT/$id.unclassified.png" "$OUT/$id.unclassified" -l ara+eng --psm 6 2>/dev/null || true
+              tesseract "$OUT/$id.unclassified.png" "$OUT/$id.unclassified" -l ara --psm 6 2>/dev/null || true
             fi
             rm -f "images/page-$id.png" "$OUT/$id."*.png
             echo "DONE $n"
