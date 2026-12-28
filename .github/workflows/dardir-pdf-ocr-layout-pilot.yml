@@ -1,0 +1,68 @@
+name: Dardir OCR - layout separation pilot
+
+on:
+  push:
+    branches:
+      - tools/dardir-pdf-ocr-runner
+    paths:
+      - .github/workflows/dardir-pdf-ocr-layout-pilot.yml
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Install OCR and image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr-ara tesseract-ocr-eng python3-pil
+      - name: Download source and split sample pages at horizontal separator
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 5 --retry-all-errors \
+            'https://www.dropbox.com/scl/fi/b6xz381y86zmhtac4zch9/Noor-Book.com-1522-3.pdf?rlkey=5hjx3ivvubigig1a2mk9k59mt&st=21kcaque&dl=1' \
+            --output source.pdf
+          mkdir -p images split
+          for n in 30 31 32 801 802; do
+            printf -v id "%05d" "$n"
+            pdftoppm -png -f "$n" -l "$n" -r 180 -gray -singlefile source.pdf "images/page-$id"
+          done
+          python3 - <<'PY'
+          from PIL import Image
+          import numpy as np, glob, os
+          for path in sorted(glob.glob('images/*.png')):
+              im=Image.open(path).convert('L')
+              a=np.asarray(im); bw=a<180
+              best=(0,0)
+              for y in range(int(a.shape[0]*.15),int(a.shape[0]*.85)):
+                  row=bw[y]
+                  z=np.diff(np.r_[0,row,0].astype(int))
+                  starts=np.where(z==1)[0]; ends=np.where(z==-1)[0]
+                  run=max((int(e-s) for s,e in zip(starts,ends)),default=0)
+                  if run>best[0]: best=(run,y)
+              width=a.shape[1]
+              page=os.path.basename(path)[5:10]
+              if best[0] < width*.24:
+                  with open('split/layout-review.txt','a') as f: f.write(f'{page}: NO_SEPARATOR longest_run={best[0]} y={best[1]} width={width}\\n')
+                  continue
+              y=best[1]
+              im.crop((0,0,width,y)).save(f'split/{page}-dardir.png')
+              im.crop((0,y+4,width,a.shape[0])).save(f'split/{page}-sawi.png')
+              with open('split/layout-review.txt','a') as f: f.write(f'{page}: separator_y={y} run={best[0]} width={width}\\n')
+          PY
+          for f in split/*-dardir.png; do [ -f "$f" ] && tesseract "$f" "${f%.png}" -l ara+eng --psm 6 >/dev/null 2>&1; done
+          for f in split/*-sawi.png; do [ -f "$f" ] && tesseract "$f" "${f%.png}" -l ara+eng --psm 6 >/dev/null 2>&1; done
+          cat split/*-dardir.txt > pilot-dardir.txt
+          cat split/*-sawi.txt > pilot-sawi.txt
+      - name: Upload layout pilot
+        uses: actions/upload-artifact@v4
+        with:
+          name: dardir-layout-separation-pilot
+          path: |
+            split/
+            pilot-dardir.txt
+            pilot-sawi.txt
+          retention-days: 30
