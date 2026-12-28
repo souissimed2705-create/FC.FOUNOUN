@@ -68,11 +68,41 @@ jobs:
           if float(a.mean())>252 and float(a.std())<8:
               open(os.path.join(out,f'{page}.blank'),'w').write('blank source page\\n')
               sys.exit(0)
-          if best[0] >= w*.14:
+
+          # Manually verified separator positions for pages missed by the
+          # conservative automatic detector. Values are normalized image heights
+          # at 180 DPI and were checked against the original PDF page images.
+          manual_separators = {
+              622: 0.6513,
+              650: 0.6048,
+              658: 0.3444,
+              676: 0.3240,
+              729: 0.7515,
+              732: 0.5036,
+          }
+          page_number = int(page)
+          manual = page_number in manual_separators
+          if manual:
+              y = round(h * manual_separators[page_number])
+              row = bw[y]
+              z = np.diff(np.r_[0,row,0].astype(np.int8))
+              starts = np.where(z==1)[0]; ends = np.where(z==-1)[0]
+              run = max((int(e-s) for s,e in zip(starts,ends)),default=0)
+              # Fail closed if the expected separator is not present in this scan.
+              if run < w*.10:
+                  open(os.path.join(out,f'{page}.unclassified.png'),'w').write('')
+                  open(os.path.join(out,f'{page}.layout'),'w').write(
+                      f'MANUAL_SEPARATOR_CHECK_FAILED;run={run};width={w};y={y}\\n')
+                  sys.exit(0)
+              best = (run,y)
+
+          if best[0] >= w*.14 or manual:
               y=best[1]
               im.crop((0,0,w,y)).save(os.path.join(out,f'{page}.dardir.png'))
               im.crop((0,y+4,w,h)).save(os.path.join(out,f'{page}.sawi.png'))
-              open(os.path.join(out,f'{page}.layout'),'w').write(f'separator_y={y};run={best[0]};width={w}\\n')
+              method = 'manual-visual-review' if manual else 'automatic'
+              open(os.path.join(out,f'{page}.layout'),'w').write(
+                  f'separator_y={y};run={best[0]};width={w};method={method}\\n')
           else:
               im.save(os.path.join(out,f'{page}.unclassified.png'))
               open(os.path.join(out,f'{page}.layout'),'w').write(f'NO_SEPARATOR;longest_run={best[0]};width={w}\\n')
