@@ -189,13 +189,13 @@ jobs:
           def write_jsonl(name, rows):
               with open(f"corpus/{name}", "w", encoding="utf-8") as out:
                   for row in rows:
-                      out.write(json.dumps(row, ensure_ascii=False) + "\\n")
+                      out.write(json.dumps(row, ensure_ascii=False) + "\n")
 
           write_jsonl("dardir-main-text.jsonl", dardir_rows)
           write_jsonl("sawi-commentary.jsonl", sawi_rows)
           write_jsonl("unclassified-pages.jsonl", unclassified_rows)
           Path("corpus/blank-pages.txt").write_text(
-              "\\n".join(str(page) for page in sorted(records) if records[page][0] == "blank") + "\\n",
+              "\n".join(str(page) for page in sorted(records) if records[page][0] == "blank") + "\n",
               encoding="utf-8"
           )
           print(f"PAGE_AUDIT_OK total={len(records)} dardir={len(dardir_rows)} sawi={len(sawi_rows)} unclassified={len(unclassified_rows)} blank={sum(1 for kind, _ in records.values() if kind == 'blank')}")
