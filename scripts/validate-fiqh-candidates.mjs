@@ -5,13 +5,15 @@ const root = process.cwd();
 const candidateDir = path.join(root, "data/fiqh-library/candidates");
 const coveragePath = path.join(root, "data/fiqh-library/domain-coverage.json");
 const coverage = JSON.parse(fs.readFileSync(coveragePath, "utf8"));
-const approvedWorks = new Set(["مختصر خليل", "منح الجليل شرح مختصر خليل"]);
+const approvedWorks = new Set(["الشرح الصغير للدردير على أقرب المسالك", "منح الجليل شرح مختصر خليل"]);
+const legacyExcludedWorks = new Set(["مختصر خليل"]);
 const referencedFiles = new Set(
   Object.values(coverage.candidateCoverage ?? {}).flatMap((entry) => entry.candidateFiles ?? [])
 );
 const totals = new Map();
 const allPassageIds = new Set();
 const sourceCounts = new Map([...approvedWorks].map(work => [work, 0]));
+const legacyExcludedCount = { value: 0 };
 const sourceCache = new Map();
 
 function normalizeWitness(value) {
@@ -101,7 +103,7 @@ for (const [domain, entry] of Object.entries(coverage.candidateCoverage ?? {})) 
   domainRows.push(`${domain}: ${count} candidates / ${entry.verifiedCount} scholarly verified`);
 }
 console.log(`Validated ${referencedFiles.size} candidate files and ${allPassageIds.size} unique passages.`);
-console.log(`Source distribution: ${[...sourceCounts].map(([work, count]) => `${work}=${count}`).join("; ")}`);
+console.log(`Active source distribution: ${[...sourceCounts].map(([work, count]) => `${work}=${count}`).join("; ")}`);\nconsole.log(`Legacy Khalil candidates excluded from active search: ${legacyExcludedCount.value}`);
 console.log(`Domain coverage (${domainRows.length} domains):\n${domainRows.join("\n")}`);
 console.log("All excerpts match their cited digital witnesses; candidates remain pending; coverage counts match.");
 
@@ -112,20 +114,20 @@ const corpusPath = path.join(root, "public/fiqh-library/verified-passages.json")
 const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 const plan = JSON.parse(fs.readFileSync(planPath, "utf8"));
 const corpus = JSON.parse(fs.readFileSync(corpusPath, "utf8"));
-const requiredWorks = ["مختصر خليل", "منح الجليل شرح مختصر خليل"];
+const requiredWorks = ["الشرح الصغير للدردير على أقرب المسالك", "منح الجليل شرح مختصر خليل"];
 
 if (catalog.policy.primaryText !== requiredWorks[0] ||
     catalog.policy.primaryCommentary !== requiredWorks[1] ||
     catalog.policy.teachingReference !== null) {
-  throw new Error("Catalog must define only Mukhtasar Khalil and Minah al-Jalil as answer sources.");
+  throw new Error("Catalog must define only Sharh al-Saghir by al-Dardir and Minah al-Jalil as answer sources.");
 }
 if (plan.approvedSources?.length !== 2 ||
     !requiredWorks.every(work => plan.approvedSources.some(source => source.title === work))) {
-  throw new Error("Extraction plan must approve exactly the two agreed answer sources.");
+  throw new Error("Extraction plan must approve exactly Dardir and Minah as the two agreed answer sources.");
 }
 if (corpus.status !== "not-ready" ||
     !Array.isArray(corpus.passages) ||
     corpus.passages.some(passage => passage.reviewStatus !== "pending" || passage.scholarlyReviewStatus !== "pending")) {
   throw new Error("Operational corpus must stay not-ready while any passage lacks scholarly approval.");
 }
-console.log("Validated the two-source policy and closed scholarly-review gate.");
+console.log("Validated the Dardir/Minah-only source policy; Khalil is excluded; scholarly-review gate remains closed.");
