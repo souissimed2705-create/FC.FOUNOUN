@@ -3,24 +3,20 @@ import path from "node:path";
 
 const root = process.cwd();
 const outputDir = path.join(root, "public/fiqh-library");
-const sources = [
-  {
-    work: "مختصر خليل",
-    author: "خليل بن إسحاق الجندي",
-    file: path.join(root, "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt"),
-    key: "khalil",
-    kind: "matn",
-    edition: "تحقيق أحمد جاد، دار الحديث، القاهرة، 1426هـ/2005م",
-  },
-  ...Array.from({ length: 19 }, (_, i) => ({
-    work: "منح الجليل شرح مختصر خليل",
-    author: "محمد بن أحمد عليش",
-    file: path.join(root, "public/fiqh-library/minah-al-jalil", `part-${String(i + 1).padStart(2, "0")}.txt`),
-    key: `minah-part-${String(i + 1).padStart(2, "0")}`,
-    kind: "commentary",
-    edition: "دار الفكر، بيروت، 1409هـ/1989م؛ الشاهد الرقمي OpenITI",
-  })),
-];
+const DARDIR = "الشرح الصغير للدردير على أقرب المسالك";
+const MINAH = "منح الجليل شرح مختصر خليل";
+
+const minahSources = Array.from({ length: 19 }, (_, i) => ({
+  work: MINAH,
+  author: "محمد بن أحمد عليش المالكي",
+  file: path.join(root, "public/fiqh-library/minah-al-jalil", `part-${String(i + 1).padStart(2, "0")}.txt`),
+  key: `minah-part-${String(i + 1).padStart(2, "0")}`,
+  kind: "commentary",
+  edition: "دار الفكر، بيروت، 1409هـ/1989م؛ الشاهد الرقمي OpenITI",
+}));
+
+const dardirJsonl = path.join(root, "data/fiqh-library/sources/dardir-main-text.jsonl");
+const dardirEdition = "نسخة مصورة من دار المعارف؛ بيانات الطبعة وحقوق إعادة الاستخدام قيد التحقق";
 
 function normalizeArabic(value) {
   return value
@@ -37,7 +33,25 @@ function normalizeArabic(value) {
     .trim();
 }
 
-function makeChunks(source) {
+function passage(source, text, id, locator, section = null) {
+  return {
+    id,
+    text,
+    searchTokens: [...new Set(normalizeArabic(text).split(" ").filter(token => token.length > 1))],
+    kind: source.kind,
+    reviewStatus: "pending",
+    scholarlyReviewStatus: "pending",
+    source: {
+      work: source.work,
+      author: source.author,
+      digitalLocator: locator,
+      edition: source.edition,
+      section,
+    },
+  };
+}
+
+function makeMinahChunks(source) {
   const raw = fs.readFileSync(source.file, "utf8").replace(/^#META#.*$/gm, "");
   const lines = raw.split(/\r?\n/);
   const chunks = [];
@@ -50,19 +64,11 @@ function makeChunks(source) {
     const text = buffer.join(" ").replace(/\s+/g, " ").trim();
     if (text.length >= 80 && locator) {
       chunks.push({
-        id: `${source.key}-${chunks.length + 1}`,
-        text,
-        searchTokens: [...new Set(normalizeArabic(text).split(" ").filter(token => token.length > 1))],
-        kind: source.kind,
-        reviewStatus: "pending",
-        scholarlyReviewStatus: "pending",
+        ...passage(source, text, `${source.key}-${chunks.length + 1}`, locator, section),
         source: {
-          work: source.work,
-          author: source.author,
+          ...passage(source, text, "unused", locator, section).source,
           volume,
           digitalLocator: locator,
-          edition: source.edition,
-          section,
         },
       });
     }
@@ -92,29 +98,74 @@ function makeChunks(source) {
   return chunks;
 }
 
-const passages = sources.flatMap(makeChunks);
-if (!passages.some(p => p.source.work === "مختصر خليل") ||
-    !passages.some(p => p.source.work === "منح الجليل شرح مختصر خليل")) {
-  throw new Error("Both approved source texts must contribute searchable passages.");
+function makeDardirChunks() {
+  if (!fs.existsSync(dardirJsonl)) return [];
+  const rows = fs.readFileSync(dardirJsonl, "utf8").split(/\r?\n/).filter(Boolean);
+  const source = {
+    work: DARDIR,
+    author: "أحمد بن محمد الدردير",
+    kind: "primary-text",
+    edition: dardirEdition,
+  };
+  const chunks = [];
+  for (const row of rows) {
+    const page = JSON.parse(row);
+    // Only pages with an audited upper/lower split may enter the Dardir corpus.
+    // Unclassified pages, blank pages, and Sawi commentary are never searchable as Dardir.
+    if (page.classification !== "dardir-separated" ||
+        !Number.isInteger(page.pdfPage) ||
+        typeof page.text !== "string" ||
+        page.text.trim().length < 40) continue;
+
+    const text = page.text.replace(/\r/g, "").split(/\n{2,}/).map(x => x.trim()).filter(Boolean);
+    let buffer = "";
+    const flush = () => {
+      const value = buffer.replace(/\s+/g, " ").trim();
+      if (value.length >= 40) {
+        const locator = `PDF page ${page.pdfPage}`;
+        chunks.push(passage(source, value, `dardir-pdf-${page.pdfPage}-${chunks.length + 1}`, locator, page.section || null));
+      }
+      buffer = "";
+    };
+    for (const paragraph of text) {
+      if (buffer.length && buffer.length + paragraph.length > 950) flush();
+      buffer += (buffer ? " " : "") + paragraph;
+    }
+    flush();
+  }
+  return chunks;
 }
+
+const dardirPassages = makeDardirChunks();
+const minahPassages = minahSources.flatMap(makeMinahChunks);
+const passages = [...dardirPassages, ...minahPassages];
+
+if (passages.some(p => p.source.work === "مختصر خليل")) {
+  throw new Error("Mukhtasar Khalil must never enter the active search index.");
+}
+if (!passages.some(p => p.source.work === MINAH)) {
+  throw new Error("The Minah al-Jalil source text must contribute searchable passages.");
+}
+
+const readyForSearchIndex = dardirPassages.length > 0;
 const payload = {
-  schemaVersion: 1,
-  status: "search-only",
+  schemaVersion: 2,
+  status: readyForSearchIndex ? "search-only-pending-review" : "incomplete-minah-only",
   reviewStatus: "pending",
   scholarlyReviewStatus: "pending",
-  notice: "فهرس بحث نصي شامل للاستكشاف فقط؛ جميع المقاطع غير معتمدة للإفتاء حتى المراجعة العلمية المستقلة.",
-  sourceWorks: ["مختصر خليل", "منح الجليل شرح مختصر خليل"],
+  notice: "فهرس بحث داخلي فقط؛ لا يصدر أحكاماً حتى اكتمال نص الشرح الصغير ومراجعته ومراجعة المقاطع من المرجعين.",
+  sourceWorks: [DARDIR, MINAH],
+  excludedWorks: ["مختصر خليل"],
   generatedAt: new Date().toISOString(),
   counts: {
-    khalil: passages.filter(p => p.source.work === "مختصر خليل").length,
-    minah: passages.filter(p => p.source.work === "منح الجليل شرح مختصر خليل").length,
+    dardir: dardirPassages.length,
+    minah: minahPassages.length,
     total: passages.length,
   },
   passages,
 };
+
 fs.mkdirSync(outputDir, { recursive: true });
-// Keep every static asset below Cloudflare Pages' 25 MiB per-file limit.
-// Two balanced chunks preserve the full searchable corpus without truncation.
 const midpoint = Math.ceil(passages.length / 2);
 const chunks = [passages.slice(0, midpoint), passages.slice(midpoint)];
 const chunkFiles = chunks.map((items, index) => {
@@ -129,8 +180,9 @@ fs.writeFileSync(path.join(outputDir, "search-index.json"), JSON.stringify({
   scholarlyReviewStatus: payload.scholarlyReviewStatus,
   notice: payload.notice,
   sourceWorks: payload.sourceWorks,
+  excludedWorks: payload.excludedWorks,
   generatedAt: payload.generatedAt,
   counts: payload.counts,
   chunks: chunkFiles,
 }));
-console.log(`Generated ${passages.length} search-only passages in ${chunkFiles.length} assets (${payload.counts.khalil} Khalil, ${payload.counts.minah} Minah).`);
+console.log(`Generated ${passages.length} pending search passages (${payload.counts.dardir} Dardir, ${payload.counts.minah} Minah); Khalil excluded.`);
