@@ -139,7 +139,7 @@ jobs:
           root = Path("separated/page-output")
           records = {}
           for f in root.iterdir():
-              m = re.match(r"^(\\d{5})\\.(layout|blank)$", f.name)
+              m = re.match(r"^(\d{5})\.(layout|blank)$", f.name)
               if not m:
                   continue
               page = int(m.group(1))
