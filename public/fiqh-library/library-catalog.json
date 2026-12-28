@@ -63,12 +63,12 @@
   "verifiedPassagesFile": "public/fiqh-library/verified-passages.json",
   "coverageWarning": "لا توجد حتى الآن تغطية موضوعية معتمدة. خريطة الموضوعات القديمة مؤرشفة؛ يجري إعداد ربط جديد بين الشرح الصغير ومنح الجليل.",
   "searchOnlyIndex": {
-    "status": "generated-at-build",
-    "totalPassages": 10075,
-    "khalilPassages": 471,
-    "minahPassages": 9604,
+    "status": "not-generated-under-approved-two-source-policy",
+    "totalPassages": 0,
+    "dardirPassages": 0,
+    "minahPassages": 0,
     "reviewStatus": "pending",
     "scholarlyReviewStatus": "pending",
-    "note": "هذه وحدات بحث نصي آلي وليست شواهد معتمدة للإجابة أو الفتوى."
+    "note": "الفهرس النصي السابق كان يتضمن 471 مقتطفاً من مختصر خليل و9604 من منح الجليل، ولذلك عُطّل ولم يعد صالحاً. سيعاد بناؤه من نص الشرح الصغير ومنح الجليل فقط بعد اكتمال OCR والتدقيق؛ لا تستخدم أي فهرس قديم."
   }
 }
