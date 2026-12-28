@@ -1,0 +1,165 @@
+name: Dardir PDF OCR - separate author text and Sawi commentary
+
+on:
+  push:
+    branches:
+      - tools/dardir-pdf-ocr-runner
+    paths:
+      - .github/workflows/dardir-pdf-ocr-separated.yml
+
+permissions:
+  contents: read
+
+jobs:
+  download-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original PDF
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 5 --retry-all-errors \
+            'https://www.dropbox.com/scl/fi/b6xz381y86zmhtac4zch9/Noor-Book.com-1522-3.pdf?rlkey=5hjx3ivvubigig1a2mk9k59mt&st=21kcaque&dl=1' \
+            --output source.pdf
+          pdfinfo source.pdf | grep '^Pages:'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dardir-separated-source
+          path: source.pdf
+          retention-days: 2
+
+  extract:
+    needs: download-source
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        start: [1, 101, 201, 301, 401, 501, 601, 701, 801, 901, 1001, 1101, 1201, 1301, 1401, 1501, 1601, 1701, 1801, 1901, 2001, 2101, 2201, 2301, 2401, 2501, 2601, 2701, 2801, 2901, 3001, 3101, 3201]
+    name: OCR chunk starting at ${{ matrix.start }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dardir-separated-source
+      - name: Install OCR tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr-ara tesseract-ocr-eng python3-pil python3-numpy
+      - name: Prepare page layout splitter
+        run: |
+          cat > split_page.py <<'PY'
+          from PIL import Image
+          import numpy as np, sys, os
+          src, out, page = sys.argv[1], sys.argv[2], sys.argv[3]
+          im=Image.open(src).convert('L')
+          a=np.asarray(im); h,w=a.shape
+          bw=a<180
+          best=(0,0)
+          for y in range(int(h*.15),int(h*.85)):
+              row=bw[y]
+              z=np.diff(np.r_[0,row,0].astype(np.int8))
+              starts=np.where(z==1)[0]; ends=np.where(z==-1)[0]
+              run=max((int(e-s) for s,e in zip(starts,ends)),default=0)
+              if run>best[0]: best=(run,y)
+          os.makedirs(out,exist_ok=True)
+          if float(a.mean())>252 and float(a.std())<8:
+              open(os.path.join(out,f'{page}.blank'),'w').write('blank source page\\n')
+              sys.exit(0)
+          if best[0] >= w*.24:
+              y=best[1]
+              im.crop((0,0,w,y)).save(os.path.join(out,f'{page}.dardir.png'))
+              im.crop((0,y+4,w,h)).save(os.path.join(out,f'{page}.sawi.png'))
+              open(os.path.join(out,f'{page}.layout'),'w').write(f'separator_y={y};run={best[0]};width={w}\\n')
+          else:
+              im.save(os.path.join(out,f'{page}.unclassified.png'))
+              open(os.path.join(out,f'{page}.layout'),'w').write(f'NO_SEPARATOR;longest_run={best[0]};width={w}\\n')
+          PY
+      - name: Render and OCR pages
+        env:
+          START_PAGE: ${{ matrix.start }}
+        run: |
+          set -uo pipefail
+          total=3297
+          end=$((START_PAGE+99)); [ "$end" -gt "$total" ] && end="$total"
+          mkdir -p images page-output
+          export PDF="$PWD/source.pdf"
+          export OUT="$PWD/page-output"
+          seq "$START_PAGE" "$end" | xargs -P 2 -I '{}' bash -c '
+            n="$1"; printf -v id "%05d" "$n"
+            if ! pdftoppm -png -f "$n" -l "$n" -r 180 -gray -singlefile "$PDF" "images/page-$id"; then
+              echo "RENDER_FAIL $n" >&2; exit 1
+            fi
+            python3 split_page.py "images/page-$id.png" "$OUT" "$id" || exit 1
+            if [ -f "$OUT/$id.dardir.png" ]; then
+              tesseract "$OUT/$id.dardir.png" "$OUT/$id.dardir" -l ara+eng --psm 6 2>/dev/null || true
+              tesseract "$OUT/$id.sawi.png" "$OUT/$id.sawi" -l ara+eng --psm 6 2>/dev/null || true
+            elif [ -f "$OUT/$id.unclassified.png" ]; then
+              tesseract "$OUT/$id.unclassified.png" "$OUT/$id.unclassified" -l ara+eng --psm 6 2>/dev/null || true
+            fi
+            rm -f "images/page-$id.png" "$OUT/$id."*.png
+            echo "DONE $n"
+          ' _ '{}'
+          echo "Range: $START_PAGE-$end" > chunk-status.txt
+          echo "Pages processed: $(find page-output \( -name '*.layout' -o -name '*.blank' \) | wc -l) / $((end-START_PAGE+1))" >> chunk-status.txt
+          echo "Pages with separator: $(grep -l 'separator_y=' page-output/*.layout 2>/dev/null | wc -l)" >> chunk-status.txt
+          echo "Pages unclassified: $(grep -l 'NO_SEPARATOR' page-output/*.layout 2>/dev/null | wc -l)" >> chunk-status.txt
+          echo "Blank pages: $(find page-output -name '*.blank' | wc -l)" >> chunk-status.txt
+          test -n "$(find page-output -type f -print -quit)"
+      - name: Upload separated chunk
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dardir-separated-${{ matrix.start }}
+          path: |
+            page-output/
+            chunk-status.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+  combine:
+    needs: extract
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all separated chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: dardir-separated-*
+          path: separated
+          merge-multiple: true
+      - name: Build separate corpora and page audit
+        run: |
+          set -euo pipefail
+          mkdir -p corpus
+          : > corpus/dardir-main-text.txt
+          : > corpus/sawi-commentary.txt
+          : > corpus/unclassified-pages.txt
+          : > corpus/blank-pages.txt
+          while IFS= read -r f; do
+            page=${f##*/}; page=${page%.dardir.txt}
+            printf '\\n========== صفحة %s | متن الدردير ==========\\n' "$page" >> corpus/dardir-main-text.txt
+            cat "$f" >> corpus/dardir-main-text.txt
+          done < <(find separated/page-output -name '*.dardir.txt' | sort -V)
+          while IFS= read -r f; do
+            page=${f##*/}; page=${page%.sawi.txt}
+            printf '\\n========== صفحة %s | حاشية الصاوي ==========\\n' "$page" >> corpus/sawi-commentary.txt
+            cat "$f" >> corpus/sawi-commentary.txt
+          done < <(find separated/page-output -name '*.sawi.txt' | sort -V)
+          while IFS= read -r f; do
+            page=${f##*/}; page=${page%.unclassified.txt}
+            printf '\\n========== صفحة غير مفصولة %s ==========\\n' "$page" >> corpus/unclassified-pages.txt
+            cat "$f" >> corpus/unclassified-pages.txt
+          done < <(find separated/page-output -name '*.unclassified.txt' | sort -V)
+          find separated/page-output -name '*.blank' -printf '%f\\n' | sort -V > corpus/blank-pages.txt
+          find separated/page-output -name '*.layout' -print0 | xargs -0 cat > corpus/layout-audit.txt
+          echo "Main text page sections: $(grep -c 'متن الدردير' corpus/dardir-main-text.txt || true)"
+          echo "Sawi page sections: $(grep -c 'حاشية الصاوي' corpus/sawi-commentary.txt || true)"
+          echo "Unclassified pages: $(grep -c 'صفحة غير مفصولة' corpus/unclassified-pages.txt || true)"
+          echo "Blank source pages: $(wc -l < corpus/blank-pages.txt)"
+          wc -c corpus/*.txt
+      - name: Upload separated corpora
+        uses: actions/upload-artifact@v4
+        with:
+          name: dardir-sawi-separated-corpora
+          path: corpus/
+          retention-days: 90
