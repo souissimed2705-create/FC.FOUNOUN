@@ -41,7 +41,7 @@ function formatLearnerAnswer(value: string): string {
 
 type AskResult = {
   status?: 'answered' | 'insufficient_sources' | 'out_of_scope' | 'search_unavailable' | 'answer_failed' | 'rate_limited' | 'unavailable' | 'retrieval_low_confidence' | 'technical_failure';
-  counts?: { khalil: number; minah: number; total: number };
+  counts?: { dardir: number; minah: number; total: number };
   answer?: string;
   sources?: Source[];
   error?: string;
