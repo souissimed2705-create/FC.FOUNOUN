@@ -90,9 +90,9 @@ jobs:
               run = max((int(e-s) for s,e in zip(starts,ends)),default=0)
               # Fail closed if the expected separator is not present in this scan.
               if run < w*.10:
-                  open(os.path.join(out,f'{page}.unclassified.png'),'w').write('')
+                  im.save(os.path.join(out,f'{page}.unclassified.png'))
                   open(os.path.join(out,f'{page}.layout'),'w').write(
-                      f'MANUAL_SEPARATOR_CHECK_FAILED;run={run};width={w};y={y}\\n')
+                      f'NO_SEPARATOR;MANUAL_SEPARATOR_CHECK_FAILED;run={run};width={w};y={y}\\n')
                   sys.exit(0)
               best = (run,y)
 
