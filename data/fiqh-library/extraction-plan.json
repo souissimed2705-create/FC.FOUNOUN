@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "title": "خطة استخراج مكتبة الفقه المالكي",
-  "status": "Two approved OpenITI source witnesses imported; 146 candidate passages across 22 files and 18 coverage groups; newly added fasting passages await automated witness validation; scholarly review and operational corpus remain incomplete.",
+  "status": "Two approved sources: Sharh al-Saghir by al-Dardir and Minah al-Jalil by Aliish. Dardir OCR is in progress; Minah OpenITI is imported in 19 parts. Legacy Khalil-based candidates are excluded from active search and answers. No scholarly approvals; answer gate remains closed.",
   "approvedSources": [
     {
-      "id": "mukhtasar-khalil-matn",
-      "title": "مختصر خليل",
-      "author": "خليل بن إسحاق الجندي",
-      "function": "الأصل في تحرير المسائل",
-      "handling": "طبقة مستقلة للمتن، مع إثبات الجزء والصفحة والباب بعد التحقق."
+      "id": "dardir-sharh-saghir",
+      "title": "الشرح الصغير للدردير على أقرب المسالك",
+      "author": "أحمد بن محمد الدردير",
+      "function": "المرجع الأول لتحرير المسألة والحكم",
+      "handling": "يُفصل نص الدردير عن حاشية الصاوي، ولا تستخدم الحاشية في الإجابة. مواضع PDF ليست صفحات مطبوعة."
     },
     {
       "id": "minah-al-jalil",
       "title": "منح الجليل شرح مختصر خليل",
       "author": "محمد بن أحمد عليش",
-      "function": "شرح المتن وتحرير القيود والتفصيلات",
-      "handling": "طبقة مستقلة للشرح، لا يدمج كلام الشارح في نص خليل."
+      "function": "الشرح والتفصيل والقيود وبيان الاختلاف، والرجوع إليه عند عدم وجود المسألة في الشرح الصغير",
+      "handling": "يُفصل كلام عليش عن النقول التي يحكيها، ولا يستعمل متن مختصر خليل كمصدر مستقل."
     }
   ],
   "domainOrder": [
@@ -37,19 +37,20 @@
     "أبواب فقهية أخرى"
   ],
   "workflow": [
-    "فحص ترخيص كل شاهد رقمي على حدة قبل إدخاله في corpus؛ لا ينتقل ترخيص شاهد إلى شاهد آخر أو طبعة أخرى.",
-    "حصر أبواب مختصر خليل وفهرستها كلها، مع إبقاء التصنيف الآلي في حالة pending.",
-    "تحديد موضع كل باب ومسألة في منح الجليل وتسجيل الجزء والصفحة المطبوعة بعد التحقق من الطبعة.",
-    "استخراج متن خليل وحده، ثم شرح عليش وحده، وحفظ رابط الشاهد الرقمي وحدود النصين.",
-    "تقسيم النص إلى وحدات قصيرة متصلة مرتبطة بمسألة واحدة، مع وسوم الباب والمسألة.",
-    "مراجعة نسبة النص والصفحات وحدود المتن والشرح، ثم مراجعة فقهية بشرية مستقلة قبل الإتاحة.",
-    "اختبار أسئلة من كل باب، وأسئلة لا يوجد لها جواب في المكتبة للتأكد من الامتناع."
+    "استخراج نص الشرح الصغير من النسخة المصورة وفصل متن الدردير عن حاشية الصاوي.",
+    "تدقيق كل صفحة: مصنفة كنص للدردير أو حاشية للصاوي أو غير مصنفة أو بيضاء؛ لا تُسقط الصفحات غير المصنفة.",
+    "استخراج منح الجليل من شاهد OpenITI المرخص، مع حفظ الأجزاء وعلامات الصفحات الرقمية.",
+    "تقسيم النصوص إلى وحدات متصلة مرتبطة بمسألة واحدة مع حفظ المصدر والموضع والطبقة.",
+    "البحث في الشرح الصغير أولاً، والاستعانة بمنح الجليل للتفصيل أو التوضيح أو عند عدم وجود المسألة في الشرح الصغير.",
+    "مقارنة النصين عند وجود مادة في كليهما، وبيان الاختلاف الحقيقي ونسبة كل قول إلى مصدره.",
+    "مراجعة علمية بشرية مستقلة قبل إتاحة أي جواب."
   ],
   "answerContract": [
-    "تقبل الواجهة الأسئلة في جميع أبواب الفقه المالكي، لكن الإجابة تقتصر على المسائل التي اكتملت مادتها في المرجعين.",
-    "لا يجيب الموديل إلا اعتماداً على مقاطع مسترجعة ومعتمدة من مختصر خليل ومنح الجليل وحدهما.",
-    "يذكر المصدر والمؤلف والجزء والصفحة المطبوعة أو موضع الشاهد الرقمي بحسب ما تم التحقق منه، ويميز المتن من الشرح.",
-    "إذا نقص النص أو تعارضت الدلالة أو كانت النازلة خارج المادة المتاحة، يصرح بعدم كفاية المراجع ولا يخترع حكماً.",
+    "لا تستعمل إلا الشرح الصغير للدردير ومنح الجليل شرح مختصر خليل.",
+    "لا يستعمل مختصر خليل مستقلاً في البحث أو استخراج الأحكام أو الإجابة.",
+    "يبدأ البحث بالشرح الصغير، ويستعان بمنح الجليل عند الحاجة أو إذا لم توجد المسألة في الشرح الصغير.",
+    "يذكر كل مصدر استُعمل فعلاً، مع نسبة القول إلى قائله وبيان الاختلاف الحقيقي دون خلط بين الشرح والنقل.",
+    "إذا نقص النص أو تعذر توثيق الموضع أو بقي الخلاف غير محرر، يصرح بعدم كفاية المرجعين ولا يخترع حكماً.",
     "لا تخزين للأسئلة والأجوبة افتراضياً."
   ],
   "legalAndReuseCaution": "النص التراثي القديم قد يكون في الملك العام، لكن الطبعات المحققة والتفريغات الرقمية وقواعد البيانات قد تكون لها حقوق وشروط مستقلة. يجب فحص شروط كل شاهد رقمي والطبعة قبل نسخ نصوص واسعة إلى المستودع أو إتاحتها للجمهور.",
@@ -103,49 +104,45 @@
       }
     },
     "candidateInventory": {
-      "candidateFiles": 22,
-      "coverageGroups": 18,
-      "candidatePassages": 146,
-      "scholarlyApproved": 0,
-      "operationalCorpus": {
-        "passages": 105,
-        "status": "not-ready",
-        "pending": 105
-      },
-      "lastAutomatedGate": "GitHub Actions on commit 531c8bebf6f982e12b124187aa6d9db25931acdb succeeded: 22 candidate files and 146 unique passages validated against their cited digital witnesses (70 from Mukhtasar Khalil, 76 from Minah al-Jalil); coverage counts and two-source policy passed; 102 tests passed, 0 failed; application build succeeded; build generated 10,075 search-only passages (471 Khalil, 9,604 Minah). All 146 candidates and all 105 operational corpus passages remain pending; scholarly approvals remain zero and corpus status not-ready.",
-      "fastingCandidates": 16
+      "legacyExcluded": true,
+      "description": "Old candidate files were built under a Mukhtasar Khalil + Minah policy. They are not eligible for active search or answers under the new source policy and must be re-extracted/re-crosswalked against Dardir + Minah.",
+      "scholarlyApproved": 0
     },
     "lastAutomatedGate": "GitHub Actions on commit 531c8bebf6f982e12b124187aa6d9db25931acdb succeeded: 22 candidate files and 146 unique passages validated against their cited digital witnesses (70 from Mukhtasar Khalil, 76 from Minah al-Jalil); coverage counts and two-source policy passed; 102 tests passed, 0 failed; application build succeeded; build generated 10,075 search-only passages (471 Khalil, 9,604 Minah). All 146 candidates and all 105 operational corpus passages remain pending; scholarly approvals remain zero and corpus status not-ready.",
-    "fastingCandidates": 16
+    "fastingCandidates": 16,
+    "dardirExtraction": {
+      "status": "in-progress",
+      "pdfPages": 3297,
+      "completedChunksObserved": 10,
+      "unclassifiedPagesMustRemainExcluded": true,
+      "separatorPilotCorrection": "The original 24% horizontal-line threshold missed visible separators on sample pages 501, 601, and 701. A revised run uses a 14% threshold and scans from 25% page height; full 3297-page audit is still pending."
+    },
+    "minahSource": {
+      "status": "full OpenITI text imported in 19 ordered parts",
+      "pageMarkers": 4919,
+      "scholarlyReview": "pending"
+    }
   },
   "sourceReuseRegister": [
     {
-      "source": "مختصر خليل — OpenITI witness",
-      "status": "conditional-permission",
-      "license": "CC BY-NC-SA 4.0",
+      "source": "الشرح الصغير للدردير — نسخة PDF المصورة",
+      "status": "reuse-rights-unverified",
       "conditions": [
-        "استعمال غير تجاري فقط",
-        "إسناد واضح إلى OpenITI والمصدر والطبعة",
-        "إتاحة أي مادة مشتقة من النص بالترخيص نفسه"
+        "التحقق من حقوق النسخة والطبعة قبل نشر OCR أو تضمينه في التطبيق",
+        "إبقاء حاشية الصاوي منفصلة وخارج corpus الإجابات"
       ],
-      "allowedForCorpus": "yes, only if the whole application/service remains non-commercial and share-alike terms are honored"
+      "allowedForCorpus": "internal OCR review only until reuse rights are verified"
     },
     {
       "source": "منح الجليل — OpenITI witness",
       "status": "conditional-permission",
       "license": "CC BY-NC-SA 4.0",
       "conditions": [
-        "استعمال غير تجاري فقط",
-        "إسناد واضح إلى OpenITI والمصدر والطبعة",
-        "إتاحة أي مادة مشتقة من النص بالترخيص نفسه"
+        "نسبة المصدر والمشروع والطبعة",
+        "عدم الاستخدام التجاري",
+        "مشاركة المشتقات بالترخيص نفسه"
       ],
-      "allowedForCorpus": "yes, only if the whole application/service remains non-commercial and share-alike terms are honored; this permission applies only to the identified OpenITI witness"
-    },
-    {
-      "source": "منح الجليل — Islamweb/Shamela witnesses",
-      "status": "separate-witness-reuse-not-established",
-      "evidence": "These are separate digital witnesses from the imported OpenITI text. A host's publication-rights statement does not grant this project permission to bulk-copy or redistribute them.",
-      "allowedForCorpus": "do not mirror bulk text unless explicit permission is obtained"
+      "allowedForCorpus": "yes, subject to license conditions"
     }
   ]
 }
