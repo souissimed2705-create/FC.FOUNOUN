@@ -57,7 +57,7 @@ jobs:
           a=np.asarray(im); h,w=a.shape
           bw=a<180
           best=(0,0)
-          for y in range(int(h*.25),int(h*.85)):
+          for y in range(int(h*.25),int(h*.70)):
               row=bw[y]
               z=np.diff(np.r_[0,row,0].astype(np.int8))
               starts=np.where(z==1)[0]; ends=np.where(z==-1)[0]
@@ -67,7 +67,7 @@ jobs:
           if float(a.mean())>252 and float(a.std())<8:
               open(os.path.join(out,f'{page}.blank'),'w').write('blank source page\\n')
               sys.exit(0)
-          if best[0] >= w*.14:
+          if best[0] >= w*.17:
               y=best[1]
               im.crop((0,0,w,y)).save(os.path.join(out,f'{page}.dardir.png'))
               im.crop((0,y+4,w,h)).save(os.path.join(out,f'{page}.sawi.png'))
