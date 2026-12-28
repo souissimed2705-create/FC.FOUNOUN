@@ -1,10 +1,13 @@
-name = "shiny-bird-56fc"
-main = "worker.js"
-compatibility_date = "2024-04-01"
+name = "fc-founoun"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-21"
 
-# Secrets to be configured via `wrangler secret put`:
-# 1. FIREBASE_SERVICE_ACCOUNT (full JSON service account string with Datastore admin privileges)
-# 2. APP_URL (the origin of the frontend web application, for CORS)
+[ai]
+binding = "AI"
 
 [vars]
-PROJECT_ID = "fc-founoun"
+PUBLIC_ASK_ENABLED = "true"
+
+[[kv_namespaces]]
+binding = "ASK_RATE_LIMIT"
+id = "a127d315d4e3414da0d07f40775522ff"

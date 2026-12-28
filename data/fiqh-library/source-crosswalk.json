@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "status": "historical-not-active",
+  "note": "جدول الربط القديم بُني باستخدام مختصر خليل؛ مؤرشف ولا يستعمل في البحث أو الإجابة. يجب إنشاء ربط جديد بين نص الشرح الصغير ونص منح الجليل فقط بعد اكتمال OCR والتدقيق.",
+  "sources": {
+    "dardir": "OCR extraction in progress; Dardir main text only, Sawi marginalia excluded",
+    "minah": "OpenITI full text; 19 parts; 4919 digital page markers"
+  },
+  "domains": [
+    {
+      "domain": "العقيدة",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "الطهارة",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "الصلاة",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "الزكاة",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "الصيام",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "الحج والعمرة",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "الأطعمة والذبائح",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "الأيمان والنذور والكفارات",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "الأسرة والطلاق",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "المعاملات المالية",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "القضاء والحقوق",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "الجنايات والحدود",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "المواريث والوصايا",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "العتق",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    },
+    {
+      "domain": "السير والجهاد",
+      "dardirCandidateHits": [],
+      "minahCandidateHits": [],
+      "status": "legacy-crosswalk-archived; rebuild required"
+    }
+  ],
+  "excludedSources": [
+    "أسهل المسالك: مستبعد من وظيفة الإجابة في اسأل في دينك، ولا يستخدم مصدراً أو مرجعاً للإحالة."
+  ]
+}

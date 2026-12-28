@@ -1,6 +1,6 @@
 {
-  "name": "FC.FOUNOUN – فنون للأحذية",
-  "description": "بوابة تسجيل دخول المسؤول الرئيسي لتطبيق FC.FOUNOUN (فنون للأحذية) - PWA مخصص للهواتف الذكية بتصميم أسود وذهبي فاخر.",
+  "name": "دليل البداية – تعلّم دينك خطوة بخطوة",
+  "description": "تطبيق تعليمي مبسّط للفقه والشريعة على المذهب المالكي، بشرح مكتوب ورسوم توضيحية واختبارات تفاعلية.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": ["PWA_INSTALLATION", "VISUAL_STEP_BY_STEP_LEARNING", "INTERACTIVE_QUIZZES"]
 }

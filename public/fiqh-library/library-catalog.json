@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-28",
+  "title": "فهرس مكتبة اسأل في الفقه المالكي",
+  "policy": {
+    "approvedWorks": [
+      "الشرح الصغير للدردير على أقرب المسالك",
+      "منح الجليل شرح مختصر خليل"
+    ],
+    "answerRule": "لا يُستعمل لإجابة فقهية إلا النص الموثق والمراجع علمياً من الشرح الصغير أو منح الجليل. يبدأ البحث بالشرح الصغير، ويستعان بمنح الجليل عند الحاجة أو عند عدم وجود المسألة فيه. مختصر خليل ليس مصدراً للبحث أو الإجابة.",
+    "citationRule": "لا تُعرض صفحة مطبوعة أو مجلد إلا بعد التحقق من الطبعة نفسها. رقم صفحة PDF وعلامات OpenITI مواضع رقمية لا تُسمى صفحات مطبوعة.",
+    "rulingGradeRule": "لا تُسند رتبة فرض أو سنة أو مندوب أو مكروه إلا إذا دل عليها نص معتمد واضح، مع تمييز الخلاف عند ثبوته.",
+    "explanationRule": "يحفظ المصطلح المالكي كما هو ثم يشرح بلغة سهلة، ولا تُضاف أحكام تطبيقية غير مسندة."
+  },
+  "works": [
+    {
+      "work": "الشرح الصغير للدردير على أقرب المسالك",
+      "author": "أحمد بن محمد الدردير",
+      "sourceFile": "public/fiqh-library/dardir-main-text.jsonl",
+      "edition": "نسخة مصورة من دار المعارف؛ بيانات الطبعة وحقوق إعادة الاستخدام قيد التحقق",
+      "inventory": {
+        "pdfPages": 3297,
+        "ocrStatus": "in-progress",
+        "scholarlyApprovedPassages": 0
+      },
+      "note": "نص الدردير وحده؛ حاشية الصاوي محفوظة منفصلة ولا تدخل في البحث أو الإجابة. لا يُستخدم أي OCR غير مصنف."
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "author": "محمد بن أحمد عليش",
+      "sourceFiles": [
+        "public/fiqh-library/minah-al-jalil/part-01.txt",
+        "public/fiqh-library/minah-al-jalil/part-02.txt",
+        "public/fiqh-library/minah-al-jalil/part-03.txt",
+        "public/fiqh-library/minah-al-jalil/part-04.txt",
+        "public/fiqh-library/minah-al-jalil/part-05.txt",
+        "public/fiqh-library/minah-al-jalil/part-06.txt",
+        "public/fiqh-library/minah-al-jalil/part-07.txt",
+        "public/fiqh-library/minah-al-jalil/part-08.txt",
+        "public/fiqh-library/minah-al-jalil/part-09.txt",
+        "public/fiqh-library/minah-al-jalil/part-10.txt",
+        "public/fiqh-library/minah-al-jalil/part-11.txt",
+        "public/fiqh-library/minah-al-jalil/part-12.txt",
+        "public/fiqh-library/minah-al-jalil/part-13.txt",
+        "public/fiqh-library/minah-al-jalil/part-14.txt",
+        "public/fiqh-library/minah-al-jalil/part-15.txt",
+        "public/fiqh-library/minah-al-jalil/part-16.txt",
+        "public/fiqh-library/minah-al-jalil/part-17.txt",
+        "public/fiqh-library/minah-al-jalil/part-18.txt",
+        "public/fiqh-library/minah-al-jalil/part-19.txt"
+      ],
+      "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق شاهد OpenITI",
+      "sourceLicense": "CC BY-NC-SA 4.0",
+      "inventory": {
+        "digitalSegments": 19,
+        "pageMarkers": 4919,
+        "scholarlyApprovedPassages": 0
+      },
+      "note": "يستعمل الشرح وحده، مع تمييز كلام عليش عن النقول التي يحكيها. لا يستعمل متن خليل مستقلاً."
+    }
+  ],
+  "topicIndex": [],
+  "verifiedPassagesFile": "public/fiqh-library/verified-passages.json",
+  "coverageWarning": "لا توجد حتى الآن تغطية موضوعية معتمدة. خريطة الموضوعات القديمة مؤرشفة؛ يجري إعداد ربط جديد بين الشرح الصغير ومنح الجليل.",
+  "searchOnlyIndex": {
+    "status": "not-generated-under-approved-two-source-policy",
+    "totalPassages": 0,
+    "dardirPassages": 0,
+    "minahPassages": 0,
+    "reviewStatus": "pending",
+    "scholarlyReviewStatus": "pending",
+    "note": "الفهرس النصي السابق كان يتضمن 471 مقتطفاً من مختصر خليل و9604 من منح الجليل، ولذلك عُطّل ولم يعد صالحاً. سيعاد بناؤه من نص الشرح الصغير ومنح الجليل فقط بعد اكتمال OCR والتدقيق؛ لا تستخدم أي فهرس قديم."
+  }
+}

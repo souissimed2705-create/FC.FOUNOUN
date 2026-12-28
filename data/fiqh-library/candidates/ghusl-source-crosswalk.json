@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "ghusl-source-crosswalk-001",
+  "topic": "الغسل: موجباته وواجباته وسننه ومندوباته",
+  "status": "source-aligned-candidate; not approved for public answers",
+  "policy": "المراجع المعتمدة في وظيفة اسأل في دينك هنا مرجعان فقط: مختصر خليل لتحرير الحكم ورتبته، ومنح الجليل شرح مختصر خليل لشرح المتن وقيوده. لا يدخل أي كتاب ثالث في الإجابة.",
+  "sources": [
+    {
+      "work": "مختصر خليل",
+      "author": "خليل بن إسحاق الجندي المالكي",
+      "layer": "matn",
+      "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م وفق بيانات شاهد OpenITI",
+      "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+      "section": "فصل في أحكام الغسل",
+      "digitalLocator": "PageV01P022–PageV01P023",
+      "sourceLines": "201–223",
+      "status": "text-extracted; print-page equivalence not independently verified",
+      "license": "CC BY-NC-SA 4.0",
+      "sourceCommit": "6abbc68e11b268171fdcd86b571ee6e262edce4c",
+      "notes": "موضع المتن يضم موجبات الغسل، وواجباته، وسننه، ومندوباته. لم يعتمد علمياً بعد، ولا يجوز تقديم علامة PageV على أنها صفحة مطبوعة محققة."
+    },
+    {
+      "work": "منح الجليل شرح مختصر خليل",
+      "author": "محمد بن أحمد عليش المالكي",
+      "layer": "commentary",
+      "edition": "دار الفكر، بيروت، 1409هـ/1989م، 9 مجلدات وفق بيانات شاهد OpenITI",
+      "volume": 1,
+      "sourceFile": "data/fiqh-library/sources/minah-al-jalil-openiti/part-01.txt",
+      "section": "فصل في موجبات الغسل وواجباته وسننه ومندوباته وما يناسبها",
+      "digitalLocator": "PageV01P118–PageV01P127",
+      "sourceLines": "2402–2595 (selected excerpts, not one continuous passage)",
+      "status": "digital witness range located and inspected; print-page equivalence and scholarly approval pending",
+      "license": "CC BY-NC-SA 4.0",
+      "sourceCommit": "3951f3752864b219d5b46361af3d67048a11e2f7",
+      "notes": "المواضع المرشحة تمتد من موجبات الغسل وخروج المني إلى واجباته وسننه. علامات PageV مواضع رقمية، وقد تمت مطابقة بعض الصفحات المطبوعة مع شاهد إسلام ويب؛ لا يعني ذلك اعتماد الحكم أو النص علمياً."
+    }
+  ],
+  "exactWitnessSamples": [
+    {
+      "id": "minah-ghusl-body-washing-sample",
+      "text": "يجب غسل جميع ظاهر الجسد ومنه طيات البطن والسرة وتكاميش الدبر",
+      "sourceLines": "2403–2404",
+      "digitalLocator": "PageV01P118",
+      "note": "نص متصل من شاهد OpenITI، مع بقاء المراجعة العلمية ومقابلة الطبعة المطبوعة.",
+      "printedPage": 121,
+      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 121",
+      "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/249/"
+    },
+    {
+      "id": "minah-ghusl-bannani-quotation-sample",
+      "text": "وقال البناني هذا غير صحيح بل المنصوص عليه في مني الرجل أنه لا يجب به الغسل",
+      "sourceLines": "2410–2411",
+      "digitalLocator": "PageV01P118–PageV01P119",
+      "note": "هذا نقل أورده عليش عن البناني؛ لا ينسب إلى خليل ولا يعزل عن تتمة السياق.",
+      "printedPage": 120,
+      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 120",
+      "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/248/"
+    },
+    {
+      "id": "minah-ghusl-sunnas-sample",
+      "text": "وسننه أي الغسل ولو مندوبا لكعيد غسل يديه إلى كوعيه مرة ويندب الشفع والتثليث",
+      "sourceLines": "2588–2589",
+      "digitalLocator": "PageV01P127",
+      "printedPage": 128,
+      "printPageCrossCheck": "Islamweb, Minah al-Jalil, volume 1, page 128",
+      "note": "مقتطف من شرح عليش في سنن الغسل؛ لا يختزل بقية النص المتعلق بصماخ الأذنين والمضمضة والاستنشاق.",
+      "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/277/"
+    },
+    {
+      "id": "minah-ghusl-intention-sample",
+      "text": "ولما فرغ من موجبات الغسل شرع في واجباته فقال وواجبه أي الغسل والمفرد المضاف للضمير من صيغ العام فصح الإخبار بقوله نية وموالاة",
+      "sourceLines": "2532–2534",
+      "digitalLocator": "PageV01P124–PageV01P125",
+      "note": "مقتطف شرح متصل يشرح النية والموالاة؛ لا توجد صفحة مطبوعة مثبتة لهذا الموضع في الشاهد الثاني بعد.",
+      "secondaryWitnessUrl": "https://www.islamweb.net/ar/library/content/24/264/"
+    }
+  ],
+  "reviewChecklist": [
+    "مطابقة كل مقتطف مع ملف OpenITI حرفياً، بما في ذلك الكلمات والقيود وعلامات الوقف.",
+    "مراجعة سياق المسألة في مختصر خليل ومنح الجليل وعدم اقتطاع ما يغيّر الحكم.",
+    "فصل كلام خليل عن شرح عليش، وتمييز النقول التي يوردها عليش عن كلامه.",
+    "تحرير الرتب الفقهية لكل جزئية: فرض، سنة، مندوب، أو غير ذلك وفق المرجعين.",
+    "التحقق من بيانات الطبعة والجزء والصفحات المطبوعة؛ وإلا يصرّح بأنها علامات صفحات رقمية.",
+    "اعتماد كل مقطع بعد مراجعة علمية قبل تغيير reviewStatus إلى verified."
+  ],
+  "auditTrail": [
+    {
+      "date": "2026-12-21",
+      "action": "Inspected the OpenITI witnesses for both approved sources",
+      "result": "The digital section locators are recorded; print-page equivalence and legal review remain pending."
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Removed the third teaching source from this crosswalk",
+      "result": "Only Mukhtasar Khalil and Minah al-Jalil remain in the Ask-in-Din source map."
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Cross-checked Minah al-Jalil ghusl excerpt pagination against the browsable text witness",
+      "result": "The quoted passage on mani emergence is shown at p.120 and the commentary opening on washing the whole body at p.121; this confirms page locators only, not scholarly approval."
+    },
+    {
+      "date": "2026-12-21",
+      "action": "Added exact Minah candidate locators for the ghusl sunnahs and intention commentary",
+      "result": "Digital source lines inspected; sunnah excerpt cross-checked to printed p.128; intention excerpt remains digital-locator-only."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "Contextual review of the ghusl source passages and correction of a clipped Minah excerpt",
+      "result": "Compared Khalil lines 201–223 with Minah part-01 lines 2402–2600. Confirmed that the candidate on postpartum bleeding had stopped before Aliish's immediately following qualification: the preferred report for washing after childbirth without blood, the two reports, the explicit exclusion of istihada as an obligation, and the recommendation to wash at its cessation. Extended ghusl-minah-menstruation-postpartum to source lines 2478–2485, preserving the source wording. The passage remains pending; the discussion includes transmitted disagreement and is not a standalone fatwa."
+    },
+    {
+      "date": "2026-12-24",
+      "action": "Extended clipped ghusl commentary candidates and rechecked all passages against source witnesses",
+      "result": "Extended ghusl-minah-sunnas-detail from lines 2587–2595 to 2587–2607 to include the connected rulings on removing impurity before washing, intention, wudu order, and delaying the feet; extended ghusl-minah-intention-continuity-detail from 2532–2540 to 2532–2553 to include combined intentions for janabah with menstruation/nifas or Friday/Eid/ihram; extended ghusl-minah-mani-emergence from 2410–2414 to 2410–2435 to preserve the connected disagreement and attributions; corrected ghusl-minah-whole-body to source lines 2444–2447. Applied the repository validator's witness normalization to the full ghusl candidate file: all 8/8 excerpts and digital locators match. All passages remain pending."
+    }
+  ],
+  "reviewFindings": {
+    "status": "contextual-source-audit-only; no scholarly approval",
+    "date": "2026-12-24",
+    "findings": [
+      {
+        "candidateId": "ghusl-minah-menstruation-postpartum",
+        "sourceLines": "2478–2485",
+        "finding": "Extended the excerpt to include the commentary's connected qualifications on postpartum bleeding without blood, the two reports, istihada, and the recommendation at cessation. This prevents presenting only the opening sentence as the full commentary.",
+        "status": "pending"
+      },
+      {
+        "candidateId": "ghusl-minah-mani-emergence",
+        "sourceLines": "2410–2435",
+        "finding": "The passage begins with an explicit attribution to al-Bannani and now preserves the connected discussion of the views attributed to سند, ابن مرزوق, and the later qualification attributed back to al-Bannani. Keep each attribution distinct; it is not an unqualified statement of Khalil or a single settled ruling.",
+        "status": "pending"
+      },
+      {
+        "candidateId": "ghusl-minah-whole-body",
+        "sourceLines": "2444–2447",
+        "finding": "This excerpt is specifically about the obligation to wash the body's exterior due to penetration, with conditions of maturity and complete glans insertion; it is not a complete explanation of every cause of ritual bathing listed in Khalil's section.",
+        "status": "pending"
+      },
+      {
+        "candidateId": "ghusl-minah-sunnas-detail",
+        "sourceLines": "2587–2607",
+        "finding": "Extended to include the connected discussion of removing impurity before washing, intention at washing the private part, consequences for wudu, and the order of washing the wudu limbs and feet. Distinguish the Sunnah wording from the separate obligatory washing of the remaining ear surfaces, and retain the cited disagreement about delaying the feet.",
+        "status": "pending"
+      },
+      {
+        "candidateId": "ghusl-minah-intention-continuity-detail",
+        "sourceLines": "2532–2553",
+        "finding": "Extended to include combined intentions for janabah with menstruation or nifas, and with Friday, Eid, or ihram washing; also includes the cases where janabah is forgotten or another washing is intended by substitution. Do not summarize all cases as identical to wudu.",
+        "status": "pending"
+      }
+    ],
+    "limitations": [
+      "PageV markers remain digital witness locators; printed pagination is recorded only where independently cross-checked.",
+      "The source comparison is a contextual editorial audit, not a formal scholarly ruling or approval.",
+      "All related passages remain pending and excluded from operational retrieval."
+    ]
+  }
+}

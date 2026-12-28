@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "topic": "الجهاد والسير: فك الأسير وفرض الكفاية",
+  "status": "candidate-only; no passages approved for public answers",
+  "policy": "مقتطفان متقابلان من مختصر خليل ومنح الجليل في فك الأسير ضمن فروض الكفاية. لا يمثلان جميع أحكام الجهاد والسير ولا يصلحان لتنزيل أي حكم على نزاع معاصر.",
+  "reviewChecklist": [
+    "مراجعة موضع فك الأسير في سياق فروض الكفاية وشروط التمويل الواردة في الشرح.",
+    "فصل فك الأسير بمال المسلمين عن المال الخاص والفيء، والتحقق من القيود والواجبات المالية.",
+    "عدم إسقاط الأحكام التاريخية على وقائع سياسية أو عسكرية معاصرة.",
+    "استكمال أبواب الجهاد والجزية والمسابقة والسير قبل الادعاء بتغطية المجال.",
+    "لا يعتمد أي حكم قبل مراجعة فقهية بشرية مستقلة."
+  ],
+  "passages": [
+    {
+      "id": "jihad-khalil-prisoner-ransom",
+      "text": "# الجهاد في أهم جهة كل سنة وإن خاف محاربا: كزيارة الكعبة: فرض كفاية ولو\n~~مع وال جائر: على كل حر ذكر مكلف قادر: كالقيام بعلوم الشرع والفتوى ودفع\n~~الضرر عن المسلمين والقضاء والشهادة والإمامة والأمر بالمعروف والحرف\n~~المهمة ورد السلام وتجهيز الميت وفك الأسير",
+      "kind": "matn",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "matched-to-OpenITI-source-lines; normalized line wrapping only",
+      "source": {
+        "work": "مختصر خليل",
+        "author": "خليل بن إسحاق الجندي المالكي",
+        "edition": "تحقيق أحمد جاد، دار الحديث، القاهرة، الطبعة الأولى، 1426هـ/2005م، وفق شاهد OpenITI",
+        "section": "باب في أحكام الجهاد",
+        "sourceFile": "data/fiqh-library/sources/mukhtasar-khalil-openiti.txt",
+        "sourceLines": "1488–1491",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/0775AH",
+        "digitalLocator": "PageV01P088"
+      },
+      "topics": [
+        "الجهاد",
+        "فك الأسير",
+        "فرض الكفاية",
+        "السير"
+      ],
+      "notes": "مقطع من قائمة فروض الكفاية في صدر باب الجهاد؛ لا يستقل بأحكام الأسرى أو الفداء."
+    },
+    {
+      "id": "jihad-minah-prisoner-ransom-openiti",
+      "text": "# و القيام ب تجهيز الميت المسلم بالتغسيل والتكفين والدفن وغيرها والكافر\n~~يترك للكفار إلا أن يخاف ضيعته فيوارى فقط و القيام ب فك الأسير إن كان\n~~بمال المسلمين فإن كان بماله أو بالفيء فليس فرض كفاية وإن احتاج فكه لقتال\n~~فرض كفاية عليهم",
+      "kind": "commentary",
+      "reviewStatus": "pending",
+      "scholarlyReviewStatus": "pending",
+      "textVerificationStatus": "copied-verbatim-from-local-OpenITI-witness; contiguous excerpt",
+      "source": {
+        "work": "منح الجليل شرح مختصر خليل",
+        "author": "محمد بن أحمد عليش المالكي",
+        "edition": "دار الفكر، بيروت، 1409هـ/1989م، وفق بيانات شاهد OpenITI",
+        "section": "شرح فك الأسير ضمن فروض الكفاية",
+        "sourceFile": "public/fiqh-library/minah-al-jalil/part-05.txt",
+        "sourceLines": "1575–1577",
+        "digitalLocator": "PageV03P140",
+        "license": "CC BY-NC-SA 4.0",
+        "sourceUrl": "https://github.com/OpenITI/1300AH",
+        "witness": "OpenITI 1299MuhammadCulayshMaliki.MinahJalil.JK007132-ara1"
+      },
+      "topics": [
+        "الجهاد",
+        "فك الأسير",
+        "فرض الكفاية",
+        "المال العام",
+        "الفيء"
+      ],
+      "notes": "مقطع متصل يشرح فك الأسير ويفصل بين المال العام والمال الخاص والفيء؛ لا يغطي بقية أحكام الباب."
+    }
+  ]
+}

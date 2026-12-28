@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 2,
+  "purpose": "Registry and coverage plan for a comprehensive Maliki fiqh retrieval library. A listed topic is a target for extraction, not evidence that its text has already been ingested or reviewed.",
+  "policy": {
+    "school": "Maliki",
+    "primaryText": "الشرح الصغير للدردير على أقرب المسالك",
+    "primaryCommentary": "منح الجليل شرح مختصر خليل",
+    "teachingReference": null,
+    "answerRule": "مصادر الإجابة الوحيدة هي الشرح الصغير للدردير على أقرب المسالك ومنح الجليل شرح مختصر خليل. يبدأ البحث في الشرح الصغير، ويستعان بمنح الجليل لتوضيح الحكم أو تفصيل قيوده أو بيان الاختلاف، كما يرجع إليه إذا لم توجد المسألة في الشرح الصغير. لا يستعمل مختصر خليل مصدراً مستقلاً ولا يستخرج منه حكم أو جواب. إذا لم تكف النصوص الموثقة من المرجعين فالواجب الامتناع.",
+    "citationRule": "كل نتيجة فقهية تنسب إلى الكتاب الذي وردت فيه فعلاً، مع المؤلف والشاهد الرقمي والجزء والصفحة المطبوعة أو الموضع عند التحقق. يفصل نص الدردير عن حاشية الصاوي، ويفصل كلام عليش عن النقول التي يحكيها. لا تخترع اقتباساً أو صفحة أو نسبة.",
+    "conflictRule": "يبدأ تحرير المسألة بالشرح الصغير، ويستعان بمنح الجليل في البيان والتفصيل أو عند عدم وجود المسألة في الشرح الصغير. إذا ظهر اختلاف حقيقي بين ما يقرره النصان أو ينقله الشارح، يذكر كل قول مع نسبته الدقيقة وبيان طبقته، ولا يصطنع خلافاً من مجرد الشرح أو النقل ولا يحسم تعارضاً غير محرر.",
+    "otherSchools": "Do not present rulings from other madhhabs as Maliki rulings.",
+    "licenseGuard": "شاهد OpenITI لمنح الجليل مرخص CC BY-NC-SA 4.0 بشروط النسبة وعدم الاستخدام التجاري ومشاركة المشتقات بالمثل. نسخة الشرح الصغير المصورة تحتاج إلى التحقق المستقل من حقوق النسخة الرقمية والطبعة قبل إعادة نشر نصوص واسعة؛ استخراجها الداخلي لا يعني ثبوت حق إعادة التوزيع. حاشية الصاوي مفصولة ولا تدخل في مصادر الإجابة."
+  },
+  "sources": [
+    {
+      "id": "dardir-sharh-saghir-scan",
+      "work": "الشرح الصغير للدردير على أقرب المسالك",
+      "author": "أحمد بن محمد الدردير",
+      "role": "primary-text",
+      "digitalWitness": "نسخة PDF مصورة من كتاب الشرح الصغير على أقرب المسالك، 3297 صفحة PDF؛ يظهر على الغلاف ناشر دار المعارف. بيانات الطبعة التفصيلية وحقوق إعادة الاستخدام قيد التحقق.",
+      "sourceFile": "dardir-main-text.jsonl",
+      "ingestionStatus": "OCR extraction in progress; author text must be separated from Sawi marginal commentary; all unclassified pages remain excluded pending audit",
+      "notes": "يُستخرج متن الدردير وحده من أعلى الصفحة بعد التحقق من خط الفصل. لا تدخل حاشية الصاوي في هذا المصدر. أرقام صفحات PDF مواضع رقمية فقط وليست صفحات مطبوعة."
+    },
+    {
+      "id": "minah-al-jalil-openiti-1299",
+      "work": "منح الجليل شرح مختصر خليل",
+      "author": "محمد بن أحمد عليش المالكي",
+      "role": "primary-commentary",
+      "digitalWitness": "OpenITI, version JK007132-ara1",
+      "edition": "دار الفكر، بيروت، 1409هـ/1989م، 9 مجلدات",
+      "sourceProject": "https://openiti.org",
+      "repository": "https://github.com/OpenITI/1300AH",
+      "openitiUri": "1299MuhammadCulayshMaliki.MinahJalil",
+      "sourcePath": "data/fiqh-library/sources/minah-al-jalil-openiti/",
+      "indexPath": "public/fiqh-library/minah-al-jalil/index.json",
+      "sourceCommit": "56531a03bedb2603f5fec0eae1651a112d051620",
+      "sourceCharacters": 7439205,
+      "sourceWords": 1449946,
+      "pageMarkers": 4919,
+      "headingMarkers": 0,
+      "license": {
+        "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+        "code": "CC BY-NC-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "ingestionStatus": "full text publicly imported in 19 ordered parts; 4919 digital page markers indexed; legal review pending",
+      "notes": "The source is the OpenITI cleaned witness, not the Islamweb/Shamela transcription. It is the commentary layer and must remain distinct from Khalil's matn. Candidate topic hits and PageV markers require manual review against the printed edition before citation. OpenITI license CC BY-NC-SA 4.0 applies to this witness. The full text parts, LICENSE.md, manifest.json, and page index are present in public/fiqh-library/minah-al-jalil/.",
+      "publicIndexPath": "public/fiqh-library/minah-al-jalil/index.json",
+      "repositoryPath": "data/fiqh-library/sources/minah-al-jalil-openiti/",
+      "publicPath": "public/fiqh-library/minah-al-jalil/",
+      "publicTextPath": "public/fiqh-library/minah-al-jalil/part-01.txt … part-19.txt"
+    }
+  ],
+  "researchExpansion": {
+    "status": "disabled-by-user-source-policy",
+    "purpose": "لا تُستخدم مصادر أخرى في البحث أو الإجابة؛ المصدران المعتمدان حصراً هما الشرح الصغير ومنح الجليل.",
+    "targetAnswerPolicy": {
+      "school": "Maliki",
+      "scope": "فقه المذهب المالكي في العبادات والمعاملات والأسرة والقضاء وسائر الأبواب الفقهية",
+      "sourceRule": "يجوز البحث في أكثر من مرجع مالكي موثوق، ولا يجوز اعتماد مصدر لمجرد ظهوره في نتائج البحث. يجب توثيق المؤلف والكتاب والنسخة الرقمية والموضع، وبيان وظيفة المصدر ورتبته، وعدم نسبة قول الشارح إلى المتن أو قول بعض المالكية إلى المذهب كله.",
+      "conflictRule": "يبدأ الترجيح بتحديد المعتمد في المذهب بحسب الباب والمرحلة العلمية للمصدر، ويُستفاد من شروح المختصرات والحواشي في تحرير القيود والنقول، ومن المدونات والمصنفات المبكرة في تتبع الروايات والأصول. إذا لم يمكن تحرير المعتمد أو ظهر خلاف مؤثر، يذكر الخلاف ولا يصطنع اتفاقاً.",
+      "comparativeWorksRule": "المصنفات المقارنة مثل بداية المجتهد لا تستخدم لإسناد قول غير مالكي إلى المذهب؛ تستعمل فقط لتمييز الأقوال ونسبة القول المالكي بدقة مع التصريح بالمقارنة.",
+      "citationRule": "كل مرجع يظهر للمستخدم يجب أن يكون قد استُخدم فعلاً في بناء الجواب، مع اسم الكتاب والمؤلف والجزء والصفحة أو الباب/الموضع الرقمي، وبيان النسخة عند توفرها. لا تُختلق أرقام الصفحات أو الروابط.",
+      "runtimeGate": "هذه السياسة هدف معماري وليست تفعيلًا فورياً. لا يدخل أي مصدر في البحث الحي قبل استيراد نصه أو توفير بحث موثوق فيه، والتحقق من سلامة النص والمواضع، وفحص حقوق النسخة، وإضافة اختبارات استرجاع واستشهاد وامتناع."
+    },
+    "candidateSources": [],
+    "discoverySources": [],
+    "nextSteps": [
+      "إتمام OCR الشرح الصغير وفصل نص الدردير عن حاشية الصاوي",
+      "التحقق من سلامة الصفحات والنسخ وحقوق إعادة الاستخدام",
+      "فهرسة الشرح الصغير ومنح الجليل فقط",
+      "إجراء المراجعة العلمية واختبارات الاسترجاع والامتناع"
+    ]
+  },
+  "scope": {
+    "coveragePolicy": "All major chapters of Maliki fiqh are in scope for questions. Coverage status is tracked per chapter and per source; a target chapter is not considered answerable until relevant passages are extracted, checked, cited, and reviewed. Missing coverage triggers abstention, not a refusal to accept the question.",
+    "domains": [
+      {
+        "id": "tahara",
+        "title": "الطهارة",
+        "chapters": [
+          "المياه",
+          "النجاسات وإزالتها",
+          "الغسل",
+          "الوضوء",
+          "التيمم",
+          "الحيض والاستحاضة والنفاس",
+          "الجبائر والجروح وأحكام العجز"
+        ]
+      },
+      {
+        "id": "prayer",
+        "title": "الصلاة",
+        "chapters": [
+          "الأوقات والأذان والإقامة",
+          "شروط الصلاة",
+          "فرائض الصلاة وسننها وفضائلها",
+          "السهو وسجود السهو",
+          "الجماعة والإمامة",
+          "الجمعة والعيدان",
+          "الجنائز",
+          "صلاة المسافر والمريض والخوف",
+          "النوافل"
+        ]
+      },
+      {
+        "id": "zakat",
+        "title": "الزكاة",
+        "chapters": [
+          "زكاة العين والنقد",
+          "عروض التجارة",
+          "الحرث والثمار",
+          "الماشية",
+          "زكاة الفطر",
+          "مصارف الزكاة وأحكام الأداء"
+        ]
+      },
+      {
+        "id": "fasting",
+        "title": "الصيام",
+        "chapters": [
+          "ثبوت الشهر والنية",
+          "المفطرات",
+          "الأعذار والقضاء",
+          "الكفارات",
+          "الاعتكاف"
+        ]
+      },
+      {
+        "id": "hajj",
+        "title": "الحج والعمرة",
+        "chapters": [
+          "الإحرام والمواقيت",
+          "المناسك والواجبات والسنن",
+          "محظورات الإحرام والفدية",
+          "الهدي والأضحية",
+          "النيابة والأعذار"
+        ]
+      },
+      {
+        "id": "family",
+        "title": "الأسرة",
+        "chapters": [
+          "النكاح وأركانه وشروطه",
+          "الصداق والحقوق الزوجية",
+          "الطلاق والخلع",
+          "الرجعة والعدة والاستبراء",
+          "الرضاع والحضانة والنفقات",
+          "الأنساب والولاية",
+          "الوصايا والمواريث"
+        ]
+      },
+      {
+        "id": "transactions",
+        "title": "المعاملات المالية",
+        "chapters": [
+          "البيع وشروطه وخياراته",
+          "الربا والصرف",
+          "السلم",
+          "الكراء والإجارة",
+          "القرض والرهن",
+          "الشركة والقراض",
+          "الوكالة والضمان والكفالة",
+          "الوديعة والعارية",
+          "الغصب والإتلاف",
+          "الشفعة والإقالة",
+          "الصلح والحوالة",
+          "الديون والإفلاس والحجر"
+        ]
+      },
+      {
+        "id": "oaths",
+        "title": "الأيمان والنذور والكفارات",
+        "chapters": [
+          "الأيمان",
+          "النذر",
+          "الظهار",
+          "الإيلاء",
+          "اللعان",
+          "كفارات الأيمان وغيرها"
+        ]
+      },
+      {
+        "id": "food",
+        "title": "الأطعمة والذبائح",
+        "chapters": [
+          "الذكاة وشروطها",
+          "الصيد",
+          "الأطعمة والأشربة",
+          "المحرمات والضرورات"
+        ]
+      },
+      {
+        "id": "judiciary",
+        "title": "القضاء والشهادات والحقوق",
+        "chapters": [
+          "القضاء وآداب القاضي",
+          "الدعاوى والبينات",
+          "الشهادات",
+          "الإقرار",
+          "الصلح والتحكيم"
+        ]
+      },
+      {
+        "id": "other_fiqh",
+        "title": "أبواب فقهية أخرى",
+        "chapters": [
+          "الوقف والهبة",
+          "اللقطة واللقيط",
+          "العتق وأحكامه",
+          "الحدود والجنايات والديات",
+          "الفرائض",
+          "الأدب والآداب ذات الحكم الفقهي"
+        ]
+      }
+    ],
+    "excludedOrSpecialHandling": [
+      "النوازل المعاصرة التي لا تتناولها النصوص المتاحة: لا يصدر فيها حكم جازم دون مادة مؤهلة ومراجعة مختصة.",
+      "الطب والمسائل الطبية ذات الأثر الفقهي: يوضح حدود المادة ويطلب تفاصيل لازمة ولا يقدم تشخيصاً طبياً.",
+      "القضاء والحقوق المتنازع عليها والحدود والجنايات: تعليم عام فقط، ولا يحل محل القضاء أو الفتوى المؤهلة ولا يوجه إلى تنفيذ عقوبة.",
+      "كل مسألة لا يتوفر لها نص كاف موثق في الشرح الصغير ومنح الجليل: يصرح بعدم كفاية المكتبة."
+    ],
+    "previousInitialPilot": [
+      "الطهارة: الغسل"
+    ]
+  },
+  "runtimeCandidate": {
+    "provider": "Cloudflare Workers AI",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "selectionStatus": "candidate-verified-in-account-model-catalog",
+    "evidence": {
+      "modelListedInAccount": true,
+      "modelRequiresPaidPlan": false,
+      "officialFreePlanAvailability": "Cloudflare changelog explicitly lists this model among models remaining available on Workers Free.",
+      "dailyFreeAllowanceNeurons": 10000,
+      "resetTime": "00:00 UTC",
+      "overQuotaBehavior": "Workers AI requests fail after the free daily allocation is exhausted on the Free plan; no automatic paid overage.",
+      "sources": [
+        "https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/",
+        "https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/",
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+      ]
+    },
+    "billingGuardrails": [
+      "Do not enable a Paid Workers plan or attach a paid billing method.",
+      "Do not use models marked as requiring a paid plan.",
+      "On quota exhaustion, return a clear unavailable-until-reset response; never retry through a paid provider.",
+      "Use 00:00 UTC as the quota reset boundary only after verifying the runtime error is the daily free-neuron exhaustion."
+    ],
+    "nextSteps": [
+      "إكمال OCR الشرح الصغير وفصل نص الدردير عن حاشية الصاوي مع تدقيق جميع صفحات PDF.",
+      "التحقق من حقوق النسخة المصورة وبيانات الطبعة قبل نشر نص OCR.",
+      "ربط المسائل في الشرح الصغير بمواضع منح الجليل، دون استعمال مختصر خليل مصدراً مستقلاً.",
+      "إنشاء فهرس بحث لا يحتوي إلا الشرح الصغير ومنح الجليل، مع إبقاء الإجابة مغلقة حتى المراجعة العلمية."
+    ]
+  },
+  "ingestionPlan": {
+    "sequence": "استخراج الشرح الصغير وفصل نص الدردير عن حاشية الصاوي أولاً، ثم ربط مواضع المسائل في منح الجليل، ثم مراجعة النصين والقيود والاختلاف، ثم بناء فهرس سريع واختبارات الاسترجاع والامتناع.",
+    "passageFields": [
+      "passageId",
+      "domainId",
+      "chapterId",
+      "sourceId",
+      "work",
+      "author",
+      "textKind (matn/commentary/teaching)",
+      "exactText",
+      "volume",
+      "printedPageStart",
+      "printedPageEnd",
+      "digitalLocator",
+      "witnessUrl",
+      "edition",
+      "verificationStatus",
+      "reviewStatus",
+      "topicTags"
+    ],
+    "requiredChecks": [
+      "صحة نسبة النص إلى الشرح الصغير أو منح الجليل",
+      "الفصل بين متن الدردير وحاشية الصاوي؛ لا تدخل الحاشية في corpus الإجابات",
+      "قراءة سياق النص قبل الحكم وبعده",
+      "التمييز بين كلام الدردير وعليش والنقول التي يحكيها كل منهما",
+      "مطابقة النص مع الشاهد الرقمي وتسجيل موضع PDF دون تسميته صفحة مطبوعة",
+      "مراجعة القيود والاستثناءات وطبقة الخلاف قبل الاعتماد",
+      "التحقق من حقوق كل شاهد رقمي وطبعة على حدة"
+    ],
+    "rightsGate": "يجب التحقق من حقوق نسخة الشرح الصغير المصورة قبل نشر النص المستخرج أو تضمينه في التطبيق. ترخيص OpenITI لمنح الجليل لا ينتقل إلى الشرح الصغير أو إلى حاشية الصاوي أو إلى طبعات أخرى.",
+    "releaseGate": "لا يفتح المجيب حتى تكتمل مكتبة الشرح الصغير ومنح الجليل، ويُراجع النص والموضع والطبقة علمياً، وتنجح اختبارات الاسترجاع والاختلاف والامتناع."
+  },
+  "lastResearchUpdate": {
+    "date": "2026-12-28",
+    "finding": "The only approved answer sources are Sharh al-Saghir by al-Dardir and Minah al-Jalil by Aliish. Mukhtasar Khalil is excluded from search and answers. Dardir OCR is in progress; Minah OpenITI is imported in 19 parts. No scholarly approvals; answer gate closed.",
+    "references": [
+      "https://openiti.org",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ]
+  }
+}
