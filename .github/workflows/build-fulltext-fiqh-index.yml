@@ -84,6 +84,14 @@ jobs:
           npm run lint
           npm run evaluate:fiqh-search
 
+      - name: Upload paired-question retrieval evidence report
+        uses: actions/upload-artifact@v4
+        with:
+          name: fiqh-search-evaluation-report
+          path: artifacts/fiqh-search-evaluation-latest.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Commit generated full-text index to the isolated evaluation branch
         run: |
           git config user.name "github-actions[bot]"
@@ -95,7 +103,7 @@ jobs:
           rm -f data/fiqh-library/sources/dardir-main-text.jsonl
           STASHED_TEMP_CHANGES=false
           if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
-            git stash push --include-untracked -m "temporary OCR cleanup before index rebase" -- data/fiqh-library/sources/dardir-main-text.jsonl
+            git stash push --include-untracked -m "temporary generated files before index rebase"
             STASHED_TEMP_CHANGES=true
           fi
           git fetch origin test/fiqh-library-evaluation
@@ -115,10 +123,3 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload paired-question retrieval evidence report
-        uses: actions/upload-artifact@v4
-        with:
-          name: fiqh-search-evaluation-report
-          path: artifacts/fiqh-search-evaluation-latest.json
-          if-no-files-found: error
-          retention-days: 30
