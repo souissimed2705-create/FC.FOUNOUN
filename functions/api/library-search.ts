@@ -99,7 +99,7 @@ async function searchSourceMatches(
   // Read at most three source shards concurrently to keep Worker memory bounded.
   for (let index = 0; index < filenames.length; index += 3) {
     const batch = await Promise.all(filenames.slice(index, index + 3).map(async filename => {
-      if (typeof filename !== "string" || !/^[a-zA-Z0-9._-]+\\.json$/.test(filename)) {
+      if (typeof filename !== "string" || !/^[a-zA-Z0-9._-]+\.json$/.test(filename)) {
         throw new Error("INDEX_CHUNK_NAME_INVALID");
       }
       const url = new URL(`/fiqh-library/${filename}`, request.url);
