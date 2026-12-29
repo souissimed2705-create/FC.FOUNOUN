@@ -95,7 +95,7 @@ jobs:
           rm -f data/fiqh-library/sources/dardir-main-text.jsonl
           STASHED_TEMP_CHANGES=false
           if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
-            git stash push --include-untracked -m "temporary OCR cleanup before index rebase"
+            git stash push --include-untracked -m "temporary OCR cleanup before index rebase" -- data/fiqh-library/sources/dardir-main-text.jsonl
             STASHED_TEMP_CHANGES=true
           fi
           git fetch origin test/fiqh-library-evaluation
