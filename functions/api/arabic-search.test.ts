@@ -809,6 +809,18 @@ test("retrieves fasting nullifiers when the learner asks about mufsidat", () => 
   assert.equal(result[0]?.passage.id, "fasting-nullifiers-verified");
 });
 
+test("recovers fasting passages when OCR appends a hamza to al-sawm", () => {
+  const ocrPassage: SearchablePassage = {
+    ...fastingNullifiers,
+    id: "fasting-nullifiers-ocr-hamza",
+    text: "لم يصل للمعدة ولو وصل سهوا فإنه مفسد للصومء",
+  };
+  const tokens = arabicSearchTokens("ما مفسدات الصوم؟");
+  assert.ok(tokens.includes("صوم"));
+  const result = retrieveArabicPassages("ما مفسدات الصوم؟", [ocrPassage]);
+  assert.equal(result[0]?.passage.id, "fasting-nullifiers-ocr-hamza");
+});
+
 const wuduSunnahPlural: SearchablePassage = {
   id: "wudu-sunnah-plural-verified",
   text: "ومن سنة الوضوء المضمضة والاستنشاق ومسح الأذنين",
