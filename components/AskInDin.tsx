@@ -40,9 +40,10 @@ function formatLearnerAnswer(value: string): string {
 }
 
 type AskResult = {
-  status?: 'answered' | 'insufficient_sources' | 'out_of_scope' | 'search_unavailable' | 'answer_failed' | 'rate_limited' | 'unavailable' | 'retrieval_low_confidence' | 'technical_failure';
+  status?: 'answered' | 'insufficient_sources' | 'out_of_scope' | 'search_unavailable' | 'answer_failed' | 'rate_limited' | 'unavailable' | 'retrieval_low_confidence' | 'technical_failure' | 'clarification_needed';
   counts?: { dardir: number; minah: number; total: number };
   answer?: string;
+  clarificationQuestion?: string;
   sources?: Source[];
   error?: string;
   message?: string;
@@ -60,6 +61,8 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
   const [open, setOpen] = useState(initialOpen);
   const [question, setQuestion] = useState('');
   const [result, setResult] = useState<AskResult | null>(null);
+  const [clarificationAnswer, setClarificationAnswer] = useState('');
+  const [clarificationAnswers, setClarificationAnswers] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [listening, setListening] = useState(false);
@@ -300,39 +303,29 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, loading, closeDialog]);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const clean = question.trim();
-    if (!clean || loading) return;
-
-    // Sending a question ends voice capture immediately; keep the captured text.
-    if (speechPulseTimeoutRef.current !== null) {
-      window.clearTimeout(speechPulseTimeoutRef.current);
-      speechPulseTimeoutRef.current = null;
-    }
-    recognitionRef.current?.stop();
-    recognitionRef.current = null;
-    stopAudioMeter();
-    setListening(false);
-    setVoiceError('');
-
+  async function requestLibrary(questionText: string, answers: string[]) {
+    if (!questionText.trim() || loading) return;
     setLoading(true);
     setError('');
     setResult(null);
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 45000);
     try {
-      // Use the full-library retrieval and explanation route directly.
-      // Bound the wait so a stalled edge request never leaves the learner in an endless loading state.
       const response = await fetch('/api/library-search', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question: clean }),
+        body: JSON.stringify({ question: questionText.trim(), clarifications: answers }),
         signal: controller.signal
       });
       const data = await response.json() as AskResult;
       if (!response.ok) throw new Error(data.message || 'تعذر إتمام الإجابة حالياً.');
       setResult(data);
+      if (data.status !== 'clarification_needed') {
+        setClarificationAnswers([]);
+        setClarificationAnswer('');
+      } else {
+        setClarificationAnswer('');
+      }
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') {
         setError('تجاوز البحث الوقت المحدد ولم يصل رد من الخدمة. انتهت المحاولة؛ أعد الإرسال بعد قليل.');
@@ -343,6 +336,32 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
       window.clearTimeout(timeoutId);
       setLoading(false);
     }
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const clean = question.trim();
+    if (!clean || loading) return;
+    if (speechPulseTimeoutRef.current !== null) {
+      window.clearTimeout(speechPulseTimeoutRef.current);
+      speechPulseTimeoutRef.current = null;
+    }
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    stopAudioMeter();
+    setListening(false);
+    setVoiceError('');
+    setClarificationAnswers([]);
+    setClarificationAnswer('');
+    await requestLibrary(clean, []);
+  }
+
+  async function submitClarification() {
+    const answer = clarificationAnswer.trim();
+    if (!answer || !question.trim() || loading) return;
+    const nextAnswers = [...clarificationAnswers, answer].slice(0, 2);
+    setClarificationAnswers(nextAnswers);
+    await requestLibrary(question.trim(), nextAnswers);
   }
 
   return (
@@ -454,6 +473,8 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
                 onChange={event => {
                   setQuestion(event.target.value);
                   setResult(null);
+                  setClarificationAnswers([]);
+                  setClarificationAnswer('');
                   setError('');
                 }}
                 maxLength={1200}
@@ -461,7 +482,7 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
                 placeholder="اكتب بالفصحى أو بالدارجة التونسية، ولا يشترط ضبط النحو أو الإملاء. اذكر تفاصيل المسألة..."
                 className="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 outline-none transition focus:border-emerald-500 focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
                 required
-                disabled={loading}
+                disabled={loading || result?.status === 'clarification_needed'}
               />
               <button
                 type="button"
@@ -482,7 +503,7 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
               </div>
               <button
                 type="submit"
-                disabled={loading || !question.trim()}
+                disabled={loading || !question.trim() || result?.status === 'clarification_needed'}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#176747] px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-[#10563a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
@@ -506,6 +527,29 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
                     {result.status === 'answered' ? 'إجابة البحث في المكتبة' : result.status === 'retrieval_low_confidence' ? 'لم يصل البحث إلى الموضع المناسب بعد' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'تعذر إكمال البحث'}
                   </div>
                   <p className="text-sm leading-8 text-slate-800">{result.answer ? formatLearnerAnswer(result.answer) : result.message}</p>
+                  {result.status === 'clarification_needed' && (
+                    <div className="mt-3 space-y-3 rounded-xl border border-emerald-200 bg-white p-3">
+                      <p className="text-sm font-bold leading-7 text-[#176747]">{result.clarificationQuestion || 'أوضح لي من فضلك تفصيلاً يؤثر في الحكم.'}</p>
+                      <textarea
+                        value={clarificationAnswer}
+                        onChange={event => setClarificationAnswer(event.target.value)}
+                        rows={2}
+                        maxLength={500}
+                        disabled={loading}
+                        placeholder="اكتب التوضيح هنا..."
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm leading-7 outline-none focus:border-emerald-500"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => void submitClarification()}
+                        disabled={loading || !clarificationAnswer.trim() || clarificationAnswers.length >= 2}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#176747] px-4 py-3 text-sm font-bold text-white disabled:opacity-50"
+                      >
+                        {loading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                        إرسال التوضيح ومتابعة البحث
+                      </button>
+                    </div>
+                  )}
                 </div>
                 {result.note && <p className="text-xs leading-6 text-slate-500">{result.note}</p>}
 
