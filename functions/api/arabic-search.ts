@@ -270,6 +270,14 @@ function tokenForms(token: string): string[] {
     forms.push(stem);
     addMorphology(stem);
   }
+  // OCR occasionally appends a standalone hamza to the end of a word
+  // (for example "للصومء"). Recover the underlying indexed form without
+  // changing the original source text or weakening unrelated query terms.
+  if (stem.length > 3 && /ء$/.test(stem)) {
+    stem = stem.slice(0, -1);
+    forms.push(stem);
+    addMorphology(stem);
+  }
   return [...new Set(forms.filter(x => x.length > 1))];
 }
 
