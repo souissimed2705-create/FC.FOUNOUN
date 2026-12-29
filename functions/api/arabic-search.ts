@@ -1,6 +1,7 @@
 export interface SearchablePassage {
   id: string;
   text: string;
+  searchTokens?: string[];
   reviewStatus: "verified" | "pending";
   scholarlyReviewStatus: "approved" | "pending";
   source: { work: string; author: string };
@@ -326,8 +327,21 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   if (questionGroups.length < minimumScore) return [];
   const threshold = minimumScore;
 
-  return passages
-    .filter(p => (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) && p.text?.trim() && p.source?.work && p.source?.author)
+  const candidates = passages.filter(p => {
+    if (!(includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) ||
+        !p.text?.trim() || !p.source?.work || !p.source?.author) return false;
+    if (!Array.isArray(p.searchTokens)) return true;
+    const indexedTokens = new Set(p.searchTokens);
+    const matchedGroups = questionGroups.filter(group =>
+      group.forms.some(form =>
+        indexedTokens.has(form) ||
+        (group.original.length >= 5 && [...indexedTokens].some(candidate => isOneArabicEditAway(form, candidate)))
+      )
+    ).length;
+    return matchedGroups >= threshold;
+  });
+
+  return candidates
     .map(p => {
       const positions = searchableTokenPositionsForPassage(p);
       const occurrences: Array<{ position: number; groupIndex: number }> = [];
