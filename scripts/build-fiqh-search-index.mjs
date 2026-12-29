@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// Rebuild and publish the experimental index from the complete available text corpus; CI validates API types and tests after each code change, syntax repair, and duplicate-alias correction.
+// Rebuild and publish the experimental index from the complete available text corpus; CI validates API types and tests after each code change, syntax repair, and duplicate-alias correction and current Workers AI model update.
 const root = process.cwd();
 const outputDir = path.join(root, "public/fiqh-library");
 const DARDIR = "الشرح الصغير للدردير على أقرب المسالك";
