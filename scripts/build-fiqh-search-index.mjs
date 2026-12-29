@@ -166,6 +166,10 @@ const dardirFile = "search-index-dardir.json";
 const minahFile = "search-index-minah.json";
 fs.writeFileSync(path.join(outputDir, dardirFile), JSON.stringify({ passages: dardirPassages }));
 fs.writeFileSync(path.join(outputDir, minahFile), JSON.stringify({ passages: minahPassages }));
+// Remove obsolete mixed-source shards so deployments do not ship duplicate 36 MB indexes.
+for (const obsolete of ["search-index-01.json", "search-index-02.json"]) {
+  fs.rmSync(path.join(outputDir, obsolete), { force: true });
+}
 fs.writeFileSync(path.join(outputDir, "search-index.json"), JSON.stringify({
   schemaVersion: payload.schemaVersion,
   status: payload.status,
