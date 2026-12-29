@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Provisional OCR review manifest for separating Dardir's authored text from front matter, indexes, completion material, and OCR defects.",
+  "source": {
+    "workflowRunId": 52276874848,
+    "workflowHeadSha": "99209887e09f43d14a259387a067ce9b8982284d",
+    "artifactId": 18109689491,
+    "pdfPages": 3297,
+    "limitation": "This manifest is based on OCR text and page-audit metadata only. The artifact did not include rendered page images; all exclusions and splits require visual confirmation against the source PDF before scholarly acceptance."
+  },
+  "excludePages": [
+    {
+      "pages": [
+        45
+      ],
+      "reason": "Transition/fragmentary OCR only; Dardir field contains two characters and is not usable as authored text.",
+      "action": "exclude_from_searchable_corpus",
+      "confidence": "medium"
+    },
+    {
+      "pages": [
+        781
+      ],
+      "reason": "Dardir field is empty; corresponding page appears to be printing/deposit metadata.",
+      "action": "exclude_from_searchable_corpus",
+      "confidence": "high"
+    },
+    {
+      "pages": [
+        1571
+      ],
+      "reason": "Volume title/cover or divider material.",
+      "action": "exclude_from_searchable_corpus",
+      "confidence": "high"
+    },
+    {
+      "range": [
+        1574,
+        1580
+      ],
+      "reason": "Editorial introduction to transactions and divider page; not Dardir's commentary. Main body resumes at page 1581.",
+      "action": "exclude_from_searchable_corpus",
+      "confidence": "high"
+    },
+    {
+      "range": [
+        2321,
+        2325
+      ],
+      "reason": "Deposit/printing data, title/cover, and volume divider pages; body resumes at page 2326.",
+      "action": "exclude_from_searchable_corpus",
+      "confidence": "high"
+    },
+    {
+      "pages": [
+        3134
+      ],
+      "reason": "Continuation of the later completer's material, not Dardir's authored commentary.",
+      "action": "exclude_from_searchable_corpus",
+      "confidence": "high"
+    },
+    {
+      "pages": [
+        3135
+      ],
+      "reason": "Blank page.",
+      "action": "exclude_from_searchable_corpus",
+      "confidence": "high"
+    },
+    {
+      "range": [
+        3136,
+        3137
+      ],
+      "reason": "Editorial/introductory material about the book's verification and production, not Dardir's commentary.",
+      "action": "exclude_from_searchable_corpus",
+      "confidence": "high"
+    },
+    {
+      "range": [
+        3201,
+        3296
+      ],
+      "reason": "Indexes, including the alphabetical index of persons and names; not continuous authored commentary.",
+      "action": "exclude_from_searchable_corpus",
+      "confidence": "high"
+    },
+    {
+      "pages": [
+        3297
+      ],
+      "reason": "No Dardir text extracted; verify page type from source PDF before any final corpus decision.",
+      "action": "hold_out_pending_visual_check",
+      "confidence": "low"
+    }
+  ],
+  "splitPages": [
+    {
+      "page": 3133,
+      "splitBeforeExactPhrase": "يقول ناقل تكميل الشرح",
+      "keepBefore": true,
+      "excludeFromDardirStartingAtPhrase": true,
+      "reason": "OCR shows Dardir's concluding material followed by a separate later completer's note.",
+      "confidence": "high",
+      "visualConfirmationRequired": true
+    }
+  ],
+  "holdForOCRReview": [
+    {
+      "pages": [
+        1029
+      ],
+      "reason": "Only about 12 extracted characters; insufficient to establish content.",
+      "action": "hold_out_pending_re-OCR_or_visual_check"
+    },
+    {
+      "pages": [
+        2280
+      ],
+      "reason": "Only a short heading fragment was extracted; inspect page image before deciding whether it is a valid section opening.",
+      "action": "hold_out_pending_re-OCR_or_visual_check"
+    },
+    {
+      "pages": [
+        1574,
+        1575,
+        1576,
+        1577,
+        1578,
+        1579,
+        1580,
+        2321,
+        2322,
+        2323,
+        2324,
+        2325
+      ],
+      "reason": "Already marked for exclusion as non-body material; retain raw OCR separately for audit.",
+      "action": "do_not_ingest"
+    }
+  ],
+  "shortButPotentiallyValidPages": [
+    126,
+    242,
+    343,
+    604,
+    696,
+    970,
+    1048,
+    1088,
+    1284,
+    1414,
+    1582,
+    1763,
+    1998,
+    2058,
+    2059,
+    2226,
+    2610,
+    2648,
+    2746,
+    2891
+  ],
+  "ingestionRule": "Do not delete or overwrite raw OCR. Apply exclusions and the page-3133 split only in a derived corpus layer. Keep short but potentially valid pages until visual review; never auto-delete based on character count alone.",
+  "currentBranchHead": "ffd836179814c7d427c96de352772a7a228881e5"
+}
