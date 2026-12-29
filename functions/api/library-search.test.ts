@@ -17,7 +17,10 @@ function context(question: string, options: { withAI?: boolean; withAssets?: boo
       source: { work: "منح الجليل شرح مختصر خليل", author: "عليش", digitalLocator: "PageV01P120", section: "باب الوضوء" }
     }
   ];
-  const manifest = { chunks: ["search-index-01.json"], counts: { dardir: 1, minah: 1, total: 2 } };
+  const manifest = { chunksBySource: {
+    "الشرح الصغير للدردير على أقرب المسالك": ["search-index-dardir.json"],
+    "منح الجليل شرح مختصر خليل": ["search-index-minah.json"]
+  }, counts: { dardir: 1, minah: 1, total: 2 } };
   const assets = options.withAssets === false ? undefined : {
     fetch: async (request: Request) => {
       const path = new URL(request.url).pathname;
@@ -64,7 +67,10 @@ test("POST uses Minah only when no relevant Dardir passage is found", async () =
   const originalFetch = ctx.env.ASSETS.fetch;
   ctx.env.ASSETS.fetch = async (request: Request) => {
     const path = new URL(request.url).pathname;
-    if (path.endsWith("search-index.json")) return new Response(JSON.stringify({ chunks: ["search-index-01.json"], counts: { dardir: 1, minah: 1, total: 2 } }));
+    if (path.endsWith("search-index.json")) return new Response(JSON.stringify({ chunksBySource: {
+      "الشرح الصغير للدردير على أقرب المسالك": ["search-index-dardir.json"],
+      "منح الجليل شرح مختصر خليل": ["search-index-minah.json"]
+    }, counts: { dardir: 1, minah: 1, total: 2 } }));
     const passages = [
       { id: "dardir-unrelated", text: "أحكام البيع والشراء وشروط العقد والقبض", reviewStatus: "pending", scholarlyReviewStatus: "pending", source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير", digitalLocator: "PDF page 90" } },
       { id: "minah-1", text: minahText, reviewStatus: "pending", scholarlyReviewStatus: "pending", source: { work: "منح الجليل شرح مختصر خليل", author: "عليش", digitalLocator: "PageV01P120" } }
