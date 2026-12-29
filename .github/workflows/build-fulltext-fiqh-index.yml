@@ -9,7 +9,14 @@ on:
       - "scripts/build-fiqh-search-index.mjs"
       - "public/fiqh-library/minah-al-jalil/**"
       - "data/fiqh-library/**"
+      - "functions/api/library-search.ts"
+      - "functions/api/library-search.test.ts"
+      - "functions/api/arabic-search.ts"
   workflow_dispatch:
+
+concurrency:
+  group: fulltext-malik-library-evaluation
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -53,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/fiqh-library/search-index.json public/fiqh-library/search-index-*.json
+          git add -A public/fiqh-library/
           if ! git diff --cached --quiet; then
             git commit -m "data: publish generated two-reference full-text search index"
             git push origin HEAD:test/fiqh-library-evaluation
