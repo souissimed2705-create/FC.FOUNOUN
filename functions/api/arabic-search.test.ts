@@ -796,7 +796,7 @@ test("retrieves harvest-zakat passages from colloquial Tunisian wording", () => 
 
 const fastingNullifiers: SearchablePassage = {
   id: "fasting-nullifiers-verified",
-  text: "في باب الصيام يجب الإمساك عن الأكل والشرب والجماع وما يصل إلى الحلق والمعدة",
+  text: "في باب الصوم، فإن وصول المائع للمعدة مفسد للصوم",
   reviewStatus: "verified",
   scholarlyReviewStatus: "approved",
   source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير" },
