@@ -413,7 +413,7 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
       // Two-word headings are especially prone to accidental matches in OCR:
       // require a tighter phrase window; longer questions get a proportionally
       // wider window while still preventing matches scattered across a passage.
-      const maxProximity = questionGroups.length === 2 ? 8 : questionGroups.length === 3 ? 18 : 28;
+      const maxProximity = questionGroups.length === 2 ? 12 : questionGroups.length === 3 ? 18 : 28;
       return match.score >= threshold && (match.proximity ?? Number.POSITIVE_INFINITY) <= maxProximity;
     })
     .sort((a, b) => b.score - a.score || (a.proximity ?? 0) - (b.proximity ?? 0) || a.passage.id.localeCompare(b.passage.id))
