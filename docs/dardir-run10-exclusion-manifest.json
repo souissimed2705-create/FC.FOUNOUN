@@ -127,6 +127,13 @@
       ],
       "reason": "The separated OCR text is coherent modern constitutional/legal commentary and appears continuous with the modern comparative material on adjacent unclassified pages 1049–1052. Keep out of the Dardir candidate pending visual inspection and bibliographic identification.",
       "action": "hold_out_pending_visual_and_authorship_review"
+    },
+    {
+      "pages": [
+        605
+      ],
+      "reason": "The separated OCR text begins with a zakat heading but then contains coherent modern discussion of the political system of the Islamic state, taxation, and the scope of fiqh books. This is not safely attributable to al-Dardir; hold the entire page out pending visual and bibliographic identification.",
+      "action": "hold_out_pending_visual_and_authorship_review"
     }
   ],
   "shortButPotentiallyValidPages": [
