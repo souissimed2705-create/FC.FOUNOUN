@@ -107,6 +107,47 @@ test("POST asks one factual follow-up before searching when a material detail is
   assert.deepEqual(data.sources, []);
 });
 
+test("POST completes the clarification round trip and searches with the user's added fact", async () => {
+  const originalQuestion = "ما شروط الوضوء؟";
+  const clarificationAnswer = "الماء موجود ويمكنني استعماله.";
+  const ctx = context(originalQuestion);
+  const aiInputs: string[] = [];
+  let aiCall = 0;
+  ctx.env.AI.run = async (_model: string, input: any) => {
+    aiCall += 1;
+    aiInputs.push(input.messages?.[1]?.content || "");
+    if (aiCall === 1) {
+      return { response: JSON.stringify({
+        action: "clarify",
+        question: "هل الماء موجود ويمكنك استعماله؟"
+      }) };
+    }
+    if (aiCall === 2) return { response: JSON.stringify({ action: "proceed" }) };
+    return { response: "تتضمن شروط الوضوء النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة الترتيب والموالاة." };
+  };
+
+  const firstResponse = await onRequestPost(ctx);
+  const firstData = await firstResponse.json() as any;
+  assert.equal(firstData.status, "clarification_needed");
+  assert.equal(aiCall, 1);
+
+  ctx.request = new Request(origin + "/api/library-search", {
+    method: "POST",
+    headers: { "content-type": "application/json", Origin: origin },
+    body: JSON.stringify({ question: originalQuestion, clarifications: [clarificationAnswer] })
+  });
+  const secondResponse = await onRequestPost(ctx);
+  const secondData = await secondResponse.json() as any;
+
+  assert.equal(secondResponse.status, 200);
+  assert.equal(secondData.status, "answered");
+  assert.ok(secondData.sources.length > 0);
+  assert.equal(secondData.sources[0].work, "الشرح الصغير للدردير على أقرب المسالك");
+  assert.match(aiInputs[2], /ما شروط الوضوء؟/);
+  assert.match(aiInputs[2], /الماء موجود ويمكنني استعماله/);
+  assert.equal(aiCall, 3);
+});
+
 test("POST refuses to answer if no passage matches the question", async () => {
   const response = await onRequestPost(context("ما حكم زراعة الطماطم في المريخ؟"));
   const data = await response.json() as any;
