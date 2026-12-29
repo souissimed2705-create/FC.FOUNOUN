@@ -28,10 +28,17 @@ function context(question: string, options: { withAI?: boolean; withAssets?: boo
       return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
     }
   };
+  let aiCallCount = 0;
   const ai = options.withAI === false ? undefined : {
-    run: async () => options.aiResponseShape === "choices"
-      ? { choices: [{ message: { content: options.aiResponse || "تبيّن الشواهد أن الوضوء يشتمل على النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة ما ذكره المرجع من ترتيب وموالاة." } }] }
-      : { response: options.aiResponse || "تبيّن الشواهد أن الوضوء يشتمل على النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة ما ذكره المرجع من ترتيب وموالاة." }
+    run: async () => {
+      aiCallCount += 1;
+      const content = aiCallCount === 1
+        ? JSON.stringify({ action: "proceed" })
+        : options.aiResponse || "تبيّن الشواهد أن الوضوء يشتمل على النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة ما ذكره المرجع من ترتيب وموالاة.";
+      return options.aiResponseShape === "choices"
+        ? { choices: [{ message: { content } }] }
+        : { response: content };
+    }
   };
   const rateValues = new Map<string, string>();
   const rateLimit = {
