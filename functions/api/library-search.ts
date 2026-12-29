@@ -3,7 +3,7 @@ import { validateFiqhAnswer } from "./answer-contract";
 import { DARDIR_WORK, MINAH_WORK } from "./source-priority";
 
 interface AiBinding {
-  run(model: string, input: { messages: Array<{ role: "system" | "user"; content: string }>; max_tokens?: number; temperature?: number }): Promise<{ response?: string }>;
+  run(model: string, input: { messages: Array<{ role: "system" | "user"; content: string }>; max_tokens?: number; temperature?: number }): Promise<{ response?: string; output_text?: string; choices?: Array<{ message?: { content?: string } }> }>;
 }
 interface AssetBinding { fetch(request: Request): Promise<Response> }
 interface Env { AI?: AiBinding; ASSETS?: AssetBinding }
@@ -21,7 +21,7 @@ type Passage = SearchablePassage & {
 type Match = { passage: Passage; score: number; matchedTerms: string[]; proximity?: number };
 
 const APPROVED_SOURCES = [DARDIR_WORK, MINAH_WORK];
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MINAH_NOTICE = "لم أجد في المقاطع المتاحة من الشرح الصغير شاهداً كافياً، لذلك بحثت في منح الجليل.";
 const OCR_NOTICE = "تنبيه: هذا جواب تجريبي مبني على نصوص رقمية، وبعض نص الدردير مستخرج آلياً ولم يُقابل بصرياً كله على الأصل؛ راجع موضع المرجع قبل الاعتماد العملي.";
 
@@ -210,10 +210,15 @@ export const onRequestPost = async ({ request, env }: Context) => {
         { role: "system", content: systemPrompt() },
         { role: "user", content: `سؤال المتعلم: ${body.question.trim()}\n\nالشواهد المسترجعة حصراً:\n${JSON.stringify(evidence)}\n\nأجب من الشواهد فقط. إذا لم تثبت الجواب فامتنع.` },
       ],
-      max_tokens: 700,
+      max_completion_tokens: 700,
       temperature: 0.1,
     });
-    const answer = typeof result?.response === "string" ? result.response.trim() : "";
+    const answer = (
+      typeof result?.response === "string" ? result.response :
+      typeof result?.output_text === "string" ? result.output_text :
+      typeof result?.choices?.[0]?.message?.content === "string" ? result.choices[0].message.content :
+      ""
+    ).trim();
     if (!validateFiqhAnswer(answer, selected)) {
       return json({
         status: "answer_failed",
