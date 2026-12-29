@@ -181,3 +181,39 @@ test("Pages Functions static assets are loaded through context.next when no ASSE
   assert.equal(data.status, "answered");
   assert.equal(data.sources[0].work, "الشرح الصغير للدردير على أقرب المسالك");
 });
+
+test("searches every Minah source shard while keeping the Dardir matches first", async () => {
+  const ctx = context("ما شروط الوضوء والنية؟");
+  const minahFiles = Array.from({ length: 19 }, (_, index) => `search-index-minah-${String(index + 1).padStart(2, "0")}.json`);
+  let minahFetches = 0;
+  ctx.env.ASSETS.fetch = async (request: Request) => {
+    const path = new URL(request.url).pathname;
+    if (path.endsWith("search-index.json")) {
+      return new Response(JSON.stringify({
+        chunksBySource: {
+          "الشرح الصغير للدردير على أقرب المسالك": ["search-index-dardir.json"],
+          "منح الجليل شرح مختصر خليل": minahFiles
+        },
+        counts: { dardir: 1, minah: 19, total: 20 }
+      }));
+    }
+    if (path.includes("search-index-minah-")) {
+      minahFetches += 1;
+      const index = Number(path.match(/minah-(\\d+)\\.json$/)?.[1] || 0);
+      return new Response(JSON.stringify({ passages: [{
+        id: `minah-shard-${index}`, text: minahText, reviewStatus: "pending", scholarlyReviewStatus: "pending",
+        source: { work: "منح الجليل شرح مختصر خليل", author: "عليش", digitalLocator: `PageV01P${String(index).padStart(3, "0")}` }
+      }] }));
+    }
+    return new Response(JSON.stringify({ passages: [{
+      id: "dardir-first", text: dardirText, reviewStatus: "pending", scholarlyReviewStatus: "pending",
+      source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير", digitalLocator: "PDF page 120" }
+    }] }));
+  };
+  const response = await onRequestPost(ctx);
+  const data = await response.json() as any;
+  assert.equal(data.status, "answered");
+  assert.equal(minahFetches, 19);
+  assert.equal(data.sources[0].work, "الشرح الصغير للدردير على أقرب المسالك");
+  assert.equal(data.sources.length, 4);
+});
