@@ -69,7 +69,7 @@ async function loadSourcePassages(request: Request, env: Env, manifest: IndexMan
     (Array.isArray(manifest.chunks) ? manifest.chunks : []);
   if (!filenames.length) return [];
   const parts = await Promise.all(filenames.map(async filename => {
-    if (typeof filename !== "string" || !/^[a-zA-Z0-9._-]+\\.json$/.test(filename)) {
+    if (typeof filename !== "string" || !/^[a-zA-Z0-9._-]+\.json$/.test(filename)) {
       throw new Error("INDEX_CHUNK_NAME_INVALID");
     }
     const url = new URL(`/fiqh-library/${filename}`, request.url);
