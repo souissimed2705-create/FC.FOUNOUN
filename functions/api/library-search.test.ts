@@ -172,6 +172,17 @@ test("POST completes the clarification round trip and searches with the user's a
   assert.equal(aiCall, 3);
 });
 
+test("POST fails closed when the clarification triage response is malformed", async () => {
+  const ctx = context("دخلت المسجد والإمام يصلي وأخاف أن تفوتني الجماعة، هل أتيمم أم أتوضأ؟");
+  ctx.env.AI.run = async () => ({ response: "not valid JSON" });
+  const response = await onRequestPost(ctx);
+  const data = await response.json() as any;
+  assert.equal(response.status, 200);
+  assert.equal(data.status, "answer_failed");
+  assert.deepEqual(data.sources, []);
+  assert.match(data.answer, /أوقفنا إصدار الحكم/);
+});
+
 test("POST refuses to answer if no passage matches the question", async () => {
   const response = await onRequestPost(context("ما حكم زراعة الطماطم في المريخ؟"));
   const data = await response.json() as any;
