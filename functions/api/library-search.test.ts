@@ -199,7 +199,7 @@ test("searches every Minah source shard while keeping the Dardir matches first",
     }
     if (path.includes("search-index-minah-")) {
       minahFetches += 1;
-      const index = Number(path.match(/minah-(\\d+)\\.json$/)?.[1] || 0);
+      const index = Number(path.match(/minah-(\d+)\.json$/)?.[1] || 0);
       return new Response(JSON.stringify({ passages: [{
         id: `minah-shard-${index}`, text: minahText, reviewStatus: "pending", scholarlyReviewStatus: "pending",
         source: { work: "منح الجليل شرح مختصر خليل", author: "عليش", digitalLocator: `PageV01P${String(index).padStart(3, "0")}` }
