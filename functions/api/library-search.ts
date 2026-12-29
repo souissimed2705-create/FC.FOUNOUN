@@ -174,12 +174,12 @@ async function findNeededClarification(ai: AiBinding, question: string): Promise
     const parsed = JSON.parse(raw) as QuestionTriage;
     if (parsed.action === "clarify" && typeof parsed.question === "string") {
       const prompt = parsed.question.trim();
-      if (prompt.length >= 8 && prompt.length <= 220) return prompt;
+      if (prompt.length >= 8 && prompt.length <= 220) return { action: "clarify", question: prompt };
     }
+    if (parsed.action === "proceed") return { action: "proceed" };
     return null;
   } catch {
-    // If triage is unavailable or malformed, continue to evidence retrieval.
-    // The answer stage still abstains when the references do not support a ruling.
+    // Fail closed: without a valid triage result, do not proceed to a ruling.
     return null;
   }
 }
