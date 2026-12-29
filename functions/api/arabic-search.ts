@@ -90,6 +90,12 @@ const MORPHOLOGY: Record<string, string> = {
   تنقض: "نقض",
   ينقضه: "نقض",
   نواقض: "نقض",
+  // Singular/plural spelling variants for the same fiqh term.
+  سنن: "سنة",
+  سنة: "سنن",
+  // Common equivalent chapter wording for fasting nullifiers.
+  مفسدات: "مفطرات",
+  مفطرات: "مفسدات",
   // Common spelling and attached-pronoun forms used in chapter headings.
   وجبات: "واجبات",
   واجباته: "واجبات",
