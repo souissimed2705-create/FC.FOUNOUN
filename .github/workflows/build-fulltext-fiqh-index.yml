@@ -69,13 +69,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin test/fiqh-library-evaluation
-          git rebase origin/test/fiqh-library-evaluation
           git add -A public/fiqh-library/
           if ! git diff --cached --quiet; then
             git commit -m "data: publish generated two-reference full-text search index"
-            git push origin HEAD:test/fiqh-library-evaluation
           fi
+          git fetch origin test/fiqh-library-evaluation
+          git rebase origin/test/fiqh-library-evaluation
+          git push origin HEAD:test/fiqh-library-evaluation
 
       - name: Upload generated search index
         uses: actions/upload-artifact@v4
