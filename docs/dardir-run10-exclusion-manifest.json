@@ -10,61 +10,86 @@
   },
   "excludePages": [
     {
-      "pages": [45],
+      "pages": [
+        45
+      ],
       "reason": "Transition/fragmentary OCR only; Dardir field contains two characters and is not usable as authored text.",
       "action": "exclude_from_searchable_corpus",
       "confidence": "medium"
     },
     {
-      "pages": [781],
+      "pages": [
+        781
+      ],
       "reason": "Dardir field is empty; corresponding page appears to be printing/deposit metadata.",
       "action": "exclude_from_searchable_corpus",
       "confidence": "high"
     },
     {
-      "range": [1570, 1573],
+      "range": [
+        1570,
+        1573
+      ],
       "reason": "Volume title/cover and divider material, as identified in the run-10 text audit.",
       "action": "exclude_from_searchable_corpus",
       "confidence": "high"
     },
     {
-      "range": [1574, 1580],
+      "range": [
+        1574,
+        1580
+      ],
       "reason": "Editorial introduction to transactions and divider page; not Dardir's commentary. Main body resumes at page 1581.",
       "action": "exclude_from_searchable_corpus",
       "confidence": "high"
     },
     {
-      "range": [2321, 2325],
+      "range": [
+        2321,
+        2325
+      ],
       "reason": "Deposit/printing data, title/cover, and volume divider pages; body resumes at page 2326.",
       "action": "exclude_from_searchable_corpus",
       "confidence": "high"
     },
     {
-      "pages": [3134],
+      "pages": [
+        3134
+      ],
       "reason": "Continuation of the later completer's material, not Dardir's authored commentary.",
       "action": "exclude_from_searchable_corpus",
       "confidence": "high"
     },
     {
-      "pages": [3135],
+      "pages": [
+        3135
+      ],
       "reason": "Blank page.",
       "action": "exclude_from_searchable_corpus",
       "confidence": "high"
     },
     {
-      "range": [3136, 3137],
+      "range": [
+        3136,
+        3137
+      ],
       "reason": "Editorial/introductory material about the book's verification and production, not Dardir's commentary.",
       "action": "exclude_from_searchable_corpus",
       "confidence": "high"
     },
     {
-      "range": [3138, 3296],
+      "range": [
+        3138,
+        3296
+      ],
       "reason": "Subject indexes, alphabetical indexes of persons and names, and appendices; not continuous authored commentary.",
       "action": "exclude_from_searchable_corpus",
       "confidence": "high"
     },
     {
-      "pages": [3297],
+      "pages": [
+        3297
+      ],
       "reason": "No Dardir text extracted; verify page type from source PDF before any final corpus decision.",
       "action": "hold_out_pending_visual_check",
       "confidence": "low"
@@ -83,19 +108,48 @@
   ],
   "holdForOCRReview": [
     {
-      "pages": [1029],
+      "pages": [
+        1029
+      ],
       "reason": "Only about 12 extracted characters; insufficient to establish content.",
       "action": "hold_out_pending_re-OCR_or_visual_check"
     },
     {
-      "pages": [2280],
+      "pages": [
+        2280
+      ],
       "reason": "Only a short heading fragment was extracted; inspect page image before deciding whether it is a valid section opening.",
       "action": "hold_out_pending_re-OCR_or_visual_check"
+    },
+    {
+      "pages": [
+        1051
+      ],
+      "reason": "The separated OCR text is coherent modern constitutional/legal commentary and appears continuous with the modern comparative material on adjacent unclassified pages 1049–1052. Keep out of the Dardir candidate pending visual inspection and bibliographic identification.",
+      "action": "hold_out_pending_visual_and_authorship_review"
     }
   ],
   "shortButPotentiallyValidPages": [
-    126, 242, 343, 604, 696, 970, 1048, 1088, 1284, 1414,
-    1582, 1763, 1998, 2058, 2059, 2226, 2610, 2648, 2746, 2891
+    126,
+    242,
+    343,
+    604,
+    696,
+    970,
+    1048,
+    1088,
+    1284,
+    1414,
+    1582,
+    1763,
+    1998,
+    2058,
+    2059,
+    2226,
+    2610,
+    2648,
+    2746,
+    2891
   ],
   "ingestionRule": "Do not delete or overwrite raw OCR. Apply exclusions and the page-3133 split only in a derived corpus layer. Keep short but potentially valid pages until visual review; never auto-delete based on character count alone.",
   "manifestPreparedAgainstHead": "54c853956bedb241443dc5d0c37f8acb97401009"
