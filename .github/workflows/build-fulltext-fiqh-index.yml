@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -43,6 +43,21 @@ jobs:
 
       - name: Build full-text search index
         run: npm run build
+
+      - name: Run search and API checks
+        run: |
+          npm test
+          npm run lint
+
+      - name: Commit generated full-text index to the isolated evaluation branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/fiqh-library/search-index.json public/fiqh-library/search-index-*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: publish generated two-reference full-text search index"
+            git push origin HEAD:test/fiqh-library-evaluation
+          fi
 
       - name: Upload generated search index
         uses: actions/upload-artifact@v4
