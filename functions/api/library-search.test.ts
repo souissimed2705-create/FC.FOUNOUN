@@ -6,7 +6,7 @@ const origin = "https://example.test";
 const dardirText = "ومن شروط الوضوء النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين مع الترتيب والموالاة.";
 const minahText = "ويشرح عليش أحكام الوضوء وشروط النية وغسل الوجه ومسح الرأس مع بيان التفصيل والقيود.";
 
-function context(question: string, options: { withAI?: boolean; withAssets?: boolean; aiResponse?: string } = {}) {
+function context(question: string, options: { withAI?: boolean; withAssets?: boolean; aiResponse?: string; aiResponseShape?: "choices" } = {}) {
   const passages = [
     {
       id: "dardir-1", text: dardirText, reviewStatus: "pending", scholarlyReviewStatus: "pending",
@@ -26,7 +26,9 @@ function context(question: string, options: { withAI?: boolean; withAssets?: boo
     }
   };
   const ai = options.withAI === false ? undefined : {
-    run: async () => ({ response: options.aiResponse || "تبيّن الشواهد أن الوضوء يشتمل على النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة ما ذكره المرجع من ترتيب وموالاة." })
+    run: async () => options.aiResponseShape === "choices"
+      ? { choices: [{ message: { content: options.aiResponse || "تبيّن الشواهد أن الوضوء يشتمل على النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة ما ذكره المرجع من ترتيب وموالاة." } }] }
+      : { response: options.aiResponse || "تبيّن الشواهد أن الوضوء يشتمل على النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة ما ذكره المرجع من ترتيب وموالاة." }
   };
   return {
     request: new Request(origin + "/api/library-search", {
@@ -100,4 +102,13 @@ test("foreign origins are rejected", async () => {
   });
   const response = await onRequestPost(ctx);
   assert.equal(response.status, 403);
+});
+
+
+test("POST accepts the chat-completion response shape used by current Workers AI models", async () => {
+  const ctx = context("ما شروط الوضوء والنية؟", { aiResponseShape: "choices" });
+  const response = await onRequestPost(ctx);
+  const data = await response.json() as any;
+  assert.equal(data.status, "answered");
+  assert.match(data.answer, /الوضوء/);
 });
