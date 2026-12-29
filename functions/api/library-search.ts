@@ -9,7 +9,8 @@ interface AssetBinding { fetch(request: Request): Promise<Response> }
 interface Env { AI?: AiBinding; ASSETS?: AssetBinding }
 interface Context { request: Request; env?: Env }
 
-type Passage = SearchablePassage & {\n  searchTokens?: string[];
+type Passage = SearchablePassage & {
+  searchTokens?: string[];
   source: SearchablePassage["source"] & {
     digitalLocator?: string;
     section?: string | null;
