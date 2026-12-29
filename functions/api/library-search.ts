@@ -332,7 +332,7 @@ export const onRequestPost = async ({ request, env, next }: Context) => {
     const result = await env.AI.run(MODEL, {
       messages: [
         { role: "system", content: systemPrompt() },
-        { role: "user", content: `سؤال المتعلم: ${body.question.trim()}\n\nالشواهد المسترجعة حصراً:\n${JSON.stringify(evidence)}\n\nأجب من الشواهد فقط. إذا لم تثبت الجواب فامتنع.` },
+        { role: "user", content: `سؤال المتعلم وتفاصيله: ${completeQuestion}\n\nالشواهد المسترجعة حصراً:\n${JSON.stringify(evidence)}\n\nأجب من الشواهد فقط. إذا لم تثبت الجواب فامتنع.` },
       ],
       max_completion_tokens: 700,
       temperature: 0.1,
