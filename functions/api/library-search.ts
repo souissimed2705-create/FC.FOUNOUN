@@ -114,6 +114,7 @@ function sourceRecord(match: Match, number: number) {
     author: source.author,
     digitalLocator: source.digitalLocator || null,
     section: source.section || null,
+    kind: match.passage.kind || null,
     volume: source.volume ?? null,
     edition: source.edition || null,
     score: match.score,
