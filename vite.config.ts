@@ -30,6 +30,9 @@ export default defineConfig(() => ({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
+        // Keep the two large fiqh corpora out of the install/update precache.
+        // The API loads these static files only when a learner submits a question.
+        globIgnores: ['fiqh-library/search-index-*.json'],
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,mp3,ogg,webm,json}'],
       },
       devOptions: { enabled: true, type: 'module' },
