@@ -253,6 +253,13 @@ function tokenForms(token: string): string[] {
     forms.push(stem);
     addMorphology(stem);
   }
+  if (stem.length > 4 && /^لل/.test(stem)) {
+    // The Arabic contraction "للـ" in phrases such as "للصوم" means
+    // "لـ + الـ"; remove both prefix letters to recover the indexed noun.
+    stem = stem.slice(2);
+    forms.push(stem);
+    addMorphology(stem);
+  }
   if (stem.length > 4 && /^[بكل]/.test(stem)) {
     stem = stem.slice(1);
     forms.push(stem);
