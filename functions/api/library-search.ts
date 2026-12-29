@@ -1,4 +1,4 @@
-import { arabicSearchTokens, retrieveArabicPassages, type SearchablePassage } from "./arabic-search";
+import { retrieveArabicPassages, type SearchablePassage } from "./arabic-search";
 import { validateFiqhAnswer } from "./answer-contract";
 import { DARDIR_WORK, MINAH_WORK } from "./source-priority";
 
@@ -6,8 +6,21 @@ interface AiBinding {
   run(model: string, input: { messages: Array<{ role: "system" | "user"; content: string }>; max_completion_tokens?: number; temperature?: number }): Promise<{ response?: string; output_text?: string; choices?: Array<{ message?: { content?: string } }> }>;
 }
 interface AssetBinding { fetch(request: Request): Promise<Response> }
-interface Env { AI?: AiBinding; ASSETS?: AssetBinding }
-interface Context { request: Request; env?: Env }
+interface RateLimitBinding {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+}
+interface Env {
+  AI?: AiBinding;
+  ASSETS?: AssetBinding;
+  ASK_RATE_LIMIT?: RateLimitBinding;
+  PUBLIC_ASK_ENABLED?: string;
+}
+interface Context {
+  request: Request;
+  env?: Env;
+  next?: (request?: Request) => Promise<Response>;
+}
 
 type Passage = SearchablePassage & {
   searchTokens?: string[];
@@ -21,7 +34,7 @@ type Passage = SearchablePassage & {
 type Match = { passage: Passage; score: number; matchedTerms: string[]; proximity?: number };
 
 const APPROVED_SOURCES = [DARDIR_WORK, MINAH_WORK];
-const MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const MODEL = "@cf/zai-org/glm-4.7-flash";
 const MINAH_NOTICE = "لم أجد في المقاطع المتاحة من الشرح الصغير شاهداً كافياً، لذلك بحثت في منح الجليل.";
 const OCR_NOTICE = "تنبيه: هذا جواب تجريبي مبني على نصوص رقمية، وبعض نص الدردير مستخرج آلياً ولم يُقابل بصرياً كله على الأصل؛ راجع موضع المرجع قبل الاعتماد العملي.";
 
@@ -53,10 +66,16 @@ type IndexManifest = {
   counts?: { dardir: number; minah: number; total: number };
 };
 
-async function loadManifest(request: Request, env?: Env): Promise<IndexManifest> {
+async function fetchStaticAsset(request: Request, env?: Env, next?: Context["next"]): Promise<Response> {
+  if (env?.ASSETS) return env.ASSETS.fetch(request);
+  if (next) return next(request);
+  throw new Error("STATIC_ASSET_BINDING_MISSING");
+}
+
+async function loadManifest(request: Request, env?: Env, next?: Context["next"]): Promise<IndexManifest> {
   const url = new URL("/fiqh-library/search-index.json", request.url);
   const assetRequest = new Request(url, { headers: { accept: "application/json" } });
-  const response = env?.ASSETS ? await env.ASSETS.fetch(assetRequest) : await fetch(assetRequest);
+  const response = await fetchStaticAsset(assetRequest, env, next);
   if (!response.ok) throw new Error(`INDEX_MANIFEST_${response.status}`);
   const manifest = await response.json() as IndexManifest;
   if (!manifest.counts || !manifest.counts.total) throw new Error("INDEX_MANIFEST_INVALID");
@@ -64,7 +83,7 @@ async function loadManifest(request: Request, env?: Env): Promise<IndexManifest>
   return manifest;
 }
 
-async function loadSourcePassages(request: Request, env: Env, manifest: IndexManifest, work: string): Promise<Passage[]> {
+async function loadSourcePassages(request: Request, env: Env, manifest: IndexManifest, work: string, next?: Context["next"]): Promise<Passage[]> {
   const filenames = manifest.chunksBySource?.[work] ||
     (Array.isArray(manifest.chunks) ? manifest.chunks : []);
   if (!filenames.length) return [];
@@ -73,7 +92,7 @@ async function loadSourcePassages(request: Request, env: Env, manifest: IndexMan
       throw new Error("INDEX_CHUNK_NAME_INVALID");
     }
     const url = new URL(`/fiqh-library/${filename}`, request.url);
-    const response = await env.ASSETS!.fetch(new Request(url, { headers: { accept: "application/json" } }));
+    const response = await fetchStaticAsset(new Request(url, { headers: { accept: "application/json" } }), env, next);
     if (!response.ok) throw new Error(`INDEX_CHUNK_${response.status}`);
     return response.json() as Promise<{ passages?: Passage[] }>;
   }));
@@ -130,10 +149,10 @@ export const onRequestOptions = ({ request }: Context) => {
   });
 };
 
-export const onRequestGet = async ({ request, env }: Context) => {
+export const onRequestGet = async ({ request, env, next }: Context) => {
   const origin = originFor(request);
   if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403);
-  if (!env?.AI || !env?.ASSETS) {
+  if (!env?.AI || (!env?.ASSETS && !next) || !env?.ASK_RATE_LIMIT || env.PUBLIC_ASK_ENABLED !== "true") {
     return json({
       searchAvailable: false,
       searchMode: "internal-maliki-library",
@@ -143,7 +162,7 @@ export const onRequestGet = async ({ request, env }: Context) => {
     }, 503, origin);
   }
   try {
-    const manifest = await loadManifest(request, env);
+    const manifest = await loadManifest(request, env, next);
     if (!manifest.chunksBySource?.[DARDIR_WORK]?.length || !manifest.chunksBySource?.[MINAH_WORK]?.length) {
       throw new Error("SOURCE_INDEX_MISSING");
     }
@@ -167,7 +186,7 @@ export const onRequestGet = async ({ request, env }: Context) => {
   }
 };
 
-export const onRequestPost = async ({ request, env }: Context) => {
+export const onRequestPost = async ({ request, env, next }: Context) => {
   const origin = originFor(request);
   if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403);
   if (!request.headers.get("content-type")?.includes("application/json")) {
@@ -183,7 +202,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
   if (typeof body.question !== "string" || !body.question.trim() || body.question.length > 1200) {
     return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin);
   }
-  if (!env?.AI || !env?.ASSETS) {
+  if (!env?.AI || (!env?.ASSETS && !next) || !env?.ASK_RATE_LIMIT || env.PUBLIC_ASK_ENABLED !== "true") {
     return json({
       status: "search_unavailable",
       answer: "محرك البحث أو مكتبة المرجعين غير متاحين في بيئة التشغيل حالياً.",
@@ -193,16 +212,26 @@ export const onRequestPost = async ({ request, env }: Context) => {
   }
 
   try {
-    const manifest = await loadManifest(request, env);
-    const counts = manifest.counts;
-    const dardirPassages = await loadSourcePassages(request, env, manifest, DARDIR_WORK);
-    const dardir = retrieveArabicPassages(body.question.trim(), dardirPassages, 2, 5, true) as Match[];
-    let minah: Match[] = [];
-    if (!dardir.length) {
-      const minahPassages = await loadSourcePassages(request, env, manifest, MINAH_WORK);
-      minah = retrieveArabicPassages(body.question.trim(), minahPassages, 2, 5, true) as Match[];
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(clientIp));
+    const fingerprint = Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
+    const rateKey = `ask:v1:${fingerprint}`;
+    const currentWindow = Math.floor(Date.now() / 3_600_000);
+    const stored = await env.ASK_RATE_LIMIT!.get(rateKey);
+    const parsed = stored ? JSON.parse(stored) as { window?: number; count?: number } : null;
+    const count = parsed?.window === currentWindow && Number.isFinite(parsed.count) ? Number(parsed?.count) : 0;
+    if (count >= 12) {
+      return json({ status: "rate_limited", answer: "وصلت إلى الحد المؤقت للأسئلة. حاول بعد مرور ساعة.", sources: [], searchMode: "internal-maliki-library" }, 429, origin);
     }
-    const selected = dardir.length ? dardir : minah;
+    await env.ASK_RATE_LIMIT!.put(rateKey, JSON.stringify({ window: currentWindow, count: count + 1 }), { expirationTtl: 7200 });
+
+    const manifest = await loadManifest(request, env, next);
+    const counts = manifest.counts;
+    const dardirPassages = await loadSourcePassages(request, env, manifest, DARDIR_WORK, next);
+    const dardir = retrieveArabicPassages(body.question.trim(), dardirPassages, 2, 5, true) as Match[];
+    const minahPassages = await loadSourcePassages(request, env, manifest, MINAH_WORK, next);
+    const minah = retrieveArabicPassages(body.question.trim(), minahPassages, 2, 3, true) as Match[];
+    const selected = [...dardir, ...minah];
     if (!selected.length) {
       return json({
         status: "insufficient_sources",
