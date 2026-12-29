@@ -23,14 +23,29 @@ for (const pair of bank.pairs) {
   for (const language of ["fusha","tunisian"] as const) {
     const question=pair[language];
     const bySource:any={};
+    const anchorTerms = pair.topicAnchor
+      .normalize("NFKC")
+      .replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06EDـ]/g, "")
+      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+      .replace(/[^\\p{L}\\p{N}\\s]/gu, " ").split(/\\s+/)
+      .filter(term => term.length > 2 && !["من","في","على","ما","هل","مع","عن","الى","الي","هذا","هذه"].includes(term));
     for (const [work,passages] of all) {
       const hits=retrieveArabicPassages(question,passages,2,5,true);
-      bySource[work]=hits.map(h=>({
-        id:h.passage.id, score:h.score, matchedTerms:h.matchedTerms, proximity:h.proximity,
-        locator:h.passage.source.digitalLocator??null, section:h.passage.source.section??null,
-        volume:h.passage.source.volume??null, reviewStatus:h.passage.reviewStatus,
-        scholarlyReviewStatus:h.passage.scholarlyReviewStatus, snippet:h.passage.text.slice(0,520)
-      }));
+      bySource[work]=hits.map(h=>{
+        const passageTerms = new Set(h.passage.text
+          .normalize("NFKC")
+          .replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06EDـ]/g, "")
+          .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+          .replace(/[^\\p{L}\\p{N}\\s]/gu, " ").split(/\\s+/));
+        const anchorMatches = anchorTerms.filter(term => passageTerms.has(term));
+        return {
+          id:h.passage.id, score:h.score, matchedTerms:h.matchedTerms, proximity:h.proximity,
+          anchorTerms, anchorMatches, anchorCoverage:anchorTerms.length ? Number((anchorMatches.length/anchorTerms.length).toFixed(2)) : null,
+          locator:h.passage.source.digitalLocator??null, section:h.passage.source.section??null,
+          volume:h.passage.source.volume??null, reviewStatus:h.passage.reviewStatus,
+          scholarlyReviewStatus:h.passage.scholarlyReviewStatus, snippet:h.passage.text.slice(0,520)
+        };
+      });
     }
     results.push({id:pair.id,chapter:pair.chapter,language,question,topicAnchor:pair.topicAnchor,bySource});
   }
