@@ -794,6 +794,36 @@ test("retrieves harvest-zakat passages from colloquial Tunisian wording", () => 
 
 
 
+const fastingNullifiers: SearchablePassage = {
+  id: "fasting-nullifiers-verified",
+  text: "ومن المفطرات تعمد الأكل والشرب والجماع وإخراج القيء",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير" },
+  topics: ["الصوم", "مفسدات الصوم"],
+  keywords: ["مفطرات", "أكل", "شرب", "جماع"]
+};
+
+test("retrieves fasting nullifiers when the learner asks about mufsidat", () => {
+  const result = retrieveArabicPassages("ما مفسدات الصوم؟", [fastingNullifiers]);
+  assert.equal(result[0]?.passage.id, "fasting-nullifiers-verified");
+});
+
+const wuduSunnahPlural: SearchablePassage = {
+  id: "wudu-sunnah-plural-verified",
+  text: "ومن سنة الوضوء المضمضة والاستنشاق ومسح الأذنين",
+  reviewStatus: "verified",
+  scholarlyReviewStatus: "approved",
+  source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير" },
+  topics: ["الطهارة", "الوضوء"],
+  keywords: ["سنة", "مضمضة", "استنشاق"]
+};
+
+test("matches plural sunnah wording with a singular source form", () => {
+  const result = retrieveArabicPassages("ما سنن الوضوء؟", [wuduSunnahPlural]);
+  assert.equal(result[0]?.passage.id, "wudu-sunnah-plural-verified");
+});
+
 test("maps Tunisian marriage and divorce wording to fiqh search terms", () => {
   const tokens = arabicSearchTokens("نعرس وطلقتني");
   assert.ok(tokens.includes("نكاح"));
