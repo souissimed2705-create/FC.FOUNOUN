@@ -160,8 +160,8 @@ test("POST completes the clarification round trip and searches with the user's a
   assert.equal(secondData.status, "answered");
   assert.ok(secondData.sources.length > 0);
   assert.equal(secondData.sources[0].work, "الشرح الصغير للدردير على أقرب المسالك");
-  assert.match(aiInputs[2], /ما شروط الوضوء؟/);
-  assert.match(aiInputs[2], /الماء موجود ويمكنني استعماله/);
+  assert.ok(aiInputs[2].includes(originalQuestion));
+  assert.ok(aiInputs[2].includes(clarificationAnswer));
   assert.equal(aiCall, 3);
 });
 
