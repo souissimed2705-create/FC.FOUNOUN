@@ -147,3 +147,29 @@ test("POST rate-limits by a hashed client fingerprint without storing the questi
   assert.match(values[0], /"count":12/);
   assert.equal(values.some(value => value.includes("ما شروط الوضوء")), false);
 });
+
+test("Pages Functions static assets are loaded through context.next when no ASSETS binding exists", async () => {
+  const ctx = context("ما شروط الوضوء والنية؟");
+  delete ctx.env.ASSETS;
+  const manifest = {
+    chunksBySource: {
+      "الشرح الصغير للدردير على أقرب المسالك": ["search-index-dardir.json"],
+      "منح الجليل شرح مختصر خليل": ["search-index-minah.json"]
+    },
+    counts: { dardir: 1, minah: 1, total: 2 }
+  };
+  ctx.next = async (request: Request) => {
+    const path = new URL(request.url).pathname;
+    const body = path.endsWith("search-index.json") ? manifest : {
+      passages: [{
+        id: "dardir-pages", text: dardirText, reviewStatus: "pending", scholarlyReviewStatus: "pending",
+        source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير", digitalLocator: "PDF page 120" }
+      }]
+    };
+    return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+  };
+  const response = await onRequestPost(ctx);
+  const data = await response.json() as any;
+  assert.equal(data.status, "answered");
+  assert.equal(data.sources[0].work, "الشرح الصغير للدردير على أقرب المسالك");
+});
