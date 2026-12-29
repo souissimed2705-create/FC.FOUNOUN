@@ -53,6 +53,23 @@ jobs:
       - name: Build full-text search index
         run: npm run build
 
+      - name: Verify both reference corpora and all Minah shards are present
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = JSON.parse(fs.readFileSync('public/fiqh-library/search-index.json', 'utf8'));
+          const dardir = 'الشرح الصغير للدردير على أقرب المسالك';
+          const minah = 'منح الجليل شرح مختصر خليل';
+          if (!manifest.chunksBySource?.[dardir]?.length) throw new Error('Dardir index missing');
+          if (manifest.chunksBySource?.[minah]?.length !== 19) throw new Error('Expected 19 Minah source shards');
+          if (manifest.excludedWorks?.includes('مختصر خليل') !== true) throw new Error('Independent Khalil source must remain excluded');
+          for (const file of [...manifest.chunksBySource[dardir], ...manifest.chunksBySource[minah]]) {
+            const stat = fs.statSync(`public/fiqh-library/${file}`);
+            if (stat.size <= 0) throw new Error(`Empty source shard: ${file}`);
+          }
+          console.log(JSON.stringify({ counts: manifest.counts, minahShards: manifest.chunksBySource[minah].length }));
+          NODE
+
       - name: Verify search index is excluded from PWA precache
         run: |
           if grep -R -E 'search-index-(dardir|minah)\\.json' dist/sw.js dist/workbox-*.js 2>/dev/null; then
