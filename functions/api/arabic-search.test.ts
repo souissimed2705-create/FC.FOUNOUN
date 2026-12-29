@@ -864,3 +864,22 @@ test("retrieves daytime Ramadan establishment from Tunisian wording", () => {
   const result = retrieveArabicPassages("ثبت رمضان نهارا يلزمني نصوم؟", [fastingDaytimeEstablishment]);
   assert.equal(result[0]?.passage.id, "test-fasting-daytime-establishment");
 });
+
+test("uses precomputed normalized corpus tokens without losing Arabic definite-article matches", () => {
+  const indexed: SearchablePassage = {
+    id: "preindexed-wudu",
+    text: "ومن شروط الوضوء النية وغسل الوجه واليدين",
+    searchTokens: ["ومن", "شروط", "الوضوء", "النية", "وغسل", "الوجه", "واليدين"],
+    reviewStatus: "pending",
+    scholarlyReviewStatus: "pending",
+    source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير" }
+  };
+  const unrelated: SearchablePassage = {
+    ...indexed,
+    id: "preindexed-sale",
+    text: "أحكام البيع والشراء وشروط العقد",
+    searchTokens: ["أحكام", "البيع", "والشراء", "شروط", "العقد"]
+  };
+  const results = retrieveArabicPassages("ما شروط الوضوء والنية؟", [indexed, unrelated], 2, 5, true);
+  assert.deepEqual(results.map(result => result.passage.id), ["preindexed-wudu"]);
+});
