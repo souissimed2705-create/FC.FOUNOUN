@@ -150,10 +150,10 @@ test("POST rate-limits by a hashed client fingerprint without storing the questi
   const blocked = await onRequestPost(ctx);
   assert.equal(blocked.status, 429);
   assert.equal((await blocked.json() as any).status, "rate_limited");
-  const values = Array.from(ctx.rateValues.values());
+  const values = [...ctx.rateValues.values()] as string[];
   assert.equal(values.length, 1);
   assert.match(values[0], /"count":12/);
-  assert.equal(values.some(value => value.includes("ما شروط الوضوء")), false);
+  assert.equal(values.some((value: string) => value.includes("ما شروط الوضوء")), false);
 });
 
 test("Pages Functions static assets are loaded through context.next when no ASSETS binding exists", async () => {
