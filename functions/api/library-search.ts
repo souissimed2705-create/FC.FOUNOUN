@@ -1,4 +1,27 @@
-interface Context { request: Request }
+import { retrieveArabicPassages, type SearchablePassage } from "./arabic-search";
+import { validateFiqhAnswer } from "./answer-contract";
+import { DARDIR_WORK, MINAH_WORK } from "./source-priority";
+
+interface AiBinding {
+  run(model: string, input: { messages: Array<{ role: "system" | "user"; content: string }>; max_tokens?: number; temperature?: number }): Promise<{ response?: string }>;
+}
+interface AssetBinding { fetch(request: Request): Promise<Response> }
+interface Env { AI?: AiBinding; ASSETS?: AssetBinding }
+interface Context { request: Request; env?: Env }
+
+type Passage = SearchablePassage & {
+  source: SearchablePassage["source"] & {
+    digitalLocator?: string;
+    section?: string | null;
+    volume?: number | null;
+    edition?: string;
+  };
+};
+type Match = { passage: Passage; score: number; matchedTerms: string[]; proximity?: number };
+
+const APPROVED_SOURCES = [DARDIR_WORK, MINAH_WORK];
+const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MINAH_NOTICE = "لم أجد في المقاطع المتاحة من الشرح الصغير شاهداً كافياً، لذلك بحثت في منح الجليل.";
 
 function json(data: unknown, status = 200, origin: string | null = null) {
   const headers = new Headers({
@@ -22,8 +45,66 @@ function originFor(request: Request) {
     : null;
 }
 
-const NOT_READY =
-  "مكتبة اسأل في دينك قيد التجهيز والمراجعة. المرجعان المعتمدان هما الشرح الصغير للدردير على أقرب المسالك ومنح الجليل شرح مختصر خليل. لم تكتمل بعد عملية استخراج النصوص وفصلها والتحقق منها وفهرستها؛ لذلك لا يصدر التطبيق أحكاماً فقهية حالياً.";
+async function loadPassages(request: Request, env?: Env): Promise<{ passages: Passage[]; counts: { dardir: number; minah: number; total: number } }> {
+  const getAsset = async (path: string) => {
+    const url = new URL(path, request.url);
+    const assetRequest = new Request(url, { headers: { accept: "application/json" } });
+    const response = env?.ASSETS
+      ? await env.ASSETS.fetch(assetRequest)
+      : await fetch(assetRequest);
+    if (!response.ok) throw new Error(`INDEX_ASSET_${response.status}`);
+    return response.json() as Promise<{ passages?: Passage[]; chunks?: string[]; counts?: { dardir: number; minah: number; total: number } }>;
+  };
+
+  const manifest = await getAsset("/fiqh-library/search-index.json");
+  if (!Array.isArray(manifest.chunks) || manifest.chunks.length === 0) throw new Error("INDEX_MANIFEST_INVALID");
+  const parts = await Promise.all(manifest.chunks.map(getAsset));
+  const passages = parts.flatMap(part => Array.isArray(part.passages) ? part.passages : []);
+  const allowed = passages.filter(p =>
+    p && typeof p.text === "string" && p.text.trim() &&
+    p.source && APPROVED_SOURCES.includes(p.source.work) &&
+    p.source.work !== "مختصر خليل"
+  );
+  if (!allowed.length) throw new Error("INDEX_EMPTY");
+  return {
+    passages: allowed,
+    counts: manifest.counts || {
+      dardir: allowed.filter(p => p.source.work === DARDIR_WORK).length,
+      minah: allowed.filter(p => p.source.work === MINAH_WORK).length,
+      total: allowed.length,
+    },
+  };
+}
+
+function sourceRecord(match: Match, number: number) {
+  const source = match.passage.source;
+  return {
+    number,
+    title: source.work,
+    work: source.work,
+    author: source.author,
+    digitalLocator: source.digitalLocator || null,
+    section: source.section || null,
+    volume: source.volume ?? null,
+    edition: source.edition || null,
+    score: match.score,
+    snippet: match.passage.text.slice(0, 360),
+    passageId: match.passage.id,
+  };
+}
+
+function systemPrompt() {
+  return [
+    "أنت مساعد بحث فقهي مالكي يعمل داخل مكتبة مغلقة.",
+    "مصادرك الوحيدة هي الشواهد المرفقة من الشرح الصغير للدردير على أقرب المسالك ومنح الجليل لعليش.",
+    "لا تستخدم أي معرفة خارج الشواهد، ولا تستدعِ مختصر خليل مستقلاً، ولا حاشية الصاوي، ولا أي مصدر ثالث.",
+    "أجب بلغة السائل: عربية سهلة أو تونسية مفهومة. ابدأ بالحكم فقط إذا كان الشاهد يثبته بوضوح.",
+    "لا تخلط بين نص الشارح وبين نقل يحكيه. لا تستنتج شرطاً أو استثناءً غير موجود في الشواهد.",
+    "إذا لم تكف الشواهد لإثبات الحكم أو كانت ملتبسة، قل صراحة إن النصوص المسترجعة لا تكفي ولا تخمّن.",
+    "لا تذكر صفحة أو جزءاً من عندك؛ ستضاف بيانات المواضع آلياً بعد جوابك.",
+    "اكتب فقرة موجزة مترابطة، ولا تنسخ الشاهد حرفياً."
+  ].join("\n");
+}
 
 export const onRequestOptions = ({ request }: Context) => {
   const origin = originFor(request);
@@ -39,22 +120,40 @@ export const onRequestOptions = ({ request }: Context) => {
   });
 };
 
-export const onRequestGet = async ({ request }: Context) => {
+export const onRequestGet = async ({ request, env }: Context) => {
   const origin = originFor(request);
   if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403);
-  return json({
-    searchAvailable: false,
-    searchMode: "internal-maliki-library",
-    answerEngineAvailable: false,
-    approvedSources: [
-      "الشرح الصغير للدردير على أقرب المسالك",
-      "منح الجليل شرح مختصر خليل",
-    ],
-    message: NOT_READY,
-  }, 503, origin);
+  if (!env?.AI || !env?.ASSETS) {
+    return json({
+      searchAvailable: false,
+      searchMode: "internal-maliki-library",
+      answerEngineAvailable: false,
+      approvedSources: APPROVED_SOURCES,
+      message: "لم تُربط بعد مكتبة البحث ومحرك الإجابة في بيئة التشغيل.",
+    }, 503, origin);
+  }
+  try {
+    const { counts } = await loadPassages(request, env);
+    return json({
+      searchAvailable: true,
+      searchMode: "internal-maliki-library",
+      answerEngineAvailable: true,
+      approvedSources: APPROVED_SOURCES,
+      counts,
+      message: "مكتبة المرجعين متاحة للبحث.",
+    }, 200, origin);
+  } catch {
+    return json({
+      searchAvailable: false,
+      searchMode: "internal-maliki-library",
+      answerEngineAvailable: false,
+      approvedSources: APPROVED_SOURCES,
+      message: "تعذر تحميل فهرس المرجعين. لا تصدر الخدمة أحكاماً دون الفهرس.",
+    }, 503, origin);
+  }
 };
 
-export const onRequestPost = async ({ request }: Context) => {
+export const onRequestPost = async ({ request, env }: Context) => {
   const origin = originFor(request);
   if (!origin) return json({ error: "ORIGIN_NOT_ALLOWED" }, 403);
   if (!request.headers.get("content-type")?.includes("application/json")) {
@@ -67,15 +166,75 @@ export const onRequestPost = async ({ request }: Context) => {
   } catch {
     return json({ error: "INVALID_JSON" }, 400, origin);
   }
-
   if (typeof body.question !== "string" || !body.question.trim() || body.question.length > 1200) {
     return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin);
   }
+  if (!env?.AI || !env?.ASSETS) {
+    return json({
+      status: "search_unavailable",
+      answer: "محرك البحث أو مكتبة المرجعين غير متاحين في بيئة التشغيل حالياً.",
+      sources: [],
+      searchMode: "internal-maliki-library",
+    }, 503, origin);
+  }
 
-  return json({
-    status: "insufficient_sources",
-    answer: NOT_READY,
-    sources: [],
-    searchMode: "internal-maliki-library",
-  }, 200, origin);
+  try {
+    const { passages, counts } = await loadPassages(request, env);
+    const dardir = retrieveArabicPassages(body.question.trim(), passages.filter(p => p.source.work === DARDIR_WORK), 2, 5, true) as Match[];
+    const minah = retrieveArabicPassages(body.question.trim(), passages.filter(p => p.source.work === MINAH_WORK), 2, 5, true) as Match[];
+    const selected = dardir.length ? dardir : minah;
+    if (!selected.length) {
+      return json({
+        status: "insufficient_sources",
+        answer: "لم أعثر في المقاطع المفهرسة من المرجعين على شواهد قريبة تكفي للإجابة عن هذا السؤال؛ لذلك لن أعطيك حكماً بالتخمين.",
+        sources: [],
+        counts,
+        searchMode: "internal-maliki-library",
+      }, 200, origin);
+    }
+
+    const evidence = selected.map((match, index) => ({
+      id: match.passage.id,
+      source: match.passage.source.work,
+      author: match.passage.source.author,
+      locator: match.passage.source.digitalLocator || "موضع رقمي غير محدد",
+      section: match.passage.source.section || null,
+      text: match.passage.text,
+      relevance: match.score,
+      matchedTerms: match.matchedTerms,
+    }));
+    const result = await env.AI.run(MODEL, {
+      messages: [
+        { role: "system", content: systemPrompt() },
+        { role: "user", content: `سؤال المتعلم: ${body.question.trim()}\n\nالشواهد المسترجعة حصراً:\n${JSON.stringify(evidence)}\n\nأجب من الشواهد فقط. إذا لم تثبت الجواب فامتنع.` },
+      ],
+      max_tokens: 700,
+      temperature: 0.1,
+    });
+    const answer = typeof result?.response === "string" ? result.response.trim() : "";
+    if (!validateFiqhAnswer(answer, selected)) {
+      return json({
+        status: "answer_failed",
+        answer: "لم يتمكن محرك الإجابة من صياغة جواب يمكن ربطه بأمان بالشواهد المسترجعة. أعد صياغة السؤال أو راجع المرجع.",
+        sources: selected.map(sourceRecord),
+        counts,
+        searchMode: "internal-maliki-library",
+      }, 200, origin);
+    }
+    return json({
+      status: "answered",
+      answer,
+      sources: selected.map(sourceRecord),
+      counts,
+      note: dardir.length ? undefined : MINAH_NOTICE,
+      searchMode: "internal-maliki-library",
+    }, 200, origin);
+  } catch {
+    return json({
+      status: "technical_failure",
+      answer: "حدث خلل أثناء تحميل المرجعين أو البحث فيهما. لم يصدر النظام حكماً فقهياً.",
+      sources: [],
+      searchMode: "internal-maliki-library",
+    }, 503, origin);
+  }
 };
