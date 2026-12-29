@@ -134,6 +134,13 @@
       ],
       "reason": "The separated OCR text begins with a zakat heading but then contains coherent modern discussion of the political system of the Islamic state, taxation, and the scope of fiqh books. This is not safely attributable to al-Dardir; hold the entire page out pending visual and bibliographic identification.",
       "action": "hold_out_pending_visual_and_authorship_review"
+    },
+    {
+      "pages": [
+        1065
+      ],
+      "reason": "Separated OCR text is coherent modern explanatory material on international treaties, political/economic/cultural systems, and contemporary conditions (including an explicit reference to circumstances 'now'). Adjacent pages 1066–1067 are unclassified and continue related treaty analysis. Do not attribute this page to al-Dardir without visual and bibliographic identification.",
+      "action": "hold_out_pending_visual_and_authorship_review"
     }
   ],
   "shortButPotentiallyValidPages": [
