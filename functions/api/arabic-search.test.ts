@@ -92,6 +92,17 @@ test("does not match query terms scattered far apart in a long passage", () => {
   assert.deepEqual(retrieveArabicPassages("الغسل والنية", [distant], 2), []);
 });
 
+test("rejects short two-term matches that are merely nearby but not phrase-relevant", () => {
+  const weak: SearchablePassage = {
+    ...verified,
+    id: "weak-two-term-match",
+    text: "سنن الصلاة تفصيل تفصيل تفصيل تفصيل تفصيل تفصيل تفصيل تفصيل تفصيل تفصيل الوضوء",
+    topics: [],
+    keywords: []
+  };
+  assert.deepEqual(retrieveArabicPassages("سنن الوضوء", [weak], 2), []);
+});
+
 test("prefers query terms that occur close together in a passage", () => {
   const result = retrieveArabicPassages("فرائض الغسل والنية", [verified], 2);
   assert.equal(result.length, 1);
