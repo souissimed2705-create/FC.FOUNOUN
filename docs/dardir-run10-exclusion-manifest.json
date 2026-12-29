@@ -98,5 +98,5 @@
     1582, 1763, 1998, 2058, 2059, 2226, 2610, 2648, 2746, 2891
   ],
   "ingestionRule": "Do not delete or overwrite raw OCR. Apply exclusions and the page-3133 split only in a derived corpus layer. Keep short but potentially valid pages until visual review; never auto-delete based on character count alone.",
-  "currentBranchHead": "54c853956bedb241443dc5d0c37f8acb97401009"
+  "manifestPreparedAgainstHead": "54c853956bedb241443dc5d0c37f8acb97401009"
 }
