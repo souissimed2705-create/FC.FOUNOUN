@@ -133,7 +133,8 @@ function makeDardirChunks() {
 }
 
 const dardirPassages = makeDardirChunks();
-const minahPassages = minahSources.flatMap(makeMinahChunks);
+const minahPassagesByPart = minahSources.map(makeMinahChunks);
+const minahPassages = minahPassagesByPart.flat();
 const passages = [...dardirPassages, ...minahPassages];
 
 if (passages.some(p => p.source.work === "مختصر خليل")) {
@@ -162,11 +163,14 @@ const payload = {
 
 fs.mkdirSync(outputDir, { recursive: true });
 const dardirFile = "search-index-dardir.json";
-const minahFile = "search-index-minah.json";
 fs.writeFileSync(path.join(outputDir, dardirFile), JSON.stringify({ passages: dardirPassages }));
-fs.writeFileSync(path.join(outputDir, minahFile), JSON.stringify({ passages: minahPassages }));
-// Remove obsolete mixed-source shards so deployments do not ship duplicate 36 MB indexes.
-for (const obsolete of ["search-index-01.json", "search-index-02.json"]) {
+const minahFiles = minahPassagesByPart.map((items, index) => {
+  const filename = `search-index-minah-${String(index + 1).padStart(2, "0")}.json`;
+  fs.writeFileSync(path.join(outputDir, filename), JSON.stringify({ passages: items }));
+  return filename;
+});
+// Remove obsolete mixed-source and unsharded files so deployments do not ship duplicate indexes.
+for (const obsolete of ["search-index-01.json", "search-index-02.json", "search-index-minah.json"]) {
   fs.rmSync(path.join(outputDir, obsolete), { force: true });
 }
 fs.writeFileSync(path.join(outputDir, "search-index.json"), JSON.stringify({
@@ -180,7 +184,7 @@ fs.writeFileSync(path.join(outputDir, "search-index.json"), JSON.stringify({
   counts: payload.counts,
   chunksBySource: {
     [DARDIR]: [dardirFile],
-    [MINAH]: [minahFile],
+    [MINAH]: minahFiles,
   },
 }));
 console.log(`Generated ${passages.length} pending search passages (${payload.counts.dardir} Dardir, ${payload.counts.minah} Minah); Khalil excluded. Sources are stored in separate lazy-loaded files.`);
