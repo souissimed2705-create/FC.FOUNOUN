@@ -278,7 +278,24 @@ function tokenGroups(value: string): Array<{ original: string; forms: string[] }
     ? rawTokens.filter(token => token !== "واجب").map(token => ["يولي", "تولي", "نولي"].includes(token) ? "موجبات" : token)
     : rawTokens;
   const tokens = contextualTokens.filter(x => x.length > 1 && !STOP_WORDS.has(x));
-  return [...new Set(tokens)].map(original => ({ original, forms: tokenForms(original) }));
+  const groups = [...new Set(tokens)].map(original => ({ original, forms: tokenForms(original) }));
+  // In a fasting context, learners' "مفسدات الصوم" maps to the actual
+  // chapter vocabulary: eating, drinking, intercourse, and things reaching
+  // the throat/stomach. Keep these aliases inside the same query group and
+  // retain the nearby "صوم/صيام" requirement to avoid broad unrelated hits.
+  const asksAboutFastingNullifiers =
+    rawTokens.some(token => ["مفسدات", "مفطرات", "مبطلات"].includes(token)) &&
+    rawTokens.some(token => ["صوم", "الصوم", "صيام", "الصيام"].includes(token));
+  if (asksAboutFastingNullifiers) {
+    const nullifierGroup = groups.find(group => ["مفسدات", "مفطرات", "مبطلات"].includes(group.original));
+    if (nullifierGroup) {
+      nullifierGroup.forms = [...new Set([
+        ...nullifierGroup.forms,
+        "افطار", "اكل", "شرب", "جماع", "مفطر", "مفسد", "معدة", "بخور"
+      ])];
+    }
+  }
+  return groups;
 }
 
 export function arabicSearchTokens(value: string): string[] {
