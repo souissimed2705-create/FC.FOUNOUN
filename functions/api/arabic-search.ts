@@ -173,7 +173,6 @@ const MORPHOLOGY: Record<string, string> = {
   نقرن: "قران",
   قرنت: "قران",
   نذبح: "هدي",
-  ذبحت: "هدي",
   نفدي: "فدية",
   فديت: "فدية",
   // Additional Tunisian family-law wording.
