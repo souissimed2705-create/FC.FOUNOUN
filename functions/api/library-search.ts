@@ -3,7 +3,7 @@ import { validateFiqhAnswer } from "./answer-contract";
 import { DARDIR_WORK, MINAH_WORK } from "./source-priority";
 
 interface AiBinding {
-  run(model: string, input: { messages: Array<{ role: "system" | "user"; content: string }>; max_tokens?: number; temperature?: number }): Promise<{ response?: string; output_text?: string; choices?: Array<{ message?: { content?: string } }> }>;
+  run(model: string, input: { messages: Array<{ role: "system" | "user"; content: string }>; max_completion_tokens?: number; temperature?: number }): Promise<{ response?: string; output_text?: string; choices?: Array<{ message?: { content?: string } }> }>;
 }
 interface AssetBinding { fetch(request: Request): Promise<Response> }
 interface Env { AI?: AiBinding; ASSETS?: AssetBinding }
