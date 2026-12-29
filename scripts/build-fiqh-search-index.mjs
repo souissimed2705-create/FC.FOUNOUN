@@ -145,10 +145,10 @@ if (!passages.some(p => p.source.work === MINAH)) {
 const readyForSearchIndex = dardirPassages.length > 0;
 const payload = {
   schemaVersion: 2,
-  status: readyForSearchIndex ? "search-only-pending-review" : "incomplete-minah-only",
+  status: readyForSearchIndex ? "search-only-experimental" : "incomplete-minah-only",
   reviewStatus: "pending",
   scholarlyReviewStatus: "pending",
-  notice: "فهرس بحث داخلي فقط؛ لا يصدر أحكاماً حتى اكتمال نص الشرح الصغير ومراجعته ومراجعة المقاطع من المرجعين.",
+  notice: "فهرس بحث تجريبي من نصوص رقمية؛ مقاطع الدردير مستخرجة آلياً ولم تُقابل جميعها بصرياً على الأصل، ومقاطع منح الجليل لم تعتمد علمياً مقطعاً مقطعاً. يلزم إظهار مواضع الشواهد والتنبيه إلى احتمال أخطاء الاستخراج.",
   sourceWorks: [DARDIR, MINAH],
   excludedWorks: ["مختصر خليل"],
   generatedAt: new Date().toISOString(),
