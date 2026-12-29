@@ -1,0 +1,55 @@
+name: Build full-text Maliki library index (isolated evaluation)
+
+on:
+  push:
+    branches:
+      - "test/fiqh-library-evaluation"
+    paths:
+      - ".github/workflows/build-fulltext-fiqh-index.yml"
+      - "scripts/build-fiqh-search-index.mjs"
+      - "public/fiqh-library/minah-al-jalil/**"
+      - "data/fiqh-library/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build-fulltext-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out evaluation branch
+        uses: actions/checkout@v4
+
+      - name: Download the Dardir/Sawi-separated OCR corpus
+        uses: actions/download-artifact@v4
+        with:
+          name: dardir-sawi-separated-corpora
+          repository: souissimed2705-create/FC.FOUNOUN
+          run-id: 52276874848
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/dardir-corpus
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Place the extracted Dardir text for indexing
+        run: |
+          test -s /tmp/dardir-corpus/dardir-main-text.jsonl
+          mkdir -p data/fiqh-library/sources
+          cp /tmp/dardir-corpus/dardir-main-text.jsonl data/fiqh-library/sources/dardir-main-text.jsonl
+          node -e "const fs=require('fs'); const rows=fs.readFileSync('data/fiqh-library/sources/dardir-main-text.jsonl','utf8').trim().split(/\\r?\\n/).map(JSON.parse); const pages=new Set(rows.map(x=>x.pdfPage)); console.log(JSON.stringify({dardirRows:rows.length,uniquePages:pages.size,minPage:Math.min(...pages),maxPage:Math.max(...pages)}));"
+
+      - name: Build full-text search index
+        run: npm run build
+
+      - name: Upload generated search index
+        uses: actions/upload-artifact@v4
+        with:
+          name: fulltext-malik-library-search-index
+          path: |
+            public/fiqh-library/search-index.json
+            public/fiqh-library/search-index-*.json
+          if-no-files-found: error
+          retention-days: 14
