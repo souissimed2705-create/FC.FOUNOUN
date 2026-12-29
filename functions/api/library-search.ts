@@ -149,7 +149,7 @@ function modelText(result: Awaited<ReturnType<AiBinding["run"]>>): string {
   ).trim();
 }
 
-async function findNeededClarification(ai: AiBinding, question: string): Promise<string | null> {
+async function findNeededClarification(ai: AiBinding, question: string): Promise<QuestionTriage | null> {
   try {
     const result = await ai.run(MODEL, {
       messages: [
@@ -292,12 +292,20 @@ export const onRequestPost = async ({ request, env, next }: Context) => {
     await env.ASK_RATE_LIMIT!.put(rateKey, JSON.stringify({ window: currentWindow, count: count + 1 }), { expirationTtl: 7200 });
 
     if (clarifications.length < 2) {
-      const clarificationQuestion = await findNeededClarification(env.AI!, completeQuestion);
-      if (clarificationQuestion) {
+      const triage = await findNeededClarification(env.AI!, completeQuestion);
+      if (!triage) {
+        return json({
+          status: "answer_failed",
+          answer: "تعذر التحقق من اكتمال وصف المسألة قبل البحث؛ لذلك أوقفنا إصدار الحكم احتياطاً. أعد المحاولة بعد قليل.",
+          sources: [],
+          searchMode: "internal-maliki-library",
+        }, 200, origin);
+      }
+      if (triage.action === "clarify" && triage.question) {
         return json({
           status: "clarification_needed",
           answer: "أحتاج إلى توضيح صغير حتى لا أعطيك حكماً على حالة غير حالتك.",
-          clarificationQuestion,
+          clarificationQuestion: triage.question,
           sources: [],
           searchMode: "internal-maliki-library",
         }, 200, origin);
