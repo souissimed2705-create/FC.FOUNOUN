@@ -33,13 +33,19 @@ function context(question: string, options: { withAI?: boolean; withAssets?: boo
       ? { choices: [{ message: { content: options.aiResponse || "تبيّن الشواهد أن الوضوء يشتمل على النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة ما ذكره المرجع من ترتيب وموالاة." } }] }
       : { response: options.aiResponse || "تبيّن الشواهد أن الوضوء يشتمل على النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة ما ذكره المرجع من ترتيب وموالاة." }
   };
+  const rateValues = new Map<string, string>();
+  const rateLimit = {
+    get: async (key: string) => rateValues.get(key) || null,
+    put: async (key: string, value: string) => { rateValues.set(key, value); }
+  };
   return {
+    rateValues,
     request: new Request(origin + "/api/library-search", {
       method: "POST",
       headers: { "content-type": "application/json", Origin: origin },
       body: JSON.stringify({ question })
     }),
-    env: { AI: ai, ASSETS: assets }
+    env: { AI: ai, ASSETS: assets, ASK_RATE_LIMIT: rateLimit, PUBLIC_ASK_ENABLED: "true" }
   } as any;
 }
 
@@ -92,11 +98,19 @@ test("POST refuses to answer if no passage matches the question", async () => {
   assert.match(data.answer, /لن أعطيك حكماً بالتخمين/);
 });
 
-test("POST fails closed when AI or assets are missing", async () => {
+test("POST fails closed when AI, assets, rate limiting, or enable flag are missing", async () => {
   const ctx = context("ما شروط الوضوء والنية؟", { withAI: false });
   const response = await onRequestPost(ctx);
   assert.equal(response.status, 503);
   assert.equal((await response.json() as any).status, "search_unavailable");
+  const noKv = context("ما شروط الوضوء والنية؟");
+  delete noKv.env.ASK_RATE_LIMIT;
+  const noKvResponse = await onRequestPost(noKv);
+  assert.equal(noKvResponse.status, 503);
+  const disabled = context("ما شروط الوضوء والنية؟");
+  disabled.env.PUBLIC_ASK_ENABLED = "false";
+  const disabledResponse = await onRequestPost(disabled);
+  assert.equal(disabledResponse.status, 503);
 });
 
 test("foreign origins are rejected", async () => {
@@ -117,4 +131,19 @@ test("POST accepts the chat-completion response shape used by current Workers AI
   const data = await response.json() as any;
   assert.equal(data.status, "answered");
   assert.match(data.answer, /الوضوء/);
+});
+
+test("POST rate-limits by a hashed client fingerprint without storing the question", async () => {
+  const ctx = context("ما شروط الوضوء والنية؟");
+  for (let i = 0; i < 12; i += 1) {
+    const response = await onRequestPost(ctx);
+    assert.equal(response.status, 200);
+  }
+  const blocked = await onRequestPost(ctx);
+  assert.equal(blocked.status, 429);
+  assert.equal((await blocked.json() as any).status, "rate_limited");
+  const values = Array.from(ctx.rateValues.values());
+  assert.equal(values.length, 1);
+  assert.match(values[0], /"count":12/);
+  assert.equal(values.some(value => value.includes("ما شروط الوضوء")), false);
 });
