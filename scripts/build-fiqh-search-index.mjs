@@ -162,13 +162,10 @@ const payload = {
 };
 
 fs.mkdirSync(outputDir, { recursive: true });
-const midpoint = Math.ceil(passages.length / 2);
-const chunks = [passages.slice(0, midpoint), passages.slice(midpoint)];
-const chunkFiles = chunks.map((items, index) => {
-  const filename = `search-index-${String(index + 1).padStart(2, "0")}.json`;
-  fs.writeFileSync(path.join(outputDir, filename), JSON.stringify({ passages: items }));
-  return filename;
-});
+const dardirFile = "search-index-dardir.json";
+const minahFile = "search-index-minah.json";
+fs.writeFileSync(path.join(outputDir, dardirFile), JSON.stringify({ passages: dardirPassages }));
+fs.writeFileSync(path.join(outputDir, minahFile), JSON.stringify({ passages: minahPassages }));
 fs.writeFileSync(path.join(outputDir, "search-index.json"), JSON.stringify({
   schemaVersion: payload.schemaVersion,
   status: payload.status,
@@ -179,6 +176,9 @@ fs.writeFileSync(path.join(outputDir, "search-index.json"), JSON.stringify({
   excludedWorks: payload.excludedWorks,
   generatedAt: payload.generatedAt,
   counts: payload.counts,
-  chunks: chunkFiles,
+  chunksBySource: {
+    [DARDIR]: [dardirFile],
+    [MINAH]: [minahFile],
+  },
 }));
-console.log(`Generated ${passages.length} pending search passages (${payload.counts.dardir} Dardir, ${payload.counts.minah} Minah); Khalil excluded.`);
+console.log(`Generated ${passages.length} pending search passages (${payload.counts.dardir} Dardir, ${payload.counts.minah} Minah); Khalil excluded. Sources are stored in separate lazy-loaded files.`);
