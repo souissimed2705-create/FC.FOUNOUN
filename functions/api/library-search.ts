@@ -84,26 +84,41 @@ async function loadManifest(request: Request, env?: Env, next?: Context["next"])
   return manifest;
 }
 
-async function loadSourcePassages(request: Request, env: Env, manifest: IndexManifest, work: string, next?: Context["next"]): Promise<Passage[]> {
+async function searchSourceMatches(
+  request: Request,
+  env: Env,
+  manifest: IndexManifest,
+  work: string,
+  question: string,
+  limit: number,
+  next?: Context["next"]
+): Promise<Match[]> {
   const filenames = manifest.chunksBySource?.[work] ||
     (Array.isArray(manifest.chunks) ? manifest.chunks : []);
-  if (!filenames.length) return [];
-  const parts = await Promise.all(filenames.map(async filename => {
-    if (typeof filename !== "string" || !/^[a-zA-Z0-9._-]+\.json$/.test(filename)) {
-      throw new Error("INDEX_CHUNK_NAME_INVALID");
-    }
-    const url = new URL(`/fiqh-library/${filename}`, request.url);
-    const response = await fetchStaticAsset(new Request(url, { headers: { accept: "application/json" } }), env, next);
-    if (!response.ok) throw new Error(`INDEX_CHUNK_${response.status}`);
-    return response.json() as Promise<{ passages?: Passage[] }>;
-  }));
-  const passages = parts.flatMap(part => Array.isArray(part.passages) ? part.passages : []);
-  return passages.filter(p =>
-    p && typeof p.text === "string" && p.text.trim() &&
-    p.source && p.source.work === work &&
-    APPROVED_SOURCES.includes(p.source.work) &&
-    p.source.work !== "مختصر خليل"
-  );
+  const collected: Match[] = [];
+  // Read at most three source shards concurrently to keep Worker memory bounded.
+  for (let index = 0; index < filenames.length; index += 3) {
+    const batch = await Promise.all(filenames.slice(index, index + 3).map(async filename => {
+      if (typeof filename !== "string" || !/^[a-zA-Z0-9._-]+\\.json$/.test(filename)) {
+        throw new Error("INDEX_CHUNK_NAME_INVALID");
+      }
+      const url = new URL(`/fiqh-library/${filename}`, request.url);
+      const response = await fetchStaticAsset(new Request(url, { headers: { accept: "application/json" } }), env, next);
+      if (!response.ok) throw new Error(`INDEX_CHUNK_${response.status}`);
+      const part = await response.json() as { passages?: Passage[] };
+      const passages = (Array.isArray(part.passages) ? part.passages : []).filter(p =>
+        p && typeof p.text === "string" && p.text.trim() &&
+        p.source && p.source.work === work &&
+        APPROVED_SOURCES.includes(p.source.work) &&
+        p.source.work !== "مختصر خليل"
+      );
+      return retrieveArabicPassages(question, passages, 2, limit, true) as Match[];
+    }));
+    collected.push(...batch.flat());
+  }
+  return collected
+    .sort((a, b) => b.score - a.score || (a.proximity ?? 0) - (b.proximity ?? 0) || a.passage.id.localeCompare(b.passage.id))
+    .slice(0, limit);
 }
 
 function sourceRecord(match: Match, number: number) {
@@ -229,10 +244,8 @@ export const onRequestPost = async ({ request, env, next }: Context) => {
 
     const manifest = await loadManifest(request, env, next);
     const counts = manifest.counts;
-    const dardirPassages = await loadSourcePassages(request, env, manifest, DARDIR_WORK, next);
-    const dardir = retrieveArabicPassages(body.question.trim(), dardirPassages, 2, 5, true) as Match[];
-    const minahPassages = await loadSourcePassages(request, env, manifest, MINAH_WORK, next);
-    const minah = retrieveArabicPassages(body.question.trim(), minahPassages, 2, 3, true) as Match[];
+    const dardir = await searchSourceMatches(request, env, manifest, DARDIR_WORK, body.question.trim(), 5, next);
+    const minah = await searchSourceMatches(request, env, manifest, MINAH_WORK, body.question.trim(), 3, next);
     const selected = [...dardir, ...minah];
     if (!selected.length) {
       return json({
