@@ -331,7 +331,7 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
     if (!(includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) ||
         !p.text?.trim() || !p.source?.work || !p.source?.author) return false;
     if (!Array.isArray(p.searchTokens)) return true;
-    const indexedTokens = new Set(p.searchTokens);
+    const indexedTokens = new Set(p.searchTokens.flatMap(token => tokenForms(token)));
     const matchedGroups = questionGroups.filter(group =>
       group.forms.some(form =>
         indexedTokens.has(form) ||
