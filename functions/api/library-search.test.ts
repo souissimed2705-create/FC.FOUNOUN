@@ -136,10 +136,17 @@ test("POST accepts the chat-completion response shape used by current Workers AI
 
 test("POST rate-limits by a hashed client fingerprint without storing the question", async () => {
   const ctx = context("ما شروط الوضوء والنية؟");
+  const makeRequest = () => new Request(origin + "/api/library-search", {
+    method: "POST",
+    headers: { "content-type": "application/json", Origin: origin, "CF-Connecting-IP": "203.0.113.7" },
+    body: JSON.stringify({ question: "ما شروط الوضوء والنية؟" })
+  });
   for (let i = 0; i < 12; i += 1) {
+    ctx.request = makeRequest();
     const response = await onRequestPost(ctx);
     assert.equal(response.status, 200);
   }
+  ctx.request = makeRequest();
   const blocked = await onRequestPost(ctx);
   assert.equal(blocked.status, 429);
   assert.equal((await blocked.json() as any).status, "rate_limited");
