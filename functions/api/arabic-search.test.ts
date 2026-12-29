@@ -233,7 +233,7 @@ const ghuslCauses: SearchablePassage = {
   text: "موجبات الغسل خروج المني بلذة معتادة ومغيب الحشفة والحيض والنفاس",
   reviewStatus: "verified",
   scholarlyReviewStatus: "approved",
-  source: { work: "مختصر خليل", author: "خليل بن إسحاق الجندي" },
+  source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير" },
   topics: ["الطهارة", "الغسل", "موجبات الغسل"],
   keywords: ["مني", "جنابة", "جماع", "حيض", "نفاس", "غسل", "واجب", "يجب", "يلزم"]
 };
