@@ -23,6 +23,7 @@ interface Context {
 }
 
 type Passage = SearchablePassage & {
+  kind?: string;
   searchTokens?: string[];
   source: SearchablePassage["source"] & {
     digitalLocator?: string;
