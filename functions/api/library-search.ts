@@ -47,35 +47,43 @@ function originFor(request: Request) {
     : null;
 }
 
-async function loadPassages(request: Request, env?: Env): Promise<{ passages: Passage[]; counts: { dardir: number; minah: number; total: number } }> {
-  const getAsset = async (path: string) => {
-    const url = new URL(path, request.url);
-    const assetRequest = new Request(url, { headers: { accept: "application/json" } });
-    const response = env?.ASSETS
-      ? await env.ASSETS.fetch(assetRequest)
-      : await fetch(assetRequest);
-    if (!response.ok) throw new Error(`INDEX_ASSET_${response.status}`);
-    return response.json() as Promise<{ passages?: Passage[]; chunks?: string[]; counts?: { dardir: number; minah: number; total: number } }>;
-  };
+type IndexManifest = {
+  chunksBySource?: Record<string, string[]>;
+  chunks?: string[];
+  counts?: { dardir: number; minah: number; total: number };
+};
 
-  const manifest = await getAsset("/fiqh-library/search-index.json");
-  if (!Array.isArray(manifest.chunks) || manifest.chunks.length === 0) throw new Error("INDEX_MANIFEST_INVALID");
-  const parts = await Promise.all(manifest.chunks.map(getAsset));
+async function loadManifest(request: Request, env?: Env): Promise<IndexManifest> {
+  const url = new URL("/fiqh-library/search-index.json", request.url);
+  const assetRequest = new Request(url, { headers: { accept: "application/json" } });
+  const response = env?.ASSETS ? await env.ASSETS.fetch(assetRequest) : await fetch(assetRequest);
+  if (!response.ok) throw new Error(`INDEX_MANIFEST_${response.status}`);
+  const manifest = await response.json() as IndexManifest;
+  if (!manifest.counts || !manifest.counts.total) throw new Error("INDEX_MANIFEST_INVALID");
+  if (!manifest.chunksBySource && !Array.isArray(manifest.chunks)) throw new Error("INDEX_MANIFEST_INVALID");
+  return manifest;
+}
+
+async function loadSourcePassages(request: Request, env: Env, manifest: IndexManifest, work: string): Promise<Passage[]> {
+  const filenames = manifest.chunksBySource?.[work] ||
+    (Array.isArray(manifest.chunks) ? manifest.chunks : []);
+  if (!filenames.length) return [];
+  const parts = await Promise.all(filenames.map(async filename => {
+    if (typeof filename !== "string" || !/^[a-zA-Z0-9._-]+\\.json$/.test(filename)) {
+      throw new Error("INDEX_CHUNK_NAME_INVALID");
+    }
+    const url = new URL(`/fiqh-library/${filename}`, request.url);
+    const response = await env.ASSETS!.fetch(new Request(url, { headers: { accept: "application/json" } }));
+    if (!response.ok) throw new Error(`INDEX_CHUNK_${response.status}`);
+    return response.json() as Promise<{ passages?: Passage[] }>;
+  }));
   const passages = parts.flatMap(part => Array.isArray(part.passages) ? part.passages : []);
-  const allowed = passages.filter(p =>
+  return passages.filter(p =>
     p && typeof p.text === "string" && p.text.trim() &&
-    p.source && APPROVED_SOURCES.includes(p.source.work) &&
+    p.source && p.source.work === work &&
+    APPROVED_SOURCES.includes(p.source.work) &&
     p.source.work !== "مختصر خليل"
   );
-  if (!allowed.length) throw new Error("INDEX_EMPTY");
-  return {
-    passages: allowed,
-    counts: manifest.counts || {
-      dardir: allowed.filter(p => p.source.work === DARDIR_WORK).length,
-      minah: allowed.filter(p => p.source.work === MINAH_WORK).length,
-      total: allowed.length,
-    },
-  };
 }
 
 function sourceRecord(match: Match, number: number) {
@@ -135,7 +143,11 @@ export const onRequestGet = async ({ request, env }: Context) => {
     }, 503, origin);
   }
   try {
-    const { counts } = await loadPassages(request, env);
+    const manifest = await loadManifest(request, env);
+    if (!manifest.chunksBySource?.[DARDIR_WORK]?.length || !manifest.chunksBySource?.[MINAH_WORK]?.length) {
+      throw new Error("SOURCE_INDEX_MISSING");
+    }
+    const counts = manifest.counts;
     return json({
       searchAvailable: true,
       searchMode: "internal-maliki-library",
@@ -181,9 +193,15 @@ export const onRequestPost = async ({ request, env }: Context) => {
   }
 
   try {
-    const { passages, counts } = await loadPassages(request, env);
-    const dardir = retrieveArabicPassages(body.question.trim(), passages.filter(p => p.source.work === DARDIR_WORK), 2, 5, true) as Match[];
-    const minah = retrieveArabicPassages(body.question.trim(), passages.filter(p => p.source.work === MINAH_WORK), 2, 5, true) as Match[];
+    const manifest = await loadManifest(request, env);
+    const counts = manifest.counts;
+    const dardirPassages = await loadSourcePassages(request, env, manifest, DARDIR_WORK);
+    const dardir = retrieveArabicPassages(body.question.trim(), dardirPassages, 2, 5, true) as Match[];
+    let minah: Match[] = [];
+    if (!dardir.length) {
+      const minahPassages = await loadSourcePassages(request, env, manifest, MINAH_WORK);
+      minah = retrieveArabicPassages(body.question.trim(), minahPassages, 2, 5, true) as Match[];
+    }
     const selected = dardir.length ? dardir : minah;
     if (!selected.length) {
       return json({
