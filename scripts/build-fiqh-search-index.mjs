@@ -152,7 +152,6 @@ const payload = {
   notice: "فهرس بحث تجريبي من نصوص رقمية؛ مقاطع الدردير مستخرجة آلياً ولم تُقابل جميعها بصرياً على الأصل، ومقاطع منح الجليل لم تعتمد علمياً مقطعاً مقطعاً. يلزم إظهار مواضع الشواهد والتنبيه إلى احتمال أخطاء الاستخراج.",
   sourceWorks: [DARDIR, MINAH],
   excludedWorks: ["مختصر خليل"],
-  generatedAt: new Date().toISOString(),
   counts: {
     dardir: dardirPassages.length,
     minah: minahPassages.length,
@@ -178,7 +177,6 @@ fs.writeFileSync(path.join(outputDir, "search-index.json"), JSON.stringify({
   notice: payload.notice,
   sourceWorks: payload.sourceWorks,
   excludedWorks: payload.excludedWorks,
-  generatedAt: payload.generatedAt,
   counts: payload.counts,
   chunksBySource: {
     [DARDIR]: [dardirFile],
