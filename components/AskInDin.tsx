@@ -522,7 +522,7 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
                           ) : (
                             <span className="font-bold">{source.work || source.title || 'مصدر'}</span>
                           )}
-                          {source.author ? ` — ${source.author}` : ''}{source.volume ? `، الجزء ${source.volume}` : ''}{source.digitalLocator ? `، الموضع ${source.digitalLocator}` : ''}{source.kind === 'matn' ? ' (المتن)' : source.kind === 'commentary' ? ' (الشرح)' : ''}
+                          {source.author ? ` — ${source.author}` : ''}{source.volume ? `، الجزء ${source.volume}` : ''}{source.section ? `، ${source.section}` : ''}{source.digitalLocator ? `، الموضع ${source.digitalLocator}` : ''}{source.kind === 'matn' ? ' (المتن)' : source.kind === 'commentary' ? ' (الشرح)' : ''}
                           {source.snippet ? <p className="mt-1 text-slate-500">{source.snippet}</p> : ''}
                         </li>
                       ))}
