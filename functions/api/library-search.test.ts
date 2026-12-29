@@ -108,9 +108,26 @@ test("POST asks one factual follow-up before searching when a material detail is
 });
 
 test("POST completes the clarification round trip and searches with the user's added fact", async () => {
-  const originalQuestion = "ما شروط الوضوء؟";
+  const originalQuestion = "دخلت المسجد والإمام يصلي العصر وأخاف أن تفوتني الجماعة، هل أتيمم أم أتوضأ؟";
   const clarificationAnswer = "الماء موجود ويمكنني استعماله.";
   const ctx = context(originalQuestion);
+  ctx.env.ASSETS.fetch = async (request: Request) => {
+    const path = new URL(request.url).pathname;
+    if (path.endsWith("search-index.json")) {
+      return new Response(JSON.stringify({
+        chunksBySource: {
+          "الشرح الصغير للدردير على أقرب المسالك": ["search-index-dardir.json"],
+          "منح الجليل شرح مختصر خليل": ["search-index-minah.json"]
+        },
+        counts: { dardir: 1, minah: 1, total: 2 }
+      }));
+    }
+    return new Response(JSON.stringify({ passages: [{
+      id: "dardir-tayammum", text: "أحكام التيمم والماء والوضوء وشروط استعمال الماء في الطهارة.",
+      reviewStatus: "pending", scholarlyReviewStatus: "pending",
+      source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير", digitalLocator: "PDF page 140", section: "باب التيمم" }
+    }] }));
+  };
   const aiInputs: string[] = [];
   let aiCall = 0;
   ctx.env.AI.run = async (_model: string, input: any) => {
