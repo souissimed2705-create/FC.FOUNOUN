@@ -1,4 +1,4 @@
-import { retrieveArabicPassages, type SearchablePassage } from "./arabic-search";
+import { arabicSearchTokens, retrieveArabicPassages, type SearchablePassage } from "./arabic-search";
 import { validateFiqhAnswer } from "./answer-contract";
 import { DARDIR_WORK, MINAH_WORK } from "./source-priority";
 
@@ -9,7 +9,7 @@ interface AssetBinding { fetch(request: Request): Promise<Response> }
 interface Env { AI?: AiBinding; ASSETS?: AssetBinding }
 interface Context { request: Request; env?: Env }
 
-type Passage = SearchablePassage & {
+type Passage = SearchablePassage & {\n  searchTokens?: string[];
   source: SearchablePassage["source"] & {
     digitalLocator?: string;
     section?: string | null;
