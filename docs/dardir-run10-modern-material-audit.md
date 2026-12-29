@@ -21,3 +21,13 @@ Page 605 has been added to `holdForOCRReview` in `docs/dardir-run10-exclusion-ma
 ## Limits
 
 This is a text-level authorship-risk audit. The original PDF page images were not available for visual inspection, and the bibliographic identity of the modern material has not been established. The remaining separated pages have not thereby been certified. No candidate corpus is approved for fiqh answers.
+
+## Additional finding: PDF page 1065
+
+A wider lexical scan found another high-risk separated page: **1065** (356 OCR characters). It discusses international treaties, political/economic/cultural systems, and explicitly contrasts the discussion with contemporary circumstances (“الظروف الآن”). Its adjacent pages 1066–1067 are unclassified and contain a longer comparative discussion of treaty-making across madhhabs and modern state practice. This is not safely attributable to al-Dardir's authored commentary.
+
+Page 1065 has therefore also been added to `holdForOCRReview`. This is a conservative hold, not a claim that the complete identity of the inserted material has been established.
+
+## Other lexical hits reviewed
+
+Mentions of “بيت المال” across the corpus occur in ordinary zakat, jihad, waqf, inheritance, and related fiqh passages and are not contamination evidence by themselves. The phrase “القوانين الشرعية” on page 2514 occurs in a discussion of judicial qualifications and is not enough, on its own, to classify that page as modern inserted material. These were not automatically held.
