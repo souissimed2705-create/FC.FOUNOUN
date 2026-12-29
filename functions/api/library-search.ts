@@ -33,6 +33,7 @@ type Passage = SearchablePassage & {
   };
 };
 type Match = { passage: Passage; score: number; matchedTerms: string[]; proximity?: number };
+type QuestionTriage = { action?: "proceed" | "clarify"; question?: string };
 
 const APPROVED_SOURCES = [DARDIR_WORK, MINAH_WORK];
 const MODEL = "@cf/zai-org/glm-4.7-flash";
@@ -139,6 +140,50 @@ function sourceRecord(match: Match, number: number) {
   };
 }
 
+function modelText(result: Awaited<ReturnType<AiBinding["run"]>>): string {
+  return (
+    typeof result?.response === "string" ? result.response :
+    typeof result?.output_text === "string" ? result.output_text :
+    typeof result?.choices?.[0]?.message?.content === "string" ? result.choices[0].message.content :
+    ""
+  ).trim();
+}
+
+async function findNeededClarification(ai: AiBinding, question: string): Promise<string | null> {
+  try {
+    const result = await ai.run(MODEL, {
+      messages: [
+        {
+          role: "system",
+          content: [
+            "مهمتك الوحيدة هي فحص اكتمال وصف السائل لمسألة فقهية مالكية قبل البحث في المراجع.",
+            "لا تجب عن الحكم ولا تذكر حكماً فقهياً ولا تستعمل معرفة فقهية لإصدار فتوى.",
+            "اسأل سؤالاً واحداً فقط إذا كانت هناك معلومة واقعية ناقصة ويؤدي اختلاف جوابها إلى اختلاف الحكم أو شروطه.",
+            "لا تسأل عن تفاصيل لا تؤثر في الحكم، ولا تطلب إعادة صياغة السؤال إذا كان مفهوماً.",
+            "إذا كان السؤال كافياً للبحث، أخرج action=proceed.",
+            "أخرج JSON فقط بالشكل {\\"action\\":\\"proceed\\"} أو {\\"action\\":\\"clarify\\",\\"question\\":\\"سؤال توضيحي واحد\\"}.",
+            "اجعل سؤال الاستيضاح قصيراً ومباشراً بلغة السائل."
+          ].join("\n")
+        },
+        { role: "user", content: `وصف المسألة وتفاصيلها التي ذكرها السائل:\n${question}` }
+      ],
+      max_completion_tokens: 140,
+      temperature: 0,
+    });
+    const raw = modelText(result).replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    const parsed = JSON.parse(raw) as QuestionTriage;
+    if (parsed.action === "clarify" && typeof parsed.question === "string") {
+      const prompt = parsed.question.trim();
+      if (prompt.length >= 8 && prompt.length <= 220) return prompt;
+    }
+    return null;
+  } catch {
+    // If triage is unavailable or malformed, continue to evidence retrieval.
+    // The answer stage still abstains when the references do not support a ruling.
+    return null;
+  }
+}
+
 function systemPrompt() {
   return [
     "أنت مساعد بحث فقهي مالكي يعمل داخل مكتبة مغلقة.",
@@ -210,15 +255,19 @@ export const onRequestPost = async ({ request, env, next }: Context) => {
     return json({ error: "JSON_REQUIRED" }, 415, origin);
   }
 
-  let body: { question?: unknown };
+  let body: { question?: unknown; clarifications?: unknown };
   try {
-    body = await request.json() as { question?: unknown };
+    body = await request.json() as { question?: unknown; clarifications?: unknown };
   } catch {
     return json({ error: "INVALID_JSON" }, 400, origin);
   }
   if (typeof body.question !== "string" || !body.question.trim() || body.question.length > 1200) {
     return json({ error: "QUESTION_REQUIRED", message: "اكتب سؤالك أولاً." }, 400, origin);
   }
+  const clarifications = Array.isArray(body.clarifications)
+    ? body.clarifications.filter((item): item is string => typeof item === "string" && item.trim().length > 0 && item.length <= 500).slice(0, 2)
+    : [];
+  const completeQuestion = [body.question.trim(), ...clarifications].join("\nتفصيل إضافي من السائل: ");
   if (!env?.AI || (!env?.ASSETS && !next) || !env?.ASK_RATE_LIMIT || env.PUBLIC_ASK_ENABLED !== "true") {
     return json({
       status: "search_unavailable",
@@ -242,10 +291,23 @@ export const onRequestPost = async ({ request, env, next }: Context) => {
     }
     await env.ASK_RATE_LIMIT!.put(rateKey, JSON.stringify({ window: currentWindow, count: count + 1 }), { expirationTtl: 7200 });
 
+    if (clarifications.length < 2) {
+      const clarificationQuestion = await findNeededClarification(env.AI!, completeQuestion);
+      if (clarificationQuestion) {
+        return json({
+          status: "clarification_needed",
+          answer: "أحتاج إلى توضيح صغير حتى لا أعطيك حكماً على حالة غير حالتك.",
+          clarificationQuestion,
+          sources: [],
+          searchMode: "internal-maliki-library",
+        }, 200, origin);
+      }
+    }
+
     const manifest = await loadManifest(request, env, next);
     const counts = manifest.counts;
-    const dardir = await searchSourceMatches(request, env, manifest, DARDIR_WORK, body.question.trim(), 5, next);
-    const minah = await searchSourceMatches(request, env, manifest, MINAH_WORK, body.question.trim(), 3, next);
+    const dardir = await searchSourceMatches(request, env, manifest, DARDIR_WORK, completeQuestion, 5, next);
+    const minah = await searchSourceMatches(request, env, manifest, MINAH_WORK, completeQuestion, 3, next);
     const selected = [...dardir, ...minah];
     if (!selected.length) {
       return json({
