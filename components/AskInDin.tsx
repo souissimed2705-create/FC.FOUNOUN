@@ -524,7 +524,7 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
                   ? 'rounded-2xl border border-emerald-100 bg-emerald-50 p-4'
                   : 'rounded-2xl border border-amber-200 bg-amber-50 p-4'}>
                   <div className="mb-2 text-xs font-black text-slate-700">
-                    {result.status === 'answered' ? 'إجابة البحث في المكتبة' : result.status === 'retrieval_low_confidence' ? 'لم يصل البحث إلى الموضع المناسب بعد' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'تعذر إكمال البحث'}
+                    {result.status === 'answered' ? 'إجابة البحث في المكتبة' : result.status === 'clarification_needed' ? 'نحتاج إلى توضيح قبل الحكم' : result.status === 'retrieval_low_confidence' ? 'لم يصل البحث إلى الموضع المناسب بعد' : result.status === 'out_of_scope' ? 'السؤال خارج اختصاص هذه الأيقونة' : 'تعذر إكمال البحث'}
                   </div>
                   <p className="text-sm leading-8 text-slate-800">{result.answer ? formatLearnerAnswer(result.answer) : result.message}</p>
                   {result.status === 'clarification_needed' && (
