@@ -264,8 +264,9 @@ function tokenGroups(value: string): Array<{ original: string; forms: string[] }
   // that make ghusl obligatory. Normalize this phrase contextually so the
   // query can match the heading "موجبات الغسل" without widening all searches.
   const hasGhusl = rawTokens.some(token => token === "غسل" || token === "الغسل");
-  const contextualTokens = hasGhusl
-    ? rawTokens.map(token => ["يولي", "تولي", "نولي"].includes(token) ? "موجبات" : token)
+  const asksWhenGhuslBecomesObligatory = hasGhusl && rawTokens.some(token => ["يولي", "تولي", "نولي"].includes(token));
+  const contextualTokens = asksWhenGhuslBecomesObligatory
+    ? rawTokens.filter(token => token !== "واجب").map(token => ["يولي", "تولي", "نولي"].includes(token) ? "موجبات" : token)
     : rawTokens;
   const tokens = contextualTokens.filter(x => x.length > 1 && !STOP_WORDS.has(x));
   return [...new Set(tokens)].map(original => ({ original, forms: tokenForms(original) }));
