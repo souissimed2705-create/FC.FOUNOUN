@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// Rebuild and publish the experimental index from the complete available text corpus.\nconst root = process.cwd();
+// Rebuild and publish the experimental index from the complete available text corpus; CI validates API types and tests.\nconst root = process.cwd();
 const outputDir = path.join(root, "public/fiqh-library");
 const DARDIR = "الشرح الصغير للدردير على أقرب المسالك";
 const MINAH = "منح الجليل شرح مختصر خليل";
