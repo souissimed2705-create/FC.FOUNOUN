@@ -96,6 +96,9 @@ const MORPHOLOGY: Record<string, string> = {
   // Common equivalent chapter wording for fasting nullifiers.
   مفسدات: "مفطرات",
   مفطرات: "مفسدات",
+  // Classical sources may use "الصيام" where the learner asks about "الصوم".
+  صوم: "صيام",
+  صيام: "صوم",
   // Common spelling and attached-pronoun forms used in chapter headings.
   وجبات: "واجبات",
   واجباته: "واجبات",
