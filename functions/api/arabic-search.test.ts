@@ -796,12 +796,12 @@ test("retrieves harvest-zakat passages from colloquial Tunisian wording", () => 
 
 const fastingNullifiers: SearchablePassage = {
   id: "fasting-nullifiers-verified",
-  text: "ومن مفطرات الصيام تعمد الأكل والشرب والجماع وإخراج القيء",
+  text: "في باب الصيام يجب الإمساك عن الأكل والشرب والجماع وما يصل إلى الحلق والمعدة",
   reviewStatus: "verified",
   scholarlyReviewStatus: "approved",
   source: { work: "الشرح الصغير للدردير على أقرب المسالك", author: "الدردير" },
   topics: ["العبادات"],
-  keywords: ["أكل", "شرب", "جماع"]
+  keywords: ["أحكام الصيام"]
 };
 
 test("retrieves fasting nullifiers when the learner asks about mufsidat", () => {
