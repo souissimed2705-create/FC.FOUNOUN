@@ -353,13 +353,13 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
           type="button"
           onClick={() => setOpen(true)}
           className="gold-3d-button flex w-full items-center justify-center gap-3 px-5 py-4 text-base font-black"
-          aria-label="اسأل في دينك"
+          aria-label="اسأل في الفقه المالكي"
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls="ask-in-din-dialog"
         >
           <MessageCircleQuestion className="h-4 w-4 shrink-0" />
-          <span>اسأل في دينك</span>
+          <span>اسأل في الفقه المالكي</span>
         </button>
       )}
 
@@ -404,7 +404,7 @@ export function AskInDin({ initialOpen = false, onClose }: { initialOpen?: boole
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <div id="ask-in-din-title" className="flex items-center gap-2 text-lg font-black text-[#176747]">
-                  <MessageCircleQuestion className="h-5 w-5" /> اسأل في دينك
+                  <MessageCircleQuestion className="h-5 w-5" /> اسأل في الفقه المالكي
                 </div>
               </div>
               <button
