@@ -91,6 +91,22 @@ test("POST uses Minah only when no relevant Dardir passage is found", async () =
   assert.match(data.note, /منح الجليل/);
 });
 
+test("POST asks one factual follow-up before searching when a material detail is missing", async () => {
+  const ctx = context("دخلت المسجد والإمام يصلي العصر وأخاف أن تفوتني الجماعة، هل أتيمم أم أتوضأ؟");
+  ctx.env.AI.run = async () => ({
+    response: JSON.stringify({
+      action: "clarify",
+      question: "هل الماء موجود ويمكنك استعماله، أم أنك لم تجد ماءً للوضوء؟"
+    })
+  });
+  const response = await onRequestPost(ctx);
+  const data = await response.json() as any;
+  assert.equal(response.status, 200);
+  assert.equal(data.status, "clarification_needed");
+  assert.match(data.clarificationQuestion, /هل الماء موجود/);
+  assert.deepEqual(data.sources, []);
+});
+
 test("POST refuses to answer if no passage matches the question", async () => {
   const response = await onRequestPost(context("ما حكم زراعة الطماطم في المريخ؟"));
   const data = await response.json() as any;
