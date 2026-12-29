@@ -147,7 +147,7 @@ test("POST completes the clarification round trip and searches with the user's a
       }) };
     }
     if (aiCall === 2) return { response: JSON.stringify({ action: "proceed" }) };
-    return { response: "تتضمن شروط الوضوء النية وغسل الوجه واليدين ومسح الرأس وغسل الرجلين، مع مراعاة الترتيب والموالاة." };
+    return { response: "لا تكفي الشواهد المسترجعة لإثبات الحكم في هذه الصورة، لذلك لا أستطيع الجزم." };
   };
 
   const firstResponse = await onRequestPost(ctx);
@@ -167,6 +167,7 @@ test("POST completes the clarification round trip and searches with the user's a
   assert.equal(secondData.status, "answered");
   assert.ok(secondData.sources.length > 0);
   assert.equal(secondData.sources[0].work, "الشرح الصغير للدردير على أقرب المسالك");
+  assert.match(secondData.answer, /لا تكفي الشواهد المسترجعة/);
   assert.ok(aiInputs[2].includes(originalQuestion));
   assert.ok(aiInputs[2].includes(clarificationAnswer));
   assert.equal(aiCall, 3);
