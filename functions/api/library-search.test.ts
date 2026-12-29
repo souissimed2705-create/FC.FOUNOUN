@@ -63,9 +63,10 @@ test("POST searches pending full-text passages and prefers Dardir before Minah",
   const data = await response.json() as any;
   assert.equal(response.status, 200);
   assert.equal(data.status, "answered");
-  assert.equal(data.sources.length, 1);
+  assert.equal(data.sources.length, 2);
   assert.equal(data.sources[0].work, "الشرح الصغير للدردير على أقرب المسالك");
   assert.equal(data.sources[0].digitalLocator, "PDF page 120");
+  assert.equal(data.sources[1].work, "منح الجليل شرح مختصر خليل");
 });
 
 test("POST uses Minah only when no relevant Dardir passage is found", async () => {
