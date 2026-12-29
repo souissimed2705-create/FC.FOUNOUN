@@ -91,8 +91,6 @@ jobs:
             git commit -m "data: publish generated two-reference full-text search index"
           fi
           rm -f data/fiqh-library/sources/dardir-main-text.jsonl
-          git fetch origin test/fiqh-library-evaluation
-          git rebase origin/test/fiqh-library-evaluation
           git push origin HEAD:test/fiqh-library-evaluation
 
       - name: Upload generated search index
