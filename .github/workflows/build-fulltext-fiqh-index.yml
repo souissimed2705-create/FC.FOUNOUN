@@ -53,6 +53,13 @@ jobs:
       - name: Build full-text search index
         run: npm run build
 
+      - name: Verify search index is excluded from PWA precache
+        run: |
+          if grep -R -E 'search-index-(dardir|minah)\\.json' dist/sw.js dist/workbox-*.js 2>/dev/null; then
+            echo "The full-text reference files must not be included in the PWA precache."
+            exit 1
+          fi
+
       - name: Run search and API checks
         run: |
           npm test
