@@ -22,6 +22,7 @@ type Match = { passage: Passage; score: number; matchedTerms: string[]; proximit
 const APPROVED_SOURCES = [DARDIR_WORK, MINAH_WORK];
 const MODEL = "@cf/meta/llama-3.1-8b-instruct";
 const MINAH_NOTICE = "لم أجد في المقاطع المتاحة من الشرح الصغير شاهداً كافياً، لذلك بحثت في منح الجليل.";
+const OCR_NOTICE = "تنبيه: هذا جواب تجريبي مبني على نصوص رقمية، وبعض نص الدردير مستخرج آلياً ولم يُقابل بصرياً كله على الأصل؛ راجع موضع المرجع قبل الاعتماد العملي.";
 
 function json(data: unknown, status = 200, origin: string | null = null) {
   const headers = new Headers({
@@ -226,7 +227,7 @@ export const onRequestPost = async ({ request, env }: Context) => {
       answer,
       sources: selected.map(sourceRecord),
       counts,
-      note: dardir.length ? undefined : MINAH_NOTICE,
+      note: dardir.length ? OCR_NOTICE : `${MINAH_NOTICE} ${OCR_NOTICE}`,
       searchMode: "internal-maliki-library",
     }, 200, origin);
   } catch {
