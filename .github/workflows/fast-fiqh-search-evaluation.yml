@@ -1,0 +1,62 @@
+name: Fast fiqh search evaluation (reuse indexed corpus)
+
+on:
+  push:
+    branches:
+      - "test/fiqh-library-evaluation"
+    paths:
+      - "functions/api/arabic-search.ts"
+      - "functions/api/arabic-search.test.ts"
+      - "scripts/evaluate-fulltext-search.ts"
+      - "data/fiqh-library/evaluation-questions.json"
+      - "public/fiqh-library/search-index.json"
+      - "public/fiqh-library/search-index-*.json"
+      - ".github/workflows/fast-fiqh-search-evaluation.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: fast-fiqh-search-evaluation
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate-search:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out evaluation branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.12.0
+          cache: npm
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Verify the committed two-reference index exists
+        run: |
+          test -s public/fiqh-library/search-index.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = JSON.parse(fs.readFileSync('public/fiqh-library/search-index.json', 'utf8'));
+          const dardir = 'الشرح الصغير للدردير على أقرب المسالك';
+          const minah = 'منح الجليل شرح مختصر خليل';
+          if (!manifest.chunksBySource?.[dardir]?.length) throw new Error('Dardir index missing');
+          if (manifest.chunksBySource?.[minah]?.length !== 19) throw new Error('Expected 19 Minah shards');
+          if (!manifest.excludedWorks?.includes('مختصر خليل')) throw new Error('Independent Khalil source must remain excluded');
+          console.log(JSON.stringify({counts: manifest.counts, minahShards: manifest.chunksBySource[minah].length}));
+          NODE
+      - name: Run tests and type checks
+        run: |
+          npm test
+          npm run lint
+      - name: Evaluate 100 paired natural-language questions
+        run: npm run evaluate:fiqh-search
+      - name: Upload retrieval evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: fiqh-search-fast-evaluation-report
+          path: artifacts/fiqh-search-evaluation-latest.json
+          if-no-files-found: error
+          retention-days: 30
