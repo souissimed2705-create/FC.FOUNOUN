@@ -217,6 +217,7 @@ const MORPHOLOGY: Record<string, string> = {
   شرطه: "شروط",
   يشرع: "يجوز",
   سجدة: "سجود",
+  سجده: "سجود",
   سجد: "سجود",
   سهوا: "سهو",
   اكلت: "اكل",
@@ -317,8 +318,11 @@ function tokenGroups(value: string): Array<{ original: string; forms: string[] }
   // Conditional future fasting language can point to a vow topic, but is only
   // a retrieval hint: the answer flow must still clarify whether a binding vow
   // was actually pronounced before giving a ruling.
+  const conditionalFastTokens = contextualTokens.map(token =>
+    /^[وف]/.test(token) ? token.slice(1) : token
+  );
   const hasConditionalFast =
-    contextualTokens.some(token => ["ساصوم", "نصوم", "اصوم"].includes(token)) &&
+    conditionalFastTokens.some(token => ["ساصوم", "نصوم", "اصوم"].includes(token)) &&
     rawTokens.some(token => ["ان", "اذا", "كان", "لو"].includes(token));
   const enrichedTokens = hasConditionalFast ? [...contextualTokens, "نذر"] : contextualTokens;
   const tokens = enrichedTokens.filter(x => x.length > 1 && !STOP_WORDS.has(x));
