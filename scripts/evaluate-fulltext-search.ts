@@ -50,18 +50,29 @@ for (const pair of bank.pairs) {
     results.push({id:pair.id,chapter:pair.chapter,language,question,topicAnchor:pair.topicAnchor,bySource});
   }
 }
-const summary:any={totalQuestions:results.length,pairedTopics:bank.pairs.length,byLanguage:{},bySource:{},zeroHitQuestions:[],manualReviewRequired:true,generatedAt:new Date().toISOString()};
-for (const lang of ["fusha","tunisian"]) summary.byLanguage[lang]={total:0,withAnyHit:0};
-for (const work of Object.keys(sources)) summary.bySource[work]={questionsWithHits:0,totalHits:0};
+const summary:any={
+  totalQuestions:results.length,pairedTopics:bank.pairs.length,byLanguage:{},bySource:{},
+  zeroHitQuestions:[],manualReviewRequired:true,
+  relevanceMethod:"A hit is counted as anchor-supported only when at least half of the normalized topic-anchor terms occur in the passage text. This is a screening signal, not scholarly approval.",
+  generatedAt:new Date().toISOString()
+};
+for (const lang of ["fusha","tunisian"]) summary.byLanguage[lang]={total:0,withAnyHit:0,topHitAnchorSupported:0,anyAnchorSupportedHit:0};
+for (const work of Object.keys(sources)) summary.bySource[work]={questionsWithHits:0,totalHits:0,topHitAnchorSupported:0,anyAnchorSupportedHit:0};
 for (const row of results) {
   const hits=Object.values(row.bySource).flat() as any[];
+  const supported=(hit:any)=>hit.anchorCoverage!==null && hit.anchorCoverage>=0.5;
   summary.byLanguage[row.language].total++;
   if(hits.length) summary.byLanguage[row.language].withAnyHit++;
   else summary.zeroHitQuestions.push({id:row.id,language:row.language,question:row.question});
+  const topHits=Object.values(row.bySource).flatMap((items:any)=>items.slice(0,1)) as any[];
+  if(topHits.some(supported)) summary.byLanguage[row.language].topHitAnchorSupported++;
+  if(hits.some(supported)) summary.byLanguage[row.language].anyAnchorSupportedHit++;
   for(const work of Object.keys(sources)) {
-    const n=row.bySource[work].length;
-    if(n) summary.bySource[work].questionsWithHits++;
-    summary.bySource[work].totalHits+=n;
+    const sourceHits=row.bySource[work] as any[];
+    if(sourceHits.length) summary.bySource[work].questionsWithHits++;
+    summary.bySource[work].totalHits+=sourceHits.length;
+    if(sourceHits[0] && supported(sourceHits[0])) summary.bySource[work].topHitAnchorSupported++;
+    if(sourceHits.some(supported)) summary.bySource[work].anyAnchorSupportedHit++;
   }
 }
 const report={summary,results,notice:"هذه نتائج استرجاع نصي فقط. وجود نتيجة لا يثبت صحة الحكم أو كفاية السياق، وكل الشواهد ما زالت pending وتحتاج مقابلة ومراجعة علمية."};
