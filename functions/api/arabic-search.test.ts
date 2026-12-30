@@ -954,3 +954,52 @@ test("uses precomputed normalized corpus tokens without losing Arabic definite-a
   const results = retrieveArabicPassages("ما شروط الوضوء والنية؟", [indexed, unrelated], 2, 5, true);
   assert.deepEqual(results.map(result => result.passage.id), ["preindexed-wudu"]);
 });
+
+
+test("normalizes natural questions about tayammum conditions", () => {
+  const tokens = arabicSearchTokens("متى يشرع التيمم وما شروطه؟");
+  assert.ok(tokens.includes("التيمم"));
+  assert.ok(tokens.includes("شروط"));
+  assert.ok(tokens.includes("يجوز"));
+  const passage: SearchablePassage = {
+    ...verified,
+    id: "tayammum-conditions-natural",
+    text: "التيمم شروطه ومتى يجوز عند فقد الماء أو العجز عن استعماله",
+    topics: ["التيمم"],
+    keywords: ["شروط"]
+  };
+  assert.equal(retrieveArabicPassages("متى يشرع التيمم وما شروطه؟", [passage])[0]?.passage.id, passage.id);
+});
+
+test("maps a forgotten prayer prostration to the relevant fiqh vocabulary", () => {
+  const tokens = arabicSearchTokens("ما حكم من ترك سجدة من الصلاة سهوا؟");
+  assert.ok(tokens.includes("سجود"));
+  assert.ok(tokens.includes("سهو"));
+  const passage: SearchablePassage = {
+    ...verified,
+    id: "missed-prostration-natural",
+    text: "من ترك سجدة في الصلاة سهوا فعليه تداركها على حكمها",
+    topics: ["الصلاة", "سجود السهو"],
+    keywords: ["سجدة", "السهو"]
+  };
+  assert.equal(retrieveArabicPassages("ما حكم من ترك سجدة من الصلاة سهوا؟", [passage])[0]?.passage.id, passage.id);
+});
+
+test("recognizes zakat wording in a question about money owed by another person", () => {
+  const tokens = arabicSearchTokens("عندي مال بلغ النصاب وهو دين أطالب به فكيف أزكيه؟");
+  assert.ok(tokens.includes("زكاة"));
+  const passage: SearchablePassage = {
+    ...verified,
+    id: "zakat-debt-natural",
+    text: "زكاة الدين الذي على المدين وحكم المال الذي يطلبه صاحبه",
+    topics: ["الزكاة", "زكاة الدين"],
+    keywords: ["الدين", "النصاب"]
+  };
+  assert.equal(retrieveArabicPassages("عندي مال بلغ النصاب وهو دين أطالب به فكيف أزكيه؟", [passage])[0]?.passage.id, passage.id);
+});
+
+test("conditional future fasting phrasing adds vow retrieval context without asserting a ruling", () => {
+  const tokens = arabicSearchTokens("قلت إن شفي مريضي فسأصوم ثلاثة أيام وقد شفي، فماذا يلزمني؟");
+  assert.ok(tokens.includes("نذر"));
+  assert.ok(tokens.includes("صوم"));
+});
