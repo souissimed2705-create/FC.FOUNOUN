@@ -455,8 +455,12 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   // cover, not only by raw token count. Common words such as "صلاة" or
   // "شروط" occur throughout the books; rarer subject terms should carry more
   // weight. This is a retrieval ranking signal, never a scholarly approval.
+  const eligibleCorpus = passages.filter(p =>
+    (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) &&
+    !!p.text?.trim() && !!p.source?.work && !!p.source?.author
+  );
   const groupDocumentFrequency = questionGroups.map(group =>
-    candidates.reduce((count, passage) => {
+    eligibleCorpus.reduce((count, passage) => {
       const positions = searchableTokenPositionsForPassage(passage);
       const matched = group.forms.some(form =>
         positions.has(form) ||
