@@ -384,15 +384,31 @@ function isOneArabicEditAway(left: string, right: string): boolean {
 }
 
 const passageTokenCache = new WeakMap<SearchablePassage, Map<string, number[]>>();
-const documentFrequencyCaches = new WeakMap<SearchablePassage[], Map<string, number>>();
+type CorpusTokenIndex = {
+  byToken: Map<string, Set<number>>;
+  documentFrequency: Map<string, number>;
+};
+const corpusTokenIndexes = new WeakMap<SearchablePassage[], CorpusTokenIndex>();
 
-function getDocumentFrequencyCache(passages: SearchablePassage[]): Map<string, number> {
-  let cache = documentFrequencyCaches.get(passages);
-  if (!cache) {
-    cache = new Map<string, number>();
-    documentFrequencyCaches.set(passages, cache);
-  }
-  return cache;
+function getCorpusTokenIndex(passages: SearchablePassage[]): CorpusTokenIndex {
+  const cached = corpusTokenIndexes.get(passages);
+  if (cached) return cached;
+  const byToken = new Map<string, Set<number>>();
+  passages.forEach((passage, index) => {
+    for (const token of searchableTokenPositionsForPassage(passage).keys()) {
+      let documents = byToken.get(token);
+      if (!documents) {
+        documents = new Set<number>();
+        byToken.set(token, documents);
+      }
+      documents.add(index);
+    }
+  });
+  const documentFrequency = new Map<string, number>();
+  for (const [token, documents] of byToken) documentFrequency.set(token, documents.size);
+  const result = { byToken, documentFrequency };
+  corpusTokenIndexes.set(passages, result);
+  return result;
 }
 
 function searchableTokenPositionsForPassage(passage: SearchablePassage): Map<string, number[]> {
@@ -472,23 +488,22 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   // Query terms recur across the paired Arabic/Tunisian evaluation set.
   // Cache their document frequencies per immutable passage-array instance so
   // repeated searches do not rescan every page for the same vocabulary.
-  const documentFrequencyCache = getDocumentFrequencyCache(passages);
+  const corpusIndex = getCorpusTokenIndex(eligibleCorpus);
   const groupDocumentFrequency = questionGroups.map(group => {
-    const cacheKey = `${includePending ? "pending" : "approved"}:${[...group.forms].sort().join("|")}`;
-    const cached = documentFrequencyCache.get(cacheKey);
-    if (cached !== undefined) return cached;
-    const frequency = eligibleCorpus.reduce((count, passage) => {
-      const positions = searchableTokenPositionsForPassage(passage);
-      const matched = group.forms.some(form =>
-        positions.has(form) ||
-        (group.original.length >= 5 && [...positions.keys()].some(candidate =>
-          isOneArabicEditAway(form, candidate)
-        ))
-      );
-      return count + (matched ? 1 : 0);
-    }, 0);
-    documentFrequencyCache.set(cacheKey, frequency);
-    return frequency;
+    const matchingDocuments = new Set<number>();
+    const matchingForms = new Set<string>();
+    for (const form of group.forms) {
+      if (corpusIndex.byToken.has(form)) matchingForms.add(form);
+      else if (group.original.length >= 5) {
+        for (const candidate of corpusIndex.byToken.keys()) {
+          if (isOneArabicEditAway(form, candidate)) matchingForms.add(candidate);
+        }
+      }
+    }
+    for (const form of matchingForms) {
+      for (const documentIndex of corpusIndex.byToken.get(form) || []) matchingDocuments.add(documentIndex);
+    }
+    return matchingDocuments.size;
   });
   // Use a positive BM25-style inverse document frequency over the full
   // eligible corpus. The candidate set is only a filtered subset, so using
