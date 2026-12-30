@@ -821,6 +821,14 @@ test("recovers fasting passages when OCR appends a hamza to al-sawm", () => {
   assert.equal(result[0]?.passage.id, "fasting-nullifiers-ocr-hamza");
 });
 
+test("retrieves fasting nullifiers from natural Tunisian wording", () => {
+  const tokens = arabicSearchTokens("شنوة الحاجات اللي تفطّر الصايم؟");
+  assert.ok(tokens.includes("فطر"));
+  assert.ok(tokens.includes("صوم"));
+  const result = retrieveArabicPassages("شنوة الحاجات اللي تفطّر الصايم؟", [fastingNullifiers]);
+  assert.equal(result[0]?.passage.id, "fasting-nullifiers-verified");
+});
+
 test("does not return generic fasting passages for a nullifiers question", () => {
   const genericFastingPassage: SearchablePassage = {
     ...fastingNullifiers,
