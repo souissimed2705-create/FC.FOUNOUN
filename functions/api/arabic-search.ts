@@ -329,7 +329,23 @@ function tokenGroups(value: string): Array<{ original: string; forms: string[] }
     rawTokens.some(token => ["ان", "اذا", "كان", "لو"].includes(token));
   const enrichedTokens = hasConditionalFast ? [...contextualTokens, "نذر"] : contextualTokens;
   const tokens = enrichedTokens.filter(x => x.length > 1 && !STOP_WORDS.has(x));
-  const groups = [...new Set(tokens)].map(original => ({ original, forms: tokenForms(original) }));
+  const groups = [...new Set(tokens)].map(original => {
+    const aliases: Record<string, string[]> = {
+      سنن: ["سنه", "مندوب", "مندوبات", "مستحب", "مستحبات"],
+      سنه: ["سنن", "مندوب", "مندوبات", "مستحب", "مستحبات"],
+      مندوبات: ["مندوب", "سنن", "سنه", "مستحب", "مستحبات"],
+      مستحبات: ["مستحب", "سنن", "سنه", "مندوب", "مندوبات"],
+      فرائض: ["فرض", "واجبات", "واجب"],
+      واجبات: ["واجب", "فرائض", "فرض"],
+      الصداق: ["مهر"],
+      مهر: ["الصداق"],
+      الكراء: ["اجاره", "الاجاره"],
+      اجاره: ["كراء", "الكراء"],
+      التشهد: ["تشهد"],
+      الفوائت: ["فائته", "قضاء", "الفائته"]
+    };
+    return { original, forms: [...new Set([...tokenForms(original), ...(aliases[original] || [])])] };
+  });
   // In a fasting context, learners' "مفسدات الصوم" maps to the actual
   // chapter vocabulary: eating, drinking, intercourse, and things reaching
   // the throat/stomach. Keep these aliases inside the same query group and
