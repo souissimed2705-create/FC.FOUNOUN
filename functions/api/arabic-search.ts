@@ -465,6 +465,26 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
     questionGroups.some(group => ["مفسدات", "مفطرات", "مبطلات", "فطر", "تفطر", "يفطر", "افطار"].includes(group.original)) &&
     questionGroups.some(group => ["صوم", "الصوم", "صيام", "الصيام", "الصايم", "صايم"].includes(group.original));
 
+  const eligibleCorpus = passages.filter(p =>
+    (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) &&
+    !!p.text?.trim() && !!p.source?.work && !!p.source?.author
+  );
+  const corpusIndex = getCorpusTokenIndex(passages, eligibleCorpus, includePending);
+  // Resolve fuzzy spellings once per query, rather than comparing every query
+  // term with every token in every candidate passage.
+  const fuzzyFormsByGroup = questionGroups.map(group => {
+    const fuzzyForms = new Set<string>();
+    if (group.original.length >= 5) {
+      for (const form of group.forms) {
+        for (let length = Math.max(4, form.length - 1); length <= form.length + 1; length += 1) {
+          for (const candidate of corpusIndex.tokensByLength.get(length) || []) {
+            if (isOneArabicEditAway(form, candidate)) fuzzyForms.add(candidate);
+          }
+        }
+      }
+    }
+    return fuzzyForms;
+  });
   const candidates = passages.filter(p => {
     if (!(includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) ||
         !p.text?.trim() || !p.source?.work || !p.source?.author) return false;
@@ -484,11 +504,9 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
     }
     if (!Array.isArray(p.searchTokens)) return true;
     const indexedTokens = new Set(p.searchTokens.flatMap(token => tokenForms(token)));
-    const matchedGroups = questionGroups.filter(group =>
-      group.forms.some(form =>
-        indexedTokens.has(form) ||
-        (group.original.length >= 5 && [...indexedTokens].some(candidate => isOneArabicEditAway(form, candidate)))
-      )
+    const matchedGroups = questionGroups.filter((group, groupIndex) =>
+      group.forms.some(form => indexedTokens.has(form)) ||
+      [...fuzzyFormsByGroup[groupIndex]].some(candidate => indexedTokens.has(candidate))
     ).length;
     return matchedGroups >= threshold;
   });
@@ -497,26 +515,14 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   // cover, not only by raw token count. Common words such as "صلاة" or
   // "شروط" occur throughout the books; rarer subject terms should carry more
   // weight. This is a retrieval ranking signal, never a scholarly approval.
-  const eligibleCorpus = passages.filter(p =>
-    (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) &&
-    !!p.text?.trim() && !!p.source?.work && !!p.source?.author
-  );
-  // Query terms recur across the paired Arabic/Tunisian evaluation set.
-  // Cache their document frequencies per immutable passage-array instance so
-  // repeated searches do not rescan every page for the same vocabulary.
-  const corpusIndex = getCorpusTokenIndex(passages, eligibleCorpus, includePending);
   const groupDocumentFrequency = questionGroups.map(group => {
     const matchingDocuments = new Set<number>();
     const matchingForms = new Set<string>();
     for (const form of group.forms) {
       if (corpusIndex.byToken.has(form)) matchingForms.add(form);
-      else if (group.original.length >= 5) {
-        for (let length = Math.max(4, form.length - 1); length <= form.length + 1; length += 1) {
-          for (const candidate of corpusIndex.tokensByLength.get(length) || []) {
-            if (isOneArabicEditAway(form, candidate)) matchingForms.add(candidate);
-          }
-        }
-      }
+    }
+    for (const candidate of fuzzyFormsByGroup[questionGroups.indexOf(group)]) {
+      matchingForms.add(candidate);
     }
     for (const form of matchingForms) {
       for (const documentIndex of corpusIndex.byToken.get(form) || []) matchingDocuments.add(documentIndex);
@@ -545,10 +551,8 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
         // Arabic spelling slip for longer words. The query still needs at
         // least two distinct nearby terms, limiting accidental broad matches.
         if (found.size === 0 && group.original.length >= 5) {
-          for (const [candidate, candidatePositions] of positions) {
-            if (group.forms.some(form => isOneArabicEditAway(form, candidate))) {
-              for (const position of candidatePositions) found.add(position);
-            }
+          for (const candidate of fuzzyFormsByGroup[groupIndex]) {
+            for (const position of positions.get(candidate) || []) found.add(position);
           }
         }
         for (const position of found) occurrences.push({ position, groupIndex });
