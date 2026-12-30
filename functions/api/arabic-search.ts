@@ -157,9 +157,14 @@ const MORPHOLOGY: Record<string, string> = {
   شريت: "بيع",
   نبيع: "بيع",
   بعت: "بيع",
-  // Tunisian fasting expressions.
+  // Tunisian fasting expressions, including the learner phrase "what breaks the fast".
   نصوم: "صوم",
   صمت: "صوم",
+  الصايم: "صوم",
+  صايم: "صوم",
+  تفطر: "فطر",
+  يفطر: "فطر",
+  تفطرش: "فطر",
   نفطر: "فطر",
   فطرت: "فطر",
   // Hajj and umrah expressions.
@@ -301,12 +306,17 @@ function tokenGroups(value: string): Array<{ original: string; forms: string[] }
   const asksAboutFastingNullifiers =
     rawTokens.some(token => ["مفسدات", "مفطرات", "مبطلات"].includes(token)) &&
     rawTokens.some(token => ["صوم", "الصوم", "صيام", "الصيام"].includes(token));
-  if (asksAboutFastingNullifiers) {
-    const nullifierGroup = groups.find(group => ["مفسدات", "مفطرات", "مبطلات"].includes(group.original));
+  const asksWhatBreaksTheFast =
+    rawTokens.some(token => ["فطر", "تفطر", "يفطر", "افطار"].includes(token)) &&
+    rawTokens.some(token => ["صوم", "الصوم", "صيام", "الصيام", "الصايم", "صايم"].includes(token));
+  if (asksAboutFastingNullifiers || asksWhatBreaksTheFast) {
+    const nullifierGroup = groups.find(group =>
+      ["مفسدات", "مفطرات", "مبطلات", "فطر", "تفطر", "يفطر", "افطار"].includes(group.original)
+    );
     if (nullifierGroup) {
       nullifierGroup.forms = [...new Set([
         ...nullifierGroup.forms,
-        "افطار", "اكل", "شرب", "جماع", "مفطر", "مفسد", "معدة", "بخور"
+        "افطار", "اكل", "شرب", "جماع", "مفطر", "مفسد", "مفسدات", "مبطلات", "معدة", "بخور"
       ])];
     }
   }
@@ -379,8 +389,8 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   const threshold = minimumScore;
 
   const asksAboutFastingNullifiers =
-    questionGroups.some(group => ["مفسدات", "مفطرات", "مبطلات"].includes(group.original)) &&
-    questionGroups.some(group => ["صوم", "الصوم", "صيام", "الصيام"].includes(group.original));
+    questionGroups.some(group => ["مفسدات", "مفطرات", "مبطلات", "فطر", "تفطر", "يفطر", "افطار"].includes(group.original)) &&
+    questionGroups.some(group => ["صوم", "الصوم", "صيام", "الصيام", "الصايم", "صايم"].includes(group.original));
 
   const candidates = passages.filter(p => {
     if (!(includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) ||
@@ -394,7 +404,7 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
       ].join(" ")).split(" "));
       const hasFastingContext = ["صوم", "الصوم", "صيام", "الصيام"].some(term => contextTokens.has(term));
       const hasNullifierContext = [
-        "مفسد", "مفسدات", "مفطر", "مفطرات", "جماع", "مذي", "مني",
+        "مفسد", "مفسدات", "مفطر", "مفطرات", "مبطل", "مبطلات", "جماع", "مذي", "مني",
         "معدة", "مائع", "حلق", "قيء", "استقاء"
       ].some(term => contextTokens.has(term));
       if (!hasFastingContext || !hasNullifierContext) return false;
