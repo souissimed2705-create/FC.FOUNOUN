@@ -1003,3 +1003,18 @@ test("conditional future fasting phrasing adds vow retrieval context without ass
   assert.ok(tokens.includes("نذر"));
   assert.ok(tokens.includes("صوم"));
 });
+
+
+test("retrieves broken-oath rules from natural Tunisian wording", () => {
+  const tokens = arabicSearchTokens("كان حلفت وما وفيتش، شنوة نعمل؟");
+  assert.ok(tokens.includes("يمين"));
+  assert.ok(tokens.includes("حنث"));
+  const passage: SearchablePassage = {
+    ...verified,
+    id: "broken-oath-tunisian",
+    text: "في الحنث في اليمين وما يلزم فيه من الكفارة",
+    topics: ["الأيمان", "الحنث", "كفارة اليمين"],
+    keywords: ["يمين", "حنث", "كفارة"]
+  };
+  assert.equal(retrieveArabicPassages("كان حلفت وما وفيتش، شنوة نعمل؟", [passage])[0]?.passage.id, passage.id);
+});
