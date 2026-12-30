@@ -503,7 +503,7 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
     const matchingForms = new Set<string>();
     for (const form of group.forms) {
       if (corpusIndex.byToken.has(form)) matchingForms.add(form);
-      if (group.original.length >= 5) {
+      else if (group.original.length >= 5) {
         for (const candidate of corpusIndex.byToken.keys()) {
           if (isOneArabicEditAway(form, candidate)) matchingForms.add(candidate);
         }
