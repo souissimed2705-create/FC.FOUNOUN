@@ -384,6 +384,16 @@ function isOneArabicEditAway(left: string, right: string): boolean {
 }
 
 const passageTokenCache = new WeakMap<SearchablePassage, Map<string, number[]>>();
+const documentFrequencyCaches = new WeakMap<SearchablePassage[], Map<string, number>>();
+
+function getDocumentFrequencyCache(passages: SearchablePassage[]): Map<string, number> {
+  let cache = documentFrequencyCaches.get(passages);
+  if (!cache) {
+    cache = new Map<string, number>();
+    documentFrequencyCaches.set(passages, cache);
+  }
+  return cache;
+}
 
 function searchableTokenPositionsForPassage(passage: SearchablePassage): Map<string, number[]> {
   const cached = passageTokenCache.get(passage);
@@ -459,8 +469,15 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
     (includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) &&
     !!p.text?.trim() && !!p.source?.work && !!p.source?.author
   );
-  const groupDocumentFrequency = questionGroups.map(group =>
-    eligibleCorpus.reduce((count, passage) => {
+  // Query terms recur across the paired Arabic/Tunisian evaluation set.
+  // Cache their document frequencies per immutable passage-array instance so
+  // repeated searches do not rescan every page for the same vocabulary.
+  const documentFrequencyCache = getDocumentFrequencyCache(passages);
+  const groupDocumentFrequency = questionGroups.map(group => {
+    const cacheKey = `${includePending ? "pending" : "approved"}:${[...group.forms].sort().join("|")}`;
+    const cached = documentFrequencyCache.get(cacheKey);
+    if (cached !== undefined) return cached;
+    const frequency = eligibleCorpus.reduce((count, passage) => {
       const positions = searchableTokenPositionsForPassage(passage);
       const matched = group.forms.some(form =>
         positions.has(form) ||
@@ -469,8 +486,10 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
         ))
       );
       return count + (matched ? 1 : 0);
-    }, 0)
-  );
+    }, 0);
+    documentFrequencyCache.set(cacheKey, frequency);
+    return frequency;
+  });
   // Use a positive BM25-style inverse document frequency over the full
   // eligible corpus. The candidate set is only a filtered subset, so using
   // candidates.length here can make common-term weights negative and invert
