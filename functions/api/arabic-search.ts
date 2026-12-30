@@ -378,9 +378,27 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   if (questionGroups.length < minimumScore) return [];
   const threshold = minimumScore;
 
+  const asksAboutFastingNullifiers =
+    questionGroups.some(group => ["مفسدات", "مفطرات", "مبطلات"].includes(group.original)) &&
+    questionGroups.some(group => ["صوم", "الصوم", "صيام", "الصيام"].includes(group.original));
+
   const candidates = passages.filter(p => {
     if (!(includePending || (p.reviewStatus === "verified" && p.scholarlyReviewStatus === "approved")) ||
         !p.text?.trim() || !p.source?.work || !p.source?.author) return false;
+    if (asksAboutFastingNullifiers) {
+      // Do not let generic words such as "eating" or "breaking" pull in
+      // unrelated passages. Require both a fasting reference and a
+      // specifically relevant nullifier concept in the same source passage.
+      const contextTokens = new Set(normalizeArabic([
+        p.text, ...(p.topics || []), ...(p.keywords || [])
+      ].join(" ")).split(" "));
+      const hasFastingContext = ["صوم", "الصوم", "صيام", "الصيام"].some(term => contextTokens.has(term));
+      const hasNullifierContext = [
+        "مفسد", "مفسدات", "مفطر", "مفطرات", "جماع", "مذي", "مني",
+        "معدة", "مائع", "حلق", "قيء", "استقاء"
+      ].some(term => contextTokens.has(term));
+      if (!hasFastingContext || !hasNullifierContext) return false;
+    }
     if (!Array.isArray(p.searchTokens)) return true;
     const indexedTokens = new Set(p.searchTokens.flatMap(token => tokenForms(token)));
     const matchedGroups = questionGroups.filter(group =>
