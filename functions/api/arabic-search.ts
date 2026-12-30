@@ -21,7 +21,9 @@ const STOP_WORDS = new Set([
   "ما", "ماذا", "ماهو", "ماهي", "هل", "كيف", "كيفاش", "متى", "اين", "لماذا", "شنوة", "شنيا", "شنو", "وقتاش", "علاش", "قداش", "قداه", "وين", "شكون",
   "من", "عن", "في", "على", "الي", "الى", "به", "بها", "هو", "هي", "هذا", "هذه", "للي", "انا", "وانا", "بعد", "نعمل",
   "نحب", "نحبش", "نحبوا", "نحبّ", "نعرف", "تعرف", "تعرفش", "عندي", "عندك", "عندو", "عندها", "صار", "صارت", "صارلي", "شنوة", "كيفاش",
-  "الذي", "التي", "ان", "انما", "ثم", "شنو", "شنوه", "شنيا", "اش", "حكم"
+  "الذي", "التي", "ان", "انما", "ثم", "شنو", "شنوه", "شنيا", "اش", "حكم",
+  // Conjunction-attached question fillers should not become retrieval evidence.
+  "وما", "فما", "فماذا", "وهل", "فهل", "وقد", "فقد", "قلت", "كان", "اذا", "إن", "فإن", "فاذا", "ماذا"
 ]);
 const MORPHOLOGY: Record<string, string> = {
   // Common Tunisian spoken forms mapped to the corresponding searchable fiqh terms.
@@ -208,6 +210,19 @@ const MORPHOLOGY: Record<string, string> = {
   نرضع: "رضاع",
   رضعت: "رضاع",
   يرضع: "رضاع",
+  // Common question vocabulary and inflected terms found in learner phrasing.
+  شروطه: "شروط",
+  شرطه: "شروط",
+  يشرع: "يجوز",
+  سجدة: "سجود",
+  سجد: "سجود",
+  سهوا: "سهو",
+  اكلت: "اكل",
+  كليت: "اكل",
+  ناسيا: "نسي",
+  ازكيه: "زكاة",
+  نزكي: "زكاة",
+  نزكيهم: "زكاة",
   // Common oath and vow wording.
   حلفت: "يمين",
   نحلف: "يمين",
@@ -297,7 +312,14 @@ function tokenGroups(value: string): Array<{ original: string; forms: string[] }
   const contextualTokens = asksWhenGhuslBecomesObligatory
     ? rawTokens.filter(token => token !== "واجب").map(token => ["يولي", "تولي", "نولي"].includes(token) ? "موجبات" : token)
     : rawTokens;
-  const tokens = contextualTokens.filter(x => x.length > 1 && !STOP_WORDS.has(x));
+  // Conditional future fasting language can point to a vow topic, but is only
+  // a retrieval hint: the answer flow must still clarify whether a binding vow
+  // was actually pronounced before giving a ruling.
+  const hasConditionalFast =
+    contextualTokens.some(token => ["ساصوم", "نصوم", "اصوم"].includes(token)) &&
+    rawTokens.some(token => ["ان", "اذا", "كان", "لو"].includes(token));
+  const enrichedTokens = hasConditionalFast ? [...contextualTokens, "نذر"] : contextualTokens;
+  const tokens = enrichedTokens.filter(x => x.length > 1 && !STOP_WORDS.has(x));
   const groups = [...new Set(tokens)].map(original => ({ original, forms: tokenForms(original) }));
   // In a fasting context, learners' "مفسدات الصوم" maps to the actual
   // chapter vocabulary: eating, drinking, intercourse, and things reaching
