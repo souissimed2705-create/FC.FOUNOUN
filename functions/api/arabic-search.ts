@@ -386,6 +386,7 @@ function isOneArabicEditAway(left: string, right: string): boolean {
 const passageTokenCache = new WeakMap<SearchablePassage, Map<string, number[]>>();
 type CorpusTokenIndex = {
   byToken: Map<string, Set<number>>;
+  tokensByLength: Map<number, string[]>;
   documentFrequency: Map<string, number>;
 };
 const corpusTokenIndexes = new WeakMap<SearchablePassage[], Map<boolean, CorpusTokenIndex>>();
@@ -414,8 +415,14 @@ function getCorpusTokenIndex(
     }
   });
   const documentFrequency = new Map<string, number>();
-  for (const [token, documents] of byToken) documentFrequency.set(token, documents.size);
-  const result = { byToken, documentFrequency };
+  const tokensByLength = new Map<number, string[]>();
+  for (const [token, documents] of byToken) {
+    documentFrequency.set(token, documents.size);
+    const lengthBucket = tokensByLength.get(token.length) || [];
+    lengthBucket.push(token);
+    tokensByLength.set(token.length, lengthBucket);
+  }
+  const result = { byToken, tokensByLength, documentFrequency };
   modes.set(includePending, result);
   return result;
 }
@@ -504,8 +511,10 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
     for (const form of group.forms) {
       if (corpusIndex.byToken.has(form)) matchingForms.add(form);
       else if (group.original.length >= 5) {
-        for (const candidate of corpusIndex.byToken.keys()) {
-          if (isOneArabicEditAway(form, candidate)) matchingForms.add(candidate);
+        for (let length = Math.max(4, form.length - 1); length <= form.length + 1; length += 1) {
+          for (const candidate of corpusIndex.tokensByLength.get(length) || []) {
+            if (isOneArabicEditAway(form, candidate)) matchingForms.add(candidate);
+          }
         }
       }
     }
