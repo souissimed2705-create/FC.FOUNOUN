@@ -161,6 +161,8 @@ const MORPHOLOGY: Record<string, string> = {
   بعت: "بيع",
   // Tunisian fasting expressions, including the learner phrase "what breaks the fast".
   نصوم: "صوم",
+  ساصوم: "صوم",
+  فساصوم: "صوم",
   صمت: "صوم",
   الصايم: "صوم",
   صايم: "صوم",
