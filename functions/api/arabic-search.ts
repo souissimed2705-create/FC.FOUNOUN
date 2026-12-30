@@ -515,14 +515,14 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   // cover, not only by raw token count. Common words such as "صلاة" or
   // "شروط" occur throughout the books; rarer subject terms should carry more
   // weight. This is a retrieval ranking signal, never a scholarly approval.
-  const groupDocumentFrequency = questionGroups.map(group => {
+  const groupDocumentFrequency = questionGroups.map((group, groupIndex) => {
     const matchingDocuments = new Set<number>();
     const matchingForms = new Set<string>();
     for (const form of group.forms) {
       if (corpusIndex.byToken.has(form)) matchingForms.add(form);
     }
-    for (const candidate of fuzzyFormsByGroup[questionGroups.indexOf(group)]) {
-      matchingForms.add(candidate);
+    if (matchingForms.size === 0) {
+      for (const candidate of fuzzyFormsByGroup[groupIndex]) matchingForms.add(candidate);
     }
     for (const form of matchingForms) {
       for (const documentIndex of corpusIndex.byToken.get(form) || []) matchingDocuments.add(documentIndex);
