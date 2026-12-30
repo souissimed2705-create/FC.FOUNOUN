@@ -451,6 +451,27 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
     return matchedGroups >= threshold;
   });
 
+  // Rank passages by how much of the question's distinctive vocabulary they
+  // cover, not only by raw token count. Common words such as "صلاة" or
+  // "شروط" occur throughout the books; rarer subject terms should carry more
+  // weight. This is a retrieval ranking signal, never a scholarly approval.
+  const groupDocumentFrequency = questionGroups.map(group =>
+    candidates.reduce((count, passage) => {
+      const positions = searchableTokenPositionsForPassage(passage);
+      const matched = group.forms.some(form =>
+        positions.has(form) ||
+        (group.original.length >= 5 && [...positions.keys()].some(candidate =>
+          isOneArabicEditAway(form, candidate)
+        ))
+      );
+      return count + (matched ? 1 : 0);
+    }, 0)
+  );
+  const groupWeights = groupDocumentFrequency.map(df =>
+    1 + Math.log((candidates.length + 1) / (df + 1))
+  );
+  const totalQueryWeight = groupWeights.reduce((sum, weight) => sum + weight, 0);
+
   return candidates
     .map(p => {
       const positions = searchableTokenPositionsForPassage(p);
@@ -512,11 +533,13 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
       const matchedTerms = questionGroups
         .filter((_, index) => bestGroups.has(index))
         .map(group => group.original);
+      const matchedWeight = [...bestGroups].reduce((sum, index) => sum + groupWeights[index], 0);
       return {
         passage: p,
         score: matchedTerms.length,
         matchedTerms,
-        proximity: Number.isFinite(bestSpan) ? bestSpan : undefined
+        proximity: Number.isFinite(bestSpan) ? bestSpan : undefined,
+        retrievalWeight: totalQueryWeight ? matchedWeight / totalQueryWeight : 0
       };
     })
     .filter(match => {
@@ -526,6 +549,6 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
       const maxProximity = questionGroups.length === 2 ? 8 : questionGroups.length === 3 ? 18 : 28;
       return match.score >= threshold && (match.proximity ?? Number.POSITIVE_INFINITY) <= maxProximity;
     })
-    .sort((a, b) => b.score - a.score || (a.proximity ?? 0) - (b.proximity ?? 0) || a.passage.id.localeCompare(b.passage.id))
+    .sort((a, b) => b.retrievalWeight - a.retrievalWeight || b.score - a.score || (a.proximity ?? 0) - (b.proximity ?? 0) || a.passage.id.localeCompare(b.passage.id))
     .slice(0, limit);
 }
