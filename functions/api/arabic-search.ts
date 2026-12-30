@@ -471,8 +471,12 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
       return count + (matched ? 1 : 0);
     }, 0)
   );
+  // Use a positive BM25-style inverse document frequency over the full
+  // eligible corpus. The candidate set is only a filtered subset, so using
+  // candidates.length here can make common-term weights negative and invert
+  // the ranking.
   const groupWeights = groupDocumentFrequency.map(df =>
-    1 + Math.log((candidates.length + 1) / (df + 1))
+    1 + Math.log(1 + (eligibleCorpus.length - df + 0.5) / (df + 0.5))
   );
   const totalQueryWeight = groupWeights.reduce((sum, weight) => sum + weight, 0);
 
