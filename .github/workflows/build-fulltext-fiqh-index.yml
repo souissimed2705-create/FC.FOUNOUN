@@ -7,14 +7,8 @@ on:
     paths:
       - ".github/workflows/build-fulltext-fiqh-index.yml"
       - "scripts/build-fiqh-search-index.mjs"
-      - "scripts/evaluate-fulltext-search.ts"
       - "public/fiqh-library/minah-al-jalil/**"
       - "data/fiqh-library/**"
-      - "functions/api/library-search.ts"
-      - "functions/api/library-search.test.ts"
-      - "functions/api/arabic-search.ts"
-      - "functions/api/arabic-search.test.ts"
-      - "components/AskInDin.tsx"
       - "vite.config.ts"
   workflow_dispatch:
 
