@@ -388,13 +388,22 @@ type CorpusTokenIndex = {
   byToken: Map<string, Set<number>>;
   documentFrequency: Map<string, number>;
 };
-const corpusTokenIndexes = new WeakMap<SearchablePassage[], CorpusTokenIndex>();
+const corpusTokenIndexes = new WeakMap<SearchablePassage[], Map<boolean, CorpusTokenIndex>>();
 
-function getCorpusTokenIndex(passages: SearchablePassage[]): CorpusTokenIndex {
-  const cached = corpusTokenIndexes.get(passages);
+function getCorpusTokenIndex(
+  sourcePassages: SearchablePassage[],
+  eligiblePassages: SearchablePassage[],
+  includePending: boolean
+): CorpusTokenIndex {
+  let modes = corpusTokenIndexes.get(sourcePassages);
+  if (!modes) {
+    modes = new Map<boolean, CorpusTokenIndex>();
+    corpusTokenIndexes.set(sourcePassages, modes);
+  }
+  const cached = modes.get(includePending);
   if (cached) return cached;
   const byToken = new Map<string, Set<number>>();
-  passages.forEach((passage, index) => {
+  eligiblePassages.forEach((passage, index) => {
     for (const token of searchableTokenPositionsForPassage(passage).keys()) {
       let documents = byToken.get(token);
       if (!documents) {
@@ -407,7 +416,7 @@ function getCorpusTokenIndex(passages: SearchablePassage[]): CorpusTokenIndex {
   const documentFrequency = new Map<string, number>();
   for (const [token, documents] of byToken) documentFrequency.set(token, documents.size);
   const result = { byToken, documentFrequency };
-  corpusTokenIndexes.set(passages, result);
+  modes.set(includePending, result);
   return result;
 }
 
@@ -488,13 +497,13 @@ export function retrieveArabicPassages<T extends SearchablePassage>(
   // Query terms recur across the paired Arabic/Tunisian evaluation set.
   // Cache their document frequencies per immutable passage-array instance so
   // repeated searches do not rescan every page for the same vocabulary.
-  const corpusIndex = getCorpusTokenIndex(eligibleCorpus);
+  const corpusIndex = getCorpusTokenIndex(passages, eligibleCorpus, includePending);
   const groupDocumentFrequency = questionGroups.map(group => {
     const matchingDocuments = new Set<number>();
     const matchingForms = new Set<string>();
     for (const form of group.forms) {
       if (corpusIndex.byToken.has(form)) matchingForms.add(form);
-      else if (group.original.length >= 5) {
+      if (group.original.length >= 5) {
         for (const candidate of corpusIndex.byToken.keys()) {
           if (isOneArabicEditAway(form, candidate)) matchingForms.add(candidate);
         }
