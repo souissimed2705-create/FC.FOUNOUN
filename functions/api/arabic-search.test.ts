@@ -821,6 +821,16 @@ test("recovers fasting passages when OCR appends a hamza to al-sawm", () => {
   assert.equal(result[0]?.passage.id, "fasting-nullifiers-ocr-hamza");
 });
 
+test("does not return generic fasting passages for a nullifiers question", () => {
+  const genericFastingPassage: SearchablePassage = {
+    ...fastingNullifiers,
+    id: "generic-fasting-no-nullifier-context",
+    text: "في باب الصوم وذكر اختلاف الأيام ومقادير الصوم وأوقاته",
+  };
+  const result = retrieveArabicPassages("ما مفسدات الصوم؟", [genericFastingPassage]);
+  assert.equal(result.length, 0);
+});
+
 const wuduSunnahPlural: SearchablePassage = {
   id: "wudu-sunnah-plural-verified",
   text: "ومن سنة الوضوء المضمضة والاستنشاق ومسح الأذنين",
